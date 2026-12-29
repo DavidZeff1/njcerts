@@ -34,6 +34,7 @@ def md(text):
     text = re.sub(r"\$\$([\s\S]+?)\$\$", lambda m: stash("$$" + html.escape(m.group(1)) + "$$"), text)
     text = re.sub(r"(?<!\\)\$((?:\\.|[^$\\\n])+?)(?<!\\)\$", lambda m: stash("\\(" + html.escape(m.group(1)) + "\\)"), text)
     text = re.sub(r"\\\$", lambda m: stash('<span class="usd">$</span>'), text)
+    text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", text)
     h = markdown.markdown(text, extensions=["tables", "admonition", "sane_lists"])
     for _ in range(3):
         h = re.sub(r"\ue000(\d+)\ue001", lambda m: keep[int(m.group(1))], h)
@@ -138,7 +139,7 @@ for t, T in TESTS.items():
         ids = [l for l in order if lessons[l]["tests"].get(t) == c]
         if not ids: errors.append(f"{t}: no lessons for {c}")
         rows.append(f'<section class="cat"><header><h2>{cname}</h2><span>about {n} of {total} questions</span></header><div class="wbar"><i style="width:{100*n/total:.0f}%"></i></div><ul class="list">' + "".join(f'<li><a href="learn/{l}.html" data-l="{l}"><b>{html.escape(lessons[l]["title"])}</b><span>{inline(lessons[l]["sum"])}</span></a></li>' for l in ids) + "</ul></section>")
-    page(f"{t}.html", f'{T["name"]} ({t})', t, f'<article class="lesson"><h1>{T["name"]} <span class="code">{t}</span></h1><p class="lede">{T["lede"]}</p><dl class="facts"><div><dt>Pass in NJ</dt><dd>{T["pass"]}</dd></div><div><dt>Questions</dt><dd>{T["shown"]}</dd></div><div><dt>Time</dt><dd>{T["time"]}</dd></div><div><dt>Calculator</dt><dd>{T["calc"]}</dd></div></dl>{md(T["notes"])}<p class="actions"><a class="btn" href="practice.html?test={t}&mode=timed">Take a timed test</a> <a class="btn ghost" href="practice.html?test={t}">Practise by topic</a> <a class="btn ghost" href="{T["guide"]}">Official ETS guide (PDF)</a></p></article>{"".join(rows)}', None)
+    page(f"{t}.html", f'{T["name"]} ({t})', t, f'<article class="lesson"><h1>{T["name"]} <span class="code">{t}</span></h1><p class="lede">{T["lede"]}</p><dl class="facts"><div><dt>Pass in NJ</dt><dd>{T["pass"]}</dd></div><div><dt>Questions</dt><dd>{T["shown"]}</dd></div><div><dt>Time</dt><dd>{T["time"]}</dd></div><div><dt>Calculator</dt><dd>{T["calc"]}</dd></div></dl>{md(T["notes"])}<p class="actions"><a class="btn" href="practice.html?test={t}&mode=timed">Take a timed test</a> <a class="btn ghost" href="practice.html?test={t}">Practice by topic</a> <a class="btn ghost" href="{T["guide"]}">Official ETS guide (PDF)</a></p></article>{"".join(rows)}', None)
 
 for name, title, key in (("index", "NJ teacher test prep", "home"), ("practice", "Practice and timed tests", "practice"), ("formulas", "Formula sheet", "formulas"), ("progress", "My progress", "progress")):
     t = (SRC / f"{name}.html").read_text()

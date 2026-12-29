@@ -39,7 +39,7 @@ A **simulation** asks whether a result could be luck. If a coin lands heads 14 t
 Q: A school wants to know students' opinion of the lunch menu. Which method is least likely to be biased?
 * Asking the first 40 students in the lunch line
 * Putting a survey link on the school website
-*= Choosing 40 names at random from the full enrolment list
+*= Choosing 40 names at random from the full enrollment list
 * Asking every member of the student council
 E: Only random selection gives every student a chance. The students in the lunch line already buy lunch.
 Q: Researchers record the coffee drinking and heart health of 10,000 adults for ten years. Coffee drinkers had fewer heart attacks. What can be concluded?
@@ -48,10 +48,10 @@ Q: Researchers record the coffee drinking and heart health of 10,000 adults for 
 * Nothing, because the sample is too small
 * Heart health causes people to drink coffee
 E: Nobody was assigned to drink coffee, so it is observational. Coffee drinkers may differ in other ways, such as age or income.
-Q: A poll of 900 randomly chosen voters finds 54% in favour. The margin of error is about 3 points. Which is the best conclusion?
-* Exactly 54% of all voters are in favour
-*= It is plausible that between 51% and 57% of all voters are in favour
-* 54% of the 900 are in favour, and nothing can be said about others
+Q: A poll of 900 randomly chosen voters finds 54% in favor. The margin of error is about 3 points. Which is the best conclusion?
+* Exactly 54% of all voters are in favor
+*= It is plausible that between 51% and 57% of all voters are in favor
+* 54% of the 900 are in favor, and nothing can be said about others
 * There is a 54% chance the measure passes
 E: Random selection lets you generalize, with the margin of error. All of the plausible range is above 50%.
 Q: A district has 60% elementary students and 40% high school students. To be sure both are represented, a researcher takes a random sample from each level. What kind of sample is this?
@@ -75,7 +75,7 @@ E: Random *assignment* balances other variables and supports a claim about cause
 
 === one-variable-data | Describing one set of data
 tests: 5165:IV, 5164:V, 5733:II
-sum: Report a centre, a spread, and a shape. When there are outliers or skew, use the median and IQR.
+sum: Report a center, a spread, and a shape. When there are outliers or skew, use the median and IQR.
 
 **Mean:** the balance point, the total shared equally. **Median:** the middle value once the data are in order, or the average of the two middle values. **Mode:** the most common value.
 

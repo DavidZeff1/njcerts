@@ -103,10 +103,10 @@ In a 30-60-90, $x$ is opposite the 30° angle, and the hypotenuse is twice that 
 | Segment | From a vertex to | They meet at |
 |---|---|---|
 | median | the midpoint of the opposite side | centroid, two-thirds of the way along each median |
-| altitude | the opposite side at a right angle | orthocentre |
-| angle bisector | the opposite side, halving the angle | incentre, the centre of the inscribed circle |
+| altitude | the opposite side at a right angle | orthocenter |
+| angle bisector | the opposite side, halving the angle | incenter, the center of the inscribed circle |
 
-Perpendicular bisectors of the sides meet at the circumcentre, which is the same distance from all three vertices. The **midsegment** joins the midpoints of two sides. It is parallel to the third side and half as long.
+Perpendicular bisectors of the sides meet at the circumcenter, which is the same distance from all three vertices. The **midsegment** joins the midpoints of two sides. It is parallel to the third side and half as long.
 
 !!! trap "Which side is the hypotenuse?"
     If a right triangle has sides 5 and 13, the third isn't automatically $\sqrt{25+169}$. If 13 is the hypotenuse, the third side is 12.
@@ -139,10 +139,10 @@ N: 9
 E: A midsegment is half of the side it is parallel to.
 Q: Which point is the same distance from all three vertices of a triangle?
 * Centroid
-* Incentre
-*= Circumcentre
-* Orthocentre
-E: It is on every perpendicular bisector, and points on a perpendicular bisector are the same distance from both ends. The incentre is the same distance from the *sides*.
+* Incenter
+*= Circumcenter
+* Orthocenter
+E: It is on every perpendicular bisector, and points on a perpendicular bisector are the same distance from both ends. The incenter is the same distance from the *sides*.
 
 === quadrilaterals | Quadrilaterals
 tests: 5165:III, 5164:IV
@@ -168,7 +168,7 @@ A square is a rectangle and also a rhombus. Not every rectangle is a square.
 
 The diagonals tell you a lot. If they bisect each other it's a parallelogram. If they are also equal it's a rectangle, and if they are also perpendicular it's a rhombus.
 
-In an **isosceles trapezoid** the legs are equal, base angles are equal, and the diagonals are equal. A **kite** has two pairs of equal *neighbouring* sides and perpendicular diagonals.
+In an **isosceles trapezoid** the legs are equal, base angles are equal, and the diagonals are equal. A **kite** has two pairs of equal *neighboring* sides and perpendicular diagonals.
 
 ### Proving a quadrilateral is a parallelogram
 
@@ -199,7 +199,7 @@ E: The diagonals bisect at right angles, making four right triangles with legs 5
 V: 4*sqrt(25+144)==52
 Q: In parallelogram $ABCD$, angle $A=(4x)^\circ$ and angle $B=(5x)^\circ$. What is angle $C$, in degrees?
 N: 80
-E: Neighbouring angles add to 180: $9x=180$, $x=20$. $C=A=80$.
+E: Neighboring angles add to 180: $9x=180$, $x=20$. $C=A=80$.
 V: 4*20==80 and 9*20==180
 Q: A student defines a square as "a shape with four equal sides." Which shape shows that the definition isn't sufficient?
 * A rectangle that is 3 by 5
@@ -433,7 +433,7 @@ V: 12/sqrt(25+144)==R(12,13)
 
 === circles | Circles
 tests: 5165:III, 5164:IV, 5733:III
-sum: Arcs and sectors are fractions of the whole circle, and an angle on the circle is half the angle at the centre.
+sum: Arcs and sectors are fractions of the whole circle, and an angle on the circle is half the angle at the center.
 
 $C=2\pi r$ and $A=\pi r^2$. The area formula makes sense if you cut the circle into thin wedges and lay them alternately up and down. They form a near-rectangle with height $r$ and width $\pi r$, half the circumference.
 
@@ -463,8 +463,8 @@ label(0,-.7,"110°",c="c2"); label(0,1.9,"55°")
 - Chords crossing inside: the products of the pieces are equal, $a\cdot b=c\cdot d$.
 - From an outside point: $(\text{tangent})^2=(\text{outside part})\times(\text{whole secant})$.
 
-!!! ex "Distance from the centre to a chord"
-    In a circle of radius 13, a chord is 24 long. The perpendicular from the centre cuts it into two 12s, so the distance is $\sqrt{13^2-12^2}=5$.
+!!! ex "Distance from the center to a chord"
+    In a circle of radius 13, a chord is 24 long. The perpendicular from the center cuts it into two 12s, so the distance is $\sqrt{13^2-12^2}=5$.
 
 !!! trap "Diameter given, radius needed"
     A pizza listed as 16 inches has radius 8 and area $64\pi$. Using 16 in $\pi r^2$ gives four times too much.
@@ -480,7 +480,7 @@ Q: $AB$ is a diameter of a circle and $C$ is another point on it. If angle $A$ i
 N: 56
 E: Angle $C$ is inscribed in a semicircle, so it is 90°. $B=90-34=56$.
 V: 180-90-34==56
-Q: From a point 17 cm from the centre of a circle of radius 8 cm, a tangent is drawn. How long is it, in cm?
+Q: From a point 17 cm from the center of a circle of radius 8 cm, a tangent is drawn. How long is it, in cm?
 N: 15
 E: The tangent meets the radius at 90°, so its length is $\sqrt{17^2-8^2}=15$.
 V: sqrt(289-64)==15
@@ -513,11 +513,11 @@ To split a segment in the ratio $2:3$ from $A$ to $B$, go $\frac{2}{5}$ of the w
 
 ### Equation of a circle
 
-Every point on the circle is $r$ from the centre $(h,k)$. Square the distance formula:
+Every point on the circle is $r$ from the center $(h,k)$. Square the distance formula:
 
 $$(x-h)^2+(y-k)^2=r^2$$
 
-If it is expanded, complete the square to get it back. For $x^2+y^2-6x+4y-12=0$: $(x-3)^2-9+(y+2)^2-4-12=0$, so $(x-3)^2+(y+2)^2=25$. The centre is $(3,-2)$ and the radius is 5.
+If it is expanded, complete the square to get it back. For $x^2+y^2-6x+4y-12=0$: $(x-3)^2-9+(y+2)^2-4-12=0$, so $(x-3)^2+(y+2)^2=25$. The center is $(3,-2)$ and the radius is 5.
 
 ```fig (x − 3)² + (y + 2)² = 25
 view(-3.5,9.5,-8,4.5,340)
@@ -530,12 +530,12 @@ A parabola is the set of points equally far from a point (the focus) and a line 
 
 ### Proving things
 
-To show a quadrilateral is a rectangle, compute four slopes: opposite pairs equal, and neighbours multiplying to $-1$. To show it's a rhombus, compute four lengths. In a general proof, place one corner at the origin and one side on the $x$-axis, and use letters: a parallelogram can be $(0,0),(a,0),(a+b,c),(b,c)$.
+To show a quadrilateral is a rectangle, compute four slopes: opposite pairs equal, and neighbors multiplying to $-1$. To show it's a rhombus, compute four lengths. In a general proof, place one corner at the origin and one side on the $x$-axis, and use letters: a parallelogram can be $(0,0),(a,0),(a+b,c),(b,c)$.
 
 **Area of a polygon on a grid:** draw a box around it and subtract the corner triangles.
 
 !!! trap "Signs in the circle equation"
-    $(x+4)^2+(y-1)^2=9$ has centre $(-4,1)$ and radius **3**, not 9.
+    $(x+4)^2+(y-1)^2=9$ has center $(-4,1)$ and radius **3**, not 9.
 ---quiz
 Q: What is the distance between $(-3,4)$ and $(5,-2)$?
 N: 10

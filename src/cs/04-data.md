@@ -2,7 +2,7 @@
 tests: 5652:IV
 sum: Everything is stored as numbers. More bits per sample means better quality and larger files.
 
-A **bit** is 0 or 1. A **byte** is 8 bits. A byte has no meaning of its own: `01000001` could be the number 65, the letter A, or a shade of grey. The program decides how to read it.
+A **bit** is 0 or 1. A **byte** is 8 bits. A byte has no meaning of its own: `01000001` could be the number 65, the letter A, or a shade of gray. The program decides how to read it.
 
 ### Text
 
@@ -14,7 +14,7 @@ A **bitmap** is a grid of pixels.
 
 $$\text{size in bits}=\text{width}\times\text{height}\times\text{bits per pixel}$$
 
-With 8 bits for each of red, green, and blue, a pixel takes 24 bits and can be about 16.7 million colours. **Vector** graphics store shapes as instructions ("circle here, radius 5"), so they stay sharp at any size. Use them for logos and bitmaps for photos.
+With 8 bits for each of red, green, and blue, a pixel takes 24 bits and can be about 16.7 million colors. **Vector** graphics store shapes as instructions ("circle here, radius 5"), so they stay sharp at any size. Use them for logos and bitmaps for photos.
 
 ### Sound
 
@@ -42,7 +42,7 @@ Something is always lost between samples. That is the difference between analog 
 | For | text, code, medical images | photos, music, video |
 | Formats | ZIP, PNG, FLAC | JPEG, MP3, MP4 |
 
-**Run-length encoding** is a simple lossless method: `WWWWWWBBB` becomes `6W3B`. It works well on drawings with large areas of one colour and badly on photos, where it can make the file *larger*.
+**Run-length encoding** is a simple lossless method: `WWWWWWBBB` becomes `6W3B`. It works well on drawings with large areas of one color and badly on photos, where it can make the file *larger*.
 
 !!! trap "Bits and bytes"
     Network speeds are in **bits** (Mbps) and file sizes in **bytes** (MB). A 40 MB file at 20 Mbps takes $40\times8\div20=16$ seconds, not 2.
@@ -67,7 +67,7 @@ Q: Why does a logo saved as a vector graphic stay sharp on a billboard?
 * It has more pixels
 * It uses lossless compression
 *= It is redrawn from shape descriptions at whatever size is needed
-* It uses more colours
+* It uses more colors
 E: A bitmap has a fixed number of pixels, so enlarging it only makes the squares bigger.
 Q: The same byte appears as "A" in one program and 65 in another. What explains this?
 * One of the programs has a bug
@@ -244,7 +244,7 @@ Q: Why are student records and course records kept in separate, linked tables?
 * So that no keys are needed
 E: Repeated copies can disagree after an update. Keys link the tables.
 
-=== simulation-and-modelling | Simulation and models
+=== simulation-and-modeling | Simulation and models
 tests: 5652:IV
 sum: A model leaves things out on purpose, so its results are only as good as its assumptions.
 
@@ -262,8 +262,8 @@ The results follow from the assumptions. If a traffic model assumes that nobody 
 
 Check a model by comparing it with **known** real data. If it reproduces last year's results, you can trust it a little more for next year's. If it doesn't, change it and try again.
 
-!!! ex "Modelling an epidemic"
-    Include: number of contacts per day, chance of infection per contact, and days until recovery. Leave out: names and eye colour. Maybe include: age, travel, vaccination. Each addition makes the model more realistic, but slower, and it needs more data.
+!!! ex "Modeling an epidemic"
+    Include: number of contacts per day, chance of infection per contact, and days until recovery. Leave out: names and eye color. Maybe include: age, travel, vaccination. Each addition makes the model more realistic, but slower, and it needs more data.
 
 ### Random or fixed
 
@@ -278,7 +278,7 @@ Leaving out something important gives wrong results. Including everything makes 
 ---quiz
 Q: Which is the best reason to use a simulation to train airline pilots?
 * Simulations are always more accurate than real flights
-*= Rare emergencies can be practised safely and repeated
+*= Rare emergencies can be practiced safely and repeated
 * Pilots don't need to fly real aircraft afterward
 * Simulators have no assumptions
 E: Safety, cost, and repetition are the advantages. The simulator still simplifies reality.

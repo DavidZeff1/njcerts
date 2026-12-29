@@ -53,4 +53,4 @@ Mark each correct option with `*=`. Mark more than one to make a "select all tha
 
 Progress is saved in the browser only.
 
-Math is drawn with [KaTeX](https://katex.org) (MIT licence, in `assets/katex`). Not affiliated with ETS or the New Jersey Department of Education.
+Math is drawn with [KaTeX](https://katex.org) (MIT license, in `assets/katex`). Not affiliated with ETS or the New Jersey Department of Education.

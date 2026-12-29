@@ -31,7 +31,7 @@ This is the gap between people who have useful access to computing and people wh
 
 ### Accessibility
 
-**Assistive technology** includes screen readers, captions, switch controls, and voice input. Good design supports it: text descriptions for images, captions on video, enough contrast, full keyboard control, and never using colour alone to carry meaning. Accessible design often helps everyone, like captions in a noisy room. That idea is called **universal design**.
+**Assistive technology** includes screen readers, captions, switch controls, and voice input. Good design supports it: text descriptions for images, captions on video, enough contrast, full keyboard control, and never using color alone to carry meaning. Accessible design often helps everyone, like captions in a noisy room. That idea is called **universal design**.
 
 ### Bias in computing
 
@@ -61,13 +61,13 @@ Q: Which change best improves a website for people who use screen readers?
 * Adding background music
 *= Adding text descriptions to images
 * Using red text for required fields
-E: A screen reader reads text aloud, so it needs a text version of each image. Red text carries meaning by colour alone, which creates a new barrier.
+E: A screen reader reads text aloud, so it needs a text version of each image. Red text carries meaning by color alone, which creates a new barrier.
 Q: Thousands of volunteers go online to label animals in photos from wildlife cameras, and scientists use the labels. What is this an example of?
 *= Crowdsourcing
 * Cloud computing
 * Phishing
 * Machine learning
-E: Many people each contribute a small amount of work. The labels might later be used to train a model, but the labelling itself is crowdsourcing.
+E: Many people each contribute a small amount of work. The labels might later be used to train a model, but the labeling itself is crowdsourcing.
 Q: Which are examples of the digital divide?
 *= A rural area has no broadband service
 *= A government form is available only online, and some residents don't know how to use a computer
@@ -81,9 +81,9 @@ Q: Which is the best example of an unintended negative consequence of a computin
 * A spreadsheet speeds up a company's accounting
 E: The map was meant to show popular running routes. The virus is harmful, but on purpose. The spreadsheet's effect is intended and positive.
 
-=== intellectual-property | Copyright, licences, and open source
+=== intellectual-property | Copyright, licenses, and open source
 tests: 5652:I
-sum: If you didn't make it, you need permission. A licence is that permission given in advance, with conditions.
+sum: If you didn't make it, you need permission. A license is that permission given in advance, with conditions.
 
 **Copyright** is automatic. The moment you write code, take a photo, or record a song, it's protected, with no © symbol or registration needed. Being able to download something doesn't mean that you may reuse it.
 
@@ -98,16 +98,16 @@ Copyright protects the way you wrote it, not the idea. Anyone can write their ow
 
 ### Creative Commons
 
-These licences let creators share while keeping some control. Learn the four parts and combine them:
+These licenses let creators share while keeping some control. Learn the four parts and combine them:
 
 - **BY:** credit the creator
-- **SA** (ShareAlike): share your version under the same licence
+- **SA** (ShareAlike): share your version under the same license
 - **NC** (NonCommercial): no making money from it
 - **ND** (NoDerivatives): don't change it
 
 So **CC BY-NC** means that you may use it and change it, with credit, but not commercially. **CC0** gives up all rights, which puts the work as close to the **public domain** as possible.
 
-### Software licences
+### Software licenses
 
 | Type | May you see and change the code? | Cost |
 |---|---|---|
@@ -128,13 +128,13 @@ In the US, limited use without permission can be allowed for purposes such as te
 !!! trap "Credit isn't permission"
     Naming the artist avoids **plagiarism**, but it doesn't give you the right to use a copyrighted work. They're separate problems. You can plagiarize something in the public domain, and you can infringe copyright while giving full credit.
 ---quiz
-Q: A student wants to use a photo licensed CC BY-NC-ND in a slideshow for class. Which action breaks the licence?
+Q: A student wants to use a photo licensed CC BY-NC-ND in a slideshow for class. Which action breaks the license?
 * Showing the photo with the photographer's name
 * Posting the slideshow on a free class website, with credit
 *= Cropping the photo and adding text over it
 * Linking to the original photo
 E: ND means no changed versions. Credit is given and the use isn't commercial, so the others are fine.
-Q: A company wants to include open-source code in a product it will sell without releasing its own source code. Which licence fits best?
+Q: A company wants to include open-source code in a product it will sell without releasing its own source code. Which license fits best?
 *= MIT
 * GPL
 * CC BY-NC
@@ -199,7 +199,7 @@ A map app that knows your location gives you traffic warnings. The same history 
 Laws US teachers should recognize: **COPPA** (data from children under 13 needs a parent's consent), **FERPA** (student education records), **HIPAA** (health records), and the **CFAA** (unauthorized access to computers). In the EU, **GDPR** gives people rights over their data.
 
 !!! trap "Legal, ethical, and possible are different"
-    Something can be legal but unethical (burying data-sharing terms on page 40), or possible but illegal (reading a neighbour's unsecured Wi-Fi traffic). Check which word the question uses.
+    Something can be legal but unethical (burying data-sharing terms on page 40), or possible but illegal (reading a neighbor's unsecured Wi-Fi traffic). Check which word the question uses.
 ---quiz
 Q: A user posts a photo of a new bicycle and gives no location. A stranger works out the user's home address from the image file. What made this possible?
 * The image's resolution

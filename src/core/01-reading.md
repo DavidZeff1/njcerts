@@ -1,0 +1,675 @@
+=== main-idea | Main idea, purpose, and details
+tests: 5713:I
+sum: The main idea is the one sentence the rest of the passage exists to support.
+
+Read the question first, then the passage once with that question in mind. Every answer comes from the passage. If an option is true in real life but isn't in the text, it's wrong.
+
+### Finding the main idea
+
+Ask what the author would say if you gave them only one sentence. Then test your choice: does *each* paragraph or sentence help to support it?
+
+Wrong options fail in predictable ways:
+
+- **Too narrow:** true, but only one detail.
+- **Too broad:** covers much more than the passage does.
+- **Not stated:** sounds reasonable, but the passage doesn't say it.
+- **Twisted:** uses the passage's words to say something different.
+
+The main idea is often in the first or last sentence. Also look right after words like *but*, *however*, and *yet*. Writers often give the common view first and their own point second.
+
+### Purpose
+
+The **main idea** is *what* the author says. The **primary purpose** is *why*: to inform, persuade, describe, compare, or question. Check the verb in each option first. If the passage is neutral, "argue" and "criticize" are out.
+
+### Supporting details
+
+For "According to the passage", find the exact line. The right option usually says it in different words. An option that copies the passage's words is often a trap.
+
+!!! ex "Try it"
+    > Honeybees get most of the attention, but wild bees do much of the work. Many of the 4,000 native species in North America visit flowers in cooler, wetter weather, when honeybees stay in the hive. In one study of orchards, fruit set rose with the number of wild bee species present, whether or not honeybees were nearby.
+
+    The main idea is that wild bees are important pollinators that people overlook. "Honeybees stay in the hive in wet weather" is too narrow. "Bees are essential to life on Earth" is too broad.
+
+!!! trap "Extreme words"
+    *All, never, only, prove, best* are rarely supported. *Some, may, often, suggest* usually are easier to defend.
+---quiz
+Q: > For decades, city planners widened roads to relieve traffic. The relief rarely lasted. New lanes made driving more attractive, people who had taken the train began to drive, and within a few years the roads were full again. Planners now call this effect "induced demand," and some cities have begun to spend road money on transit.
+
+Which sentence best states the main idea?
+* Trains are a better way to travel than cars.
+* Some cities now spend road money on transit.
+*= Widening roads often fails to reduce traffic for long because it encourages more driving.
+* City planners have made many mistakes.
+E: The passage explains why the relief doesn't last. The second option is one detail, the first isn't stated, and the last is too broad.
+Q: > For decades, city planners widened roads to relieve traffic. The relief rarely lasted. New lanes made driving more attractive, people who had taken the train began to drive, and within a few years the roads were full again. Planners now call this effect "induced demand," and some cities have begun to spend road money on transit.
+
+According to the passage, what is "induced demand"?
+* The public's demand for more trains
+* A plan to spend more on roads
+*= Added road space leading to additional driving
+* A tax on people who drive
+E: "This effect" refers to the sentences just before it: new lanes made driving more attractive and filled up.
+Q: > The first typewriters jammed when neighboring keys were struck quickly. One popular story says that the QWERTY layout was designed to slow typists down. The evidence for this is thin. Early drafts of the layout suggest that it was shaped at least partly by telegraph operators, who needed to transcribe Morse code quickly.
+
+What is the author's primary purpose?
+* To teach readers to type faster
+*= To question a common explanation for a familiar design
+* To argue that QWERTY should be replaced
+* To describe how telegraphs worked
+E: The author gives the popular story, says that the evidence is thin, and offers another account. Nothing suggests replacing the layout.
+Q: > The first typewriters jammed when neighboring keys were struck quickly. One popular story says that the QWERTY layout was designed to slow typists down. The evidence for this is thin. Early drafts of the layout suggest that it was shaped at least partly by telegraph operators, who needed to transcribe Morse code quickly.
+
+Which detail does the author use to cast doubt on the popular story?
+* Typewriters often jammed.
+*= Early drafts suggest that telegraph operators influenced the layout.
+* Typists today are faster than in the past.
+* Neighboring keys were struck quickly.
+E: That is the evidence for a different origin. The jamming is part of the popular story.
+Q: > A coral reef covers less than one percent of the ocean floor, yet about a quarter of all marine species spend part of their lives there. Reefs also break up storm waves before they reach the shore. A healthy reef can reduce a wave's energy by more than ninety percent, which protects homes and roads that would be costly to defend with walls.
+
+Which title fits the passage best?
+* How Coral Reefs Form
+* The World's Ocean Floor
+*= Small Area, Large Value: What Reefs Provide
+* Why Sea Walls Fail
+E: The passage gives two benefits, wildlife and storm protection, that are large compared with the area. It says nothing about how reefs form.
+Q: > A coral reef covers less than one percent of the ocean floor, yet about a quarter of all marine species spend part of their lives there. Reefs also break up storm waves before they reach the shore. A healthy reef can reduce a wave's energy by more than ninety percent, which protects homes and roads that would be costly to defend with walls.
+
+Which statement is supported by the passage?
+* All marine species depend on reefs.
+* Sea walls are more effective than reefs.
+*= Losing a reef could make a coast more exposed to storms.
+* Reefs cover about a quarter of the ocean floor.
+E: If reefs absorb wave energy, losing them removes that protection. The last option mixes up two of the numbers.
+Q: > Maria's grandmother kept no written recipes. "Enough flour," she would say, or "until it smells right." Maria once followed her around the kitchen with a scale and a notebook. The bread she baked from those notes was good. It was not her grandmother's.
+
+What is the main point of the passage?
+* Written recipes are always better than memory.
+* Maria was a poor baker.
+*= Some of her grandmother's skill couldn't be captured in measurements.
+* Bread should be made with a scale.
+E: The last sentence makes the point. The measurements were careful, and something was still missing.
+Q: > Most people picture deserts as hot. In fact, a desert is defined by how little rain or snow it gets, not by its temperature. By that definition the largest desert on Earth is Antarctica, where some valleys have had almost no rain for many thousands of years.
+
+Why does the author mention Antarctica?
+* To compare the animals of two deserts
+* To show that deserts are getting larger
+*= To give an example that shows why the common picture of deserts is wrong
+* To argue that Antarctica should be protected
+E: A frozen place that counts as a desert is the clearest support for the point about rain and temperature.
+Q: > The town clock has been wrong since 1987. Residents correct for it without thinking: seven minutes fast, so subtract seven. When the council offered to repair it last spring, the vote was nine to two against.
+
+What is the main point of the passage?
+* The council wastes money.
+* Clocks are hard to repair.
+*= Residents have become attached to the clock as it is.
+* The clock is seven minutes fast.
+E: They voted to leave it alone. The seven minutes is only a detail.
+Q: > The town clock has been wrong since 1987. Residents correct for it without thinking: seven minutes fast, so subtract seven. When the council offered to repair it last spring, the vote was nine to two against.
+
+According to the passage, how do residents deal with the clock's error?
+* They ignore the clock.
+* They ask the council for the time.
+*= They subtract seven minutes automatically.
+* They reset their own watches to match it.
+E: "Residents correct for it without thinking" says so directly.
+
+=== inference | Inference
+tests: 5713:I
+sum: An inference is a small, safe step beyond what the text says, not a guess about what could be true.
+
+"It can reasonably be inferred", "the passage suggests", and "the author implies" all ask for something that isn't stated but **must be true, or almost certainly is,** if the passage is.
+
+### Test an inference
+
+Ask: *Could the passage be true and this option be false?* If yes, reject it.
+
+!!! ex "Safe and unsafe steps"
+    > The museum added evening hours in March. By June, attendance on those evenings was higher than on any weekday afternoon.
+
+    Safe: some people prefer to visit, or can only visit, in the evening. Unsafe: the museum makes more money now (evenings may be free), or people work longer hours than before (nothing says so).
+
+### Look for
+
+- **Contrast words** (*although, unlike, until*). "Unlike earlier maps, hers showed the river's true length" implies that earlier maps got it wrong.
+- **Time words.** "She no longer writes by hand" implies that she once did.
+- **What must be assumed** for a sentence to make sense.
+
+### Applying an idea
+
+Some questions ask which new situation fits the author's idea. Say the idea in general terms first, then look for the option with the same **structure**, not the same topic.
+
+!!! trap "The strongest option"
+    The most interesting or dramatic option usually goes too far. Choose the dullest one that you can point to evidence for.
+---quiz
+Q: > Unlike his earlier novels, which sold out within weeks, Okafor's last book sat on the shelves for a year before critics began to call it his finest.
+
+What can be inferred?
+* Okafor's earlier novels were badly reviewed.
+*= The last book wasn't an immediate commercial success.
+* Critics disliked all of his earlier work.
+* Okafor stopped writing because of poor sales.
+E: "Sat on the shelves" contrasts with "sold out within weeks". Nothing is said about earlier reviews or why it was his last.
+Q: > The town's last typesetter retired in 1994. The newspaper marked the day with a photograph of his empty stool.
+
+What does the passage suggest about the newspaper?
+*= It regarded his work with some respect.
+* It had asked him to retire.
+* It closed in 1994.
+* It couldn't find a computer.
+E: Printing a photograph to mark the day is a sign of respect. The others add facts that the passage doesn't give.
+Q: > Early in the study, participants who slept six hours said they felt fine. Their reaction times, measured each morning, told a different story. By the second week their scores matched those of people who had been awake for a full day, and most still reported feeling only slightly tired.
+
+What can reasonably be inferred?
+* Everyone needs exactly eight hours of sleep.
+*= People may not be good judges of how much a lack of sleep affects them.
+* The participants lied to the researchers.
+* Six hours of sleep is harmless for two weeks.
+E: The measurements got worse while people still felt only slightly tired. "Lied" goes too far, since they may have believed it.
+Q: > Early in the study, participants who slept six hours said they felt fine. Their reaction times, measured each morning, told a different story. By the second week their scores matched those of people who had been awake for a full day, and most still reported feeling only slightly tired.
+
+Which situation is most similar to the one described?
+* A driver who gets lost and asks for directions
+* A runner who trains every day and gets faster
+*= A student who feels sure of the material but does poorly on each quiz
+* A patient who feels ill and is told that nothing is wrong
+E: The structure is confidence that doesn't match measured performance. The last option is the reverse: feeling bad while measuring well.
+Q: > Although the bridge was designed to carry trains, no train has ever crossed it. The railway company went bankrupt six weeks before the opening. Cyclists have used it since 1931.
+
+Which statement must be true?
+* The bridge is unsafe for trains.
+*= The bridge has had a use its designers didn't plan for.
+* The railway company went bankrupt because of the cost of the bridge.
+* Cyclists paid for the bridge.
+E: It was designed for trains, and cyclists use it. The cause of the bankruptcy isn't given.
+Q: > The orchard no longer uses the spray that it relied on for thirty years. Birds have returned, the owner says, and so have the caterpillars they eat.
+
+What is implied about the spray?
+* It was more expensive than other sprays.
+* It was banned by law.
+*= It probably reduced the number of caterpillars.
+* It was harmful to people.
+E: The caterpillars came back after the spraying stopped, so the spray had probably kept them down.
+Q: > Visitors to the archive often ask to see the famous letter. Staff bring it out in a sealed case, under low light, for no more than ten minutes. A copy hangs in the hallway, where most people walk past it.
+
+What can be inferred from the passage?
+* The letter is a forgery.
+*= Staff believe that light could damage the letter.
+* The copy is of poor quality.
+* The archive has few visitors.
+E: Low light and a time limit make sense only if exposure is a concern.
+Q: > "I have never met a map I trusted completely," the guide told us, folding it away and looking at the clouds.
+
+What does the guide's behavior suggest?
+* She doesn't know how to read a map.
+* She is lost.
+*= She relies on direct observation as well as on maps.
+* She thinks that it will certainly rain.
+E: She has a map but looks at the sky. "Certainly" goes further than the text does.
+Q: > When the factory moved its closing time from six to five, energy use fell by less than one percent. Lighting, it turned out, had been a small part of the bill all along.
+
+Which conclusion is best supported?
+* The factory should return to its earlier closing time.
+* Workers were happier with the new hours.
+*= Most of the factory's energy use didn't depend on that hour of lighting.
+* The factory's equipment is inefficient.
+E: Cutting an hour of lighting barely changed the total. Whether the equipment is inefficient isn't addressed.
+Q: > The violin maker taps each piece of spruce and listens before he cuts it. He rejects about half. He can't say exactly what he hears in the others.
+
+Which inference is best supported?
+* Half of all spruce trees are diseased.
+* The violin maker chooses at random.
+*= His judgment depends on experience that he finds hard to put into words.
+* His violins are the best in the world.
+E: He makes consistent decisions but can't explain them. "At random" ignores the listening.
+
+=== tone-and-words | Tone, word meaning, and fact or opinion
+tests: 5713:II
+sum: Judge tone by the words the author chose, and judge a word's meaning by the sentence it's in.
+
+### Attitude and tone
+
+Mark the words that carry a feeling. *Claims* is doubtful where *shows* is confident. *Merely*, *so-called*, and *supposedly* are signs of criticism. *Fortunately* and *at last* are signs of approval.
+
+Most passages are measured, so the right answer is usually moderate: *cautious, skeptical, admiring, concerned, neutral*. Extreme options such as *furious* or *ecstatic* are rarely right. "Qualified approval" means approval with some reservations.
+
+### Words in context
+
+The test chooses common words with several meanings. Cover the word, put in your own, and find the closest option. The most familiar meaning is often the trap.
+
+!!! ex "Same word, different meaning"
+    "The treaty *checked* the empire's growth." Here *checked* means stopped or limited, not examined or marked.
+
+### Fact or opinion
+
+A **fact** can be shown to be true or false by looking it up or measuring. A false statement can still be a *statement of fact*. An **opinion** is a judgment, a preference, or a prediction of worth.
+
+| Statement | Kind |
+|---|---|
+| The bridge opened in 1931. | fact |
+| The bridge is the most beautiful in the state. | opinion |
+| Most residents say that the bridge is beautiful. | fact, about what residents say |
+
+Look for judging words: *should, best, too, beautiful, unfortunate, important*.
+
+!!! trap "Opinions with numbers"
+    "At 400 pages, the book is far too long." The page count is a fact. "Far too long" is an opinion, so the sentence as a whole gives an opinion.
+---quiz
+Q: > The committee's report runs to 212 pages and manages to avoid a recommendation on every one of them.
+
+What is the author's tone?
+* Admiring
+*= Mildly sarcastic
+* Furious
+* Neutral
+E: "Manages to avoid" pretends to credit the report with an achievement. It isn't strong enough for "furious".
+Q: > The senator's plan is a *sound* one, even if it won't be popular.
+
+In this sentence, *sound* most nearly means
+* noisy
+*= sensible
+* complete
+* unusual
+E: Your own word might be "good" or "sensible". The connection with noise is the familiar meaning and doesn't fit.
+Q: Which sentence is a statement of opinion?
+* The library was built in 1908.
+* The library holds about 90,000 books.
+*= The library deserves more funding than it receives.
+* A 2019 survey found that most residents had visited the library that year.
+E: "Deserves" is a judgment. The survey sentence reports a result that can be checked.
+Q: > Early results are encouraging, though the sample was small and the study lasted only a month.
+
+What is the author's attitude toward the results?
+* Strong disapproval
+* Complete confidence
+*= Cautious optimism
+* Indifference
+E: "Encouraging" is positive, and "though" introduces limits.
+Q: > The company had to *weather* two recessions and a fire before it made a profit.
+
+In this sentence, *weather* most nearly means
+* predict
+* cause
+*= survive
+* damage
+E: It got through hard times. Nothing here is about climate.
+Q: > The so-called "miracle diet" promises a loss of ten pounds in a week. Its website lists no studies.
+
+The words *so-called* and the second sentence together suggest that the author is
+*= skeptical
+* enthusiastic
+* confused
+* neutral
+E: *So-called* puts distance between the author and the label, and the missing studies give a reason for doubt.
+Q: Which sentence is a statement of fact, whether or not it's correct?
+* Saturn is the most beautiful planet.
+*= Saturn has more moons than Jupiter.
+* Scientists should study Saturn more closely.
+* Saturn's rings are its most interesting feature.
+E: Counting moons would settle it. The others are judgments.
+Q: > The new conductor drew a *spare*, almost bare sound from the orchestra.
+
+In this sentence, *spare* most nearly means
+* additional
+* loud
+*= plain and without excess
+* free
+E: "Almost bare" explains the word. "Additional" is the familiar meaning.
+
+=== structure | How a passage is organized
+tests: 5713:II
+sum: Follow the signal words, because they show how each part relates to the one before.
+
+| Pattern | Signals |
+|---|---|
+| Cause and effect | because, as a result, therefore, led to |
+| Problem and solution | the difficulty, one answer, to address this |
+| Compare and contrast | similarly, however, on the other hand, whereas |
+| Sequence | first, then, by 1950, finally |
+| Claim and support | for example, in one study, indeed |
+| General to specific | in particular, one such |
+
+"How is the passage organized?" options describe the shape in general terms: "A common belief is presented and then questioned." Match each half of the option to the text. If half of it is wrong, all of it is wrong.
+
+### The role of a sentence
+
+For "What is the function of the third sentence?" look at what comes just before and after. It may:
+
+- give evidence or an example
+- raise an objection
+- answer an objection
+- define a term
+- draw a conclusion
+- move to a new topic
+
+### Choosing a transition
+
+Cover the blank. Decide how the two ideas relate, and only then look at the options.
+
+| Relationship | Words |
+|---|---|
+| same direction | moreover, in addition, likewise |
+| opposite | however, nevertheless, by contrast |
+| result | therefore, consequently, thus |
+| example | for instance, specifically |
+| concession | admittedly, although, granted |
+
+*Nevertheless* means "in spite of what I just said". *Granted* admits a point before arguing against it.
+
+!!! trap "However in the middle"
+    "The method is slow. It is, however, accurate." The contrast is with the sentence *before*, even though *however* comes later.
+---quiz
+Q: > Many gardeners water in the evening to avoid the heat. Leaves that stay wet overnight, however, are more likely to develop mildew. Watering at dawn avoids both problems.
+
+How is the passage organized?
+* Two theories are compared and one is proved.
+*= A common practice is described, a drawback is given, and an alternative is offered.
+* A process is explained step by step.
+* A question is asked and left open.
+E: Practice, then problem (*however*), then solution.
+Q: > The painting was long credited to a student of the master. ______, X-rays taken in 2011 revealed corrections that only the original artist would have made.
+
+Which word best fits the blank?
+* Similarly
+* Therefore
+*= However
+* For example
+E: The X-rays go against the earlier belief, so a contrast is needed.
+Q: > Granted, electric buses cost more to buy. Over twelve years, though, savings on fuel and repairs more than make up the difference.
+
+What is the function of the first sentence?
+* It states the author's conclusion.
+*= It admits a point that could be used against the author's position.
+* It gives evidence for the second sentence.
+* It defines a term.
+E: *Granted* signals a concession. The author's own point follows *though*.
+Q: > Copper kills many bacteria on contact. Some hospitals have therefore begun to replace steel door handles with copper ones.
+
+What is the relationship between the two sentences?
+* Problem and solution to a different problem
+*= Cause and result
+* General statement and exception
+* Two opposite opinions
+E: *Therefore* shows that the property of copper led to the change.
+Q: > (1) Owls can turn their heads about 270 degrees. (2) A person who tried this would tear the arteries that feed the brain. (3) Owls have wide spaces in the bones of the neck that leave room for the arteries to move. (4) They also have small reservoirs that hold extra blood.
+
+What is the function of sentence 2?
+* It gives an example of the ability described in sentence 1.
+* It draws a conclusion from sentence 4.
+*= It shows why the ability in sentence 1 needs an explanation.
+* It disagrees with sentence 1.
+E: It raises the puzzle that sentences 3 and 4 solve.
+Q: > The first year was a failure. The seedlings froze, and the well ran dry. ______, the family planted again in April.
+
+Which word best fits the blank?
+*= Nevertheless
+* Consequently
+* Likewise
+* For instance
+E: They planted in spite of the failure. *Consequently* would make the failure the reason for planting.
+Q: > Tea arrived in England as a rare medicine. By 1700 it was a luxury for the rich. A century later, after taxes were cut, laborers drank it daily.
+
+Which pattern organizes the passage?
+* Problem and solution
+*= Time order
+* Compare and contrast two opinions
+* Definition and example
+E: The dates and "a century later" take you through the stages in order.
+Q: > Critics say that the museum should charge admission. But a fee of even five dollars cut visits by low-income families in half at a similar museum nearby. The museum's founders wanted it open to all.
+
+What is the function of the second sentence?
+* It supports the critics' view.
+*= It gives evidence against the critics' suggestion.
+* It explains why the museum was founded.
+* It suggests a lower fee.
+E: *But* turns against the critics, and the figure is evidence that a fee would keep people out.
+
+=== arguments-and-charts | Arguments, charts, and paired passages
+tests: 5713:III
+sum: Separate the conclusion from the evidence, then find the unstated idea that joins them.
+
+### Taking an argument apart
+
+- **Conclusion:** what the author wants you to accept. Look for *so, therefore, should*.
+- **Evidence:** the reasons given.
+- **Assumption:** something that the author needs but doesn't say.
+
+!!! ex "Find the gap"
+    "Sales rose after we changed the logo, so the new logo works." Evidence: sales rose. Conclusion: the logo caused it. Assumption: nothing else changed. If a competitor closed that month, the argument is weaker.
+
+To test an assumption, **negate** it. "Something else caused the rise" destroys the argument, so the author was relying on the opposite.
+
+- To **strengthen**: add evidence, or rule out another explanation.
+- To **weaken**: give another explanation, a counterexample, or show that the sample isn't typical.
+
+You're asked to judge the *effect if the option is true*. Don't argue with the option itself.
+
+### Common weak arguments
+
+- **After, therefore because of:** one thing followed another.
+- **Hasty generalization:** a few cases stand for all.
+- **False choice:** only two options are given when there are more.
+- **Attacking the person** and not the argument.
+
+### Charts and graphs
+
+Read the title, the axes, the units, and the key before the numbers. Then answer only from what's shown. Watch the difference between *a percent* and *a number*: 40% of a small group can be fewer than 10% of a large one. A graph shows *what* happened and almost never *why*.
+
+### Paired passages
+
+Read passage 1 and sum it up in a few words. Do the same with passage 2, then name the relationship: do they disagree, does one give an example of the other, or do they look at different sides? For "How would the author of passage 2 respond?", use only what that author says.
+
+Two authors may agree on the facts and disagree on what to do. Look for the point on which *both* have an opinion.
+
+!!! trap "Only one author said it"
+    For "Both authors agree that…", the most common wrong option is something that only one of them says.
+---quiz
+Q: > Our town should ban plastic bags. After the next town did, the litter on its beaches fell by a third.
+
+Which statement, if true, most weakens the argument?
+* Some residents like plastic bags.
+*= The other town also doubled its beach cleaning crew that year.
+* Paper bags cost more than plastic ones.
+* The town has two beaches.
+E: The cleaning crew is another explanation for the drop. The cost may matter to the decision, but it doesn't touch the claim about litter.
+Q: > Our town should ban plastic bags. After the next town did, the litter on its beaches fell by a third.
+
+Which is an assumption of the argument?
+* Plastic bags are the only kind of litter.
+* Every town with a beach should ban bags.
+*= The ban, and not something else, caused much of the drop in litter.
+* Residents of both towns shop at the same stores.
+E: Negate it: if something else caused the drop, the evidence no longer supports the ban.
+Q: > Average commute (minutes) in one city
+>
+> 2000: car 24, bus 38
+>
+> 2010: car 29, bus 37
+>
+> 2020: car 35, bus 36
+
+Which statement is supported by the data?
+* More people took the bus in 2020 than in 2000.
+*= The gap between car and bus commute times became smaller.
+* Buses became more comfortable.
+* Car commutes will be longer than bus commutes in 2030.
+E: The gap went from 14 minutes to 1. The data gives times, not numbers of riders, and predicting 2030 goes beyond it.
+V: 38-24==14 and 36-35==1
+Q: > Average commute (minutes) in one city
+>
+> 2000: car 24, bus 38
+>
+> 2010: car 29, bus 37
+>
+> 2020: car 35, bus 36
+
+By about what percent did the average car commute increase from 2000 to 2020?
+* 11%
+* 31%
+*= 46%
+* 146%
+E: It rose by 11 minutes from 24: $\frac{11}{24}\approx46\%$. Dividing by 35 gives 31%.
+V: abs(R(11,24)-R(46,100))<R(1,100)
+Q: > **Passage 1:** School should start later. Teenagers' body clocks shift, and districts that moved to 8:30 saw better attendance.
+>
+> **Passage 2:** Later start times help some students sleep, but they push practices and jobs into the evening. A district should solve those conflicts before it changes the schedule.
+
+On which point would the two authors most likely agree?
+* Every district should start at 8:30.
+* After-school jobs are more important than sleep.
+*= A later start can benefit some students' sleep.
+* Attendance is the best measure of a schedule.
+E: Passage 2 says directly that it helps some students sleep. Only passage 1 recommends the change now and mentions attendance.
+Q: > **Passage 1:** School should start later. Teenagers' body clocks shift, and districts that moved to 8:30 saw better attendance.
+>
+> **Passage 2:** Later start times help some students sleep, but they push practices and jobs into the evening. A district should solve those conflicts before it changes the schedule.
+
+Which best describes how passage 2 relates to passage 1?
+* It gives an example of the claim in passage 1.
+* It denies the evidence in passage 1.
+*= It accepts part of passage 1 but raises practical concerns.
+* It discusses a different topic.
+E: "But" marks the turn from agreement to concern. It doesn't dispute the attendance figures.
+Q: > Of 50 people who took the supplement, 40 felt better within two weeks. The supplement clearly works.
+
+What information would be most useful in judging the argument?
+* The color of the supplement
+*= How many similar people felt better in two weeks without it
+* How many stores sell the supplement
+* Whether the 50 people know one another
+E: Most people recover from minor problems anyway. Without a comparison group, 40 of 50 means little.
+Q: > We can either cut the arts program or go into debt.
+
+What is the main weakness of this statement?
+* It attacks a person instead of an idea.
+*= It presents only two choices when there may be others.
+* It uses too small a sample.
+* It confuses cause and effect.
+E: Raising money or cutting something else are also possible. This is a false choice.
+Q: > The bakery's sales chart shows bread at 60% of sales in 2015 and 45% in 2020.
+
+Which conclusion is supported by this information alone?
+* The bakery sold less bread in 2020 than in 2015.
+*= Bread made up a smaller share of sales in 2020 than in 2015.
+* Customers prefer cake to bread.
+* The bakery's total sales fell.
+E: If total sales grew, 45% could be more bread than before. Percents alone don't give amounts.
+Q: > All of the applicants we interviewed from that college were well prepared. We should hire only from that college.
+
+Which statement, if true, most weakens the argument?
+* The college is large.
+*= Only three applicants from that college were interviewed.
+* The company has hired from that college before.
+* The interviews lasted an hour.
+E: Three people are too few to judge everyone from the college, or to rule out everyone else.
+
+=== comparing-ideas | Applying and comparing ideas
+tests: 5713:III
+sum: Strip an idea down to its structure, and you can recognize it in a new setting.
+
+These questions move an idea somewhere else. "Which situation is most similar?" "Which would the author most likely support?" "Which example fits the theory?"
+
+### A method
+
+1. Say the idea in general words, with no topic. "A measure meant to reduce X ends up increasing it."
+2. Check each option for the same parts in the same relationship.
+3. Ignore options that only share the *subject*.
+
+!!! ex "Same structure, different subject"
+    > Offering a reward for each rat's tail led people to breed rats.
+
+    General idea: a reward for a sign of progress encourages people to produce the sign and not the progress. A match: paying programmers for each bug they repair leads some to write more bugs. Not a match: poison that kills rats also kills cats. That's an unintended effect, but not one caused by a reward.
+
+### What would the author say?
+
+Collect the author's stated views and their strength. If the author says a method is "promising", don't choose an option in which they call for it to be required everywhere.
+
+### Two texts on one subject
+
+They can differ in **purpose** (one explains, one persuades), **evidence** (a story or a study), **scope** (one town or the world), or **tone**. A question may ask which feature is in one passage and *not* in the other. Check both.
+
+### Judging evidence
+
+Good evidence is **relevant** (it's about this claim), **sufficient** (enough of it), and **representative** (typical cases). A moving personal story can be true and still be weak evidence for a general claim.
+
+!!! trap "Right idea, wrong direction"
+    Check who does what to whom. "A benefit that hides a cost" isn't the same as "a cost that turns out to be a benefit".
+---quiz
+Q: > When the zoo widened the viewing window, visitors spent less time at each exhibit. With a clear view at once, they had no reason to wait.
+
+Which situation is most similar?
+* A store lowers its prices and sells more.
+*= A novel that reveals its ending on page one is put down by many readers.
+* A road is widened and traffic becomes slower.
+* A school buys larger desks and students sit more comfortably.
+E: The structure is that giving people everything at once removes the reason to stay. The road example shares only the word "widened".
+Q: > A good teacher makes herself less necessary each week.
+
+Which action would the author most likely support?
+* Giving students the answers when they get stuck
+*= Slowly removing hints as students become able to work alone
+* Extending each lesson so that more can be covered
+* Letting students choose not to attend
+E: The aim is independence through gradual support. Giving answers increases dependence.
+Q: > Because the forest hadn't burned for eighty years, dead wood had built up. When fire finally came, it destroyed even the oldest trees, which had survived many smaller fires.
+
+Which general principle does the passage illustrate?
+* Old things are always weaker than new things.
+*= Preventing small problems can sometimes allow a much larger one to develop.
+* Fires are becoming more common.
+* Nature repairs itself quickly.
+E: The absence of small fires led to one large one.
+Q: > Because the forest hadn't burned for eighty years, dead wood had built up. When fire finally came, it destroyed even the oldest trees, which had survived many smaller fires.
+
+Which is the closest parallel?
+* A man buys insurance after a fire.
+* A river dries up during a drought.
+*= A couple never mentions small annoyances, and one day has a bitter argument.
+* A town builds a second fire station.
+E: Small releases are avoided, pressure builds up, and the result is worse.
+Q: > **Passage 1** describes one farmer's success with a new seed. **Passage 2** reports the average yield on 300 farms that used the seed, which rose slightly.
+
+Which statement best compares the evidence in the passages?
+* Passage 1 is stronger because it is personal.
+*= Passage 2 is better support for a general claim about the seed.
+* Neither passage has any evidence.
+* The two passages contradict each other.
+E: Three hundred farms are more representative than one. One farmer's great success and a slight average rise can both be true.
+Q: > The author writes that a new test for the disease is "promising, but not yet ready for general use."
+
+With which statement would the author most likely agree?
+* The test should be given to everyone at once.
+* The test has failed.
+*= The test should be studied further.
+* The disease can't be detected.
+E: It matches both halves: hopeful, but not ready.
+Q: Which evidence would best support the claim "Students in this district read more than they did ten years ago"?
+* A letter from a parent whose child loves to read
+* A list of the books in the high school library
+*= Library checkout records per student for each of the last ten years
+* A survey of students in another state
+E: It is relevant, covers the whole district, and spans the time in the claim. The others are too narrow or about something else.
+Q: > Seat belts were resisted at first. Drivers called them uncomfortable and a threat to their freedom. Within a generation, not wearing one seemed strange.
+
+Which statement would the author most likely use to finish the passage?
+* Seat belts should never have been required.
+* Drivers today are less careful than in the past.
+*= What feels like an intrusion today may be ordinary habit tomorrow.
+* Freedom matters more than safety.
+E: It extends the pattern: resistance, then acceptance as normal.
+Q: > A writer argues that cities should copy the bicycle program in Copenhagen, where nearly half of commuters cycle.
+
+Which fact would be the best reason to be cautious about the argument?
+* Copenhagen is an old city.
+*= Copenhagen is flat and compact, and many other cities are not.
+* Bicycles are inexpensive.
+* Some Copenhagen residents drive.
+E: A comparison is only as good as the similarity between the cases. This is a relevant difference.
+Q: > "The more precisely a forecast is stated," the economist said, "the less I believe it."
+
+Which forecast would the economist probably trust most?
+* Prices will rise 2.37% by June.
+* Prices will rise 2.4% by the second week of June.
+*= Prices will probably rise somewhat by summer.
+* Prices will rise 2.374% on June 3.
+E: It is the least precise of the four.

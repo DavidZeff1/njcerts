@@ -1,0 +1,549 @@
+=== cells | Cells
+tests: 5442:III
+sum: All living things are made of cells, all cells come from other cells, and each part of a cell has a job.
+
+| Part | Job | Found in |
+|---|---|---|
+| Cell membrane | controls what goes in and out | all cells |
+| Cytoplasm | jelly where reactions happen | all cells |
+| DNA | instructions | all cells |
+| Ribosome | builds proteins | all cells |
+| Nucleus | holds the DNA | plants, animals, fungi |
+| Mitochondrion | releases energy from food | plants, animals, fungi |
+| Golgi body | packs and ships proteins | plants, animals, fungi |
+| Cell wall | stiff support | plants, fungi, most bacteria |
+| Chloroplast | photosynthesis | plants, algae |
+| Large vacuole | stores water, keeps the cell firm | plants |
+
+**Prokaryotes** (bacteria) have no nucleus and are small and simple. **Eukaryotes** (plants, animals, fungi, protists) have a nucleus.
+
+**Plant cells have mitochondria too.** They make sugar in chloroplasts and then use it in mitochondria.
+
+### Getting through the membrane
+
+- **Diffusion:** particles spread from where there are more to where there are fewer. No energy needed.
+- **Osmosis:** diffusion of *water* through a membrane, toward the side with more dissolved material.
+- **Active transport:** moves things the other way, from low to high. Needs energy.
+
+!!! ex "Cells in salt water"
+    There is more dissolved salt outside than inside, so water moves *out* and the cell shrinks. In pure water, water moves *in*. An animal cell may burst, and a plant cell just becomes firm, because its wall holds it.
+
+### Why cells are small
+
+As a cell grows, its volume grows faster than its surface. A cube with side 1 has 6 units of surface for each unit of volume. With side 3 it has only 2. A cell that's too large can't bring in enough food or get rid of its waste.
+
+### Viruses
+
+A virus is DNA or RNA in a protein coat. It has no cells, doesn't use energy, and can reproduce only inside a living cell. **Antibiotics kill bacteria and don't work on viruses.**
+
+### Levels
+
+cell → tissue → organ → organ system → organizm
+
+!!! trap "Specialized cells"
+    A nerve cell and a muscle cell in the same person have the **same DNA**. They differ because different genes are switched on.
+---quiz
+Q: Which structure is in plant cells but not in animal cells?
+* Mitochondrion
+* Nucleus
+*= Chloroplast
+* Ribosome
+E: Plant cells have mitochondria as well as chloroplasts.
+Q: A red blood cell is put in very salty water. What happens?
+* Water enters and it swells
+*= Water leaves and it shrinks
+* Salt leaves and it swells
+* Nothing changes
+E: Water moves toward the side with more dissolved material, which is outside.
+Q: Why aren't antibiotics given for the common cold?
+* Colds aren't caused by germs
+*= Colds are caused by viruses, which antibiotics don't affect
+* Antibiotics work only on fungi
+* Colds are inherited
+E: Antibiotics attack structures that bacteria have and viruses don't.
+Q: Muscle cells contain many more mitochondria than skin cells do. What is the best explanation?
+* Muscle cells are older
+*= Muscle cells need more energy
+* Muscle cells make more DNA
+* Skin cells have no nucleus
+E: Structure fits function. Mitochondria release the energy for contraction.
+Q: Which lists the levels from smallest to largest?
+* Tissue, cell, organ, organ system
+*= Cell, tissue, organ, organ system
+* Cell, organ, tissue, organ system
+* Organ, tissue, cell, organ system
+E: Similar cells form a tissue, tissues form an organ, and organs form a system.
+Q: Which process needs the cell to use energy?
+* Osmosis
+* Diffusion of oxygen
+*= Moving minerals into a root that already holds more of them than the soil does
+* Movement of water into a dry raisin
+E: Moving from low to high concentration is active transport.
+
+=== body-systems | Body systems and the senses
+tests: 5442:III
+sum: Systems work together to keep conditions inside the body steady, which is called homeostasis.
+
+| System | Main job | Works with |
+|---|---|---|
+| Circulatory | carries oxygen, food, wastes | every system |
+| Respiratory | takes in oxygen, gives off carbon dioxide | circulatory, in the air sacs of the lungs |
+| Digestive | breaks food into small molecules | circulatory, in the small intestine |
+| Nervous | fast electrical signals | muscles, senses |
+| Endocrine | slow chemical signals (hormones) | carried by blood |
+| Muscular, skeletal | movement, support, protection | each other |
+| Excretory | kidneys filter the blood | circulatory |
+| Immune | fights infection | lymph, blood |
+
+### Homeostasis
+
+The body measures something, compares it with a target, and corrects it. When you're too hot you sweat, and the evaporation cools you. When you're cold you shiver. This is **negative feedback**: the response *reverses* the change, like a thermostat.
+
+**Blood sugar:** after a meal it rises, and the pancreas releases **insulin**, which tells cells to take in sugar. When it's low, **glucagon** tells the liver to release some.
+
+### Blood flow
+
+body → right side of the heart → lungs (picks up oxygen) → left side of the heart → body. **Arteries** carry blood *away* from the heart, **veins** bring it back, and exchange happens through the thin walls of **capillaries**.
+
+### Senses and signals
+
+**Receptors** respond to light, sound, touch, or chemicals and turn it into electrical signals. **Neurons** carry them to the brain, which makes sense of them and may send a signal to a muscle.
+
+A **reflex** skips the brain at first: hot stove → spinal cord → arm muscle. You pull away before you feel pain, which saves time.
+
+Animals have senses that suit their lives. Bats use echoes, snakes sense infrared, and some birds sense Earth's magnetic field.
+
+### Immunity
+
+Skin is the first barrier. White blood cells attack anything foreign. After an infection, **memory cells** remain and respond faster next time. That's how a **vaccine** works: it shows the immune system a harmless form of the germ, so that memory cells are ready.
+
+!!! trap "Breathing isn't cellular respiration"
+    Breathing moves air. **Cellular respiration** happens inside cells and releases energy from sugar.
+---quiz
+Q: Which is an example of negative feedback?
+* A cut bleeds more and more
+*= Sweating cools the body when its temperature rises
+* A child grows taller each year
+* A person learns to ride a bicycle
+E: The response works against the change and brings the temperature back to normal.
+Q: Where does digested food mostly enter the blood?
+* Mouth
+* Stomach
+*= Small intestine
+* Large intestine
+E: Its folded lining has a huge surface area. The large intestine mostly takes in water.
+Q: Why can a person pull a hand away from a hot stove before feeling pain?
+* The brain works faster in danger
+*= The signal goes through the spinal cord directly to the muscles
+* The muscles sense heat by themselves
+* Hormones reach the hand quickly
+E: The reflex path is shorter. The signal reaches the brain a moment later.
+Q: Which two systems work together to bring oxygen to the cells?
+* Digestive and skeletal
+*= Respiratory and circulatory
+* Nervous and excretory
+* Muscular and endocrine
+E: The lungs take in the oxygen, and the blood delivers it.
+Q: How does a vaccine protect a person?
+* It kills all bacteria in the body
+* It adds an antibiotic to the blood
+*= It causes the body to make memory cells that respond quickly to a later infection
+* It stops germs from entering the lungs
+E: The immune system practices on a harmless form.
+Q: What does insulin do?
+* Raises blood sugar
+*= Helps cells take in sugar from the blood
+* Breaks food down in the stomach
+* Carries oxygen
+E: This lowers blood sugar after a meal. Glucagon does the opposite.
+
+=== growth-and-reproduction | Cell division and reproduction
+tests: 5442:III
+sum: Mitosis makes identical copies for growth and repair. Meiosis makes sex cells with half the chromosomes.
+
+| | Mitosis | Meiosis |
+|---|---|---|
+| Purpose | growth, repair, asexual reproduction | making eggs and sperm |
+| Divisions | 1 | 2 |
+| Cells made | 2 | 4 |
+| Chromosomes | same number (46 in people) | half (23) |
+| Compared with the parent cell | identical | all different |
+
+Half plus half makes a whole: when an egg (23) and a sperm (23) join, the new cell has 46. Without meiosis the number would double in every generation.
+
+### The cell cycle
+
+A cell spends most of its time in **interphase**, growing and copying its DNA. Then in mitosis: **prophase** (chromosomes become visible), **metaphase** (line up in the *m*iddle), **anaphase** (pulled *a*part), **telophase** (*t*wo nuclei form). **Cancer** is cell division that has lost its controls.
+
+### Asexual and sexual
+
+| | Asexual | Sexual |
+|---|---|---|
+| Parents | one | two |
+| Offspring | identical to the parent | varied |
+| Good when | conditions are stable, because it's fast | conditions change, because some may survive |
+| Examples | bacteria splitting, yeast budding, strawberry runners | most animals, flowering plants |
+
+### Flowering plants
+
+Pollen from the **anther** lands on the **stigma** (pollination). It grows down to the ovary, where fertilization takes place. The **ovule** becomes the seed and the **ovary** becomes the fruit. Bright flowers attract insects, and wind-pollinated flowers are small and dull.
+
+### Genes and environment
+
+Both affect how something grows. A plant with genes for tallness stays short in poor soil. Hydrangeas can be blue or pink depending on the acidity of the soil.
+
+!!! trap "When DNA is copied"
+    It is copied in interphase, **before** mitosis starts, not during it.
+---quiz
+Q: A body cell of a fruit fly has 8 chromosomes. How many are in one of its egg cells?
+N: 4
+E: Meiosis halves the number.
+V: 8/2==4
+Q: What is the result of mitosis?
+* Four cells with half the chromosomes
+*= Two cells that are genetically identical to the original
+* Two cells with half the chromosomes
+* Four identical cells
+E: It is used for growth and repair, so the copies have to match.
+Q: A disease sweeps through a field in which every plant came from cuttings of one parent. Why might the entire field die?
+* Cuttings have no DNA
+*= The plants are genetically identical, so none may be resistant
+* Cuttings can't make food
+* The plants are too close to the Sun
+E: The lack of variety is the cost of asexual reproduction.
+Q: Which part of a flower develops into the fruit?
+* Anther
+* Stigma
+* Petal
+*= Ovary
+E: The ovules inside it become the seeds.
+Q: Identical twins raised in different homes have different heights. What does this show?
+* The twins have different genes
+*= The environment affects growth as well as genes
+* Height isn't inherited at all
+* One twin was formed by meiosis
+E: Their genes are the same, so differences such as nutrition must account for it.
+
+=== photosynthesis-and-respiration | Photosynthesis, respiration, and biomolecules
+tests: 5442:III
+sum: Photosynthesis stores the Sun's energy in sugar, and respiration releases it. Each uses what the other makes.
+
+$$6\text{CO}_2+6\text{H}_2\text{O}+\text{light}\rightarrow\text{C}_6\text{H}_{12}\text{O}_6+6\text{O}_2$$
+
+$$\text{C}_6\text{H}_{12}\text{O}_6+6\text{O}_2\rightarrow6\text{CO}_2+6\text{H}_2\text{O}+\text{energy (ATP)}$$
+
+| | Photosynthesis | Cellular respiration |
+|---|---|---|
+| Who | plants, algae, some bacteria | nearly all living things, **including plants** |
+| Where | chloroplasts | mitochondria |
+| When | in light | all the time |
+| Energy | stored | released |
+
+**ATP** is the small molecule that cells spend directly.
+
+### Where a tree's mass comes from
+
+Mostly from **carbon dioxide in the air**, plus water. Not from the soil. Van Helmont grew a willow for five years. The tree gained about 74 kg, and the soil lost less than 100 g. Soil gives minerals, which are needed only in small amounts.
+
+### Without oxygen
+
+**Fermentation** releases a little energy when there's no oxygen. In yeast it makes alcohol and carbon dioxide, which makes bread rise. In hard-working muscles it makes lactic acid.
+
+### What limits photosynthesis
+
+Light, carbon dioxide, temperature, and water. Raise one and the rate goes up until something else becomes the limit.
+
+### Molecules of life
+
+| Type | Made of | Job |
+|---|---|---|
+| Carbohydrates | sugars | quick energy, plant structure |
+| Lipids | fatty acids and glycerol | long-term energy, membranes |
+| Proteins | amino acids | enzymes, muscle, and much more |
+| Nucleic acids | nucleotides | DNA and RNA: information |
+
+!!! trap "Plants breathe out oxygen?"
+    Students often say that plants photosynthesize and animals respire. Plants do both. In the dark they give off carbon dioxide, as animals do.
+---quiz
+Q: Where does most of the mass of a grown tree come from?
+* Minerals in the soil
+* Sunlight
+*= Carbon dioxide from the air
+* Fertilizer
+E: The carbon in wood comes from the air. Light provides energy, not matter.
+Q: Which statement about plants is correct?
+* They carry out photosynthesis but not respiration
+* They respire only at night
+*= They respire all the time and photosynthesize in the light
+* They get their energy from soil
+E: Their cells need energy day and night.
+Q: What are the products of photosynthesis?
+* Carbon dioxide and water
+*= Sugar and oxygen
+* Sugar and carbon dioxide
+* ATP and water
+E: The products are the starting materials of respiration.
+Q: Yeast mixed into dough makes bread rise. What causes it?
+* Oxygen from photosynthesis
+*= Carbon dioxide from fermentation
+* Water vapor from the flour
+* Lactic acid from respiration
+E: The gas forms bubbles that are trapped in the dough.
+Q: Which type of molecule are enzymes?
+* Carbohydrates
+* Lipids
+*= Proteins
+* Nucleic acids
+E: They're made of amino acids, and their folded shape fits a particular substance.
+Q: A plant in bright light is given more light, but its rate of photosynthesis doesn't rise. What is the best explanation?
+* Plants can't use light
+*= Something else, such as carbon dioxide, is now limiting the rate
+* The plant has stopped respiring
+* Light has changed to heat
+E: Once light is plentiful, another factor sets the limit.
+
+=== ecosystems | Ecosystems
+tests: 5442:III
+sum: Energy flows through an ecosystem once and is lost as heat. Matter is used again and again.
+
+- **Producers** make food (plants, algae). **Consumers** eat other things. **Decomposers** (fungi, bacteria) break down dead material and return the nutrients.
+- **Biotic** factors are living, and **abiotic** ones aren't (light, water, temperature).
+- organizm → population (one species) → community (all species) → ecosystem (plus the abiotic factors) → biome
+
+### The 10% rule
+
+Only about a tenth of the energy at one level reaches the next. The rest is used for living and leaves as heat.
+
+```fig About 10% of the energy reaches each higher level
+view(0,10,0,6,420)
+for i,(w,t,e) in enumerate(((9,"Grass","10,000 kcal"),(6.6,"Grasshoppers","1,000 kcal"),(4.4,"Birds","100 kcal"),(2.4,"Hawk","10 kcal"))): box(5-w/2,.2+1.4*i,w,1.25,t,("acc","c3","c2","muted")[i],e,s=13)
+```
+
+That is why there are few top predators and why food chains are short. In a food chain the arrow points to **the one that eats**: grass → rabbit → fox. It shows where the energy goes.
+
+### Relationships
+
+| Type | Effect | Example |
+|---|---|---|
+| Mutualism | + + | bees and flowers |
+| Commensalism | + 0 | birds nesting in a tree |
+| Parasitism | + − | ticks on a deer |
+| Predation | + − | owl and mouse |
+| Competition | − − | two species that need the same food |
+
+### Population limits
+
+**Carrying capacity** is the most that the environment can support. Limiting factors that get stronger with crowding (food, disease, predators) are **density-dependent**. Floods and fires aren't.
+
+### Cycles
+
+- **Carbon:** photosynthesis takes it out of the air. Respiration, decay, and burning put it back.
+- **Nitrogen:** the air is 78% nitrogen, but plants can't use it directly. **Bacteria** in soil and in the roots of beans and clover convert it.
+- **Water:** evaporation, condensation, precipitation, runoff.
+
+### Change
+
+**Succession** is how an area changes over time. **Primary** starts from bare rock, with lichens first. **Secondary** starts where soil remains, such as after a fire, and is faster. High **biodiversity** makes an ecosystem more stable, because if one species fails another can take its place. A **keystone species** has a far larger effect than its numbers suggest, such as sea otters that keep sea urchins from eating all the kelp.
+
+!!! trap "Following a change through a food web"
+    If snakes disappear, mice increase, so the grass that mice eat decreases. Take one arrow at a time.
+---quiz
+Q: Producers in a field store 50,000 units of energy. About how much reaches the animals that eat the plant-eaters?
+* 5,000
+*= 500
+* 50
+* 50,000
+E: Plant-eaters get about 5,000, and their predators get about 500.
+V: 50000/100==500
+Q: In a food web, foxes eat rabbits and rabbits eat clover. A disease kills most of the foxes. What will probably happen first?
+* Rabbits decrease and clover increases
+*= Rabbits increase and clover decreases
+* Rabbits and clover both increase
+* Nothing changes
+E: With fewer foxes, more rabbits survive, and they eat more clover.
+Q: Clown fish live among the tentacles of sea anemones. The fish is protected, and the anemone gets scraps of food. What is this relationship?
+*= Mutualism
+* Commensalism
+* Parasitism
+* Competition
+E: Both benefit.
+Q: How do plants get most of the nitrogen they need?
+* Directly from the air through their leaves
+* From sunlight
+*= From compounds in the soil made by bacteria
+* From carbon dioxide
+E: Nitrogen gas is too stable for plants to use.
+Q: Which is an example of secondary succession?
+* Lichens growing on new volcanic rock
+*= Grasses and shrubs returning after a forest fire
+* A glacier leaving bare rock
+* Plants growing on a new sand dune
+E: The soil and many seeds are still there, so recovery is faster.
+Q: What does the arrow in "algae → shrimp" show?
+* Shrimp are turning into algae
+* Algae eat shrimp
+*= Energy moves from the algae to the shrimp
+* Shrimp are larger than algae
+E: It points in the direction the energy goes, toward the eater.
+Q: What happens to energy that isn't passed to the next level of a food chain?
+* It is destroyed
+* It returns to the Sun
+*= Most of it leaves the organizms as heat
+* It is recycled by decomposers for producers to use again
+E: Decomposers recycle matter. Energy flows one way and has to be replaced by sunlight.
+
+=== genetics | Heredity and DNA
+tests: 5442:III
+sum: You get one copy of each gene from each parent, and a dominant version hides a recessive one.
+
+- **Gene:** a section of DNA that codes for a protein. **Allele:** a version of a gene.
+- **Genotype:** the alleles (*Bb*). **Phenotype:** what you see (brown eyes).
+- **Homozygous:** two the same (*BB*, *bb*). **Heterozygous:** two different (*Bb*).
+- **Dominant** shows with one copy. **Recessive** shows only with two.
+
+### Punnett square
+
+Two parents who are both *Bb*:
+
+| | B | b |
+|---|---|---|
+| **B** | BB | Bb |
+| **b** | Bb | bb |
+
+1 *BB* : 2 *Bb* : 1 *bb*. So $\frac34$ show the dominant trait and $\frac14$ the recessive. These are **chances for each child**, not a guarantee for a family of four.
+
+!!! ex "Working backwards"
+    Two brown-eyed parents have a blue-eyed child. (Treat brown as dominant.) The child is *bb* and got one *b* from each, so both parents are *Bb*. A **test cross** with *bb* uses this idea to find an unknown genotype.
+
+### Other patterns
+
+- **Incomplete dominance:** a blend. Red × white gives pink.
+- **Codominance:** both show. Blood type AB.
+- **Sex-linked:** the gene is on the X chromosome. Males have only one X, so one recessive allele is enough. That's why color blindness is more common in males.
+- **Polygenic:** many genes, such as height.
+
+### DNA to protein
+
+DNA is a double helix with four bases that pair: **A–T** and **C–G**.
+
+1. **Replication:** DNA copies itself before a cell divides.
+2. **Transcription** (in the nucleus): a gene is copied to messenger RNA. RNA uses **U** in place of T.
+3. **Translation** (at a ribosome): each three bases (a **codon**) call for one amino acid, and the chain folds into a protein.
+
+DNA `TAC` → mRNA `AUG`.
+
+A **mutation** is a change in the DNA. Most have little or no effect, some are harmful, and a few help. Only mutations in egg or sperm cells are passed on.
+
+!!! trap "Dominant isn't common or better"
+    Having six fingers can come from a dominant allele, but it's rare. Dominant means only that one copy is enough to show.
+---quiz
+Q: In peas, tall (T) is dominant over short (t). If Tt is crossed with tt, what fraction of the offspring are expected to be short?
+N: 1/2
+E: The offspring are Tt, Tt, tt, and tt.
+Q: Two parents without a certain recessive disorder have a child with it. What are the parents' genotypes?
+* Both homozygous dominant
+*= Both heterozygous
+* One homozygous recessive
+* Both homozygous recessive
+E: Each gave a recessive allele without showing the disorder. They're called carriers.
+Q: One strand of DNA reads ATCGGA. What is the matching DNA strand?
+*= TAGCCT
+* UAGCCU
+* ATCGGA
+* CGATTC
+E: A pairs with T and C with G. The version with U would be RNA.
+Q: Why are males more likely than females to be color blind?
+* The allele is dominant in males
+*= The gene is on the X chromosome, and males have only one
+* The gene is on the Y chromosome
+* Males have more chromosomes
+E: A female needs two copies of the recessive allele, and a male needs only one.
+Q: What happens during translation?
+* DNA is copied into DNA
+* DNA is copied into RNA
+*= A ribosome uses mRNA to put amino acids together
+* A protein is broken down
+E: The second option is transcription and the first is replication.
+Q: Parents who are both Bb have three children with brown eyes (dominant). What is the chance that the fourth will have blue eyes (bb)?
+* 0
+*= 1/4
+* 3/4
+* 1
+E: Each child is an independent event. Earlier children don't change the chance.
+Q: Which mutation could be passed on to a person's children?
+* One in a skin cell caused by sunlight
+* One in a lung cell
+*= One in a sperm cell
+* One in a muscle cell
+E: Only the DNA in eggs and sperm goes to the next generation.
+
+=== evolution | Evolution
+tests: 5442:III
+sum: Individuals don't evolve. Populations do, because those with helpful inherited traits leave more offspring.
+
+### Natural selection in four steps
+
+1. **Variation:** individuals differ, because of mutations and sexual reproduction.
+2. **Inheritance:** some of the differences are passed on.
+3. **Struggle:** more are born than can survive.
+4. **Selection:** those whose traits suit the environment survive and reproduce more. Over generations, their traits become common.
+
+!!! ex "Antibiotic resistance"
+    In a large group of bacteria, a few happen to be resistant *already*. The antibiotic kills the others, and the resistant ones multiply. The drug didn't cause the resistance. It removed the competition.
+
+An **adaptation** is an inherited trait that helps an organizm survive or reproduce in its environment. If the environment changes, the same trait can become a disadvantage.
+
+### Evidence
+
+- **Fossils:** older layers hold simpler or different forms, and transitional fossils link groups.
+- **Homologous structures:** a human arm, a bat's wing, and a whale's flipper have the same bones, which points to a common ancestor.
+- **Analogous structures:** a bird's wing and a butterfly's do the same job but are built differently. They evolved separately and are *not* evidence of a close relationship.
+- **Vestigial structures:** the hip bones in whales.
+- **Embryos** of related animals look alike at early stages.
+- **DNA:** the more similar it is, the more recently two species shared an ancestor. This is the strongest evidence.
+
+### New species
+
+A **species** is a group that can breed together and have fertile offspring. If a population is split (by a river, a mountain, or an ocean), the parts change separately until they can no longer interbreed. Darwin's finches are the classic case.
+
+**Extinction** happens when a species can't adapt fast enough. **Artificial selection** is when people choose which ones breed, as with dogs and crops.
+
+!!! trap "Wanting and needing"
+    Giraffes didn't get long necks by stretching, and traits don't appear because a species needs them. The variation comes first, and selection follows. Correcting this idea is a common teaching question.
+---quiz
+Q: A student writes, "The moths turned dark so that birds couldn't see them." What is the best correction?
+* The moths chose to become dark
+*= Some moths were already dark, and they survived and reproduced more
+* The birds made the moths dark
+* The moths learned to be dark from their parents
+E: Individual moths don't change on purpose. The population's mix of colors changed over generations.
+Q: Which is the best evidence that bats and whales share an ancestor?
+* Both live in groups
+*= Their front limbs have the same arrangement of bones
+* Both make sounds
+* Both are active at night
+E: The same structure used for different purposes (homology) points to common descent.
+Q: Which gives the strongest evidence of how closely two species are related?
+* Similar habitats
+* Similar size
+*= Similar DNA sequences
+* Similar diet
+E: Unrelated species can look alike or live alike because of similar environments.
+Q: A population of lizards is divided when a canyon forms. After a very long time the two groups can't interbreed. What has happened?
+* Extinction
+*= Speciation
+* Artificial selection
+* Succession
+E: Separation let the groups change independently until they became two species.
+Q: Which is needed for natural selection to occur?
+*= Inherited differences among individuals
+* A change made by people
+* Identical individuals
+* Unlimited food
+E: If all were the same, there would be nothing to select.
+Q: Why do doctors tell patients to finish the full course of antibiotics?
+* The drug becomes stronger with time
+*= Stopping early can leave the more resistant bacteria alive to multiply
+* The body becomes used to the drug
+* Bacteria can't live after a week
+E: The easiest to kill die first. Those left tend to be more resistant.

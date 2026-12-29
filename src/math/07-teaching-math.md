@@ -37,7 +37,7 @@ Some questions show a correct answer that came from bad reasoning. Reducing $\fr
 Don't mark a method wrong because it's unfamiliar. To compute $52-28$, a student who adds 2 to both numbers to get $54-30$ is using the fact that shifting both numbers keeps the difference. It always works. To judge a method, ask whether it works for all numbers, then try to say why with algebra: $(a+c)-(b+c)=a-b$.
 
 !!! trap "Tempting options that are true but not the answer"
-    Wrong options are often true statements about maths that don't describe this student. Before choosing, check that your option predicts exactly what the student wrote.
+    Wrong options are often true statements about math that don't describe this student. Before choosing, check that your option predicts exactly what the student wrote.
 ---quiz
 Q: A student solves $4(x-3)=20$ by writing $4x-3=20$, and solves $2(x+5)=16$ by writing $2x+5=16$. What is the error?
 * The student uses inverse operations in the wrong order
@@ -104,7 +104,7 @@ Go from simple to hard by adding **one** difficulty at a time. For linear equati
 | Number line | order, distance, negatives, adding fractions | multiplying two fractions |
 | Area model | multiplying, fractions of fractions, $(x+a)(x+b)$ | negative quantities |
 | Base-ten blocks | place value, regrouping | numbers past the thousands |
-| Two-colour counters | adding integers, zero pairs | fractions |
+| Two-color counters | adding integers, zero pairs | fractions |
 | Balance scale | keeping an equation balanced | negative coefficients |
 | Double number line, tape diagram | ratios and percents | |
 | Graphing tool | seeing how changing $a$ in $ax^2$ affects the shape | proving a result |
@@ -135,7 +135,7 @@ E: A 4 by 4 square has area 16 and perimeter 16, so a student who mixes them up 
 V: 4*4==2*(4+4)
 Q: Which story matches $\frac45\div\frac1{10}$?
 * Sam had $\frac45$ of a pizza and ate $\frac{1}{10}$ of it. How much did he eat?
-*= A ribbon is $\frac45$ metre long. How many pieces $\frac{1}{10}$ metre long can be cut from it?
+*= A ribbon is $\frac45$ meter long. How many pieces $\frac{1}{10}$ meter long can be cut from it?
 * A trail is $\frac45$ mile long and Jo walks $\frac1{10}$ mile. How much is left?
 * A tank is $\frac45$ full and is shared by 10 people. How much does each get?
 E: Division here asks how many tenths are in four fifths: 8. The others are multiplication, subtraction, and division by 10.
@@ -160,6 +160,6 @@ E: The sum is three times the middle number, in every case. The first is only ex
 Q: A teacher wants to show why $-3-(-5)=2$. Which model is best suited to this?
 * An area model
 * Base-ten blocks
-*= Two-colour counters, adding zero pairs until five negatives can be removed
+*= Two-color counters, adding zero pairs until five negatives can be removed
 * A fraction strip
 E: Start with 3 negatives, add 2 zero pairs, and take away 5 negatives. That leaves 2 positives.

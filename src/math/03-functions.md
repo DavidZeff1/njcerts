@@ -67,11 +67,11 @@ Q: A student says $f(x+2)=f(x)+2$ for every function. Which function is a counte
 * $f(x)=x-1$
 E: For $f(x)=3x$, $f(x+2)=3x+6$, but $f(x)+2=3x+2$. The others all have slope 1, so the claim happens to be true for them, and they would reinforce the misconception.
 
-=== function-behaviour | Reading how a function behaves
+=== function-behavior | Reading how a function behaves
 tests: 5165:IIA, 5164:III
 sum: Where a graph rises, falls, turns, and crosses, and how fast it changes on average.
 
-Describe behaviour using $x$-intervals, not $y$-values. "Increasing on $(1,4)$" means that as $x$ goes from 1 to 4 the graph goes up.
+Describe behavior using $x$-intervals, not $y$-values. "Increasing on $(1,4)$" means that as $x$ goes from 1 to 4 the graph goes up.
 
 ```fig Reading a graph
 view(-3,6,-3,5,440)
@@ -97,7 +97,7 @@ For a line it's the same everywhere. For a curve it depends on the interval. Wit
 
 ### Graphs that tell a story
 
-On a distance–time graph, steepness is speed, a flat part means stopped, and a downward slope means coming back. Students often read the graph as a picture of the road, and think a rising line means going uphill. That misconception is a favourite for teaching questions.
+On a distance–time graph, steepness is speed, a flat part means stopped, and a downward slope means coming back. Students often read the graph as a picture of the road, and think a rising line means going uphill. That misconception is a favorite for teaching questions.
 
 !!! trap "Which axis?"
     "What is the maximum?" asks for a $y$-value. "Where is the maximum?" asks for an $x$-value.
@@ -258,7 +258,7 @@ Q: A substance has a half-life of 8 days. What fraction of it is left after 24 d
 N: 1/8
 E: 24 days is 3 half-lives, and $\left(\frac12\right)^3=\frac18$.
 V: R(1,2)**3==R(1,8)
-Q: Which situation is best modelled by a linear function?
+Q: Which situation is best modeled by a linear function?
 * The number of bacteria that double every hour
 * The area of a square as its side length increases
 *= The cost of a gym with a \$30 joining fee and \$20 a month
@@ -327,7 +327,7 @@ Q: What is the sum of the infinite series $18+6+2+\frac23+\cdots$?
 N: 27
 E: $r=\frac13$, so the sum is $\frac{18}{1-\frac13}=\frac{18}{2/3}=27$.
 V: 18/(1-R(1,3))==27
-Q: A theatre has 15 seats in the first row, and each row has 2 more than the one before. How many seats are in the first 12 rows?
+Q: A theater has 15 seats in the first row, and each row has 2 more than the one before. How many seats are in the first 12 rows?
 N: 312
 E: Row 12 has $15+11(2)=37$. The sum is $\frac{12(15+37)}{2}=312$.
 V: R(12*(15+37),2)==312
@@ -530,7 +530,7 @@ Q: What is the period of $y=3\cos(4x)-1$?
 *= $\dfrac{\pi}{2}$
 * $3$
 E: $\frac{2\pi}{4}=\frac\pi2$. The 3 is the amplitude and the $-1$ is the midline.
-Q: The depth of water in a harbour varies between 3 m and 11 m. What are the amplitude and midline of a sine model?
+Q: The depth of water in a harbor varies between 3 m and 11 m. What are the amplitude and midline of a sine model?
 * Amplitude 8, midline $y=7$
 *= Amplitude 4, midline $y=7$
 * Amplitude 4, midline $y=8$

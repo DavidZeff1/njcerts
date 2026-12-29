@@ -90,7 +90,7 @@ sum: A network moves data in small packets. How well it works depends on bandwid
 
 | Type | Covers |
 |---|---|
-| PAN | a few metres, such as Bluetooth headphones |
+| PAN | a few meters, such as Bluetooth headphones |
 | LAN | one building or campus |
 | WAN | a wide area. The internet is the largest |
 
@@ -110,7 +110,7 @@ sum: A network moves data in small packets. How well it works depends on bandwid
 | Security | needs physical access | anyone in range can try |
 | Flexibility | fixed | move freely, easy to add devices |
 
-**Fibre** uses light: very fast over long distances. **Bluetooth** is short range and low power. **NFC** works within a few centimetres, for tap-to-pay. **Cellular** covers wide areas.
+**Fiber** uses light: very fast over long distances. **Bluetooth** is short range and low power. **NFC** works within a few centimeters, for tap-to-pay. **Cellular** covers wide areas.
 
 ### Performance
 
@@ -129,7 +129,7 @@ In a **star**, every device connects to a central switch. If one cable fails, on
 !!! trap "Switch or router"
     Inside one network: switch. Between networks: router. A home "router" box is usually a router, switch, access point, and sometimes modem in one.
 ---quiz
-Q: Which device chooses the path for data travelling from a school's network to the internet?
+Q: Which device chooses the path for data traveling from a school's network to the internet?
 * Switch
 *= Router
 * Network card
@@ -146,7 +146,7 @@ Q: In a star network, one computer's cable is cut. What happens?
 *= Only that computer loses its connection
 * Every computer slows to half speed
 * The other computers must be restarted
-E: Each device has its own link to the centre. The central switch is the single point of failure.
+E: Each device has its own link to the center. The central switch is the single point of failure.
 Q: What makes the internet able to keep working when some connections fail?
 * Every message goes through one central computer
 * All data travels by satellite
@@ -155,10 +155,10 @@ Q: What makes the internet able to keep working when some connections fail?
 E: This is redundancy. Fault tolerance comes from not depending on any one path.
 Q: Which is the best choice for a tap-to-pay card reader?
 * Wi-Fi
-* Fibre
+* Fiber
 *= NFC
 * Satellite
-E: A range of a few centimetres is a safety feature, since you must hold the card or phone right next to the reader.
+E: A range of a few centimeters is a safety feature, since you must hold the card or phone right next to the reader.
 
 === protocols-and-the-web | Internet protocols and the Web
 tests: 5652:V
@@ -201,7 +201,7 @@ A message is cut into **packets**. Each has a source address, a destination addr
 - **URL:** `https://www.example.org/news/today.html` is the protocol, the domain, and the path.
 - **HTML:** the content and structure.
 - **CSS:** the appearance.
-- **JavaScript:** behaviour in the browser.
+- **JavaScript:** behavior in the browser.
 - **Server-side** code and a database: accounts, orders, search.
 
 Open standards, set by groups such as the W3C and IETF, are what let anybody build a browser or a site.
@@ -227,7 +227,7 @@ Q: Packets of a file arrive in the order 3, 1, 2. What happens?
 *= TCP uses the sequence numbers to put them in order
 * IP refuses the packets
 E: Different routes make this normal.
-Q: Which is responsible for a web page's fonts and colours?
+Q: Which is responsible for a web page's fonts and colors?
 * HTML
 *= CSS
 * HTTP
@@ -246,7 +246,7 @@ Q: Why are network protocols organized in layers?
 * So that packets always take the same route
 E: It's another case of abstraction. Each layer depends only on what the one below provides.
 
-=== cybersecurity | Security threats and defences
+=== cybersecurity | Security threats and defenses
 tests: 5652:V
 sum: Security protects five things, and people are attacked more often than the mathematics.
 
@@ -272,7 +272,7 @@ ETS names this list, so expect to match a situation to a pillar.
 - **SQL injection:** typing database commands into a form. Prevented by checking and safely handling input.
 - **Brute force:** trying every password.
 
-### Defences
+### Defenses
 
 | Digital | Physical |
 |---|---|
@@ -352,7 +352,7 @@ sum: The cloud rents you someone else's computers. You gain flexibility and give
 
 ### Risks
 
-You need a connection. The provider can raise prices, change terms, or have an outage. Moving away can be hard (**vendor lock-in**). Laws may limit where personal data can be stored. The provider protects its data centres, but **you** are responsible for strong passwords and correct sharing settings. Many "cloud leaks" are folders that the owner accidentally made public.
+You need a connection. The provider can raise prices, change terms, or have an outage. Moving away can be hard (**vendor lock-in**). Laws may limit where personal data can be stored. The provider protects its data centers, but **you** are responsible for strong passwords and correct sharing settings. Many "cloud leaks" are folders that the owner accidentally made public.
 
 ### Edge computing
 

@@ -99,7 +99,7 @@ If $s(t)$ is position, $s'(t)$ is velocity and $s''(t)$ is acceleration.
 | $\dfrac fg$ | $\dfrac{f'g-fg'}{g^2}$ |
 | $f(g(x))$ | $f'(g(x))\cdot g'(x)$ |
 
-The product, quotient, and chain rules are given on the test. Practise recognizing when to use each. Rewrite roots and fractions as powers first: $\sqrt x=x^{1/2}$ and $\frac{1}{x^2}=x^{-2}$.
+The product, quotient, and chain rules are given on the test. Practice recognizing when to use each. Rewrite roots and fractions as powers first: $\sqrt x=x^{1/2}$ and $\frac{1}{x^2}=x^{-2}$.
 
 !!! ex "Chain rule"
     $y=(3x^2+1)^5$. The outside is $(\ )^5$ and the inside is $3x^2+1$. Differentiate the outside and leave the inside alone, then multiply by the derivative of the inside: $5(3x^2+1)^4\cdot6x=30x(3x^2+1)^4$.
@@ -133,7 +133,7 @@ Q: What is the derivative of $\sqrt{4x+1}$?
 * $2\sqrt{4x+1}$
 E: $\frac12(4x+1)^{-1/2}\cdot4=\frac{2}{\sqrt{4x+1}}$. The first option forgets the inside derivative.
 V: simplify(diff(sqrt(4*x+1),x)-2/sqrt(4*x+1))==0
-Q: A particle's position is $s(t)=t^3-6t^2+9t$ metres. At what times, in seconds, is it at rest?
+Q: A particle's position is $s(t)=t^3-6t^2+9t$ meters. At what times, in seconds, is it at rest?
 * $t=0$ and $t=3$
 *= $t=1$ and $t=3$
 * $t=2$ only
@@ -243,7 +243,7 @@ If $F'=f$, then
 
 $$\int_a^b f(x)\,dx=F(b)-F(a)$$
 
-Accumulating a rate gives the total change. Integrating velocity gives displacement. Integrating litres per minute gives litres. It also says that $\frac{d}{dx}\int_a^x f(t)\,dt=f(x)$: the two operations undo each other.
+Accumulating a rate gives the total change. Integrating velocity gives displacement. Integrating liters per minute gives liters. It also says that $\frac{d}{dx}\int_a^x f(t)\,dt=f(x)$: the two operations undo each other.
 
 ### Antiderivatives
 
@@ -283,7 +283,7 @@ Q: Which is $\displaystyle\int x\cos(x^2)\,dx$?
 * $\sin(x^2)+C$
 E: Let $u=x^2$, so $x\,dx=\frac12du$. Check by differentiating: $\frac12\cos(x^2)\cdot2x$.
 V: simplify(diff(sin(x**2)/2,x)-x*cos(x**2))==0
-Q: Water flows into a tank at $r(t)=6t$ litres per minute. How many litres enter from $t=0$ to $t=4$?
+Q: Water flows into a tank at $r(t)=6t$ liters per minute. How many liters enter from $t=0$ to $t=4$?
 N: 48
 E: $\int_0^4 6t\,dt=[3t^2]_0^4=48$. Multiplying the final rate by the time gives 96, which is too much because the rate started at 0.
 V: integrate(6*t,(t,0,4))==48

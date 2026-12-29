@@ -196,7 +196,7 @@ E: The times are 2 hours and 3 hours. Total distance over total time is $\frac{4
 V: R(48,5)==R(96,10)
 Q: On a map, 2.5 cm represents 40 km. Two towns are 7 cm apart on the map. How far apart are they in km?
 N: 112
-E: Each centimetre is $40\div2.5=16$ km, and $7\times16=112$.
+E: Each centimeter is $40\div2.5=16$ km, and $7\times16=112$.
 V: 7*40/R(5,2)==112
 Q: A student solves "3 pens cost \$4, so what do 5 pens cost?" by reasoning "2 more pens, so 2 more dollars: \$6." What is the student's misconception?
 * The student confused the unit rate with the total cost
@@ -232,7 +232,7 @@ label(3.5,1.5,"3 ft"); label(1.5,-.3,"3 ft")
 |---|---|---|---|---|---|---|
 | 1000 | 100 | 10 | 1 | 0.1 | 0.01 | 0.001 |
 
-Each step is a factor of 10. Going to a smaller unit makes the number bigger: 3.2 km is 3200 m. A millilitre of water is 1 cubic centimetre and has a mass of about 1 gram.
+Each step is a factor of 10. Going to a smaller unit makes the number bigger: 3.2 km is 3200 m. A milliliter of water is 1 cubic centimeter and has a mass of about 1 gram.
 
 ### Precision
 
@@ -241,7 +241,7 @@ A length recorded as 12.4 cm means it was measured to the nearest tenth, so the 
 !!! trap "Check the size of the answer"
     Before you calculate, decide whether the number should go up or down. Many wrong options come from multiplying where you should divide, and they are off by a factor of the conversion squared.
 ---quiz
-Q: A car travels at 90 km/h. What is this in metres per second?
+Q: A car travels at 90 km/h. What is this in meters per second?
 N: 25
 E: $90\times\frac{1000}{3600}=25$ m/s.
 V: R(90*1000,3600)==25
@@ -252,20 +252,20 @@ Q: A room is 12 feet by 15 feet. How many square yards of carpet cover it?
 * 27
 E: The area is 180 square feet, and each square yard is 9 square feet, so $180\div9=20$. Dividing by 3 gives the wrong answer of 60.
 V: R(12*15,9)==20
-Q: How many cubic centimetres are in one cubic metre?
+Q: How many cubic centimeters are in one cubic meter?
 * 100
 * 10,000
 *= 1,000,000
 * 1,000
-E: A metre is 100 cm, and $100^3=1{,}000{,}000$.
-Q: A rectangle's sides are measured as 4.2 cm and 3.1 cm, each to the nearest tenth. Which is the largest area the rectangle could have, to the nearest hundredth of a square centimetre?
+E: A meter is 100 cm, and $100^3=1{,}000{,}000$.
+Q: A rectangle's sides are measured as 4.2 cm and 3.1 cm, each to the nearest tenth. Which is the largest area the rectangle could have, to the nearest hundredth of a square centimeter?
 * 13.02
 * 13.23
 *= 13.39
 * 13.76
 E: The true sides are below 4.25 and 3.15, and $4.25\times3.15=13.3875$. So a computed 13.02 is only reliable to about the nearest half unit.
 V: R(425,100)*R(315,100)==R(133875,10000)
-Q: Water flows at 6 gallons per minute. About how many litres is that per hour? (1 gallon ≈ 3.785 L)
+Q: Water flows at 6 gallons per minute. About how many liters is that per hour? (1 gallon ≈ 3.785 L)
 * 95
 * 227
 *= 1363

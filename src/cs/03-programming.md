@@ -518,7 +518,7 @@ Q: A shop's site must find a product's price from its product code as fast as po
 * An unsorted array searched from the start
 *= A dictionary with the code as the key
 E: The lookup time hardly depends on the number of products.
-Q: Which situation is best modelled by a queue?
+Q: Which situation is best modeled by a queue?
 * The undo feature of a text editor
 *= Documents waiting for a shared printer
 * Going back through visited web pages
@@ -598,7 +598,7 @@ Q: `Dog` and `Cat` both extend `Animal`, and each has its own `speak()`. A loop 
 *= Polymorphism
 * Recursion
 * Overloading
-E: One call, different behaviour depending on the object's actual type.
+E: One call, different behavior depending on the object's actual type.
 Q: In `Book b ← new Book( "Emma" )`, which term describes `b`?
 * A class
 * A method
@@ -721,14 +721,14 @@ Because you can't predict the order, handlers must cope with anything: a double 
 - **Consistency:** the same icon and word mean the same thing everywhere.
 - **Feedback:** show that something is happening or has happened.
 - **Visibility:** people shouldn't have to remember hidden commands.
-- **Error prevention:** grey out buttons that don't apply, and use a date picker instead of a free text box.
+- **Error prevention:** gray out buttons that don't apply, and use a date picker instead of a free text box.
 - **Recovery:** offer undo, and write error messages that say how to fix the problem.
-- **Accessibility:** works with a keyboard and a screen reader, and doesn't rely on colour alone.
+- **Accessibility:** works with a keyboard and a screen reader, and doesn't rely on color alone.
 
 !!! ex "Error messages"
     "Error 0x80" tells the user nothing. "The password needs at least 8 characters. Yours has 6." says what's wrong and what to do.
 
-### User-centred design
+### User-centerd design
 
 Find out who the users are and what they need, sketch a **prototype**, watch real people use it, and improve it. A paper prototype costs almost nothing, so problems are cheap to repair at that stage. The people you test with should be like the real users, not other programmers.
 
@@ -738,7 +738,7 @@ Find out who the users are and what they need, sketch a **prototype**, watch rea
 Q: Which program is the best fit for event-driven programming?
 * Computing a payroll report each night
 * Sorting a file of names
-*= A drawing app with buttons, a canvas, and a colour menu
+*= A drawing app with buttons, a canvas, and a color menu
 * Converting a list of temperatures
 E: The user decides what happens and when. The others run from start to finish without interaction.
 Q: Users of a form often press Submit several times because nothing seems to happen. What is the best design change?
@@ -795,11 +795,11 @@ Some do both. Java compiles to **bytecode**, which a virtual machine then runs o
 
 A **library** is code that somebody already wrote and tested. An **API** (application programming interface) says how to use it: the procedure names, parameters, and what they return. You need the API, not the inside. A web API lets your program ask another service for data, such as a weather forecast.
 
-Libraries save time and are usually better tested than what you'd write. The cost is that you depend on someone else for corrections and security, and you must follow the licence.
+Libraries save time and are usually better tested than what you'd write. The cost is that you depend on someone else for corrections and security, and you must follow the license.
 
 ### IDE
 
-An **integrated development environment** puts an editor, compiler or interpreter, and debugger together. Syntax colouring, auto-complete, and error underlining help you find mistakes early. It can't find logic errors for you.
+An **integrated development environment** puts an editor, compiler or interpreter, and debugger together. Syntax coloring, auto-complete, and error underlining help you find mistakes early. It can't find logic errors for you.
 
 **Version control** (such as Git) keeps every version, shows who changed what, and lets a team work on separate branches and merge them.
 
@@ -836,9 +836,9 @@ Q: What does a programmer need to know to use a library procedure?
 E: That is its interface. The details are hidden, which is an example of abstraction.
 Q: Which are features of a typical IDE?
 *= A debugger that can pause the program
-*= Colouring that shows keywords and strings
+*= Coloring that shows keywords and strings
 * Automatic correction of all logic errors
-* Permission to use any library without a licence
+* Permission to use any library without a license
 E: Tools help you to find errors, but only you know what the program is supposed to do.
 Q: An interpreted program runs correctly for ten minutes and then stops with a syntax error. How is that possible?
 * Interpreted programs can't have syntax errors

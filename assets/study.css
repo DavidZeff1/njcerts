@@ -66,3 +66,6 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:16px;color:v
 .bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:2px 12px;font-size:16px}.bars .wbar{grid-column:1/-1;margin:0}.bars span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.shell{display:block}#menu{display:block}#side{display:none;position:fixed;inset:55px 0 0;height:auto;background:var(--bg);z-index:9;border:0}body.open #side{display:block}body.open{overflow:hidden}}
 @media print{.top,#side,.pn,.quiz,footer{display:none}.shell{display:block}}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0 1em}
+.qcard fieldset,.lesson,.quiz,main{min-width:0}main{overflow-wrap:break-word}
+@media(max-width:600px){.qcard{padding:14px 12px}.katex{font-size:1.12em}}

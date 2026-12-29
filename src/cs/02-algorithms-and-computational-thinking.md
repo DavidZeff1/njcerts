@@ -51,7 +51,7 @@ Q: Which detail could a model for estimating how long a school evacuation takes 
 * The number of students in each room
 * The width of the hallways
 * The number of exits
-*= The colour of the walls
+*= The color of the walls
 E: An abstraction keeps the details that affect the answer.
 Q: What is the main benefit of replacing repeated code with a call to one procedure?
 * The program always runs faster
@@ -82,7 +82,7 @@ Base 16 uses 0–9 and then A = 10 to F = 15. Since $16=2^4$, each hex digit is 
 
 `1011 0101` → B and 5 → `B5`. Check: $11\times16+5=181$.
 
-To go from hex to binary, write four bits for every digit and keep the leading zeros: `3A` is `0011 1010`. People use hex because it's short and converts at sight. You see it in colours (`#FF8800`), memory addresses, and MAC addresses.
+To go from hex to binary, write four bits for every digit and keep the leading zeros: `3A` is `0011 1010`. People use hex because it's short and converts at sight. You see it in colors (`#FF8800`), memory addresses, and MAC addresses.
 
 ### Ranges
 
@@ -267,7 +267,7 @@ ETS calls polynomial growth ($n$, $n^2$, $n^3$) **reasonable** and exponential o
 
 ### Heuristics
 
-When an exact answer would take too long, use a rule that gives a good answer quickly. For the **travelling salesperson problem** (the shortest route through every city), "always go to the nearest unvisited city" is a **heuristic**. It's fast and usually decent, but not guaranteed to be the best.
+When an exact answer would take too long, use a rule that gives a good answer quickly. For the **traveling salesperson problem** (the shortest route through every city), "always go to the nearest unvisited city" is a **heuristic**. It's fast and usually decent, but not guaranteed to be the best.
 
 ### Undecidable problems
 
@@ -415,7 +415,7 @@ After $k$ passes, the first $k+1$ items are in order *among themselves* but may 
 
 ### Bubble sort
 
-Compare neighbours and swap them if they're out of order, again and again.
+Compare neighbors and swap them if they're out of order, again and again.
 
 `7 3 9 1 5` → `3 7 1 5 9` → `3 1 5 7 9` → `1 3 5 7 9`
 

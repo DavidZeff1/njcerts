@@ -87,9 +87,12 @@ function pick(lids, n) { // spread across lessons, prefer unseen and missed ques
   return shuffle(out);
 }
 
+const avail = (t, c) => { const l = inTest(t, c); return l.some(x => gens(x).length) ? B.tests[t].cats[c][1] : Math.min(B.tests[t].cats[c][1], l.reduce((s, x) => s + B.lessons[x].qs.length, 0)); };
+const full = t => Object.keys(B.tests[t].cats).reduce((s, c) => s + avail(t, c), 0);
+
 /* timed test */
 function exam(box, t, frac) {
-  const T = B.tests[t], qs = Object.entries(T.cats).flatMap(([c, [, n]]) => pick(inTest(t, c), Math.max(1, Math.round(n * frac))).map(q => Object.assign(q, { cat: c })));
+  const T = B.tests[t], qs = Object.entries(T.cats).flatMap(([c, [, n]]) => pick(inTest(t, c), Math.min(avail(t, c), Math.max(1, Math.round(n * frac)))).map(q => Object.assign(q, { cat: c })));
   const list = shuffle(qs), R = list.map(() => null), F = list.map(() => false); let cur = 0, end = Date.now() + T.minutes * 60000 * list.length / Object.values(T.cats).reduce((s, c) => s + c[1], 0), over = false;
   box.innerHTML = ""; const bar = el("div", "exam"), tm = el("span", "timer"), cnt = el("span"), fin = el("button", "ghost", "Finish test"); fin.type = "button"; bar.append(tm, cnt, fin);
   const area = el("div"), grid = el("div", "grid"); grid.setAttribute("aria-label", "Jump to a question"); box.append(bar, area, grid);
@@ -148,7 +151,7 @@ if (key === "practice") {
   Object.entries(B.tests).forEach(([t, T]) => ts.add(new Option(`${T.name} (${t})`, t)));
   if (B.tests[p.get("test")]) ts.value = p.get("test"); if (p.get("mode")) $(`[name=mode][value=${p.get("mode")}]`).checked = true;
   const mode = () => $("[name=mode]:checked").value;
-  const sync = () => { const t = ts.value, T = B.tests[t], tot = Object.values(T.cats).reduce((s, c) => s + c[1], 0); topics.innerHTML = "<legend>Topics</legend>" + Object.entries(T.cats).map(([c, [n]]) => `<label><input type="checkbox" value="${c}" checked> ${n}</label>`).join(""); topics.hidden = mode() !== "topic"; $("#lenwrap").hidden = mode() === "missed";
+  const sync = () => { const t = ts.value, T = B.tests[t], tot = full(t); topics.innerHTML = "<legend>Topics</legend>" + Object.entries(T.cats).map(([c, [n]]) => `<label><input type="checkbox" value="${c}" checked> ${n}</label>`).join(""); topics.hidden = mode() !== "topic"; $("#lenwrap").hidden = mode() === "missed";
     $("#len").innerHTML = mode() === "timed" ? `<option value="1">Full length: ${tot} questions, ${T.minutes} minutes</option><option value="0.5">Half: about ${Math.round(tot / 2)} questions, ${Math.round(T.minutes / 2)} minutes</option><option value="0.25">Quarter: about ${Math.round(tot / 4)} questions, ${Math.round(T.minutes / 4)} minutes</option>` : "<option>10</option><option selected>20</option><option>40</option>"; };
   ts.onchange = sync; $$("[name=mode]").forEach(m => m.onchange = sync); sync();
   $("#setup").onsubmit = e => {

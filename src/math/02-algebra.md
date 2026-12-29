@@ -64,7 +64,7 @@ E: $6x^2-7x-20=(2x-5)(3x+4)$. Check the middle term: $8x-15x=-7x$.
 V: expand((2*x-5)*(3*x+4)-(6*x**2-7*x-20))==0
 Q: A student writes $(x+4)^2=x^2+16$. Which activity would most directly address the misunderstanding?
 * Having the student memorize $(a+b)^2=a^2+2ab+b^2$
-* Having the student practise squaring integers
+* Having the student practice squaring integers
 *= Having the student find the area of a square with side $x+4$ split into four regions
 * Having the student solve $x^2+16=0$
 E: The area model shows two extra $4x$ rectangles, so the student sees why the middle term exists. Memorizing the formula doesn't explain what went wrong.
@@ -92,7 +92,7 @@ Solving a linear equation ends in one of three ways:
 Name the unknown, then translate one phrase at a time. "Five less than twice a number" is $2n-5$, not $5-2n$: "less than" reverses the order.
 
 !!! ex "Mixture"
-    How many litres of 20% acid must be added to 6 litres of 50% acid to make 30% acid? Track the pure acid. $0.20x+0.50(6)=0.30(x+6)$, so $3-1.8=0.10x$ and $x=12$ litres. This makes sense: the target is closer to 20%, so you need more of the 20% solution.
+    How many liters of 20% acid must be added to 6 liters of 50% acid to make 30% acid? Track the pure acid. $0.20x+0.50(6)=0.30(x+6)$, so $3-1.8=0.10x$ and $x=12$ liters. This makes sense: the target is closer to 20%, so you need more of the 20% solution.
 
 ### Inequalities
 
@@ -111,7 +111,7 @@ $|x-3|$ is the distance between $x$ and 3. That makes the two cases easy:
 view(-4,10,-1,1.2,480,95)
 seg(-4,0,10,0,"ink",w=1.5)
 for i in range(-4,11): seg(i,-.12,i,.12,"ink",w=1); label(i,-.55,i,"muted",s=11)
-seg(-2,0,8,0,"acc",w=6); pt(-2,0,hollow=True); pt(8,0,hollow=True); pt(3,0,"centre 3")
+seg(-2,0,8,0,"acc",w=6); pt(-2,0,hollow=True); pt(8,0,hollow=True); pt(3,0,"center 3")
 ```
 
 !!! trap "Isolate the absolute value first"
@@ -133,7 +133,7 @@ Q: Which describes the solutions of $|2x-1|>7$?
 * $x>4$ only
 * $x<-4$ or $x>3$
 E: $2x-1>7$ gives $x>4$, and $2x-1<-7$ gives $x<-3$. "Greater than" means far away, so there are two pieces.
-Q: A chemist mixes 10 litres of a 40% salt solution with some 10% salt solution to get a 20% solution. How many litres of the 10% solution are needed?
+Q: A chemist mixes 10 liters of a 40% salt solution with some 10% salt solution to get a 20% solution. How many liters of the 10% solution are needed?
 N: 20
 E: $4+0.10x=0.20(10+x)$, so $4-2=0.10x$ and $x=20$.
 V: 4+R(1,10)*20==R(1,5)*30
@@ -195,12 +195,12 @@ Q: Which line is perpendicular to $y=\frac34x-2$ and passes through $(3,5)$?
 * $y=\frac43x+1$
 E: The slope must be $-\frac43$. Then $5=-\frac43(3)+b$ gives $b=9$.
 V: -R(4,3)*3+9==5
-Q: A tank holds 80 litres and drains at a steady rate. After 6 minutes it holds 62 litres. Which equation gives the litres $V$ after $t$ minutes?
+Q: A tank holds 80 liters and drains at a steady rate. After 6 minutes it holds 62 liters. Which equation gives the liters $V$ after $t$ minutes?
 * $V=80-18t$
 *= $V=80-3t$
 * $V=62-3t$
 * $V=80-6t$
-E: It lost 18 litres in 6 minutes, so 3 litres per minute, starting from 80.
+E: It lost 18 liters in 6 minutes, so 3 liters per minute, starting from 80.
 Q: What is the $x$-intercept of $5x-2y=20$?
 * $(0,-10)$
 *= $(4,0)$
@@ -238,7 +238,7 @@ Use **substitution** when a variable is already alone, such as $y=2x-1$. Use **e
     $3x+2y=16$ and $5x-4y=12$. Double the first equation: $6x+4y=32$. Add: $11x=44$, so $x=4$ and $y=2$. Adding works because you are adding equal amounts to both sides.
 
 !!! ex "Tickets"
-    A show sold 200 tickets for \$1,900. Adults paid \$12 and students paid \$5. One equation counts tickets, $a+s=200$, and the other counts dollars, $12a+5s=1900$. Substituting $s=200-a$ gives $7a=900$, and $a\approx128.6$. That isn't a whole number, so the figures in the problem can't be right. Checking whether an answer makes sense is part of modelling.
+    A show sold 200 tickets for \$1,900. Adults paid \$12 and students paid \$5. One equation counts tickets, $a+s=200$, and the other counts dollars, $12a+5s=1900$. Substituting $s=200-a$ gives $7a=900$, and $a\approx128.6$. That isn't a whole number, so the figures in the problem can't be right. Checking whether an answer makes sense is part of modeling.
 
 ### A line and a parabola
 
@@ -343,7 +343,7 @@ Q: For which values of $k$ does $x^2+kx+9=0$ have no real solutions?
 * $k<-6$ or $k>6$
 * $k=\pm6$
 E: You need $k^2-36<0$, so $k^2<36$, which means $-6<k<6$.
-Q: A rock is thrown up from a cliff. Its height is $h=-5t^2+20t+60$ metres. After how many seconds does it hit the ground, where $h=0$?
+Q: A rock is thrown up from a cliff. Its height is $h=-5t^2+20t+60$ meters. After how many seconds does it hit the ground, where $h=0$?
 N: 6
 E: $-5(t^2-4t-12)=0$ gives $(t-6)(t+2)=0$. Time can't be negative, so $t=6$.
 V: -5*36+120+60==0
@@ -370,7 +370,7 @@ If $f(c)=0$, then $(x-c)$ is a factor, and the graph meets the $x$-axis at $c$. 
 
 It is a special case of the **Remainder Theorem**: when you divide $f(x)$ by $x-c$, the remainder is $f(c)$. So you can find the remainder of $x^3-4x+1$ divided by $x-2$ without dividing: $f(2)=8-8+1=1$.
 
-### End behaviour
+### End behavior
 
 Far from zero the leading term outgrows everything else, so look only at its degree and sign.
 

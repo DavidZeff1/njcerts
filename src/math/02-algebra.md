@@ -1,0 +1,505 @@
+=== expressions-and-factoring | Expressions, formulas, and factoring
+tests: 5165:IB, 5164:II, 5733:III
+sum: Rewriting an expression doesn't change its value, but each form makes a different fact easy to see.
+
+$x^2-6x+5$, $(x-1)(x-5)$, and $(x-3)^2-4$ are the same expression. The first shows where the graph crosses the $y$-axis (5), the second shows the zeros (1 and 5), and the third shows the lowest point $(3,-4)$. Questions often ask which form shows a given feature.
+
+### Factoring, in order
+
+1. **Take out the common factor.** $6x^3-24x = 6x(x^2-4)$
+2. **Count the terms.**
+    - Two terms: look for a difference of squares, $a^2-b^2=(a-b)(a+b)$, or cubes, $a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)$.
+    - Three terms: for $x^2+bx+c$, find two numbers that multiply to $c$ and add to $b$.
+    - Four terms: group in pairs.
+3. **Check each factor** to see if it breaks down again. $6x(x^2-4)=6x(x-2)(x+2)$
+
+For $ax^2+bx+c$ with $a\ne1$, find two numbers that multiply to $ac$ and add to $b$, then split the middle term. For $6x^2+11x-10$: $ac=-60$, and 15 and $-4$ add to 11.
+
+$$6x^2+15x-4x-10=3x(2x+5)-2(2x+5)=(3x-2)(2x+5)$$
+
+### Why area models help
+
+Multiplying $(x+3)(x+2)$ is finding the area of a rectangle with those sides. The four regions are the four products, and it is clear that $3x$ and $2x$ can't be left out.
+
+```fig (x + 3)(x + 2) = x² + 2x + 3x + 6
+view(-1.2,8.4,-.4,6.4,360)
+poly([(0,2),(5,2),(5,6),(0,6)],"acc"); poly([(5,2),(8,2),(8,6),(5,6)],"c3"); poly([(0,0),(5,0),(5,2),(0,2)],"c2"); poly([(5,0),(8,0),(8,2),(5,2)],"muted")
+label(2.5,4,"x²"); label(6.5,4,"3x"); label(2.5,1,"2x"); label(6.5,1,"6")
+label(-.5,4,"x"); label(-.5,1,"2"); label(2.5,6.35,"x"); label(6.5,6.35,"3")
+```
+
+### Solving a formula for a letter
+
+Use the same steps you would with numbers. To solve $A=P+Prt$ for $P$, the letter appears twice, so factor it out first: $A=P(1+rt)$, which gives $P=\frac{A}{1+rt}$.
+
+!!! trap "What you can and can't cancel"
+    You can cancel factors, not terms. $\frac{x^2-9}{x-3}=\frac{(x-3)(x+3)}{x-3}=x+3$ is fine. $\frac{x+6}{x}$ is not 6, because $x$ is a term of the numerator, not a factor of it.
+---quiz
+Q: Which is the complete factorization of $2x^3-50x$?
+* $2x(x^2-25)$
+*= $2x(x-5)(x+5)$
+* $2x(x-5)^2$
+* $(2x^2-10)(x+5)$
+E: Take out $2x$ to get $2x(x^2-25)$, then factor the difference of squares. The first option is correct but not complete.
+V: expand(2*x*(x-5)*(x+5)-(2*x**3-50*x))==0
+Q: Which form of the function $f(x)=x^2-8x+7$ shows its minimum value directly?
+* $f(x)=x^2-8x+7$
+* $f(x)=(x-1)(x-7)$
+*= $f(x)=(x-4)^2-9$
+* $f(x)=x(x-8)+7$
+E: A square is never negative, so the smallest value of $(x-4)^2-9$ is $-9$, at $x=4$.
+V: expand((x-4)**2-9-(x**2-8*x+7))==0
+Q: Solve $S=\dfrac{a}{1-r}$ for $r$.
+* $r=\dfrac{a}{S}-1$
+*= $r=1-\dfrac{a}{S}$
+* $r=\dfrac{S-1}{a}$
+* $r=1-aS$
+E: $S(1-r)=a$, so $1-r=\frac aS$ and $r=1-\frac aS$.
+Q: Which is a factor of $6x^2-7x-20$?
+* $3x-4$
+*= $2x-5$
+* $6x+5$
+* $x-4$
+E: $6x^2-7x-20=(2x-5)(3x+4)$. Check the middle term: $8x-15x=-7x$.
+V: expand((2*x-5)*(3*x+4)-(6*x**2-7*x-20))==0
+Q: A student writes $(x+4)^2=x^2+16$. Which activity would most directly address the misunderstanding?
+* Having the student memorize $(a+b)^2=a^2+2ab+b^2$
+* Having the student practise squaring integers
+*= Having the student find the area of a square with side $x+4$ split into four regions
+* Having the student solve $x^2+16=0$
+E: The area model shows two extra $4x$ rectangles, so the student sees why the middle term exists. Memorizing the formula doesn't explain what went wrong.
+Q: If $x+y=9$ and $xy=14$, what is $x^2+y^2$?
+N: 53
+E: $(x+y)^2=x^2+2xy+y^2$, so $x^2+y^2=81-28=53$. The numbers are 2 and 7, and $4+49=53$.
+V: 81-28==2**2+7**2
+
+=== linear-equations-inequalities | Linear equations, inequalities, and absolute value
+tests: 5165:IB, 5164:II, 5733:III
+sum: Do the same thing to both sides, and flip the inequality sign when you multiply or divide by a negative.
+
+Two equations are equivalent when they have the same solutions. Adding the same amount to both sides, or multiplying both sides by the same nonzero number, keeps them equivalent. That is all "moving a term across" means.
+
+Solving a linear equation ends in one of three ways:
+
+| You reach | Solutions | Example |
+|---|---|---|
+| $x=\text{number}$ | one | $3x+1=10$ |
+| a false statement, $0=5$ | none | $2x+3=2x+8$ |
+| a true statement, $0=0$ | every number | $2(x+3)=2x+6$ |
+
+### Turning words into equations
+
+Name the unknown, then translate one phrase at a time. "Five less than twice a number" is $2n-5$, not $5-2n$: "less than" reverses the order.
+
+!!! ex "Mixture"
+    How many litres of 20% acid must be added to 6 litres of 50% acid to make 30% acid? Track the pure acid. $0.20x+0.50(6)=0.30(x+6)$, so $3-1.8=0.10x$ and $x=12$ litres. This makes sense: the target is closer to 20%, so you need more of the 20% solution.
+
+### Inequalities
+
+Everything works as before except one thing. Multiplying or dividing by a negative **reverses the sign**. You can see why with numbers: $2<5$, but $-2>-5$. Negating reflects the number line, so left and right swap.
+
+$$7-2x<15\;\Rightarrow\;-2x<8\;\Rightarrow\;x>-4$$
+
+### Absolute value is distance
+
+$|x-3|$ is the distance between $x$ and 3. That makes the two cases easy:
+
+- $|x-3|<5$: within 5 of 3, so $-2<x<8$. One connected piece ("and").
+- $|x-3|>5$: more than 5 away, so $x<-2$ **or** $x>8$. Two pieces.
+
+```fig |x − 3| < 5 is everything within 5 of 3
+view(-4,10,-1,1.2,480,95)
+seg(-4,0,10,0,"ink",w=1.5)
+for i in range(-4,11): seg(i,-.12,i,.12,"ink",w=1); label(i,-.55,i,"muted",s=11)
+seg(-2,0,8,0,"acc",w=6); pt(-2,0,hollow=True); pt(8,0,hollow=True); pt(3,0,"centre 3")
+```
+
+!!! trap "Isolate the absolute value first"
+    In $2|x+1|-4=6$, get $|x+1|=5$ before splitting into two cases. And $|x+1|=-5$ has no solution, because a distance can't be negative.
+---quiz
+Q: For what value of $k$ does $4x+k=2(2x-3)$ have infinitely many solutions?
+N: -6
+E: The right side is $4x-6$. The two sides are identical only when $k=-6$. Any other value gives no solution.
+V: expand(2*(2*x-3))==4*x-6
+Q: What is the solution of $5-3x\ge 20$?
+* $x\ge-5$
+*= $x\le-5$
+* $x\le5$
+* $x\ge5$
+E: $-3x\ge15$. Dividing by $-3$ reverses the sign: $x\le-5$. Check $x=-6$: $5+18=23\ge20$.
+Q: Which describes the solutions of $|2x-1|>7$?
+* $-3<x<4$
+*= $x<-3$ or $x>4$
+* $x>4$ only
+* $x<-4$ or $x>3$
+E: $2x-1>7$ gives $x>4$, and $2x-1<-7$ gives $x<-3$. "Greater than" means far away, so there are two pieces.
+Q: A chemist mixes 10 litres of a 40% salt solution with some 10% salt solution to get a 20% solution. How many litres of the 10% solution are needed?
+N: 20
+E: $4+0.10x=0.20(10+x)$, so $4-2=0.10x$ and $x=20$.
+V: 4+R(1,10)*20==R(1,5)*30
+Q: One phone plan costs \$25 plus \$0.05 per text. Another costs \$15 plus \$0.09 per text. For how many texts do they cost the same?
+N: 250
+E: $25+0.05t=15+0.09t$ gives $10=0.04t$, so $t=250$.
+V: 10/R(4,100)==250
+Q: A student solves $-2x+6>10$ and writes "$-2x>4$, so $x>-2$." What should the teacher have the student do first?
+* Redo the subtraction in the first step
+*= Test a number greater than $-2$, such as 0, in the original inequality
+* Graph $x>-2$ on a number line
+* Rewrite the inequality as an equation
+E: $x=0$ gives $6>10$, which is false, so the student finds out that the answer can't be right. That opens a discussion of why the sign flips.
+
+=== slope-and-lines | Slope and equations of lines
+tests: 5165:IB, 5164:II, 5733:III
+sum: Slope is the change in y for each step of 1 in x, and one point plus a slope fixes the line.
+
+Slope is a rate: $m=\dfrac{y_2-y_1}{x_2-x_1}$. If a taxi charges \$3 plus \$2.50 a mile, the slope is 2.50 dollars per mile and the $y$-intercept is the \$3 you pay before moving.
+
+On a line, every pair of points gives the same slope. Any two slope triangles are similar, so rise over run is always the same ratio.
+
+```fig Both slope triangles on y = ½x + 1 give the ratio 1/2
+view(-1,8,-.6,5.4,440)
+axes(1); fn(lambda x:.5*x+1)
+poly([(0,1),(2,1),(2,2)],"c2"); poly([(2,2),(6,2),(6,4)],"c3")
+label(1,.65,"2",c="c2"); label(2.3,1.45,"1",c="c2"); label(4,1.65,"4",c="c3"); label(6.35,3,"2",c="c3")
+```
+
+### Three forms
+
+| Form | Use it when |
+|---|---|
+| $y=mx+b$ | you know the slope and starting value |
+| $y-y_1=m(x-x_1)$ | you know a slope and any point |
+| $Ax+By=C$ | two things add to a total, or you want both intercepts |
+
+From standard form the slope is $-\frac AB$. To find an intercept, set the other variable to 0.
+
+### Special slopes
+
+- Horizontal line $y=c$: slope 0. Vertical line $x=c$: slope **undefined**, because the run is 0.
+- Parallel lines: equal slopes. Perpendicular lines: slopes multiply to $-1$, so flip the fraction and change the sign. The line perpendicular to slope $\frac23$ has slope $-\frac32$.
+
+!!! ex "Perpendicular through a point"
+    Find the line through $(4,1)$ perpendicular to $2x-3y=6$. That line has slope $\frac23$, so use $-\frac32$: $y-1=-\frac32(x-4)$, or $y=-\frac32x+7$.
+
+!!! trap "Reading slope from a graph"
+    Check the scale on each axis before counting squares. If each square is 1 across and 10 up, a line that rises one square per square has slope 10. Questions use unequal scales for this reason.
+---quiz
+Q: What is the slope of the line through $(-2,7)$ and $(4,-5)$?
+N: -2
+E: $\frac{-5-7}{4-(-2)}=\frac{-12}{6}=-2$.
+V: R(-5-7,4+2)==-2
+Q: Which line is perpendicular to $y=\frac34x-2$ and passes through $(3,5)$?
+* $y=\frac34x+\frac{11}{4}$
+* $y=-\frac34x+\frac{29}{4}$
+*= $y=-\frac43x+9$
+* $y=\frac43x+1$
+E: The slope must be $-\frac43$. Then $5=-\frac43(3)+b$ gives $b=9$.
+V: -R(4,3)*3+9==5
+Q: A tank holds 80 litres and drains at a steady rate. After 6 minutes it holds 62 litres. Which equation gives the litres $V$ after $t$ minutes?
+* $V=80-18t$
+*= $V=80-3t$
+* $V=62-3t$
+* $V=80-6t$
+E: It lost 18 litres in 6 minutes, so 3 litres per minute, starting from 80.
+Q: What is the $x$-intercept of $5x-2y=20$?
+* $(0,-10)$
+*= $(4,0)$
+* $(-10,0)$
+* $(0,4)$
+E: Set $y=0$: $5x=20$, so $x=4$. The point $(0,-10)$ is the $y$-intercept.
+Q: The equation $F=\frac95C+32$ converts Celsius to Fahrenheit. What does the slope mean?
+* The temperature in Fahrenheit when it is 0°C
+*= Each rise of 1 degree Celsius is a rise of 1.8 degrees Fahrenheit
+* Each rise of 1 degree Fahrenheit is a rise of 1.8 degrees Celsius
+* Water freezes at 32°F
+E: Slope is the change in output (F) per unit of input (C). The 32 is the intercept.
+Q: Points $(1,2)$, $(4,8)$, and $(k,20)$ lie on one line. What is $k$?
+N: 10
+E: The slope is $\frac{6}{3}=2$. From $(4,8)$ the rise to 20 is 12, so the run is 6 and $k=10$.
+V: R(20-8,10-4)==2
+
+=== systems | Systems of equations and inequalities
+tests: 5165:IB, 5164:II
+sum: The solution is the point that satisfies every equation at once, which is where the graphs meet.
+
+A single linear equation in two variables has a whole line of solutions. A second equation picks out the point (if any) that is on both lines.
+
+| Lines | Solutions | How the algebra ends |
+|---|---|---|
+| cross once (different slopes) | one | $x=\ldots$ |
+| parallel (same slope, different intercept) | none | $0=7$ |
+| the same line | infinitely many | $0=0$ |
+
+### Substitution or elimination
+
+Use **substitution** when a variable is already alone, such as $y=2x-1$. Use **elimination** when both equations look like $Ax+By=C$. Multiply so that one variable has opposite coefficients, then add.
+
+!!! ex "Elimination"
+    $3x+2y=16$ and $5x-4y=12$. Double the first equation: $6x+4y=32$. Add: $11x=44$, so $x=4$ and $y=2$. Adding works because you are adding equal amounts to both sides.
+
+!!! ex "Tickets"
+    A show sold 200 tickets for \$1,900. Adults paid \$12 and students paid \$5. One equation counts tickets, $a+s=200$, and the other counts dollars, $12a+5s=1900$. Substituting $s=200-a$ gives $7a=900$, and $a\approx128.6$. That isn't a whole number, so the figures in the problem can't be right. Checking whether an answer makes sense is part of modelling.
+
+### A line and a parabola
+
+Set them equal and solve the quadratic. For $y=x^2$ and $y=x+2$: $x^2-x-2=0$, so $x=2$ or $x=-1$, giving $(2,4)$ and $(-1,1)$. There can be 0, 1, or 2 solutions, and the discriminant tells you which.
+
+### Inequalities
+
+Each inequality shades one side of its line. Use a dashed line for $<$ and $>$, solid for $\le$ and $\ge$. The solutions of the system are where the shading overlaps. Test a point like $(0,0)$ to decide which side to shade.
+
+```fig y ≤ −x + 5 and y > ½x: the overlap is the shaded wedge
+view(-3,7,-2,6,400)
+axes(1)
+poly([(-3,-1.5),(10/3,5/3),(-1,6),(-3,6)],"acc")
+fn(lambda x:-x+5); fn(lambda x:.5*x,c="c2",d=True)
+```
+
+!!! trap "Finish the question"
+    You solve for $x$, but the question asks for $x+y$, or for the number of students rather than adults. The value of $x$ is usually one of the wrong options.
+---quiz
+Q: If $2x+3y=19$ and $4x-y=3$, what is $x+y$?
+N: 7
+E: From the second, $y=4x-3$. Then $2x+12x-9=19$, so $x=2$, $y=5$, and $x+y=7$.
+V: 2*2+3*5==19 and 4*2-5==3
+Q: For what value of $k$ does the system $3x-6y=9$ and $x-2y=k$ have infinitely many solutions?
+N: 3
+E: Dividing the first equation by 3 gives $x-2y=3$. The two are the same line only when $k=3$.
+Q: How many points do the graphs of $y=x^2-4x+7$ and $y=2x-2$ share?
+* None
+*= One
+* Two
+* Infinitely many
+E: $x^2-6x+9=0$ is $(x-3)^2=0$, which has one solution. The line touches the parabola at $(3,4)$.
+V: discriminant(x**2-4*x+7-(2*x-2),x)==0
+Q: Which point satisfies both $y<2x+1$ and $x+y\ge4$?
+* $(0,5)$
+* $(1,3)$
+*= $(3,2)$
+* $(2,1)$
+E: $(3,2)$: $2<7$ and $5\ge4$. The point $(1,3)$ fails because $3<3$ is false, so points on a dashed line don't count. $(2,1)$ has a sum of only 3.
+Q: Two numbers have a sum of 50, and one is 8 more than twice the other. What is the larger number?
+N: 36
+E: $n+(2n+8)=50$ gives $n=14$. The larger is $2(14)+8=36$. Stopping at 14 is the trap.
+V: 14+36==50 and 2*14+8==36
+Q: A student solving by elimination gets $0=-6$ and says "I must have made a mistake." What is the best response?
+* The student is right, because a system always has a solution
+* The solution is $(0,-6)$
+*= If the steps are correct, the system has no solution and the lines are parallel
+* If the steps are correct, every point on the line is a solution
+E: A false statement with no variables means no pair $(x,y)$ can satisfy both. Graphing the lines would confirm they are parallel.
+
+=== quadratics | Quadratic equations and parabolas
+tests: 5165:IB, 5164:II, 5733:III
+sum: Factoring, completing the square, and the formula all find where a parabola crosses the x-axis.
+
+The graph of $y=ax^2+bx+c$ is a parabola. It opens up when $a>0$ and down when $a<0$. Its axis of symmetry is $x=-\frac{b}{2a}$, halfway between the zeros. Plug that in to get the vertex, which is the maximum or minimum.
+
+```fig y = x² − 4x + 3: zeros at 1 and 3, vertex halfway between them at (2, −1)
+view(-1.5,5.5,-2,5,360)
+axes(1); fn(lambda x:x*x-4*x+3); seg(2,-2,2,5,"c2",True,1.5)
+pt(1,0); pt(3,0); pt(2,-1,"(2, −1)",dy=36,dx=26); pt(0,3,"(0, 3)",dx=30,dy=6)
+```
+
+### Which method to use
+
+1. **Square roots** if there's no $x$ term: $3(x-2)^2=48$ gives $x-2=\pm4$.
+2. **Factoring** if it factors quickly: $x^2-4x+3=(x-1)(x-3)=0$. This works because a product is 0 only when one of the factors is 0.
+3. **The formula** for everything else: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$.
+
+**Completing the square** turns $x^2+bx$ into a square by adding $\left(\frac b2\right)^2$. For $x^2-6x+2$: half of $-6$ is $-3$, its square is 9, so it equals $(x-3)^2-9+2=(x-3)^2-7$. Now you can read the vertex, $(3,-7)$. The quadratic formula is this process done once with letters.
+
+### The discriminant
+
+$b^2-4ac$ is the part under the root, so it tells you the kind of solutions before you solve.
+
+| $b^2-4ac$ | Real solutions | Graph |
+|---|---|---|
+| positive | two (rational if it's a perfect square) | crosses the axis twice |
+| zero | one | touches it at the vertex |
+| negative | none (two complex) | misses it |
+
+For $ax^2+bx+c=0$ the solutions add to $-\frac ba$ and multiply to $\frac ca$. That's a fast way to check your work.
+
+!!! ex "Projectile"
+    A ball's height is $h=-16t^2+64t+80$ feet. The highest point is at $t=-\frac{64}{2(-16)}=2$ seconds, where $h=144$ feet. It lands when $h=0$: $-16(t^2-4t-5)=0$ gives $t=5$ or $t=-1$. Reject $-1$, because time starts at 0.
+
+!!! trap "Set it equal to zero first"
+    $(x-2)(x+3)=6$ does *not* mean $x-2=6$ or $x+3=6$. Expand to $x^2+x-12=0$, then factor. Also don't divide $x^2=5x$ by $x$, because that throws away the solution $x=0$.
+---quiz
+Q: What are the solutions of $x^2=5x$?
+* $x=5$ only
+*= $x=0$ and $x=5$
+* $x=0$ and $x=-5$
+* $x=\pm\sqrt5$
+E: $x^2-5x=x(x-5)=0$. Dividing both sides by $x$ loses the solution 0.
+Q: What is the minimum value of $f(x)=2x^2-12x+7$?
+N: -11
+E: The vertex is at $x=\frac{12}{4}=3$, and $f(3)=18-36+7=-11$. The question asks for the value, not the location.
+V: 2*9-36+7==-11
+Q: For which values of $k$ does $x^2+kx+9=0$ have no real solutions?
+* $k>6$
+*= $-6<k<6$
+* $k<-6$ or $k>6$
+* $k=\pm6$
+E: You need $k^2-36<0$, so $k^2<36$, which means $-6<k<6$.
+Q: A rock is thrown up from a cliff. Its height is $h=-5t^2+20t+60$ metres. After how many seconds does it hit the ground, where $h=0$?
+N: 6
+E: $-5(t^2-4t-12)=0$ gives $(t-6)(t+2)=0$. Time can't be negative, so $t=6$.
+V: -5*36+120+60==0
+Q: The solutions of $2x^2-7x+4=0$ are $r$ and $s$. What is $r+s$?
+* $-\frac72$
+* $2$
+*= $\frac72$
+* $7$
+E: The sum is $-\frac ba=\frac72$. You don't need to solve the equation.
+V: simplify(sum(solve(2*x**2-7*x+4,x))-R(7,2))==0
+Q: A student solves $(x-3)(x+1)=12$ by writing "$x-3=12$ or $x+1=12$." What idea has the student misapplied?
+* The distributive property
+*= The zero product property, which only works when the product is 0
+* The commutative property of multiplication
+* The square root property
+E: If two numbers multiply to 12, neither has to be 12. Only 0 forces one factor to be 0. The correct solutions are $5$ and $-3$.
+V: (5-3)*(5+1)==12 and (-3-3)*(-3+1)==12
+
+=== polynomials | Polynomials, zeros, and long-run shape
+tests: 5165:IB
+sum: Zeros and factors are the same information, and the leading term decides what happens far from the origin.
+
+If $f(c)=0$, then $(x-c)$ is a factor, and the graph meets the $x$-axis at $c$. All three statements say the same thing (the **Factor Theorem**).
+
+It is a special case of the **Remainder Theorem**: when you divide $f(x)$ by $x-c$, the remainder is $f(c)$. So you can find the remainder of $x^3-4x+1$ divided by $x-2$ without dividing: $f(2)=8-8+1=1$.
+
+### End behaviour
+
+Far from zero the leading term outgrows everything else, so look only at its degree and sign.
+
+| Degree | Leading coefficient positive | Negative |
+|---|---|---|
+| even | up on both sides | down on both sides |
+| odd | down on the left, up on the right | up on the left, down on the right |
+
+### Multiplicity
+
+If a factor appears twice, as in $(x-1)^2$, the graph **touches** the axis at 1 and turns back, because a square doesn't change sign. If it appears an odd number of times, the graph **crosses**.
+
+```fig y = 0.4(x + 2)(x − 1)²: crosses at −2, touches at 1
+view(-3.6,3.6,-2.2,3,400,230)
+axes(1); fn(lambda x:.4*(x+2)*(x-1)**2); pt(-2,0,"crosses",dx=-32); pt(1,0,"touches",dy=34)
+```
+
+### Finding all the zeros
+
+A degree-$n$ polynomial has exactly $n$ complex zeros, counting repeats. With real coefficients, the non-real ones come in conjugate pairs, so an odd-degree polynomial always has at least one real zero.
+
+For integer coefficients, any rational zero is $\pm\frac{\text{factor of the constant}}{\text{factor of the leading coefficient}}$. Try those, divide by the factor you find, and finish with the quadratic formula.
+
+!!! ex "Full factorization"
+    $f(x)=x^3-2x^2-5x+6$. Candidates are $\pm1,\pm2,\pm3,\pm6$. $f(1)=0$, so $x-1$ is a factor. Dividing leaves $x^2-x-6=(x-3)(x+2)$. The zeros are 1, 3, and $-2$. With the graphing calculator you can find a zero quickly by graphing, then divide.
+
+!!! trap "Signs"
+    A zero at $x=-2$ gives the factor $(x+2)$, not $(x-2)$. And dividing by $x+2$ means evaluating at $-2$.
+---quiz
+Q: What is the remainder when $2x^3-3x^2+5$ is divided by $x+1$?
+N: 0
+E: Evaluate at $x=-1$: $-2-3+5=0$. So $x+1$ is a factor.
+V: 2*(-1)**3-3*(-1)**2+5==0
+Q: The polynomial $p$ has degree 5 and real coefficients. Two of its zeros are $2-i$ and $4i$. How many real zeros does it have?
+* 0
+*= 1
+* 2
+* 3
+E: The conjugates $2+i$ and $-4i$ must also be zeros. That makes four non-real zeros, so exactly one of the five is real.
+Q: Which describes the graph of $f(x)=-2x^4+x^3-7$ far from the origin?
+* Up on both ends
+*= Down on both ends
+* Down on the left, up on the right
+* Up on the left, down on the right
+E: The leading term is $-2x^4$: even degree, negative coefficient.
+Q: A polynomial graph crosses the $x$-axis at $-3$, touches it at $2$, and has the smallest possible degree. Which could be its equation?
+* $y=(x+3)(x-2)$
+*= $y=(x+3)(x-2)^2$
+* $y=(x-3)(x+2)^2$
+* $y=(x+3)^2(x-2)$
+E: Crossing needs an odd power at $-3$, and touching needs an even power at 2.
+Q: If $x-2$ is a factor of $x^3+kx-10$, what is $k$?
+N: 1
+E: $f(2)=8+2k-10=0$, so $k=1$.
+V: 8+2*1-10==0
+Q: Which identity explains why $25^2-24^2=49$ can be computed mentally?
+* $(a-b)^2=a^2-2ab+b^2$
+*= $a^2-b^2=(a-b)(a+b)$
+* $(a+b)^2=a^2+2ab+b^2$
+* $a^3-b^3=(a-b)(a^2+ab+b^2)$
+E: $25^2-24^2=(25-24)(25+24)=1\cdot49$. The same idea shows that the difference of consecutive squares is always odd.
+
+=== rational-and-radical-equations | Rational expressions and extraneous solutions
+tests: 5165:IB
+sum: Clearing a denominator or squaring both sides can create answers that don't work, so check every one.
+
+A rational expression is a fraction with polynomials. Factor first, then cancel common **factors**. Keep track of the values that made the original denominator zero, because they stay excluded even after you cancel.
+
+$$\frac{x^2-x-6}{x^2-9}=\frac{(x-3)(x+2)}{(x-3)(x+3)}=\frac{x+2}{x+3},\qquad x\ne\pm3$$
+
+To add, get a common denominator, as with ordinary fractions: $\frac{2}{x}+\frac{3}{x+1}=\frac{2(x+1)+3x}{x(x+1)}=\frac{5x+2}{x(x+1)}$.
+
+### Graphs
+
+- A factor that cancels makes a **hole**.
+- A factor left in the denominator makes a **vertical asymptote**.
+- For the **horizontal asymptote**, compare degrees. If the bottom is larger, it's $y=0$. If they are equal, it's the ratio of leading coefficients. If the top is larger, there isn't one.
+
+```fig y = (x + 2)/(x + 3): vertical asymptote x = −3, horizontal asymptote y = 1
+view(-8,4,-4,6,380)
+axes(1,nums=False); fn(lambda x:(x+2)/(x+3),-8,-3.02); fn(lambda x:(x+2)/(x+3),-2.98,4)
+seg(-3,-4,-3,6,"c2",True,1.5); seg(-8,1,4,1,"c2",True,1.5); label(-3.7,-3.4,"x = −3",c="c2",a="end"); label(3,1.5,"y = 1",c="c2")
+```
+
+### Solving equations
+
+Multiply both sides by the common denominator. For $\frac{x}{x-2}=\frac{2}{x-2}+3$, multiplying by $x-2$ gives $x=2+3x-6$, so $x=2$. But $x=2$ makes the original denominators zero. The equation has **no solution**, and 2 is called **extraneous**.
+
+For a radical equation, isolate the root and square: $\sqrt{x+7}=x-5$ becomes $x+7=x^2-10x+25$, so $x^2-11x+18=0$ and $x=9$ or $x=2$. Check: $\sqrt{16}=4$ works, but $\sqrt9=3\ne-3$, so 2 is extraneous.
+
+### Why extra answers appear
+
+Squaring isn't reversible. $3\ne-3$, yet $3^2=(-3)^2$. So the squared equation accepts solutions of $\sqrt{x+7}=-(x-5)$ as well. In the same way, multiplying by $x-2$ is multiplying by 0 when $x=2$, and $0=0$ is always true. Your steps show that *if* there is a solution, it is in your list. Checking tells you which ones really are.
+
+!!! trap "Rational inequalities"
+    Don't multiply $\frac{x-1}{x+2}>0$ by $x+2$, because you don't know its sign. Find where the top and bottom are zero ($1$ and $-2$) and test a number in each interval: the answer is $x<-2$ or $x>1$.
+---quiz
+Q: What is the solution set of $\sqrt{2x+3}=x$?
+* $\{-1,3\}$
+*= $\{3\}$
+* $\{-1\}$
+* No solution
+E: Squaring gives $x^2-2x-3=0$, so $x=3$ or $-1$. Check $-1$: $\sqrt1=1\ne-1$, so it is extraneous.
+V: solveset(sqrt(2*x+3)-x,x,S.Reals)==FiniteSet(3)
+Q: The graph of $y=\dfrac{x^2-4}{x^2-x-2}$ has a hole at which $x$-value?
+N: 2
+E: $\frac{(x-2)(x+2)}{(x-2)(x+1)}$. The factor $x-2$ cancels, so there is a hole at 2. The factor $x+1$ stays, so $x=-1$ is an asymptote.
+V: cancel((x**2-4)/(x**2-x-2))==(x+2)/(x+1)
+Q: What is the horizontal asymptote of $y=\dfrac{6x^2-x}{2x^2+5}$?
+* $y=0$
+*= $y=3$
+* $y=6$
+* There is none
+E: The degrees are equal, so it is the ratio of leading coefficients, $\frac62=3$.
+V: limit((6*x**2-x)/(2*x**2+5),x,oo)==3
+Q: Which is equal to $\dfrac{1}{x-1}-\dfrac{1}{x+1}$?
+* $0$
+* $\dfrac{-2}{x^2-1}$
+*= $\dfrac{2}{x^2-1}$
+* $\dfrac{2x}{x^2-1}$
+E: $\frac{(x+1)-(x-1)}{(x-1)(x+1)}=\frac{2}{x^2-1}$. Forgetting to distribute the minus sign gives $\frac{0}{\ldots}$.
+V: simplify(1/(x-1)-1/(x+1)-2/(x**2-1))==0
+Q: Why must solutions to $\sqrt{x+5}=x-1$ be checked in the original equation?
+* Because $x+5$ could be negative for real $x$
+*= Because squaring both sides can turn a false equation into a true one
+* Because a square root always has two values
+* Because quadratics always have two solutions
+E: Squaring makes $a=b$ and $a=-b$ look the same. The symbol $\sqrt{\ }$ means only the nonnegative root, so the third option is false.
+Q: Ana can paint a room in 6 hours and Ben can paint it in 3. Working together, how many hours do they take?
+N: 2
+E: In one hour they do $\frac16+\frac13=\frac12$ of the room, so it takes 2 hours. The answer must be less than 3, since Ben alone takes 3.
+V: 1/(R(1,6)+R(1,3))==2

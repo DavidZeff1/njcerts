@@ -1,0 +1,103 @@
+<article class="lesson"><h1>Formula sheet</h1>
+<p class="lede">What the test gives you on screen, and what you have to know yourself.</p>
+<!--MD-->
+## Given on 5165
+
+You don't need to memorize these, but practise using them.
+
+| Topic | Formula |
+|---|---|
+| Law of Sines | $\dfrac{\sin A}{a}=\dfrac{\sin B}{b}=\dfrac{\sin C}{c}$ |
+| Law of Cosines | $c^2=a^2+b^2-2ab\cos C$ |
+| Sphere | $V=\frac43\pi r^3$, $SA=4\pi r^2$ |
+| Cone | $V=\frac13\pi r^2h$, side area $\pi rl$ |
+| Cylinder and prism | $V=Bh$ |
+| Pyramid | $V=\frac13Bh$ |
+| Product rule | $(fg)'=f'g+fg'$ |
+| Quotient rule | $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$ |
+| Chain rule | $\big(f(g(x))\big)'=f'(g(x))\,g'(x)$ |
+| Inverse trig ranges | $\sin^{-1}:[-\frac\pi2,\frac\pi2]$, $\cos^{-1}:[0,\pi]$, $\tan^{-1}:(-\frac\pi2,\frac\pi2)$ |
+
+## Given on 5164
+
+Area, perimeter, circumference, volume, and surface area of the common shapes, the quadratic formula, the $n$th term of an arithmetic sequence, the Pythagorean theorem, the sum of the angles of a polygon, and common unit conversions.
+
+## Know these yourself
+
+### Algebra
+
+| | |
+|---|---|
+| Quadratic formula (5165) | $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$ |
+| Vertex | $x=-\dfrac{b}{2a}$ |
+| Sum and product of roots | $-\dfrac ba$ and $\dfrac ca$ |
+| Difference of squares | $a^2-b^2=(a-b)(a+b)$ |
+| Cubes | $a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)$ |
+| Fractional exponent | $a^{m/n}=\sqrt[n]{a^m}$ |
+| Slope | $m=\dfrac{y_2-y_1}{x_2-x_1}$ |
+
+### Functions
+
+| | |
+|---|---|
+| Arithmetic sequence | $a_n=a_1+(n-1)d$, $S_n=\dfrac{n(a_1+a_n)}2$ |
+| Geometric sequence | $a_n=a_1r^{n-1}$, $S_n=\dfrac{a_1(1-r^n)}{1-r}$, $S_\infty=\dfrac{a_1}{1-r}$ |
+| Growth and decay | $y=a(1\pm r)^t$ |
+| Compound interest | $A=P\left(1+\frac rn\right)^{nt}$, $A=Pe^{rt}$ |
+| Logs | $\log_b MN=\log_bM+\log_bN$, $\log_bM^p=p\log_bM$, $\log_bx=\dfrac{\ln x}{\ln b}$ |
+
+### Trigonometry
+
+| θ | 0 | π/6 | π/4 | π/3 | π/2 |
+|---|---|---|---|---|---|
+| sin | $0$ | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ | $1$ |
+| cos | $1$ | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | $0$ |
+| tan | $0$ | $\frac{\sqrt3}3$ | $1$ | $\sqrt3$ | none |
+
+$\sin^2\theta+\cos^2\theta=1$, $\sin2\theta=2\sin\theta\cos\theta$, $\cos2\theta=\cos^2\theta-\sin^2\theta$, period of $\sin Bx$ is $\frac{2\pi}{|B|}$.
+
+### Geometry
+
+| | |
+|---|---|
+| Polygon angles | interior sum $(n-2)180^\circ$, exterior sum $360^\circ$ |
+| Special triangles | $x,x,x\sqrt2$ and $x,x\sqrt3,2x$ |
+| Triangle area | $\frac12bh=\frac12ab\sin C$ |
+| Circle | $(x-h)^2+(y-k)^2=r^2$ |
+| Arc and sector (radians) | $s=r\theta$, $A=\frac12r^2\theta$ |
+| Scale factor $k$ | lengths $k$, areas $k^2$, volumes $k^3$ |
+
+### Calculus
+
+| | |
+|---|---|
+| Definition | $f'(x)=\lim_{h\to0}\dfrac{f(x+h)-f(x)}h$ |
+| Powers | $\frac{d}{dx}x^n=nx^{n-1}$, $\int x^n\,dx=\frac{x^{n+1}}{n+1}+C$ |
+| Others | $(\sin x)'=\cos x$, $(\cos x)'=-\sin x$, $(e^x)'=e^x$, $(\ln x)'=\frac1x$ |
+| Fundamental Theorem | $\int_a^bf(x)\,dx=F(b)-F(a)$ |
+
+### Statistics and probability
+
+| | |
+|---|---|
+| Or | $P(A)+P(B)-P(A\text{ and }B)$ |
+| Conditional | $P(A\mid B)=\dfrac{P(A\text{ and }B)}{P(B)}$ |
+| Permutations and combinations | $\dfrac{n!}{(n-r)!}$ and $\dfrac{n!}{r!(n-r)!}$ |
+| Binomial | $\binom nkp^k(1-p)^{n-k}$, mean $np$, SD $\sqrt{np(1-p)}$ |
+| z-score | $z=\dfrac{x-\mu}\sigma$ |
+| Normal | 68%, 95%, 99.7% within 1, 2, 3 SD |
+| Outlier | beyond $Q_1-1.5\,\text{IQR}$ or $Q_3+1.5\,\text{IQR}$ |
+
+## Computer science 5652
+
+| | |
+|---|---|
+| $n$ bits store | $2^n$ values: $0$ to $2^n-1$ |
+| Binary search | about $\log_2n$ steps, sorted data only |
+| Merge sort | $n\log n$ |
+| Selection, insertion, bubble sort | $n^2$ worst case |
+| Not (A and B) | (not A) or (not B) |
+| Not (A or B) | (not A) and (not B) |
+| Image size in bits | width × height × colour depth |
+| Sound size in bits | sample rate × bit depth × channels × seconds |
+<!--/MD--></article>

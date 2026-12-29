@@ -1,0 +1,239 @@
+=== access-and-innovation | How computing changes life, and who gets left out
+tests: 5652:I
+sum: Most innovations help some people and harm others, and unequal access decides who is on which side.
+
+Questions in this area describe a situation and ask for a likely benefit, harm, or barrier. The right answer is usually specific and balanced. Answers with "always", "never", or "eliminates" are usually wrong.
+
+### The same technology does both
+
+| Innovation | Helps | Harms |
+|---|---|---|
+| Social media | keeping in touch, organizing, finding an audience | misinformation, harassment, attention-seeking design |
+| Automation and AI | fewer errors, less dangerous work, new kinds of jobs | some jobs disappear, and mistakes spread at scale |
+| Telemedicine | reaches rural and housebound patients | shuts out people without broadband |
+| Navigation apps | faster trips, quicker emergency response | location tracking, heavy traffic on quiet streets |
+| E-commerce | choice, low prices, small sellers reach the world | local shops close, more packaging waste |
+
+An effect nobody planned is an **unintended consequence**. It can be good: GPS was built for the military. It can be bad: "recommended for you" feeds can push people toward more extreme content.
+
+### The digital divide
+
+This is the gap between people who have useful access to computing and people who don't. It isn't only about owning a device.
+
+- **Infrastructure:** no broadband in the area
+- **Cost:** a data plan or device is too expensive
+- **Skills:** nobody has shown you how
+- **Design:** the site doesn't work with a screen reader, or is in only one language
+- **Representation:** few people like you in the field, so your needs are missed
+
+!!! ex "What solves which barrier?"
+    A school moves homework online. Some students have only a phone, and others have no internet at home. Lending laptops helps the first group but not the second. Letting work be downloaded at school and done offline helps both. Read what the barrier is before you choose the fix.
+
+### Accessibility
+
+**Assistive technology** includes screen readers, captions, switch controls, and voice input. Good design supports it: text descriptions for images, captions on video, enough contrast, full keyboard control, and never using colour alone to carry meaning. Accessible design often helps everyone, like captions in a noisy room. That idea is called **universal design**.
+
+### Bias in computing
+
+A program that learns from past data repeats the patterns in that data. If a company mostly hired men, a model trained on its hiring records may score women lower, even when "gender" is removed, because other details stand in for it. The best remedies are to use data that represents everyone, test the results for each group, and keep people responsible for the decision.
+
+### Computing as a creative and collaborative tool
+
+Digital art, music software, 3D printing, crowdsourcing (many people each doing a little, as with Wikipedia), and **citizen science** (volunteers classifying galaxies or counting birds) are all examples ETS lists or implies. **Crowdfunding** is raising money the same way.
+
+!!! trap "Benefit to whom?"
+    An option may be a true benefit, but to the company and not to the users the question asks about. Reread who the question names.
+---quiz
+Q: A city replaces its paper bus schedule with a phone app. Which group is most likely to be harmed by the change?
+* Commuters who travel at the same time each day
+*= Older residents who don't own smartphones
+* Tourists who use maps on their phones
+* Bus drivers
+E: The change removes the only version they could use. This is an access barrier, so keeping printed copies would address it.
+Q: A company trains a program to screen job applicants using ten years of its own hiring decisions. What is the main concern?
+* The program will be slower than a person
+* The program can't store ten years of data
+*= The program may repeat any bias in the past decisions
+* The program will always choose the most qualified person
+E: A model learns whatever pattern is in its data, including unfair ones.
+Q: Which change best improves a website for people who use screen readers?
+* Using larger images
+* Adding background music
+*= Adding text descriptions to images
+* Using red text for required fields
+E: A screen reader reads text aloud, so it needs a text version of each image. Red text carries meaning by colour alone, which creates a new barrier.
+Q: Thousands of volunteers go online to label animals in photos from wildlife cameras, and scientists use the labels. What is this an example of?
+*= Crowdsourcing
+* Cloud computing
+* Phishing
+* Machine learning
+E: Many people each contribute a small amount of work. The labels might later be used to train a model, but the labelling itself is crowdsourcing.
+Q: Which are examples of the digital divide?
+*= A rural area has no broadband service
+*= A government form is available only online, and some residents don't know how to use a computer
+* A user forgets a password
+* Two apps can't open each other's files
+E: Both leave a group of people without useful access. A forgotten password is an individual problem, and the last is a compatibility issue.
+Q: Which is the best example of an unintended negative consequence of a computing innovation?
+* A video platform charges a monthly fee
+*= A fitness app's public activity map reveals the location of a military base
+* A virus is written to steal bank details
+* A spreadsheet speeds up a company's accounting
+E: The map was meant to show popular running routes. The virus is harmful, but on purpose. The spreadsheet's effect is intended and positive.
+
+=== intellectual-property | Copyright, licences, and open source
+tests: 5652:I
+sum: If you didn't make it, you need permission. A licence is that permission given in advance, with conditions.
+
+**Copyright** is automatic. The moment you write code, take a photo, or record a song, it's protected, with no © symbol or registration needed. Being able to download something doesn't mean that you may reuse it.
+
+| Protection | Covers | Example |
+|---|---|---|
+| Copyright | the *expression*: code, text, images, music | the source code of an app |
+| Patent | an *invention* or process, after an application | a new compression method |
+| Trademark | names and logos that identify a brand | an app's name and icon |
+| Trade secret | valuable information kept private | a search ranking formula |
+
+Copyright protects the way you wrote it, not the idea. Anyone can write their own to-do app.
+
+### Creative Commons
+
+These licences let creators share while keeping some control. Learn the four parts and combine them:
+
+- **BY:** credit the creator
+- **SA** (ShareAlike): share your version under the same licence
+- **NC** (NonCommercial): no making money from it
+- **ND** (NoDerivatives): don't change it
+
+So **CC BY-NC** means that you may use it and change it, with credit, but not commercially. **CC0** gives up all rights, which puts the work as close to the **public domain** as possible.
+
+### Software licences
+
+| Type | May you see and change the code? | Cost |
+|---|---|---|
+| Proprietary | no | usually paid |
+| Freeware | no | free |
+| Shareware | no | free to try |
+| Open source, permissive (MIT, BSD, Apache) | yes, and you may use it in a closed product | free |
+| Open source, copyleft (GPL) | yes, but if you distribute your version it must also be open | free |
+
+"Free" has two meanings here. Freeware costs nothing but you can't see inside. Open source is about freedom to read, change, and share.
+
+### Fair use
+
+In the US, limited use without permission can be allowed for purposes such as teaching, criticism, news, and parody. Courts weigh four things: the purpose, the kind of work, how much you used, and the effect on its market. "It's for school" helps but doesn't settle it. Copying a whole textbook for a class isn't fair use.
+
+**DRM** (digital rights management) is technology that limits copying, such as an e-book that opens on only one account.
+
+!!! trap "Credit isn't permission"
+    Naming the artist avoids **plagiarism**, but it doesn't give you the right to use a copyrighted work. They're separate problems. You can plagiarize something in the public domain, and you can infringe copyright while giving full credit.
+---quiz
+Q: A student wants to use a photo licensed CC BY-NC-ND in a slideshow for class. Which action breaks the licence?
+* Showing the photo with the photographer's name
+* Posting the slideshow on a free class website, with credit
+*= Cropping the photo and adding text over it
+* Linking to the original photo
+E: ND means no changed versions. Credit is given and the use isn't commercial, so the others are fine.
+Q: A company wants to include open-source code in a product it will sell without releasing its own source code. Which licence fits best?
+*= MIT
+* GPL
+* CC BY-NC
+* CC BY-SA
+E: MIT is permissive. GPL would require the distributed product's code to be open. NC forbids commercial use.
+Q: When does copyright protection begin for a program you write?
+* When you register it
+* When you add a © notice
+* When you publish it
+*= When you create it in a fixed form, such as saving the file
+E: Protection is automatic. Registration helps if you ever need to sue, but it isn't required for protection.
+Q: Which statement about freeware is true?
+* Its source code is always available
+*= It costs nothing to use, but its creator keeps the rights
+* It is in the public domain
+* It stops working after a trial period
+E: Free of charge isn't the same as open. The trial version describes shareware.
+Q: A student copies two paragraphs from a public domain book into an essay without mentioning the source. What is the problem?
+* Copyright infringement
+*= Plagiarism
+* A patent violation
+* There is no problem
+E: Nobody owns the copyright, so it isn't infringement. But presenting someone else's words as your own is still plagiarism.
+Q: Which would be protected by a patent and not by copyright?
+* The text of a user manual
+* The sound effects in a game
+*= A new method for reducing battery use in a processor
+* The name of an app
+E: A patent covers inventions and processes. The name would be a trademark, and the first two are copyright.
+
+=== privacy-and-ethics | Privacy, data collection, and ethics
+tests: 5652:I
+sum: Services collect more than you type in. Small, harmless-looking pieces can be combined to identify you.
+
+### What is collected
+
+You **give** some data on purpose: your name, posts, and photos. Much more is collected as you go: location, pages visited, how long you paused, your device, and your contacts. Data about data is **metadata**. A photo's metadata can hold the time and GPS position even if the picture shows only a wall.
+
+- **Cookies** are small files a site stores in your browser. First-party cookies keep you signed in or remember a cart. Third-party cookies let an advertiser follow you across different sites.
+- **Digital footprint:** everything about you online. The active part is what you post, and the passive part is what's recorded.
+- **Aggregation:** combining sources. A birth date, a zip code, and a gender are enough to identify a large share of people, even with no name.
+- **PII** (personally identifiable information): anything that can identify you, such as a Social Security number, an address, or fingerprints.
+
+### Why companies collect it, and the trade
+
+A map app that knows your location gives you traffic warnings. The same history shows where you live, worship, and see a doctor. Privacy questions usually ask you to weigh the benefit against the risk, not to say that collection is always wrong.
+
+### Local or cloud storage
+
+| | Local (your device) | Cloud (someone else's servers) |
+|---|---|---|
+| Access | only from that device, works offline | anywhere with internet |
+| Loss | gone if the device breaks and there's no backup | the provider keeps copies |
+| Control | you decide who sees it | you trust the provider's rules and security |
+| Target | attacker needs your device | a breach can expose millions at once |
+
+### Good and bad practice
+
+- **Ethical:** collect only what you need, ask for clear consent, say what it's for, protect it, and report vulnerabilities to the owner first (**responsible disclosure**).
+- **Unethical:** using someone's account without permission even if the password was easy, selling data without telling people, hiding known flaws, and writing fake reviews.
+
+Laws US teachers should recognize: **COPPA** (data from children under 13 needs a parent's consent), **FERPA** (student education records), **HIPAA** (health records), and the **CFAA** (unauthorized access to computers). In the EU, **GDPR** gives people rights over their data.
+
+!!! trap "Legal, ethical, and possible are different"
+    Something can be legal but unethical (burying data-sharing terms on page 40), or possible but illegal (reading a neighbour's unsecured Wi-Fi traffic). Check which word the question uses.
+---quiz
+Q: A user posts a photo of a new bicycle and gives no location. A stranger works out the user's home address from the image file. What made this possible?
+* The image's resolution
+*= Location metadata stored in the file
+* A third-party cookie
+* The file's compression
+E: Phones often save GPS coordinates in the image file. Many platforms remove them, but not all do.
+Q: A free flashlight app asks for access to contacts and location. What is the best reason to refuse?
+* The app will drain the battery
+* Free apps are illegal
+*= It asks for data it doesn't need for its purpose
+* The app's code is not open source
+E: Collecting more than the purpose requires is a warning sign, and the data is probably what pays for the app.
+Q: Which are advantages of cloud storage over storing files only on a laptop?
+*= Files can be reached from another device
+*= Files survive if the laptop is lost
+* Files are available without an internet connection
+* The provider can never read or lose the files
+E: The last two are the usual misunderstandings. Local files work offline, and the cloud requires trust in the provider.
+Q: A student finds a flaw that lets anyone view other students' grades. What is the most ethical first step?
+* Post the flaw on social media so that people know
+* Use it to check only their own grade
+*= Report it privately to the school
+* Ignore it, since the school is responsible
+E: Private reporting lets the owner repair it before others abuse it. Posting it publicly exposes everyone's records.
+Q: An "anonymous" medical data set has names removed but keeps birth date, zip code, and gender. Why is it still a privacy risk?
+* The file is too large to protect
+*= Those details can be matched with other data to identify people
+* Birth dates are protected by copyright
+* It isn't a risk, because the names were removed
+E: This is re-identification through aggregation. Few people share the same three values.
+Q: What does a third-party cookie allow?
+* A site to run programs on your computer
+* A site to read any file on your computer
+*= A company to recognize the same browser on many different sites
+* A site to see your password on other sites
+E: Cookies are stored text, not programs. The same advertiser's cookie can be read on every page that carries its ads.

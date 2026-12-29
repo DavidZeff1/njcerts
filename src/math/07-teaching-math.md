@@ -1,0 +1,165 @@
+=== student-thinking | Reading student work
+tests: 5165:IB, 5164:II
+sum: Work out the rule the student is actually following, then test whether it explains every answer.
+
+About a quarter of 5165 and 30% of 5164 are set in a classroom. You see a student's work and must decide what the student understands. Students rarely answer at random. They apply a rule consistently, and it's the wrong rule or the right one in the wrong place.
+
+### A method that works
+
+1. Solve the problem yourself.
+2. Find the exact step where the student's work differs.
+3. State the student's rule in general terms, such as "subtracts the smaller digit from the larger one in each column".
+4. Check that rule against **every** sample given. The right option explains all of them.
+
+!!! ex "Find the rule"
+    A student writes $43-27=24$ and $61-38=37$. In the first, $7-3=4$ instead of regrouping. In the second, $8-1=7$ and $6-3=3$, which gives 37. The rule "take the smaller digit from the larger in each column" explains both. "Forgets to subtract the tens" explains neither.
+
+### Common misconceptions by topic
+
+| Topic | What students do | Why it seems right to them |
+|---|---|---|
+| Decimals | $0.35>0.8$ | 35 is more than 8 |
+| Fractions | $\frac12+\frac13=\frac25$ | add everything you see |
+| Multiplying | "always makes bigger" | it did with whole numbers |
+| Equal sign | $8+4=\square+5$ gives 12 | "=" means "write the answer" |
+| Variables | $3a+2b=5ab$ | combine whatever is there |
+| Exponents | $2^3=6$ | an exponent looks like multiplying |
+| Negatives | $-5>-3$ | 5 is more than 3 |
+| Distributing | $3(x+4)=3x+4$ | the 3 is next to $x$ |
+| Squaring | $(a+b)^2=a^2+b^2$ | it works for $(ab)^2$ |
+
+### Right answer, wrong thinking
+
+Some questions show a correct answer that came from bad reasoning. Reducing $\frac{16}{64}$ by crossing out the 6s gives $\frac14$, which is correct by luck. Try the method on $\frac{13}{39}$ to expose it. A good follow-up problem is one where the student's method gives a **different** result from the correct method.
+
+### Unusual but valid methods
+
+Don't mark a method wrong because it's unfamiliar. To compute $52-28$, a student who adds 2 to both numbers to get $54-30$ is using the fact that shifting both numbers keeps the difference. It always works. To judge a method, ask whether it works for all numbers, then try to say why with algebra: $(a+c)-(b+c)=a-b$.
+
+!!! trap "Tempting options that are true but not the answer"
+    Wrong options are often true statements about maths that don't describe this student. Before choosing, check that your option predicts exactly what the student wrote.
+---quiz
+Q: A student solves $4(x-3)=20$ by writing $4x-3=20$, and solves $2(x+5)=16$ by writing $2x+5=16$. What is the error?
+* The student uses inverse operations in the wrong order
+*= The student multiplies only the first term inside the parentheses
+* The student doesn't combine like terms
+* The student changes the sign of the second term
+E: Both samples show the outside factor applied to $x$ only. The signs were kept, so the last option doesn't fit.
+Q: A student says that $\frac{3}{7}>\frac{3}{5}$ because 7 is greater than 5. Which problem would the student probably also get wrong?
+* Comparing $\frac27$ and $\frac57$
+*= Comparing $\frac{4}{9}$ and $\frac{4}{11}$
+* Comparing $\frac12$ and $\frac22$
+* Adding $\frac37$ and $\frac27$
+E: The error is thinking that a larger denominator makes a larger fraction. It shows up only when the denominators differ and the numerators match.
+Q: To multiply $25\times36$, a student computes $100\times9$. Which best describes the method?
+* It is not valid, because the numbers were changed
+* It is valid only when one factor is 25
+*= It is valid, because multiplying one factor by 4 and dividing the other by 4 keeps the product
+* It is valid, because of the distributive property
+E: $(25\cdot4)\cdot(36\div4)$. It works for any numbers, though it's most convenient here. It uses the associative property, not the distributive.
+V: 25*36==100*9
+Q: A student computes $\frac{26}{65}=\frac25$ by crossing out the 6s. Which fraction would best show that the method doesn't work?
+* $\frac{19}{95}$
+* $\frac{16}{64}$
+*= $\frac{36}{61}$
+* $\frac{49}{98}$
+E: Crossing out gives $\frac31$, which is clearly wrong for a fraction less than 1. The other three happen to give correct answers, so they'd reinforce the method.
+V: R(19,95)==R(1,5) and R(16,64)==R(1,4) and R(49,98)==R(4,8) and R(36,61)<1
+Q: A student writes $5+3=8+2=10+4=14$ while adding 5, 3, 2, and 4. What does this show?
+* The student can't add
+*= The student treats the equal sign as "and the next result is"
+* The student doesn't know the order of operations
+* The student used the associative property incorrectly
+E: The total is right, but $5+3$ isn't equal to $8+2$. The student sees "=" as a signal to compute, not as a statement that both sides are the same.
+Q: Three students estimate $398\times21$. Ali does $400\times20$. Bea does $400\times21$. Cy does $390\times20$. Which statement is true?
+* Only Ali's method is an acceptable estimate
+* Ali's estimate is greater than the exact product
+*= Bea's estimate is greater than the exact product, and Cy's is less
+* Cy's estimate is the closest
+E: Bea raised one factor and kept the other, so she's over. Cy lowered both, so he's under. The exact product is 8358, and the estimates are 8000, 8400, and 7800.
+V: 398*21==8358
+
+=== choosing-examples | Choosing problems, models, and explanations
+tests: 5165:IIA, 5164:I
+sum: A good example shows exactly the idea you want, and a bad one lets a wrong method give the right answer.
+
+### Picking an example
+
+Ask two questions about each option:
+
+1. Does it have the structure you want to teach?
+2. Can a student get it right **without** understanding that idea?
+
+!!! ex "Checking who understands exponents"
+    To see whether a student knows that $a^b$ isn't $a\times b$, $2^2$ is a poor choice, because both give 4. $3^2$ separates them (9 and 6). In the same way, don't teach mean and median with 2, 4, 6, where they're equal.
+
+### Sequencing
+
+Go from simple to hard by adding **one** difficulty at a time. For linear equations: $x+5=12$, then $3x=12$, then $3x+5=12$, then $3x+5=x+12$, then $3(x+5)=x+12$. Questions ask you to order problems or to find the one that doesn't belong in a set.
+
+### Matching a model to an idea
+
+| Model | Good for | Weak for |
+|---|---|---|
+| Number line | order, distance, negatives, adding fractions | multiplying two fractions |
+| Area model | multiplying, fractions of fractions, $(x+a)(x+b)$ | negative quantities |
+| Base-ten blocks | place value, regrouping | numbers past the thousands |
+| Two-colour counters | adding integers, zero pairs | fractions |
+| Balance scale | keeping an equation balanced | negative coefficients |
+| Double number line, tape diagram | ratios and percents | |
+| Graphing tool | seeing how changing $a$ in $ax^2$ affects the shape | proving a result |
+
+### Kinds of division
+
+- **Sharing:** 12 cookies among 3 children. How many each?
+- **Grouping (measuring):** 12 cookies, 3 to a bag. How many bags?
+
+For $2\div\frac14$, grouping makes sense: how many quarter-hours are in 2 hours? Sharing among a quarter of a person doesn't. You may be asked to choose a story for $\frac34\div\frac12$. "How many half-cup scoops fill three quarters of a cup?" is right. "What is half of three quarters?" is $\frac34\times\frac12$.
+
+### Judging an explanation
+
+A valid explanation says *why*, applies to every case, and doesn't assume its conclusion. Three examples don't prove a general claim, but one counterexample disproves it.
+
+!!! ex "Odd plus odd is even"
+    "Because $3+5=8$ and $7+9=16$" is only evidence. "Each odd number is pairs plus one left over, and the two leftovers make another pair" explains every case. In algebra: $(2a+1)+(2b+1)=2(a+b+1)$.
+
+!!! trap "Tricks that expire"
+    "Multiplying makes bigger", "you can't take a big number from a small one", and "to multiply by 10, add a zero" all fail later: with fractions, negatives, and decimals. Questions like to ask which rule won't hold for new kinds of numbers.
+---quiz
+Q: A teacher wants to check whether students can tell area from perimeter. Which rectangle is the worst choice?
+* 3 by 5
+* 2 by 8
+*= 4 by 4
+* 1 by 7
+E: A 4 by 4 square has area 16 and perimeter 16, so a student who mixes them up still gets the right number.
+V: 4*4==2*(4+4)
+Q: Which story matches $\frac45\div\frac1{10}$?
+* Sam had $\frac45$ of a pizza and ate $\frac{1}{10}$ of it. How much did he eat?
+*= A ribbon is $\frac45$ metre long. How many pieces $\frac{1}{10}$ metre long can be cut from it?
+* A trail is $\frac45$ mile long and Jo walks $\frac1{10}$ mile. How much is left?
+* A tank is $\frac45$ full and is shared by 10 people. How much does each get?
+E: Division here asks how many tenths are in four fifths: 8. The others are multiplication, subtraction, and division by 10.
+Q: Which set of equations is ordered from least to most difficult for students beginning algebra?
+* $2x+3=x-4$; $x+3=7$; $2x+3=7$
+*= $x+3=7$; $2x+3=7$; $2x+3=x-4$
+* $2x+3=7$; $x+3=7$; $2x+3=x-4$
+* $x+3=7$; $2x+3=x-4$; $2x+3=7$
+E: The steps go from one operation, to two operations, to a variable on both sides.
+Q: A student claims that the product of two numbers is always greater than either number. Which is the best counterexample to use with a student who knows only positive numbers?
+* $3\times4$
+* $-2\times5$
+*= $\frac12\times6$
+* $1.5\times2$
+E: $\frac12\times6=3$, which is less than 6. The negative example also breaks the claim, but it uses numbers the student hasn't met.
+Q: Which student explanation is a valid general argument that the sum of three consecutive integers is a multiple of 3?
+* $1+2+3=6$, $4+5+6=15$, and $10+11+12=33$ are all multiples of 3
+*= Take one from the largest and give it to the smallest, and all three equal the middle number
+* One of any three consecutive integers is a multiple of 3
+* The digits of the sum always add to a multiple of 3
+E: The sum is three times the middle number, in every case. The first is only examples. The third is true, but it doesn't show that the *sum* is a multiple of 3. The fourth restates the claim.
+Q: A teacher wants to show why $-3-(-5)=2$. Which model is best suited to this?
+* An area model
+* Base-ten blocks
+*= Two-colour counters, adding zero pairs until five negatives can be removed
+* A fraction strip
+E: Start with 3 negatives, add 2 zero pairs, and take away 5 negatives. That leaves 2 positives.

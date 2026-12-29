@@ -1,0 +1,308 @@
+=== digital-representation | How bits store text, images, and sound
+tests: 5652:IV
+sum: Everything is stored as numbers. More bits per sample means better quality and larger files.
+
+A **bit** is 0 or 1. A **byte** is 8 bits. A byte has no meaning of its own: `01000001` could be the number 65, the letter A, or a shade of grey. The program decides how to read it.
+
+### Text
+
+**ASCII** uses 7 bits for 128 characters, enough for English. `A` is 65, `B` is 66, and `a` is 97, so uppercase letters sort before lowercase. **Unicode** covers the world's writing systems and emoji. UTF-8 is the usual way to store it, with 1 to 4 bytes for each character.
+
+### Images
+
+A **bitmap** is a grid of pixels.
+
+$$\text{size in bits}=\text{width}\times\text{height}\times\text{bits per pixel}$$
+
+With 8 bits for each of red, green, and blue, a pixel takes 24 bits and can be about 16.7 million colours. **Vector** graphics store shapes as instructions ("circle here, radius 5"), so they stay sharp at any size. Use them for logos and bitmaps for photos.
+
+### Sound
+
+Sound is a smooth, **analog** wave. To make it **digital**, measure its height many times a second.
+
+```fig Sampling: measure the wave at regular times and store the numbers
+view(0,10,-1.7,1.7,460,190)
+seg(0,0,10,0,"axis",w=1); fn(lambda x:1.2*sin(x*1.1)+.3*sin(x*2.7),c="muted",w=2)
+for i in range(1,20):
+    x=i*.5; y=round((1.2*sin(x*1.1)+.3*sin(x*2.7))*3)/3; seg(x,0,x,y,"acc",w=1.5); pt(x,y)
+```
+
+- **Sample rate:** measurements per second. CD audio uses 44,100.
+- **Bit depth:** how finely each one is recorded.
+- Size in bits = sample rate × bit depth × channels × seconds.
+
+Something is always lost between samples. That is the difference between analog and digital.
+
+### Compression
+
+| | Lossless | Lossy |
+|---|---|---|
+| Original can be restored | exactly | no |
+| Size | smaller | much smaller |
+| For | text, code, medical images | photos, music, video |
+| Formats | ZIP, PNG, FLAC | JPEG, MP3, MP4 |
+
+**Run-length encoding** is a simple lossless method: `WWWWWWBBB` becomes `6W3B`. It works well on drawings with large areas of one colour and badly on photos, where it can make the file *larger*.
+
+!!! trap "Bits and bytes"
+    Network speeds are in **bits** (Mbps) and file sizes in **bytes** (MB). A 40 MB file at 20 Mbps takes $40\times8\div20=16$ seconds, not 2.
+---quiz
+Q: A 60 MB file is downloaded at a steady 24 megabits per second. How many seconds does it take?
+N: 20
+E: $60\times8=480$ megabits, and $480\div24=20$.
+V: 60*8/24==20
+Q: Which file should be compressed only with a lossless method?
+* A holiday photo
+* A song for a phone
+*= The source code of a program
+* A video call
+E: Losing even one character could break the program. People don't notice small losses in photos, music, and video.
+Q: A sound recording's sample rate is doubled and its bit depth is unchanged. What happens?
+* The file size stays the same and the quality improves
+*= The file is twice as large and follows the original wave more closely
+* The file is half as large
+* The file is twice as large and plays twice as fast
+E: Twice as many measurements are stored for each second.
+Q: Why does a logo saved as a vector graphic stay sharp on a billboard?
+* It has more pixels
+* It uses lossless compression
+*= It is redrawn from shape descriptions at whatever size is needed
+* It uses more colours
+E: A bitmap has a fixed number of pixels, so enlarging it only makes the squares bigger.
+Q: The same byte appears as "A" in one program and 65 in another. What explains this?
+* One of the programs has a bug
+* The byte changed when it was copied
+*= Each program interprets the same bits in a different way
+* The byte was encrypted
+E: Bits have meaning only according to the rule used to read them.
+Q: Which best describes the change from an analog signal to a digital one?
+* Continuous values are stored with no loss of detail
+*= Continuous values are measured at intervals and rounded to a limited set of values
+* Discrete values are turned into a smooth wave
+* A signal is made louder
+E: Both the sampling in time and the rounding of each value lose some detail.
+
+=== encryption | Encryption
+tests: 5652:IV
+sum: Encryption scrambles a message so that only someone with the right key can read it.
+
+**Plaintext** goes in, **ciphertext** comes out. The **key** controls the scrambling. Good encryption stays safe even if everybody knows the method, as long as the key is secret.
+
+### Caesar cipher
+
+Shift every letter by a fixed amount. With a shift of 3, `CAT` → `FDW`. There are only 25 useful shifts, so trying all of them (**brute force**) breaks it at once. Any cipher that always replaces a letter with the same letter also gives itself away by **frequency**: the most common letter in the ciphertext is probably E.
+
+### Symmetric and asymmetric
+
+| | Symmetric | Asymmetric (public key) |
+|---|---|---|
+| Keys | one shared key for both directions | a pair: public and private |
+| Speed | fast | slow |
+| Problem | how do you share the key safely? | how do you know whose public key it is? |
+| Example | AES | RSA |
+
+With public key encryption, anyone can use your **public** key to lock a message, but only your **private** key can open it. You never have to send a secret first.
+
+```fig To send Ben a secret, Ana uses Ben's public key. Only Ben's private key opens it.
+view(0,12,.4,2.7,480)
+box(0,.8,2.6,1.1,"Ana's message","c3",s=12); arrow(2.6,1.35,4.4,1.35,"ink"); label(3.5,2.35,"Ben's public key",c="acc",s=11)
+box(4.4,.8,2.8,1.1,"X9#q!7…","muted",s=13); arrow(7.2,1.35,9.2,1.35,"ink"); label(8.2,2.35,"Ben's private key",c="c2",s=11); box(9.2,.8,2.7,1.1,"Ben reads it","c3",s=12)
+```
+
+**HTTPS** uses both. Public key encryption agrees on a shared key, and then the faster symmetric encryption protects the data. A **digital certificate**, signed by a trusted authority, shows that the public key really belongs to that website.
+
+### Digital signatures
+
+Go the other way. You sign with your **private** key, and anyone can check it with your public key. That proves who sent it and that it hasn't been changed.
+
+### Hashing isn't encryption
+
+A **hash** turns data into a fixed-length code and can't be reversed. Sites store hashes of passwords and not the passwords. When you sign in, the site hashes what you typed and compares.
+
+### Key length
+
+Each additional bit doubles the number of keys to try. A 128-bit key has $2^{128}$ possibilities, which is beyond any brute-force search today.
+
+!!! trap "Which key?"
+    To send a secret: the **receiver's public** key. To sign: the **sender's private** key. Nobody else ever uses a private key.
+---quiz
+Q: Maya wants to send Raj a message that only Raj can read, using public key encryption. Which key does she use?
+* Maya's private key
+* Maya's public key
+*= Raj's public key
+* Raj's private key
+E: Only Raj's private key can open what his public key locked, and only Raj has it.
+Q: What is the main difficulty with symmetric encryption between two strangers on the internet?
+* It is too slow for long messages
+*= They need a safe way to share the key first
+* It can't encrypt images
+* The key must be public
+E: Anyone who sees the key can read everything. Public key methods solve this.
+Q: Why is a simple letter-substitution cipher weak even though it has a huge number of possible keys?
+* The key is too long to remember
+* Computers can't store the key
+*= Letter frequencies in the language show through in the ciphertext
+* It uses a public key
+E: The attacker doesn't need to try all the keys. The most common symbols point to E, T, and A.
+Q: A website stores only hashes of passwords. What is the benefit?
+* Users can sign in without a password
+* The site can email users their password if they forget it
+*= Someone who steals the database doesn't get the passwords directly
+* The hash can be decrypted when it's needed
+E: A hash can't be reversed. That is also why a good site can only reset your password and never tell you what it was.
+Q: How does adding one bit to a key change a brute-force attack?
+* It adds one more key to try
+*= It doubles the number of keys to try
+* It makes the attack impossible
+* It has no effect
+E: $n$ bits give $2^n$ keys, so each additional bit multiplies the total by 2.
+
+=== data-tools | Spreadsheets, databases, and cleaning data
+tests: 5652:IV
+sum: Tools turn raw data into answers, but the answer is only as good as the data and the question.
+
+### Spreadsheets
+
+A **formula** starts with `=`. When you copy it, **relative** references shift and **absolute** references (with `$`) don't. If C2 holds `=B2*$F$1` and you copy it down to C3, you get `=B3*$F$1`. That suits a fixed tax rate in F1.
+
+| Function | Gives |
+|---|---|
+| `SUM(A1:A10)` | the total |
+| `AVERAGE(A1:A10)` | the mean |
+| `COUNTIF(A1:A10,">60")` | how many are over 60 |
+| `IF(B2>=60,"Pass","Fail")` | one of two results |
+
+**Sort** changes the order. **Filter** hides rows that don't match, without deleting them. A **pivot table** summarizes by category. Changing one input to see what happens is **what-if analysis**.
+
+### Databases
+
+A **relational** database keeps data in tables. Each row is a **record** and each column is a **field**. A **primary key** identifies each record uniquely, such as a student ID (not a name, which can repeat). A **foreign key** in one table points to the primary key of another. That way each fact is stored once.
+
+```
+SELECT name, grade
+FROM students
+WHERE grade >= 90
+ORDER BY name
+```
+
+Storing a teacher's phone number once in a Teachers table, and not on every class record, avoids **redundancy** and conflicting copies.
+
+### Collecting and cleaning
+
+Data comes from surveys, sensors, web pages, transactions, and public sets. Before you use it:
+
+- remove duplicates
+- decide what to do with missing values: leave out, or fill in and say so
+- make formats match: "NJ", "N.J.", and "New Jersey"
+- check impossible values, such as an age of 212
+
+Cleaning isn't the same as deleting results you don't like. An unusual value may be true.
+
+### Big data
+
+Sets too large for ordinary tools need many computers working in parallel. Size doesn't remove bias. A million replies from one website still describe only the people who use it.
+
+**Aggregating** combines records into summaries. It shows patterns and protects individuals, but hides detail. **Metadata** (who made a file, and when) helps you search and organize.
+
+!!! trap "Correlation in big data"
+    With enough variables, some will match by pure chance. Finding a pattern is the start of an investigation, not proof of a cause.
+---quiz
+Q: Cell D2 contains `=B2+C$1`. It is copied to D5. What does D5 contain?
+* `=B2+C$1`
+*= `=B5+C$1`
+* `=B5+C$4`
+* `=B5+C$5`
+E: B2 moves down three rows. The `$` locks row 1.
+Q: Which field is the best primary key for a table of library members?
+* Last name
+* Birth date
+*= Member number
+* Town
+E: It must be unique for each record and never change. The others can repeat.
+Q: A survey data set has ages of 14, 15, 15, 16, and 155. What is the best way to handle 155?
+* Leave it, because all data must be used
+* Change it to 15 without comment
+*= Treat it as an entry error, check the source if possible, and note what was done
+* Delete the entire data set
+E: It's impossible, and probably a typing mistake, but guessing silently makes the data less trustworthy.
+Q: What does filtering a spreadsheet do?
+* Deletes the rows that don't match
+*= Hides the rows that don't match
+* Puts the rows in order
+* Combines rows into totals
+E: The rows are still there and come back when you clear the filter. Ordering is sorting.
+Q: An app collects 2 million ratings from its own users and concludes that "people love our app." What is the main weakness?
+* The sample is too small
+*= People who dislike the app may have stopped using it, so they aren't included
+* Ratings can't be averaged
+* The data must be encrypted first
+E: A biased sample stays biased at any size.
+Q: Why are student records and course records kept in separate, linked tables?
+* To make the file larger
+*= So that each fact is stored once and updated in one place
+* Because a table can hold only one record
+* So that no keys are needed
+E: Repeated copies can disagree after an update. Keys link the tables.
+
+=== simulation-and-modelling | Simulation and models
+tests: 5652:IV
+sum: A model leaves things out on purpose, so its results are only as good as its assumptions.
+
+A **model** is a simplified version of something real. A **simulation** runs a model over time to see what happens.
+
+### Why simulate
+
+- the real thing is dangerous (a nuclear accident), expensive (crash tests), slow (climate), or too fast or small (chemical reactions)
+- you can change one thing and run it again
+- you can test designs before you build one
+
+### What it can't do
+
+The results follow from the assumptions. If a traffic model assumes that nobody ever has an accident, it can't tell you about delays from accidents. A simulation can also have bugs, and it can look more certain than it is.
+
+Check a model by comparing it with **known** real data. If it reproduces last year's results, you can trust it a little more for next year's. If it doesn't, change it and try again.
+
+!!! ex "Modelling an epidemic"
+    Include: number of contacts per day, chance of infection per contact, and days until recovery. Leave out: names and eye colour. Maybe include: age, travel, vaccination. Each addition makes the model more realistic, but slower, and it needs more data.
+
+### Random or fixed
+
+A **deterministic** model gives the same result every time for the same inputs, such as a falling ball. A **stochastic** model uses random numbers, like customers arriving at a shop. Run it many times and look at the spread of results, not at one run.
+
+### Too simple, or too complex
+
+Leaving out something important gives wrong results. Including everything makes the model slow and hard to understand. The question to ask is whether a detail would change the answer to *your* question.
+
+!!! trap "A simulation isn't an experiment"
+    It shows what would happen *if the assumptions are true*. It can't discover a cause that nobody put into it.
+---quiz
+Q: Which is the best reason to use a simulation to train airline pilots?
+* Simulations are always more accurate than real flights
+*= Rare emergencies can be practised safely and repeated
+* Pilots don't need to fly real aircraft afterward
+* Simulators have no assumptions
+E: Safety, cost, and repetition are the advantages. The simulator still simplifies reality.
+Q: A model of a school cafeteria line assumes that every student takes exactly 20 seconds. Real lines are longer than the model predicts. What is the best next step?
+* Conclude that the real line is wrong
+* Run the same model more times
+*= Change the model to let serving times vary, and compare again
+* Remove students from the model
+E: When predictions don't match real data, improve the assumptions. Running a deterministic model again gives the same result.
+Q: Which detail is least important in a simulation of how long shoppers wait to pay?
+* The number of open registers
+* How often shoppers arrive
+* How long each payment takes
+*= The brands of the items bought
+E: Leaving out details that don't affect the question is good abstraction.
+Q: A simulation with random arrivals gives an average wait of 4 minutes on one run and 9 on the next. What should the user do?
+* Report the first result
+* Report the lower result
+*= Run it many times and report the typical wait and how much it varies
+* Conclude that the program has a bug
+E: Variation is expected in a stochastic model.
+Q: Which conclusion about a climate simulation is most reasonable?
+* Its predictions are certain because a computer made them
+* It is useless because it leaves out some details
+*= Its predictions are more trustworthy if it also reproduces past climate correctly
+* It proves that its assumptions are true
+E: Checking against known data is how you build confidence in a model.

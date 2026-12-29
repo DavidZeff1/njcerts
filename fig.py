@@ -1,0 +1,99 @@
+"""Small SVG drawing helper used by ```fig blocks in the lesson files."""
+import math, html
+
+NS = {k: getattr(math, k) for k in ("sin", "cos", "tan", "pi", "sqrt", "exp", "log", "log2", "e", "atan2", "radians")}
+
+def draw(code, caption=""):
+    st = dict(x0=0, x1=10, y0=0, y1=6, w=460, k=None)
+    out = []
+    def view(x0, x1, y0, y1, w=460, h=None):
+        st.update(x0=x0, x1=x1, y0=y0, y1=y1, w=w)
+        st["kx"] = w / (x1 - x0)
+        st["h"] = h or w * (y1 - y0) / (x1 - x0)
+        st["ky"] = st["h"] / (y1 - y0)
+    def P(x, y):
+        return (x - st["x0"]) * st["kx"], (st["y1"] - y) * st["ky"]
+    def f(*v):
+        return " ".join(f"{a:.1f}" for a in v)
+    def seg(x1, y1, x2, y2, c="ink", d=False, w=2):
+        a, b = P(x1, y1), P(x2, y2)
+        out.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" class="f-{c}" stroke-width="{w}"{" stroke-dasharray=\"5 5\"" if d else ""}/>')
+    def arrow(x1, y1, x2, y2, c="acc", w=2):
+        seg(x1, y1, x2, y2, c, w=w)
+        a, b = P(x1, y1), P(x2, y2)
+        t = math.atan2(b[1] - a[1], b[0] - a[0])
+        pts = [(b[0] - 9 * math.cos(t + s), b[1] - 9 * math.sin(t + s)) for s in (.45, -.45)]
+        out.append(f'<polygon points="{f(*b)} {f(*pts[0])} {f(*pts[1])}" class="fill-{c}"/>')
+    def poly(pts, c="acc", fill=True, d=False):
+        s = " ".join(f(*P(*p)) for p in pts)
+        out.append(f'<polygon points="{s}" class="f-{c}{" tint" if fill else " none"}" stroke-width="2"{" stroke-dasharray=\"5 5\"" if d else ""}/>')
+    def circ(x, y, r, c="acc", fill=False):
+        a = P(x, y)
+        out.append(f'<ellipse cx="{a[0]:.1f}" cy="{a[1]:.1f}" rx="{r*st["kx"]:.1f}" ry="{r*st["ky"]:.1f}" class="f-{c}{" tint" if fill else " none"}" stroke-width="2"/>')
+    def arc(x, y, r, a0, a1, c="acc", w=2):
+        pts = [P(x + r * math.cos(math.radians(a0 + (a1 - a0) * i / 40)), y + r * math.sin(math.radians(a0 + (a1 - a0) * i / 40))) for i in range(41)]
+        out.append(f'<polyline points="{" ".join(f(*p) for p in pts)}" class="f-{c} none" stroke-width="{w}"/>')
+    def label(x, y, t, c="ink", a="middle", b=False, s=14):
+        p = P(x, y)
+        out.append(f'<text x="{p[0]:.1f}" y="{p[1]+s*.35:.1f}" text-anchor="{a}" class="t-{c}" font-size="{s}"{" font-weight=\"600\"" if b else ""}>{html.escape(str(t))}</text>')
+    def pt(x, y, t="", c="acc", dx=0, dy=0, hollow=False, a="middle"):
+        p = P(x, y)
+        out.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="4.5" class="{"hollow f-"+c if hollow else "fill-"+c}" stroke-width="2"/>')
+        if t:
+            q = (p[0] + dx, p[1] - 14 + dy)
+            out.append(f'<text x="{q[0]:.1f}" y="{q[1]+5:.1f}" text-anchor="{a}" class="t-ink" font-size="14">{html.escape(t)}</text>')
+    def axes(step=1, ystep=None, nums=True, xl="x", yl="y"):
+        ystep = ystep or step
+        x0, x1, y0, y1 = st["x0"], st["x1"], st["y0"], st["y1"]
+        i = math.ceil(x0 / step)
+        while i * step <= x1:
+            seg(i * step, y0, i * step, y1, "grid", w=1); i += 1
+        i = math.ceil(y0 / ystep)
+        while i * ystep <= y1:
+            seg(x0, i * ystep, x1, i * ystep, "grid", w=1); i += 1
+        seg(x0, 0, x1, 0, "axis", w=1.5); seg(0, y0, 0, y1, "axis", w=1.5)
+        if nums:
+            i = math.ceil(x0 / step)
+            while i * step <= x1:
+                v = i * step
+                if v and x0 < v < x1:
+                    p = P(v, 0); out.append(f'<text x="{p[0]:.1f}" y="{p[1]+15:.1f}" text-anchor="middle" class="t-muted" font-size="11">{v:g}</text>')
+                i += 1
+            i = math.ceil(y0 / ystep)
+            while i * ystep <= y1:
+                v = i * ystep
+                if v and y0 < v < y1:
+                    p = P(0, v); out.append(f'<text x="{p[0]-6:.1f}" y="{p[1]+4:.1f}" text-anchor="end" class="t-muted" font-size="11">{v:g}</text>')
+                i += 1
+        p = P(x1, 0); out.append(f'<text x="{p[0]-4:.1f}" y="{p[1]-8:.1f}" text-anchor="end" class="t-muted" font-size="13" font-style="italic">{xl}</text>')
+        p = P(0, y1); out.append(f'<text x="{p[0]+8:.1f}" y="{p[1]+13:.1f}" class="t-muted" font-size="13" font-style="italic">{yl}</text>')
+    def fn(g, a=None, b=None, c="acc", d=False, w=2.5):
+        a = st["x0"] if a is None else a; b = st["x1"] if b is None else b
+        runs, cur = [], []
+        span = st["y1"] - st["y0"]
+        for i in range(401):
+            x = a + (b - a) * i / 400
+            try: y = g(x)
+            except Exception: y = None
+            if y is None or isinstance(y, complex) or y > st["y1"] + span * .02 or y < st["y0"] - span * .02:
+                if len(cur) > 1: runs.append(cur)
+                cur = []
+            else: cur.append(P(x, y))
+        if len(cur) > 1: runs.append(cur)
+        for r in runs:
+            out.append(f'<polyline points="{" ".join(f(*p) for p in r)}" class="f-{c} none" stroke-width="{w}"{" stroke-dasharray=\"6 5\"" if d else ""}/>')
+    def area(g, a, b, c="acc"):
+        pts = [P(a, 0)] + [P(a + (b - a) * i / 80, g(a + (b - a) * i / 80)) for i in range(81)] + [P(b, 0)]
+        out.append(f'<polygon points="{" ".join(f(*p) for p in pts)}" class="tint" stroke="none"/>')
+    def right(x, y, dx, dy, s=None):
+        s = s or (st["x1"] - st["x0"]) * .03
+        out.append(f'<polyline points="{f(*P(x+dx*s,y))} {f(*P(x+dx*s,y+dy*s))} {f(*P(x,y+dy*s))}" class="f-ink none" stroke-width="1.5"/>')
+    def box(x, y, w, h, t="", c="acc", sub="", s=14):
+        a = P(x, y + h)
+        out.append(f'<rect x="{a[0]:.1f}" y="{a[1]:.1f}" width="{w*st["kx"]:.1f}" height="{h*st["ky"]:.1f}" rx="6" class="f-{c} tint" stroke-width="1.5"/>')
+        if t: label(x + w / 2, y + h / 2 + ((8 / st["ky"]) if sub else 0), t, b=True, s=s)
+        if sub: label(x + w / 2, y + h / 2 - 10 / st["ky"], sub, "muted", s=12)
+    view(0, 10, 0, 6)
+    env = dict(NS, view=view, seg=seg, arrow=arrow, poly=poly, circ=circ, arc=arc, label=label, pt=pt, axes=axes, fn=fn, area=area, right=right, box=box, range=range, abs=abs, max=max, min=min, enumerate=enumerate, str=str, len=len, zip=zip)
+    exec(code, env)
+    return f'<svg viewBox="-6 -6 {st["w"]+12:.0f} {st["h"]+12:.0f}" style="max-width:{st["w"]+12:.0f}px" role="img" aria-label="{html.escape(caption, quote=True)}">{"".join(out)}</svg>'

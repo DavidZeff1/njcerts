@@ -1,0 +1,502 @@
+=== real-numbers | Real numbers and their properties
+tests: 5165:IA, 5164:I, 5733:I
+sum: Which numbers can be written as fractions, which can't, and the rules that let you rearrange a calculation.
+
+A number is **rational** if you can write it as one integer over another. In decimal form that means it either stops ($0.375 = \frac38$) or repeats forever ($0.\overline{27} = \frac{3}{11}$). If the decimal goes on without repeating, the number is **irrational**: $\sqrt2$, $\pi$, $e$.
+
+```fig How the sets of numbers nest
+view(0,10,0,5.4,520)
+box(0,0,6.6,5.2,"","acc"); label(.3,4.8,"Rational",a="start",b=True); label(3.9,4.2,"3/4,  -0.2,  0.333…",a="start",s=13)
+box(.4,.3,4.9,3.6,"","acc"); label(.7,3.5,"Integers",a="start",b=True); label(3.3,2.9,"-7, -1",a="start",s=13)
+box(.8,.6,3.2,2,"","acc"); label(1.1,2.2,"Whole numbers",a="start",b=True); label(1.1,1.2,"0, 1, 2, 3 …",a="start",s=13)
+box(7,0,3,5.2,"","c2"); label(8.5,4.8,"Irrational",b=True); label(8.5,2.8,"√2,  π,  e"); label(8.5,1.9,"0.1010010001…",s=13)
+```
+
+To turn a repeating decimal into a fraction, line up two copies and subtract the repeating part away. For $x = 0.\overline{27}$: $100x = 27.\overline{27}$, so $99x = 27$ and $x = \frac{27}{99} = \frac{3}{11}$. You multiply by 100 because the block that repeats has two digits.
+
+### What happens when you combine them
+
+| Combine | Result | Why |
+|---|---|---|
+| rational + rational, rational × rational | always rational | a sum or product of fractions is a fraction |
+| rational + irrational | always irrational | if the sum were rational, subtracting the rational part would make the irrational one rational |
+| nonzero rational × irrational | always irrational | same argument with division |
+| irrational + irrational, irrational × irrational | could be either | $\sqrt2 + (-\sqrt2) = 0$, but $\sqrt2+\sqrt3$ is irrational |
+
+A set is **closed** under an operation if you can never leave the set by doing it. Integers are closed under addition, subtraction, and multiplication, but not division: $3 \div 2$ is not an integer. One counterexample is enough to show a set isn't closed.
+
+### The three properties questions ask you to name
+
+- **Commutative:** order doesn't matter. $a+b=b+a$. Fails for subtraction and division.
+- **Associative:** grouping doesn't matter. $(a+b)+c=a+(b+c)$. The order stays the same and the parentheses move.
+- **Distributive:** $a(b+c)=ab+ac$. It is the only one that connects two operations, and it explains factoring, combining like terms, and the standard multiplication algorithm.
+
+!!! trap "Order of operations"
+    Multiplication and division have equal rank and go left to right, and so do addition and subtraction. $24 \div 6 \times 2$ is $4 \times 2 = 8$, not $24 \div 12 = 2$. Also, $-3^2 = -9$ because the exponent applies only to the 3, while $(-3)^2 = 9$.
+---quiz
+Q: Which of these numbers is irrational?
+* $\sqrt{49}$
+* $0.\overline{142857}$
+*= $\sqrt{50}$
+* $-\frac{22}{7}$
+E: $\sqrt{50}=5\sqrt2$, and 50 is not a perfect square, so its decimal never repeats. $\sqrt{49}=7$. The repeating decimal is $\frac17$. The fraction $\frac{22}{7}$ is only an approximation of $\pi$, and it is rational.
+Q: Write $0.\overline{36}$ as a fraction in lowest terms. Type it like 3/7.
+N: 4/11
+E: Let $x=0.\overline{36}$. Then $100x - x = 36$, so $x=\frac{36}{99}=\frac{4}{11}$.
+V: R(36,99)==R(4,11)
+Q: Let $a$ be a nonzero rational number and $b$ an irrational number. Which expressions must be irrational?
+*= $a+b$
+*= $ab$
+* $b^2$
+* $b-b$
+E: Adding or multiplying by a nonzero rational can't remove the irrational part. But $b^2$ can be rational ($b=\sqrt2$ gives 2), and $b-b=0$.
+Q: A student rewrites $17 \times 98$ as $17\times 100 - 17 \times 2$. Which property makes this valid?
+* Commutative property of multiplication
+* Associative property of multiplication
+*= Distributive property
+* Identity property of multiplication
+E: The student used $17(100-2)=17\cdot100-17\cdot2$. One factor is spread over a difference, which is the distributive property.
+Q: What is the value of $-2^4 + 18 \div 3 \times 2$?
+N: -4
+E: $-2^4=-16$, because the exponent applies before the negative sign. Then $18\div3\times2=6\times2=12$ from left to right. The total is $-16+12=-4$.
+V: -2**4+18/3*2==-4
+Q: Which set is closed under division, leaving out division by zero?
+* The integers
+* The whole numbers
+*= The nonzero rational numbers
+* The irrational numbers
+E: A fraction divided by a nonzero fraction is always a fraction. $1\div2$ breaks the first two sets, and $\sqrt2\div\sqrt2=1$ breaks the irrationals.
+
+=== fractions-decimals-percents | Fractions, decimals, and percents
+tests: 5164:I, 5733:I
+sum: Three ways to write the same number, how the operations work, and why percent changes don't cancel.
+
+A fraction $\frac{a}{b}$ is a division, $a \div b$. A percent is a fraction out of 100. Moving between them is only a change of form, so pick the form that makes the problem easy: $12.5\%$ of 64 is quick once you see it as $\frac18$ of 64.
+
+### Why the operations work
+
+**Adding** needs a common denominator because you can only count pieces of the same size. $\frac23+\frac14 = \frac{8}{12}+\frac{3}{12}=\frac{11}{12}$.
+
+**Multiplying** takes a part of a part. Shading $\frac34$ of a square one way and $\frac25$ the other way leaves $3\times2$ small boxes out of $4\times5$.
+
+```fig 3/4 × 2/5 is 6 of the 20 equal boxes
+view(0,8,0,5,320)
+poly([(0,0),(8,0),(8,5),(0,5)],"ink",False)
+poly([(0,0),(6,0),(6,2),(0,2)],"acc")
+for i in range(1,4): seg(2*i,0,2*i,5,"muted",w=1)
+for i in range(1,5): seg(0,i,8,i,"muted",w=1)
+```
+
+**Dividing** asks how many of one fit in the other. $\frac34\div\frac18$ asks how many eighths are in three quarters, which is 6. "Invert and multiply" works because dividing by $\frac18$ is the same as counting 8 pieces for every whole.
+
+### Percent problems
+
+Every basic percent problem is **part = percent × whole**. Find the whole first: it's the amount after the word "of". The other two quantities follow.
+
+For percent change, divide by where you started: $\dfrac{\text{new}-\text{old}}{\text{old}}$. It is faster to use a multiplier. A 20% increase multiplies by 1.20, and a 20% decrease multiplies by 0.80.
+
+!!! ex "Same percent up and down"
+    A \$50 jacket goes up 20% to \$60, then comes down 20%. The second 20% is taken from \$60, so it is \$12, and the price ends at \$48. As multipliers: $1.2 \times 0.8 = 0.96$, a 4% loss overall. The two percents don't cancel because they are percents of different amounts.
+
+!!! ex "Working backwards"
+    A shirt costs \$34 after a 15% discount. The original is *not* \$34 plus 15%. The \$34 is 85% of the original, so the original is $34\div0.85=\$40$.
+
+!!! trap "Comparing decimals"
+    Students often think 0.45 is bigger than 0.6 because 45 is bigger than 6. They are reading the decimal part as a whole number. Writing both to the same place, 0.45 and 0.60, fixes it. This misconception shows up in teaching questions.
+---quiz
+Q: A store raises a price by 25% and later cuts the new price by 20%. How does the final price compare with the original?
+* 5% higher
+* 5% lower
+*= The same
+* 1% lower
+E: $1.25\times0.80=1.00$. The percents differ because the second one is taken from a larger amount.
+V: R(125,100)*R(80,100)==1
+Q: After a 30% discount, a coat costs \$84. What was the original price, in dollars?
+N: 120
+E: \$84 is 70% of the original, so the original is $84\div0.70=120$.
+V: 84/R(7,10)==120
+Q: How many $\frac23$-cup servings are in 6 cups?
+N: 9
+E: $6\div\frac23=6\times\frac32=9$.
+V: 6/R(2,3)==9
+Q: A student says $\frac13+\frac14=\frac27$. Which question would best help the student see the error?
+* What is the least common multiple of 3 and 4?
+*= Is $\frac27$ larger or smaller than $\frac13$, and does that make sense after adding something to it?
+* Can you check your arithmetic on $3+4$?
+* What is $\frac27$ as a decimal?
+E: $\frac27\approx0.286$ is less than $\frac13$, so adding made the number smaller. That contradiction shows the method itself is wrong. Asking for the LCM hands over a procedure without exposing the misconception.
+Q: Which list is in order from least to greatest?
+* $0.7,\ \frac58,\ 65\%,\ \frac23$
+*= $\frac58,\ 65\%,\ \frac23,\ 0.7$
+* $\frac58,\ \frac23,\ 65\%,\ 0.7$
+* $65\%,\ \frac58,\ \frac23,\ 0.7$
+E: As decimals: $\frac58=0.625$, $65\%=0.65$, $\frac23\approx0.667$, and $0.7$.
+V: R(5,8)<R(65,100)<R(2,3)<R(7,10)
+Q: The number of students in a club went from 40 to 50. What was the percent increase?
+* 10%
+* 20%
+*= 25%
+* 80%
+E: The change is 10, and the starting amount is 40, so $\frac{10}{40}=25\%$. Dividing by 50 gives the tempting wrong answer of 20%.
+
+=== ratios-and-proportions | Ratios, rates, and proportions
+tests: 5164:I, 5733:I
+sum: Two quantities are proportional when one is always the same multiple of the other.
+
+A ratio compares two amounts by division. If a recipe uses 2 cups of rice for every 3 cups of water, then 4 goes with 6 and 10 goes with 15. The amounts change but the multiplier, $\frac32$ cups of water per cup of rice, does not. That multiplier is the **unit rate**, or constant of proportionality.
+
+A relationship is proportional when $y=kx$. On a graph that is a straight line **through the origin**. In a table, $\frac{y}{x}$ is the same in every row.
+
+```fig A proportional relationship, and one that is not
+view(0,8,0,14,440,260)
+axes(1,2,xl="hours",yl="cost ($)")
+fn(lambda x:1.5*x); fn(lambda x:1.5*x+4,c="c2",d=True)
+label(6.6,8.4,"y = 1.5x",c="acc"); label(4.2,12,"y = 1.5x + 4",c="c2")
+```
+
+The dashed line has the same rate but starts at \$4. Doubling the hours doesn't double the cost, so it isn't proportional.
+
+### Part to part, or part to whole
+
+If the ratio of red to blue is $3:5$, then red is $\frac35$ of *blue* and $\frac38$ of the *total*. Most mistakes in ratio problems come from mixing these up. Add the parts first when the problem gives you a total.
+
+!!! ex "Splitting a total"
+    A class of 32 has boys and girls in the ratio $3:5$. There are 8 parts, so each part is $32\div8=4$ students: 12 boys and 20 girls.
+
+### Two kinds of proportion
+
+- **Direct:** both go up together. 5 notebooks cost \$8, so 15 cost \$24.
+- **Inverse:** one goes up as the other goes down, and the *product* stays fixed. Four painters take 6 days, which is 24 painter-days, so three painters take 8 days.
+
+Ask whether more of one means more of the other. If it does, set up equal ratios. If it means less, set up equal products.
+
+!!! trap "Averaging speeds"
+    You drive 60 miles at 60 mph and return at 30 mph. The average is not 45. The trip is 120 miles and takes $1+2=3$ hours, so the average speed is 40 mph. Always divide total distance by total time.
+---quiz
+Q: The ratio of cats to dogs at a shelter is $4:7$. There are 55 animals in total. How many are dogs?
+N: 35
+E: There are 11 parts and $55\div11=5$ animals per part. Dogs are 7 parts: 35.
+V: 55/11*7==35
+Q: Six workers finish a job in 10 days. At the same rate, how many days would 4 workers need?
+* $6\frac23$
+* 12
+*= 15
+* 24
+E: The job takes 60 worker-days, and $60\div4=15$. Fewer workers need more time, so an answer under 10 can't be right.
+V: 60/4==15
+Q: Which table shows a proportional relationship?
+* $x$: 1, 2, 3 and $y$: 5, 8, 11
+*= $x$: 2, 4, 6 and $y$: 5, 10, 15
+* $x$: 1, 2, 3 and $y$: 1, 4, 9
+* $x$: 2, 4, 6 and $y$: 12, 6, 4
+E: Only the second has a constant $\frac{y}{x}$, which is 2.5. The first is linear but doesn't pass through the origin. The last has a constant product, so it is inverse.
+Q: A cyclist rides 24 miles at 12 mph and then 24 miles at 8 mph. What is the average speed for the whole ride, in mph?
+N: 9.6
+E: The times are 2 hours and 3 hours. Total distance over total time is $\frac{48}{5}=9.6$ mph.
+V: R(48,5)==R(96,10)
+Q: On a map, 2.5 cm represents 40 km. Two towns are 7 cm apart on the map. How far apart are they in km?
+N: 112
+E: Each centimetre is $40\div2.5=16$ km, and $7\times16=112$.
+V: 7*40/R(5,2)==112
+Q: A student solves "3 pens cost \$4, so what do 5 pens cost?" by reasoning "2 more pens, so 2 more dollars: \$6." What is the student's misconception?
+* The student confused the unit rate with the total cost
+*= The student used an additive relationship where a multiplicative one is needed
+* The student treated a direct proportion as an inverse proportion
+* The student mixed up part-to-part and part-to-whole ratios
+E: Adding the same amount to both quantities keeps the *difference* fixed, not the ratio. The correct cost is $5\times\frac43\approx\$6.67$. This additive thinking is the most common error in early ratio work.
+
+=== units-and-quantities | Units, conversion, and precision
+tests: 5165:IA, 5164:I, 5733:I
+sum: Treat units like factors that cancel, and don't claim more precision than your measurement has.
+
+To convert a unit, multiply by a fraction equal to 1. Since 1 mile = 5280 feet, $\frac{5280\text{ ft}}{1\text{ mi}}$ equals 1 and doesn't change the quantity. Put the unit you want to remove on the opposite side so that it cancels.
+
+!!! ex "Miles per hour to feet per second"
+    $$\frac{45\text{ mi}}{1\text{ h}}\times\frac{5280\text{ ft}}{1\text{ mi}}\times\frac{1\text{ h}}{3600\text{ s}}=66\text{ ft/s}$$
+    Miles cancel, hours cancel, and feet over seconds are left. If the leftover units aren't what you wanted, one of the fractions is upside down.
+
+### Square and cubic units
+
+A square yard is 3 feet by 3 feet, so it is **9** square feet, not 3. A cubic yard is 27 cubic feet. Convert the length and then square or cube the conversion factor.
+
+```fig One square yard holds nine square feet
+view(-1,5,-.4,3.2,300)
+poly([(0,0),(3,0),(3,3),(0,3)],"acc")
+for i in (1,2): seg(i,0,i,3,"acc",w=1); seg(0,i,3,i,"acc",w=1)
+label(3.5,1.5,"3 ft"); label(1.5,-.3,"3 ft")
+```
+
+### Metric prefixes
+
+| kilo | hecto | deka | base | deci | centi | milli |
+|---|---|---|---|---|---|---|
+| 1000 | 100 | 10 | 1 | 0.1 | 0.01 | 0.001 |
+
+Each step is a factor of 10. Going to a smaller unit makes the number bigger: 3.2 km is 3200 m. A millilitre of water is 1 cubic centimetre and has a mass of about 1 gram.
+
+### Precision
+
+A length recorded as 12.4 cm means it was measured to the nearest tenth, so the true value is between 12.35 and 12.45. If you use it to compute an area and your calculator shows 153.76, reporting all those digits claims more than you know. Round to match the least precise measurement.
+
+!!! trap "Check the size of the answer"
+    Before you calculate, decide whether the number should go up or down. Many wrong options come from multiplying where you should divide, and they are off by a factor of the conversion squared.
+---quiz
+Q: A car travels at 90 km/h. What is this in metres per second?
+N: 25
+E: $90\times\frac{1000}{3600}=25$ m/s.
+V: R(90*1000,3600)==25
+Q: A room is 12 feet by 15 feet. How many square yards of carpet cover it?
+* 60
+*= 20
+* 180
+* 27
+E: The area is 180 square feet, and each square yard is 9 square feet, so $180\div9=20$. Dividing by 3 gives the wrong answer of 60.
+V: R(12*15,9)==20
+Q: How many cubic centimetres are in one cubic metre?
+* 100
+* 10,000
+*= 1,000,000
+* 1,000
+E: A metre is 100 cm, and $100^3=1{,}000{,}000$.
+Q: A rectangle's sides are measured as 4.2 cm and 3.1 cm, each to the nearest tenth. Which is the largest area the rectangle could have, to the nearest hundredth of a square centimetre?
+* 13.02
+* 13.23
+*= 13.39
+* 13.76
+E: The true sides are below 4.25 and 3.15, and $4.25\times3.15=13.3875$. So a computed 13.02 is only reliable to about the nearest half unit.
+V: R(425,100)*R(315,100)==R(133875,10000)
+Q: Water flows at 6 gallons per minute. About how many litres is that per hour? (1 gallon ≈ 3.785 L)
+* 95
+* 227
+*= 1363
+* 81,756
+E: $6\times3.785\times60\approx1362.6$.
+V: abs(6*3.785*60-1362.6)<0.1
+Q: Which measurement is the most reasonable estimate for the mass of an adult's bicycle?
+* 1.2 kg
+*= 12 kg
+* 120 kg
+* 1,200 g
+E: A typical bicycle is 10 to 15 kg, which is 22 to 33 pounds. Note that 1,200 g and 1.2 kg are the same mass, so neither can be the single right answer.
+
+=== number-theory | Primes, factors, and divisibility
+tests: 5164:I, 5733:I
+sum: Every whole number above 1 is built from primes in exactly one way, and that explains GCF, LCM, and divisibility.
+
+A **prime** has exactly two factors, 1 and itself. That's why 1 is not prime (it has one factor) and 2 is the only even prime. A number with more than two factors is **composite**.
+
+Break a number down until only primes are left, and you always get the same list. That is the Fundamental Theorem of Arithmetic. $360=2^3\cdot3^2\cdot5$ and nothing else.
+
+### GCF and LCM from the prime lists
+
+Take $84=2^2\cdot3\cdot7$ and $90=2\cdot3^2\cdot5$.
+
+- **GCF** uses what they share, with the smaller power: $2\cdot3=6$.
+- **LCM** uses everything that appears, with the larger power: $2^2\cdot3^2\cdot5\cdot7=1260$.
+
+A quick check is that GCF × LCM equals the product of the two numbers: $6\times1260=7560=84\times90$.
+
+To choose between them in a word problem, ask whether you are **splitting things up** into equal groups (GCF) or **waiting for cycles to line up** (LCM).
+
+!!! ex "Two problems that look alike"
+    *You have 24 pencils and 36 pens and want identical packs with nothing left over. What is the greatest number of packs?* You are splitting, so it's the GCF: 12 packs.
+
+    *One bus comes every 24 minutes and another every 36. They leave together now. When do they next leave together?* Cycles are lining up, so it's the LCM: 72 minutes.
+
+### Divisibility tests
+
+| By | Test |
+|---|---|
+| 2, 5, 10 | look at the last digit |
+| 4 | the last two digits form a multiple of 4 |
+| 3 or 9 | the digits add to a multiple of 3 or 9 |
+| 6 | passes both 2 and 3 |
+| 8 | the last three digits form a multiple of 8 |
+
+The digit-sum test works because $10, 100, 1000,\ldots$ each leave remainder 1 when divided by 9. So $472 = 4(99+1)+7(9+1)+2$, and what's left after removing multiples of 9 is $4+7+2$.
+
+!!! trap "Combining tests"
+    Passing the tests for 2 and 3 guarantees divisibility by 6, because 2 and 3 share no factors. Passing the tests for 2 and 4 does not guarantee 8: 12 passes both.
+
+### Counting factors and using remainders
+
+To count factors, add 1 to each exponent and multiply. $360=2^3\cdot3^2\cdot5^1$ has $4\cdot3\cdot2=24$ factors. For patterns that repeat, use the remainder. Powers of 7 end in 7, 9, 3, 1, repeating every 4, so $7^{50}$ ends in the same digit as $7^2$, since $50\div4$ leaves remainder 2. That digit is 9.
+---quiz
+Q: What is the least common multiple of 18 and 24?
+N: 72
+E: $18=2\cdot3^2$ and $24=2^3\cdot3$. Take the larger powers: $2^3\cdot3^2=72$.
+V: lcm(18,24)==72
+Q: A teacher has 48 markers and 60 stickers to split into identical kits with none left over. What is the greatest number of kits?
+N: 12
+E: This is splitting into equal groups, so find the GCF: $\gcd(48,60)=12$. Each kit gets 4 markers and 5 stickers.
+V: gcd(48,60)==12
+Q: What is the units digit of $3^{47}$?
+N: 7
+E: Powers of 3 end in 3, 9, 7, 1, and repeat every 4. $47$ leaves remainder 3 when divided by 4, so the digit matches $3^3=27$.
+V: 3**47%10==7
+Q: Which statement is a counterexample to the claim "If a number is divisible by both 4 and 6, it is divisible by 24"?
+* 48 is divisible by 4, 6, and 24
+*= 12 is divisible by 4 and 6 but not by 24
+* 18 is divisible by 6 but not by 4
+* 24 is divisible by 4 and by 6
+E: A counterexample must satisfy the "if" part and break the "then" part. Only 12 does that. The claim fails because 4 and 6 share a factor of 2.
+Q: How many positive factors does 200 have?
+N: 12
+E: $200=2^3\cdot5^2$, so there are $(3+1)(2+1)=12$ factors.
+V: divisor_count(200)==12
+Q: When $n$ is divided by 7 the remainder is 5. What is the remainder when $3n$ is divided by 7?
+* 0
+*= 1
+* 5
+* 15
+E: Only the remainder matters: $3\times5=15$, and 15 leaves remainder 1 when divided by 7. Test it with $n=12$: $36=35+1$.
+V: (3*12)%7==1
+
+=== exponents-and-radicals | Exponents, roots, and scientific notation
+tests: 5165:IA, 5164:I
+sum: Every exponent rule comes from counting factors, and fractional exponents are roots written another way.
+
+$a^3\cdot a^2$ is three $a$'s times two more, so it is $a^5$. All the other rules come from the same kind of counting.
+
+| Rule | Because |
+|---|---|
+| $a^m a^n=a^{m+n}$ | you are combining the factors |
+| $\dfrac{a^m}{a^n}=a^{m-n}$ | $n$ of them cancel |
+| $(a^m)^n=a^{mn}$ | $n$ groups of $m$ factors |
+| $a^0=1$ | $\frac{a^3}{a^3}$ is 1, and also $a^{3-3}$ |
+| $a^{-n}=\dfrac{1}{a^n}$ | $\frac{a^2}{a^5}$ leaves three $a$'s on the bottom |
+| $a^{1/n}=\sqrt[n]{a}$ | $(a^{1/2})^2$ must equal $a^1$ |
+
+So $a^{m/n}$ means take the $n$th root and raise it to the $m$th power. Do the root first to keep the numbers small: $27^{2/3}=(\sqrt[3]{27})^2=3^2=9$.
+
+A negative exponent makes a **reciprocal**, not a negative number: $4^{-2}=\frac1{16}$, and $16^{-3/4}=\frac{1}{(\sqrt[4]{16})^3}=\frac18$.
+
+### Simplifying radicals
+
+Pull out perfect squares: $\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2$. You can add radicals only when the part inside matches: $\sqrt{12}+\sqrt{27}=2\sqrt3+3\sqrt3=5\sqrt3$.
+
+To clear a root from a denominator like $\frac{6}{3-\sqrt5}$, multiply top and bottom by the conjugate $3+\sqrt5$. The product $(3-\sqrt5)(3+\sqrt5)=9-5=4$ has no root left.
+
+!!! trap "Roots don't split over addition"
+    $\sqrt{9+16}=\sqrt{25}=5$, but $\sqrt9+\sqrt{16}=7$. In the same way $(a+b)^2\ne a^2+b^2$. Roots and powers split over multiplication, never over addition.
+
+    Also, $\sqrt{x^2}=|x|$, not $x$. If $x=-3$, then $\sqrt{(-3)^2}=3$.
+
+### Scientific notation
+
+Write a number from 1 up to (but not including) 10, times a power of 10. Multiply the front numbers and add the exponents, then fix the front if it leaves that range: $(4\times10^5)(6\times10^{-2})=24\times10^3=2.4\times10^4$.
+
+To add, the powers must match first, for the same reason fractions need a common denominator.
+---quiz
+Q: What is the value of $64^{-2/3}$?
+N: 1/16
+E: $\sqrt[3]{64}=4$, then $4^2=16$, and the negative exponent gives the reciprocal, $\frac1{16}$.
+V: Integer(64)**R(-2,3)==R(1,16)
+Q: Which expression equals $\sqrt{50}-\sqrt{8}$?
+* $\sqrt{42}$
+*= $3\sqrt2$
+* $7\sqrt2$
+* $\sqrt{58}$
+E: $5\sqrt2-2\sqrt2=3\sqrt2$. Subtracting inside the root is the common error.
+V: simplify(sqrt(50)-sqrt(8)-3*sqrt(2))==0
+Q: Simplify $\dfrac{(2x^3)^4}{8x^5}$ for $x\ne0$.
+* $x^7$
+*= $2x^7$
+* $2x^2$
+* $\frac14x^{7}$
+E: $(2x^3)^4=16x^{12}$, because the 2 is raised to the fourth power too. Then $\frac{16x^{12}}{8x^5}=2x^7$.
+V: simplify((2*x**3)**4/(8*x**5)-2*x**7)==0
+Q: The mass of the Sun is about $2\times10^{30}$ kg and the mass of Earth is about $6\times10^{24}$ kg. About how many times as massive is the Sun?
+* $3\times10^{6}$
+*= $3.3\times10^{5}$
+* $3.3\times10^{6}$
+* $1.2\times10^{55}$
+E: $\frac{2}{6}\approx0.33$ and $10^{30-24}=10^6$. So $0.33\times10^6=3.3\times10^5$.
+Q: For which values of $x$ is $\sqrt{x^2}=-x$?
+* No real values
+* All real values
+*= All $x\le0$
+* Only $x=0$
+E: $\sqrt{x^2}=|x|$, and $|x|=-x$ exactly when $x$ is zero or negative. For example, $x=-5$ gives $\sqrt{25}=5=-(-5)$.
+Q: Which expression is equivalent to $\dfrac{4}{\sqrt7-\sqrt3}$?
+*= $\sqrt7+\sqrt3$
+* $\sqrt7-\sqrt3$
+* $\dfrac{\sqrt7+\sqrt3}{4}$
+* $2$
+E: Multiply by the conjugate: $\frac{4(\sqrt7+\sqrt3)}{7-3}=\sqrt7+\sqrt3$. Note that $\sqrt7-\sqrt3$ is not $\sqrt4$.
+V: simplify(4/(sqrt(7)-sqrt(3))-sqrt(7)-sqrt(3))==0
+
+=== complex-numbers | Complex numbers
+tests: 5165:IA
+sum: Add one new number whose square is −1, keep the usual algebra rules, and every quadratic has a solution.
+
+No real number squares to $-1$. So define $i$ with $i^2=-1$. A **complex number** has the form $a+bi$, where $a$ is the real part and $b$ is the imaginary part. Every real number is also complex, with $b=0$.
+
+Treat $i$ like a variable, and replace $i^2$ with $-1$ whenever it appears.
+
+- **Add:** $(3+2i)+(1-5i)=4-3i$
+- **Multiply:** $(3+2i)(1-5i)=3-15i+2i-10i^2=3-13i+10=13-13i$
+- **Divide:** multiply top and bottom by the **conjugate** (flip the sign of the $i$ part). It works because $(a+bi)(a-bi)=a^2+b^2$ is always real.
+
+$$\frac{2+i}{3-i}=\frac{(2+i)(3+i)}{(3-i)(3+i)}=\frac{6+2i+3i+i^2}{10}=\frac{5+5i}{10}=\frac12+\frac12i$$
+
+### Powers of $i$
+
+They cycle every four: $i,\ -1,\ -i,\ 1$. Divide the exponent by 4 and use the remainder. $i^{39}$: 39 leaves remainder 3, so $i^{39}=i^3=-i$.
+
+### On the plane
+
+Plot $a+bi$ at the point $(a,b)$. The **modulus** $|a+bi|=\sqrt{a^2+b^2}$ is the distance from the origin. The conjugate is the reflection across the real axis. Multiplying by $i$ turns a number 90° counterclockwise.
+
+```fig 3 + 2i, its conjugate, and its modulus
+view(-2,5,-3.2,3.6,340)
+axes(1,xl="real",yl="imaginary")
+arrow(0,0,3,2); pt(3,2,"3 + 2i",dx=26); pt(3,-2,"3 − 2i",c="c2",dx=26,dy=34)
+label(1.1,1.4,"√13",c="acc")
+```
+
+### Where they appear
+
+When a quadratic's discriminant $b^2-4ac$ is negative, the parabola misses the $x$-axis and the two solutions are complex. If the coefficients are real, they are always conjugates of each other. So if $2+3i$ is a solution, $2-3i$ must be too.
+
+!!! trap "Split negative roots first"
+    $\sqrt{-4}\cdot\sqrt{-9}$ is $2i\cdot3i=6i^2=-6$. If you multiply inside the roots first you get $\sqrt{36}=6$, which is wrong. The rule $\sqrt a\sqrt b=\sqrt{ab}$ fails when both are negative.
+---quiz
+Q: What is $(4-3i)(2+i)$?
+* $8-3i$
+*= $11-2i$
+* $5-2i$
+* $11+10i$
+E: $8+4i-6i-3i^2=8-2i+3=11-2i$. Using $-3i^2=-3$ instead of $+3$ gives $5-2i$.
+V: expand((4-3*I)*(2+I))==11-2*I
+Q: What is $i^{102}$?
+* $1$
+*= $-1$
+* $i$
+* $-i$
+E: 102 leaves remainder 2 when divided by 4, so $i^{102}=i^2=-1$.
+V: I**102==-1
+Q: What is the modulus of $5-12i$?
+N: 13
+E: $\sqrt{25+144}=\sqrt{169}=13$.
+V: Abs(5-12*I)==13
+Q: A quadratic with real coefficients has $3-4i$ as a root. Which could be the quadratic?
+* $x^2-6x-25=0$
+*= $x^2-6x+25=0$
+* $x^2+6x+25=0$
+* $x^2-6x+7=0$
+E: The other root is $3+4i$. The sum is 6 and the product is $9+16=25$, so the equation is $x^2-6x+25=0$.
+V: expand((x-3+4*I)*(x-3-4*I)-(x**2-6*x+25))==0
+Q: Which expression equals $\dfrac{10}{1+3i}$?
+* $10-30i$
+*= $1-3i$
+* $1+3i$
+* $-\frac{5}{4}+\frac{15}{4}i$
+E: Multiply by the conjugate: $\frac{10(1-3i)}{1+9}=1-3i$. Using $1-9=-8$ in the denominator gives the last option.
+V: simplify(10/(1+3*I)-(1-3*I))==0
+Q: What is the geometric effect of multiplying a nonzero complex number by $-i$?
+* A reflection across the real axis
+* A rotation of 90° counterclockwise about the origin
+*= A rotation of 90° clockwise about the origin
+* A rotation of 180° about the origin
+E: Multiplying by $i$ turns 90° counterclockwise. Multiplying by $-i$ is the opposite turn. Check with 1: $1\cdot(-i)=-i$, which is straight down from the origin.

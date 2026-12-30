@@ -126,9 +126,9 @@ function exam(box, t, frac) {
   window.onbeforeunload = () => over ? undefined : "";
   function done() {
     over = true; window.onbeforeunload = null; box.innerHTML = ""; const cats = {}; let right = 0;
-    list.forEach((q, i) => { const ok = grade(q, R[i]); record(q, ok); right += ok; const c = cats[q.cat] || (cats[q.cat] = [0, 0]); c[0] += ok; c[1]++; });
+    list.forEach((q, i) => { const ok = grade(q, R[i]); if (R[i] != null) record(q, ok); right += ok; const c = cats[q.cat] || (cats[q.cat] = [0, 0]); c[0] += ok; c[1]++; });
     const pct = Math.round(100 * right / list.length); S.exams.push({ t, d: Date.now(), r: right, n: list.length, cats }); save();
-    box.append(el("h2", "", `${right} of ${list.length} correct (${pct}%)`), el("p", "", `This test drew random questions from the lessons. For something closer to the real test, with an estimated Praxis score, take a <a href="${root}exam.html">practice exam</a>. Aim for 80% or better on two full tests in a row before you book.`));
+    box.append(el("h2", "", `${right} of ${list.length} correct (${pct}%)`), ...(R.some(r => r == null) ? [el("p", "", `You left ${R.filter(r => r == null).length} blank. Of the ${R.filter(r => r != null).length} you answered, ${right} were right.`)] : []), el("p", "", `This test drew random questions from the lessons. For something closer to the real test, with an estimated Praxis score, take a <a href="${root}exam.html">practice exam</a>. Aim for 80% or better on two full tests in a row before you book.`));
     box.append(el("div", "bars", Object.entries(cats).map(([c, [a, n]]) => `<div><span>${T.cats[c][0]}</span><span>${a} of ${n}</span><span class="wbar"><i style="width:${100 * a / n}%"></i></span></div>`).join("")));
     const miss = {}; list.forEach((q, i) => { if (!grade(q, R[i])) miss[q.lesson] = (miss[q.lesson] || 0) + 1; });
     const top = Object.entries(miss).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -184,9 +184,9 @@ if (key === "progress") {
   const box = $("#prog"); let any = false;
   Object.entries(B.tests).forEach(([t, T]) => {
     const rows = Object.entries(T.cats).map(([c, [n]]) => { let r = 0, a = 0; inTest(t, c).forEach(l => [...B.lessons[l].qs.map(q => q.id), ...gens(l).map(g => "g:" + g)].forEach(i => { const s = S.q[i]; if (s) { a++; r += s[2]; } })); return [n, r, a]; });
-    const ls = inTest(t), d = ls.filter(l => (S.lesson[l] || 0) >= 80).length; if (!rows.some(r => r[2])) return; any = true;
+    const ls = inTest(t), d = ls.filter(l => (S.lesson[l] || 0) >= 80).length; if (!rows.some(r => r[2]) && !S.exams.some(x => x.t === t)) return; any = true;
     box.append(el("h2", "", `${T.name} (${t})`), el("p", "", `${d} of ${ls.length} lessons at 80% or better. The bars show how many of the questions you have tried were right last time.`), el("div", "bars", rows.map(([n, r, a]) => `<div><span>${n}</span><span>${a ? r + " of " + a : "not started"}</span><span class="wbar"><i style="width:${a ? 100 * r / a : 0}%"></i></span></div>`).join("")));
-    const ex = S.exams.filter(x => x.t === t); if (ex.length) box.append(el("h3", "", "Timed tests"), el("ul", "", ex.slice(-8).reverse().map(x => `<li>${new Date(x.d).toLocaleDateString()}, ${x.f ? "Practice Exam " + x.f + (x.est ? " (estimated score " + x.est + ")" : "") : "random mix"}: ${x.r} of ${x.n} (${Math.round(100 * x.r / x.n)}%)</li>`).join("")));
+    const ex = S.exams.filter(x => x.t === t); if (ex.length) box.append(el("h3", "", "Timed tests"), el("ul", "", ex.slice(-8).reverse().map(x => `<li>${new Date(x.d).toLocaleDateString()}, ${x.f ? "Practice Exam " + x.f + (x.est && !x.part ? " (estimated score " + x.est + ")" : "") : "random mix"}: ${x.r} of ${x.n}${x.part ? " answered" : ""} (${Math.round(100 * x.r / x.n)}%)${x.part ? ", stopped early" : ""}</li>`).join("")));
   });
   if (!any) box.append(el("p", "", "Nothing yet. Answer a few questions and your results will appear here."));
   $("#export").onclick = () => { const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = "njcerts-progress.json"; a.click(); };

@@ -6,6 +6,7 @@ S.open = S.open || {}; S.last = S.last || {};
 const btn = (t, f, g) => { const b = el("button", g ? "ghost" : "", t); b.type = "button"; b.onclick = f; return b; };
 const hms = s => (s >= 3600 ? Math.floor(s / 3600) + ":" : "") + String(Math.floor(s / 60) % 60).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
 const scaled = (t, pct) => { const c = B.tests[t].chance, v = 100 + 100 * (pct - c) / (.95 - c); return Math.round(Math.max(100, Math.min(200, v))); };
+const clock = s => s >= 60 ? Math.floor(s / 60) + " min" + (s % 60 ? " " + s % 60 + " s" : "") : s + " s";
 const blank = r => r == null || (Array.isArray(r) && r.some(x => x == null));
 
 function load(id, then) {
@@ -18,14 +19,14 @@ function load(id, then) {
 
 function menu() {
   $("#list").hidden = false; box.innerHTML = "";
-  $("#list").innerHTML = Object.entries(B.exams).sort((a, b) => Object.keys(B.tests).indexOf(a[0]) - Object.keys(B.tests).indexOf(b[0])).sort((a, b) => (b[0] === "5165") - (a[0] === "5165")).map(([t, fs]) => { const T = B.tests[t]; return `<section class="cat"><header><h2>${T.name} ${t}</h2><span>${T.shown} questions, ${T.time}</span></header><ul class="list">` + fs.map(f => { const id = t + "-" + f, h = S.exams.filter(x => x.t === t && x.f === f).pop(); return `<li><a href="?exam=${id}"><b>Practice Exam ${f}</b><span>${S.open[id] ? "In progress" : h ? `Last result: ${h.r} of ${h.n}, estimated score ${h.est} (pass is ${T.pass})` : "Not taken yet"}</span></a></li>`; }).join("") + "</ul></section>"; }).join("");
+  $("#list").innerHTML = Object.entries(B.exams).sort((a, b) => Object.keys(B.tests).indexOf(a[0]) - Object.keys(B.tests).indexOf(b[0])).sort((a, b) => (b[0] === "5165") - (a[0] === "5165")).map(([t, fs]) => { const T = B.tests[t]; return `<section class="cat"><header><h2>${T.name} ${t}</h2><span>${T.shown} questions, ${T.time}</span></header><ul class="list">` + fs.map(f => { const id = t + "-" + f, h = S.exams.filter(x => x.t === t && x.f === f).pop(); return `<li><a href="?exam=${id}"><b>Practice Exam ${f}</b><span>${S.open[id] ? "In progress" + (h && h.part && h.sid === S.open[id].id ? `: ${h.r} right of the ${h.n} you have checked` : "") : h && h.part ? `Stopped early: ${h.r} right of ${h.n} answered` : h ? `Last result: ${h.r} of ${h.n}, estimated score ${h.est} (pass is ${T.pass})` : "Not taken yet"}</span></a></li>`; }).join("") + "</ul></section>"; }).join("");
 }
 
 function intro(E) {
   const T = B.tests[E.t], n = E.sections.reduce((s, x) => s + x.items.filter(q => !q.w).length, 0), essays = E.sections.flatMap(x => x.items).filter(q => q.w).length, open = S.open[E.id], last = S.last[E.id];
   $("#intro").hidden = true; box.innerHTML = "";
   box.append(el("h1", "", `${T.name} ${E.t}: Practice Exam ${E.f}`), el("dl", "facts", `<div><dt>Questions</dt><dd>${n}${essays ? " + " + essays + " essays" : ""}</dd></div><div><dt>Time</dt><dd>${T.time}</dd></div><div><dt>Calculator</dt><dd>${T.calc}</dd></div><div><dt>Pass in NJ</dt><dd>${T.pass}</dd></div>`));
-  const li = ["Answers and explanations appear only at the end.", "You can skip, go back, and flag questions. There is no penalty for a wrong answer, so leave nothing blank."];
+  const li = ["Answers and explanations appear when you finish or stop.", "You don't have to do the whole exam at once. Press “Stop and see my score” at any time to see how you did on the questions you answered, and continue with the rest later.", "You can skip, go back, and flag questions. There is no penalty for a wrong answer, so leave nothing blank."];
   if (E.sections.length > 1) li.push(`There are ${E.sections.length} timed sections: ${E.sections.map(s => `${s.name.toLowerCase()} (${s.min} minutes)`).join(", ")}. You can't go back to a section after you finish it.`);
   if (tools(E.t).length) li.push(`Use the buttons at the top for the ${tools(E.t).map(x => x[0].toLowerCase()).join(" and ")}, as on the real test.`);
   li.push("Your answers are saved in this browser. If you close the page, the clock stops and you can continue later.");
@@ -39,13 +40,14 @@ function intro(E) {
 
 function run(E, st) {
   st = st || { s: 0, left: E.sections[0].min * 60, R: E.sections.map(x => x.items.map(() => null)), F: E.sections.map(x => x.items.map(() => 0)), cur: 0 };
+  st.id = st.id || Date.now(); st.L = st.L || E.sections.map(x => x.items.map(() => 0)); // L marks questions already checked
   document.body.classList.add("testing"); box.innerHTML = ""; $("#intro").hidden = true;
-  const sec = E.sections[st.s], items = sec.items, R = st.R[st.s], F = st.F[st.s], last = st.s === E.sections.length - 1;
+  const sec = E.sections[st.s], items = sec.items, R = st.R[st.s], F = st.F[st.s], L = st.L[st.s], last = st.s === E.sections.length - 1;
   let end = Date.now() + st.left * 1000, over = false, armed = false;
   const keep = () => { st.left = Math.max(0, Math.round((end - Date.now()) / 1000)); S.open[E.id] = st; save(); };
   const bar = el("div", "exam"), tm = el("span", "timer"), cnt = el("span"), tl = el("span", "row"), fin = btn(last ? "Finish exam" : "Finish section", finish, 1), area = el("div"), grid = el("div", "grid"), panel = el("div", "tools");
   tools(E.t).forEach(([n, f]) => { let w; const b = btn(n, () => { if (!w) { w = f(); panel.append(w); mathify(w); } else w.hidden = !w.hidden; b.setAttribute("aria-expanded", !w.hidden); }, 1); tl.append(b); });
-  tl.append(fin); bar.append(tm, cnt, tl); grid.setAttribute("aria-label", "Jump to a question"); box.append(bar, panel, area, grid);
+  tl.append(btn("Stop and see my score", stop, 1), fin); bar.append(tm, cnt, tl); grid.setAttribute("aria-label", "Jump to a question"); box.append(bar, panel, area, grid);
   const one = items.length === 1;
   const btns = one ? [] : items.map((_, i) => { const b = btn(i + 1, () => show(i)); grid.append(b); return b; });
   const paint = () => {
@@ -57,7 +59,7 @@ function run(E, st) {
     const pair = el("div", q.p ? "pair" : "");
     if (q.p) { const x = el("div", "passage", q.p); x.tabIndex = 0; mathify(x); pair.append(x); }
     if (q.w) { const w = el("div"), t = el("textarea", "essay"), c = el("p", "meta"); t.value = R[i] || ""; t.setAttribute("aria-label", "Your essay"); t.spellcheck = false; const cw = () => { c.textContent = (t.value.trim() ? t.value.trim().split(/\s+/).length : 0) + " words"; }; t.oninput = () => { R[i] = t.value.trim() ? t.value : null; cw(); }; cw(); w.append(el("div", "", q.q), t, c); pair.append(w); }
-    else pair.append(N.card(q, `Question ${i + 1} of ${items.length}`, R[i], v => { R[i] = v; keep(); paint(); }));
+    else { const c = N.card(q, `Question ${i + 1} of ${items.length}${L[i] ? " · Already checked" : ""}`, R[i], v => { R[i] = v; keep(); paint(); }); if (L[i]) N.reveal(c, q, R[i]); pair.append(c); }
     const row = el("div", "row");
     if (!one) {
       const back = btn("Back", () => show(i - 1), 1); back.disabled = !i;
@@ -67,6 +69,11 @@ function run(E, st) {
     area.append(pair, row); paint(); keep();
     if (area.getBoundingClientRect().top < 0) box.scrollIntoView();
   }
+  function stop() {
+    keep(); $(".warnline", area)?.remove();
+    if (!st.R.some((x, s) => x.some((r, i) => !blank(r) && !E.sections[s].items[i].w))) { area.append(el("p", "warnline", "Answer at least one question first. Then you can see how you did.")); return; }
+    over = true; clearInterval(iv); window.removeEventListener("pagehide", keep); document.body.classList.remove("testing"); results(E, st.R, true, st);
+  }
   function finish() {
     const n = R.filter(blank).length;
     if (!armed && (n || !last)) { armed = true; fin.textContent = "Press again to finish"; $(".warnline", area)?.remove(); area.append(el("p", "warnline", (n && !one ? `<b>${n} question${n > 1 ? "s are" : " is"} blank.</b> There is no penalty for guessing. ` : "") + "Press “" + fin.textContent + "” at the top to finish.")); return; }
@@ -75,20 +82,32 @@ function run(E, st) {
   function done() {
     over = true; clearInterval(iv); window.removeEventListener("pagehide", keep);
     if (!last) { st.s++; st.cur = 0; st.left = E.sections[st.s].min * 60; S.open[E.id] = st; save(); return run(E, st); }
-    delete S.open[E.id]; S.last[E.id] = st.R; save(); document.body.classList.remove("testing"); results(E, st.R, true);
+    delete S.open[E.id]; S.last[E.id] = st.R; save(); document.body.classList.remove("testing"); results(E, st.R, true, null, st);
   }
   const tick = () => { if (over) return; const s = Math.max(0, Math.round((end - Date.now()) / 1000)); tm.textContent = hms(s); tm.classList.toggle("low", s < 300); if (s % 15 === 0) keep(); if (!s) done(); };
   const iv = setInterval(tick, 500); window.addEventListener("pagehide", keep); show(st.cur); tick(); window.scrollTo(0, 0);
 }
 
-function results(E, all, fresh) {
+function results(E, all, fresh, part, was) { // part: the open exam, when stopping early. was: the exam just finished
   const T = B.tests[E.t]; box.innerHTML = ""; $("#intro").hidden = true;
-  const list = E.sections.flatMap((x, s) => x.items.map((q, i) => ({ q, r: all[s][i], ok: !q.w && grade(q, all[s][i]) }))), mc = list.filter(x => !x.q.w), right = mc.filter(x => x.ok).length, n = mc.length, est = scaled(E.t, right / n), pass = +T.pass, cats = {}, miss = {};
+  const list = E.sections.flatMap((x, s) => x.items.map((q, i) => ({ q, r: all[s][i], ok: !q.w && grade(q, all[s][i]), s, i }))).filter(x => !part || !blank(x.r)), mc = list.filter(x => !x.q.w), right = mc.filter(x => x.ok).length, n = mc.length, est = scaled(E.t, right / n), pass = +T.pass, cats = {}, miss = {};
   mc.forEach(({ q, ok }) => { const c = cats[q.cat] || (cats[q.cat] = [0, 0]); c[0] += ok; c[1]++; if (!ok) miss[q.lesson] = (miss[q.lesson] || 0) + 1; });
-  if (fresh) { mc.forEach(({ q, ok }) => N.record(q, ok)); S.exams.push({ t: E.t, f: E.f, d: Date.now(), r: right, n, est, cats }); save(); }
+  const st = part || was, done = mc.filter(x => !blank(x.r)).length, total = E.sections.reduce((a, x) => a + x.items.filter(q => !q.w).length, 0);
+  if (fresh) {
+    mc.forEach(({ q, r, ok, s, i }) => { if (!blank(r) && !st.L[s][i]) { N.record(q, ok); st.L[s][i] = 1; } });
+    S.exams = S.exams.filter(x => x.sid !== st.id); S.exams.push(Object.assign({ t: E.t, f: E.f, d: Date.now(), r: right, n, est, cats, sid: st.id }, part ? { part: 1, total } : {})); save();
+  }
   const need = Math.ceil((B.tests[E.t].chance + (pass - 100) / 100 * (.95 - B.tests[E.t].chance)) * n);
-  box.append(el("h1", "", `${T.name} ${E.t}: Practice Exam ${E.f}`), el("p", "score", `${right} of ${n} correct (${Math.round(100 * right / n)}%). Estimated Praxis score: ${est}. New Jersey's pass is ${pass}.`));
+  if (part) early(); else { box.append(el("h1", "", `${T.name} ${E.t}: Practice Exam ${E.f}`), el("p", "score", `${right} of ${n} correct (${Math.round(100 * right / n)}%). Estimated Praxis score: ${est}. New Jersey's pass is ${pass}.`));
   box.append(el("p", "", (list.some(x => x.q.w) ? "This estimate leaves out the two essays, which count for a large part of the real score. Mark them yourself below. " : "") + `On this exam, about ${need} right answers is a pass. It's an estimate from how ETS scales its tests, and the real conversion changes a little with each version. Aim for ${Math.min(n, need + Math.ceil(n * .07))} or more to have some room.`));
+  if (done < n) box.append(el("p", "", `You left ${n - done} blank, and blanks count as wrong here, as on the real test. Of the ${done} you answered, ${right} were right (${done ? Math.round(100 * right / done) : 0}%).`)); }
+  function early() {
+    const p = right / n, m = 1.28 * Math.sqrt((p * (1 - p) + .25 / n) / n), lo = scaled(E.t, p - m), hi = scaled(E.t, p + m), sec = E.sections[part.s], here = part.R[part.s].filter((r, i) => !blank(r) && !sec.items[i].w).length, used = Math.round(sec.min * 60 - part.left);
+    box.append(el("h1", "", `${T.name} ${E.t}: Practice Exam ${E.f}, so far`), el("p", "score", `${right} of the ${n} you answered were correct (${Math.round(100 * p)}%). The other ${total - n} don't count here.`));
+    box.append(el("p", "", n < 15 ? `Answer at least 15 questions to get an estimated Praxis score. ${n} ${n === 1 ? "is" : "are"} too few to say much.` : `If you did as well on the rest, your Praxis score would probably be between ${lo} and ${hi}. New Jersey's pass is ${pass}. The more questions you answer, the narrower this range gets.`));
+    if (here > 4 && !sec.items[0].w) box.append(el("p", "", `You used about ${clock(Math.round(used / here))} per question. The real test allows ${clock(Math.round(sec.min * 60 / sec.items.length))}.`));
+    const go = el("p", "actions"); go.append(btn(n < total ? "Continue with the rest" : "Back to the exam", () => run(E, part))); box.append(go, el("p", "meta", "The clock is stopped. You can continue now or on another day. Questions you have checked here are locked, because you have seen the answers."));
+  }
   box.append(el("div", "bars", Object.entries(cats).map(([c, [a, m]]) => `<div><span>${T.cats[c][0]}</span><span>${a} of ${m}</span><span class="wbar"><i style="width:${100 * a / m}%"></i></span></div>`).join("")));
   const top = Object.entries(miss).sort((a, b) => b[1] - a[1]).slice(0, 6);
   if (top.length) box.append(el("h2", "", "Study these next"), el("ul", "list", top.map(([l, k]) => `<li><a href="learn/${l}.html"><b>${B.lessons[l].t}</b><span>${k} missed</span></a></li>`).join("")));
@@ -102,7 +121,7 @@ function results(E, all, fresh) {
       const c = N.card(q, `Question ${k} · ${B.lessons[q.lesson].t}`, r, () => {}); N.reveal(c, q, r); rev.append(c);
     });
   };
-  const all2 = btn("Show every question", () => { const o = all2.dataset.on !== "1"; all2.dataset.on = o ? "1" : ""; all2.textContent = o ? "Show only the ones I missed" : "Show every question"; draw(!o); }, 1);
+  const all2 = btn(part ? "Show every question I answered" : "Show every question", () => { const o = all2.dataset.on !== "1"; all2.dataset.on = o ? "1" : ""; all2.textContent = o ? "Show only the ones I missed" : part ? "Show every question I answered" : "Show every question"; draw(!o); }, 1);
   if (wrong.length) row.append(btn(`Try the ${wrong.length} I missed again`, () => { box.innerHTML = ""; const d = el("div"); box.append(el("h1", "", "Questions you missed"), d); N.stack(d, wrong.map(q => Object.assign({}, q, { q: (q.p ? `<div class="passage">${q.p}</div>` : "") + q.q })), { topics: 1 }); window.scrollTo(0, 0); }));
   row.append(all2); const a = el("a", "btn ghost", "All practice exams"); a.href = "exam.html"; row.append(a);
   box.append(row, el("h2", "", "Review"), rev); draw(true); $("#main").focus(); window.scrollTo(0, 0);

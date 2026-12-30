@@ -82,3 +82,4 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:16px;color:v
 .ref{max-height:55vh;overflow:auto}.pt{border-collapse:separate;border-spacing:2px;font-size:12px;width:auto}.pt td{border:1px solid var(--line);text-align:center;padding:3px 2px;min-width:44px;line-height:1.25}.pt td:empty{border:0}.pt b{display:block;font-size:15px}
 .usage u{text-decoration-thickness:2px;text-underline-offset:4px}
 .testing .pair{margin-bottom:16px}.testing .pair>.qcard{margin:0}.opt pre{margin:0}
+@media(max-width:600px){.testing .exam{gap:6px;padding:8px 0;margin-bottom:10px}.exam .row{gap:6px}.exam .row button{font-size:13px;padding:6px 9px}}

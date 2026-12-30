@@ -84,6 +84,7 @@ def parse_q(chunk, qid):
     if "g" in q:
         q.pop("o"); q.pop("a")
         if len(q["g"]["rows"]) < 2 or any(not 0 <= r[1] < len(q["g"]["cols"]) for r in q["g"]["rows"]): errors.append(f"{q['id']}: bad grid")
+        if len(q["g"]["cols"]) > 3 and any("\\(" in c for c in q["g"]["cols"]): errors.append(f"{q['id']}: math can't be shown in a drop-down")
     elif "n" in q: q.pop("o"); q.pop("a")
     elif not q["a"] or len(q["o"]) < 3: errors.append(f"{q['id']}: needs options and an answer")
     elif len(set(q["o"])) != len(q["o"]): errors.append(f"{q['id']}: duplicate options")

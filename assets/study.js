@@ -11,7 +11,7 @@ let S = { q: {}, lesson: {}, exams: [] };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const record = (q, ok) => { const r = S.q[q.id] || (S.q[q.id] = [0, 0, 0]); r[ok ? 0 : 1]++; r[2] = ok ? 1 : 0; save(); };
-window.NJ = { S, save, KEY };
+
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const gens = lid => Object.keys(G).filter(g => G[g].l === lid);
@@ -27,19 +27,32 @@ const written = lid => B.lessons[lid].qs.map(q => Object.assign({ lesson: lid },
 
 const parseNum = s => { s = s.trim().replace(/[,$%\s]/g, "").replace(/−/g, "-"); const m = s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/); return m ? m[1] / m[2] : s === "" || isNaN(s) ? NaN : +s; };
 const target = q => typeof q.n === "number" ? q.n : parseNum(String(q.n));
-const grade = (q, r) => r == null ? false : "n" in q ? Math.abs(parseNum(r) - target(q)) <= (q.tol || 0.0005) : r.length === q.a.length && q.a.every(i => r.includes(i));
+const grade = (q, r) => r == null ? false : q.g ? q.g.rows.every((x, i) => r[i] === x[1]) : "n" in q ? Math.abs(parseNum(r) - target(q)) <= (q.tol || 0.0005) : r.length === q.a.length && q.a.every(i => r.includes(i));
 
 let uid = 0;
 function card(q, label, val, onChange) {
   const c = el("div", "qcard"), name = "q" + (++uid), multi = q.a && q.a.length > 1;
   const f = el("fieldset"), lg = el("legend");
-  lg.append(el("p", "meta", label + (multi ? " · Select all that apply" : "n" in q ? " · Type your answer" : "")), el("div", "qtext", q.q));
+  lg.append(el("p", "meta", label + (multi ? " · Select all that apply" : q.g ? " · Choose one answer for each row" : q.fr ? " · Enter a fraction" : "n" in q ? " · Type your answer" : "")), el("div", "qtext", q.q));
   f.append(lg); c.append(f);
-  if ("n" in q) {
+  if (q.g) { // table grid, or drop-downs when there are many choices
+    const v = Array.isArray(val) ? val.slice() : q.g.rows.map(() => null), set = (i, k) => { v[i] = k; onChange(v.some(x => x != null) ? v.slice() : null); }, many = q.g.cols.length > 3, tb = el("table", "gridq" + (many ? " many" : ""));
+    if (!many) tb.append(el("tr", "", "<td></td>" + q.g.cols.map(h => `<th scope="col">${h}</th>`).join("")));
+    q.g.rows.forEach(([t], i) => {
+      const tr = el("tr"); tr.dataset.r = i; tr.append(el("td", "", t));
+      if (many) { const td = el("td"), s = el("select"); s.setAttribute("aria-label", "Choice for row " + (i + 1)); s.append(new Option("Choose…", "")); q.g.cols.forEach((h, k) => s.append(new Option(h.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"), k))); s.value = v[i] == null ? "" : v[i]; s.onchange = () => set(i, s.value === "" ? null : +s.value); td.append(s); tr.append(td); }
+      else q.g.cols.forEach((h, k) => { const td = el("td", "c"), r = el("input"); r.type = "radio"; r.name = name + "r" + i; r.checked = v[i] === k; r.setAttribute("aria-label", `Row ${i + 1}: ${h.replace(/<[^>]+>/g, "")}`); r.onchange = () => set(i, k); td.append(r); tr.append(td); });
+      tb.append(tr);
+    });
+    const w = el("div", "scroll"); w.append(tb); f.append(w);
+  } else if (q.fr) {
+    const p = String(val || "/").split("/"), w = el("div", "frac"), mk = (k, a) => { const i = el("input", "num"); i.type = "text"; i.inputMode = "numeric"; i.autocomplete = "off"; i.setAttribute("aria-label", a); i.value = p[k] || ""; i.oninput = () => { p[k] = i.value.trim(); onChange(p[0] || p[1] ? p.join("/") : null); }; return i; };
+    w.append(mk(0, "Numerator"), mk(1, "Denominator")); f.append(w);
+  } else if ("n" in q) {
     const i = el("input", "num"); i.type = "text"; i.inputMode = "text"; i.autocomplete = "off"; i.setAttribute("aria-label", "Your answer"); i.placeholder = "Number or fraction"; i.value = val || "";
     i.oninput = () => onChange(i.value.trim() ? i.value : null); f.append(i);
   } else {
-    const ord = q.ord || (q.ord = q.gen ? q.o.map((_, i) => i) : shuffle(q.o.map((_, i) => i)));
+    const ord = q.ord || (q.ord = q.gen || q.fix ? q.o.map((_, i) => i) : shuffle(q.o.map((_, i) => i)));
     ord.forEach(k => {
       const l = el("label", "opt"), i = el("input"); i.type = multi ? "checkbox" : "radio"; i.name = name; i.value = k; i.checked = !!(val && val.includes(k));
       i.onchange = () => { const v = $$("input:checked", f).map(x => +x.value); onChange(v.length ? v : null); };
@@ -50,7 +63,8 @@ function card(q, label, val, onChange) {
 }
 function reveal(c, q, r) {
   const ok = grade(q, r);
-  $$("input", c).forEach(i => i.disabled = true);
+  $$("input,select", c).forEach(i => i.disabled = true);
+  if (q.g) $$("tr[data-r]", c).forEach(tr => { const i = +tr.dataset.r, good = r && r[i] === q.g.rows[i][1]; tr.classList.add(good ? "right" : "wrong"); tr.append(el("td", "tag", good ? "Correct" : "Answer: " + q.g.cols[q.g.rows[i][1]])); });
   $$(".opt", c).forEach(l => { const k = +l.dataset.k, right = q.a.includes(k), mine = r && r.includes(k); if (right) { l.classList.add("right"); l.append(el("span", "tag", mine ? "Correct" : "Answer")); } else if (mine) { l.classList.add("wrong"); l.append(el("span", "tag", "Your pick")); } });
   const fb = el("div", "fb " + (ok ? "ok" : "no"), `<p class="verdict">${ok ? "Correct" : r == null ? "Not answered" : "Not quite"}${"n" in q && !ok ? ": the answer is " + (q.show || q.n) : ""}</p>${q.e}`);
   fb.setAttribute("role", "status"); mathify(fb); c.append(fb); return ok;
@@ -114,7 +128,7 @@ function exam(box, t, frac) {
     over = true; window.onbeforeunload = null; box.innerHTML = ""; const cats = {}; let right = 0;
     list.forEach((q, i) => { const ok = grade(q, R[i]); record(q, ok); right += ok; const c = cats[q.cat] || (cats[q.cat] = [0, 0]); c[0] += ok; c[1]++; });
     const pct = Math.round(100 * right / list.length); S.exams.push({ t, d: Date.now(), r: right, n: list.length, cats }); save();
-    box.append(el("h2", "", `${right} of ${list.length} correct (${pct}%)`), el("p", "", "ETS turns raw marks into a scaled score and doesn't publish an exact conversion, so treat this as a guide. Aim for 80% or better on two full tests in a row before you book."));
+    box.append(el("h2", "", `${right} of ${list.length} correct (${pct}%)`), el("p", "", `This test drew random questions from the lessons. For something closer to the real test, with an estimated Praxis score, take a <a href="${root}exam.html">practice exam</a>. Aim for 80% or better on two full tests in a row before you book.`));
     box.append(el("div", "bars", Object.entries(cats).map(([c, [a, n]]) => `<div><span>${T.cats[c][0]}</span><span>${a} of ${n}</span><span class="wbar"><i style="width:${100 * a / n}%"></i></span></div>`).join("")));
     const miss = {}; list.forEach((q, i) => { if (!grade(q, R[i])) miss[q.lesson] = (miss[q.lesson] || 0) + 1; });
     const top = Object.entries(miss).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -125,6 +139,8 @@ function exam(box, t, frac) {
   }
   show(0); tick();
 }
+
+window.NJ = { S, save, KEY, B, root, $, $$, el, mathify, record, grade, card, reveal, stack };
 
 /* page wiring */
 $$("[data-l]").forEach(a => { if ((S.lesson[a.dataset.l] || 0) >= 80) a.classList.add("done"); });
@@ -170,7 +186,7 @@ if (key === "progress") {
     const rows = Object.entries(T.cats).map(([c, [n]]) => { let r = 0, a = 0; inTest(t, c).forEach(l => [...B.lessons[l].qs.map(q => q.id), ...gens(l).map(g => "g:" + g)].forEach(i => { const s = S.q[i]; if (s) { a++; r += s[2]; } })); return [n, r, a]; });
     const ls = inTest(t), d = ls.filter(l => (S.lesson[l] || 0) >= 80).length; if (!rows.some(r => r[2])) return; any = true;
     box.append(el("h2", "", `${T.name} (${t})`), el("p", "", `${d} of ${ls.length} lessons at 80% or better. The bars show how many of the questions you have tried were right last time.`), el("div", "bars", rows.map(([n, r, a]) => `<div><span>${n}</span><span>${a ? r + " of " + a : "not started"}</span><span class="wbar"><i style="width:${a ? 100 * r / a : 0}%"></i></span></div>`).join("")));
-    const ex = S.exams.filter(x => x.t === t); if (ex.length) box.append(el("h3", "", "Timed tests"), el("ul", "", ex.slice(-8).reverse().map(x => `<li>${new Date(x.d).toLocaleDateString()}: ${x.r} of ${x.n} (${Math.round(100 * x.r / x.n)}%)</li>`).join("")));
+    const ex = S.exams.filter(x => x.t === t); if (ex.length) box.append(el("h3", "", "Timed tests"), el("ul", "", ex.slice(-8).reverse().map(x => `<li>${new Date(x.d).toLocaleDateString()}, ${x.f ? "Practice Exam " + x.f + (x.est ? " (estimated score " + x.est + ")" : "") : "random mix"}: ${x.r} of ${x.n} (${Math.round(100 * x.r / x.n)}%)</li>`).join("")));
   });
   if (!any) box.append(el("p", "", "Nothing yet. Answer a few questions and your results will appear here."));
   $("#export").onclick = () => { const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })); a.download = "njcerts-progress.json"; a.click(); };

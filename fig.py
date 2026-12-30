@@ -27,9 +27,9 @@ def draw(code, caption=""):
     def poly(pts, c="acc", fill=True, d=False):
         s = " ".join(f(*P(*p)) for p in pts)
         out.append(f'<polygon points="{s}" class="f-{c}{" tint" if fill else " none"}" stroke-width="2"{" stroke-dasharray=\"5 5\"" if d else ""}/>')
-    def circ(x, y, r, c="acc", fill=False):
+    def circ(x, y, r, c="acc", fill=False, hollow=False):
         a = P(x, y)
-        out.append(f'<ellipse cx="{a[0]:.1f}" cy="{a[1]:.1f}" rx="{r*st["kx"]:.1f}" ry="{r*st["ky"]:.1f}" class="f-{c}{" tint" if fill else " none"}" stroke-width="2"/>')
+        out.append(f'<ellipse cx="{a[0]:.1f}" cy="{a[1]:.1f}" rx="{r*st["kx"]:.1f}" ry="{r*st["ky"]:.1f}" class="f-{c}{" hollow" if hollow else " tint" if fill else " none"}" stroke-width="2"/>')
     def arc(x, y, r, a0, a1, c="acc", w=2):
         pts = [P(x + r * math.cos(math.radians(a0 + (a1 - a0) * i / 40)), y + r * math.sin(math.radians(a0 + (a1 - a0) * i / 40))) for i in range(41)]
         out.append(f'<polyline points="{" ".join(f(*p) for p in pts)}" class="f-{c} none" stroke-width="{w}"/>')

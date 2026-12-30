@@ -69,3 +69,16 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:16px;color:v
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0 1em}
 .qcard fieldset,.lesson,.quiz,main{min-width:0}main{overflow-wrap:break-word}
 @media(max-width:600px){.qcard{padding:14px 12px}.katex{font-size:1.12em}}
+.gridq{margin-bottom:8px}.gridq .c{text-align:center;vertical-align:middle}.gridq th{text-align:center}.gridq input{accent-color:var(--acc);width:18px;height:18px}.gridq select{min-width:150px}.gridq tr.right{background:var(--goodbg)}.gridq tr.wrong{background:var(--badbg)}.gridq .tag{font-size:14px;font-weight:700}
+.frac{display:inline-grid;margin-bottom:12px}.frac .num{width:110px;margin:0;text-align:center}.frac .num+.num{margin-top:7px;position:relative}.frac::before{content:"";grid-row:2;border-top:2px solid var(--ink);margin-top:7px}.frac .num+.num{grid-row:3}
+.passage{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px;background:var(--soft)}.passage>:last-child{margin-bottom:0}.passage pre,.passage .fig{background:var(--bg)}
+.essay{font:inherit;width:100%;min-height:380px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.yours{white-space:pre-wrap;border-left:3px solid var(--line);padding-left:14px;margin-bottom:14px}
+.testing #side,.testing .top,.testing footer{display:none}.testing .shell{display:block}.testing main{max-width:1240px;padding-top:0}.testing .exam{top:0;flex-wrap:wrap}.testing .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.testing #run>div:not(.exam):not(.tools)>.qcard{max-width:860px}
+@media(min-width:1000px){.testing .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.testing .pair .passage{max-height:calc(100vh - 110px);overflow-y:auto;margin:0}}
+.tool{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;background:var(--bg)}.tool[hidden]{display:none}.disp{display:block;font-size:22px;font-variant-numeric:tabular-nums;text-align:right;background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+.basic{max-width:280px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.keys button{padding:10px 0}.keys .wide{grid-column:span 2}
+.graph{display:grid;gap:16px}.graph canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.win{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.win label,.tool label,.tool .meta{font-size:14px}@media(min-width:800px){.graph{grid-template-columns:1fr 1.3fr}}
+.ref{max-height:55vh;overflow:auto}.pt{border-collapse:separate;border-spacing:2px;font-size:12px;width:auto}.pt td{border:1px solid var(--line);text-align:center;padding:3px 2px;min-width:44px;line-height:1.25}.pt td:empty{border:0}.pt b{display:block;font-size:15px}
+.usage u{text-decoration-thickness:2px;text-underline-offset:4px}
+.testing .pair{margin-bottom:16px}.testing .pair>.qcard{margin:0}.opt pre{margin:0}

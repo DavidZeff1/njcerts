@@ -16,6 +16,14 @@ Science starts with a question that evidence can answer. "Which soil grows talle
 
 If you change two things at once, you can't tell which one caused the result.
 
+```fig Only the fertilizer changes. Sun, water, soil, and seed are the same for every pot.
+view(0,12,0,5,500)
+for k,(h,t) in enumerate(((1.1,"none"),(1.8,"5 g"),(2.3,"10 g"))):
+    X=3+3.3*k; solid([(X-.6,1.6),(X+.6,1.6),(X+.45,.75),(X-.45,.75)],"c2"); seg(X,1.6,X,1.6+h,"c5",w=4); [ell(X+.3*s,1.75+j,.28,.13,"c5",fill=True) for j in (.5,1,1.5,2) if j<h for s in (1,-1)]; disc(X,1.7+h,.17,"c5"); label(X,.35,t,"acc",b=True,s=15)
+    seg(X+1,1.6,X+1,1.6+h,"c3",w=2); seg(X+.88,1.6,X+1.12,1.6,"c3"); seg(X+.88,1.6+h,X+1.12,1.6+h,"c3")
+label(1.9,.35,"you change:","acc",a="end",b=True,s=12); label(1.9,2.5,"you measure:","c3",a="end",b=True,s=12); label(3,3.45,"control group",b=True,s=13)
+```
+
 ### Words that mean something special
 
 | Word | In science |
@@ -37,6 +45,12 @@ for X,a,b,pts in ((1.5,"accurate","and precise",((-.1,.12),(.14,.05),(-.02,-.14)
     for r,c in ((1.3,"acc"),(.87,"bg"),(.43,"bad")): disc(X,2.5,r,c)
     for p in pts: disc(X+p[0],2.5+p[1],.13,"c4","ink")
     lines(X,.55,[a,b] if b else [a],b=True,s=12)
+```
+
+```fig Averaging many readings cancels random error. It can't cancel a scale that always reads 2 g high.
+view(44.5,57,-.9,3.6,500,190)
+for y,t,V in ((2.3,"random",(47.6,48.4,49,49.5,50.1,50.6,51.2,51.9,52.4)),(.7,"systematic",(51.7,51.9,52.1,52.3))): seg(47,y,54,y,"muted",w=1.5); [disc(v,y,.13,"c2" if y<1 else "acc") for v in V]; label(46.7,y,t,a="end",b=True)
+seg(50,-.1,50,3,"c5",w=2.5); label(50,3.25,"true mass: 50 g","c5",b=True); label(54.3,2.3,"average 50","acc",a="start",b=True,s=13); label(54.3,.7,"average 52","c2",a="start",b=True,s=13); [label(v,-.5,v,s=12) for v in (48,50,52,54)]
 ```
 
 Scientists publish their methods so that others can repeat the work (**replication**) and experts can check it (**peer review**). Ideas change when better evidence appears. That's a strength.
@@ -125,9 +139,22 @@ It's a cycle, and a failed test gives useful information. The best design is a *
 | tiny objects | microscope |
 | current, voltage | ammeter, voltmeter |
 
+```fig Water curves up at the glass. Get your eye level with it and read the bottom of the curve: 36 mL.
+view(0,12,0,5,500)
+solid([(4.1,.4),(6.1,.4),(6.1,3.35),(5.8,3.1),(5.5,2.98),(5.1,2.95),(4.7,2.98),(4.4,3.1),(4.1,3.35)],"acc"); seg(4.1,.4,4.1,4.8); seg(6.1,.4,6.1,4.8); seg(3.6,.4,6.6,.4,w=4)
+for i in range(15): y=.9+.25625*i; (seg(4.1,y,4.1+(.7 if i%5==2 else .35),y,"ink",w=1.5), label(3.9,y,28+i,a="end",b=True,s=12) if i%5==2 else None)
+seg(5.1,2.95-.0,8.8,2.95,"c2",True,2); ell(9.3,2.95,.5,.28,"ink",fill=True); disc(9.15,2.95,.13,"ink"); label(9.3,2.3,"eye level",b=True); label(7.3,3.25,"36 mL","c2",b=True,s=15); arrow(8.6,4.4,6.3,3.4,"bad",2); label(9.4,4.75,"too high: wrong reading","bad",b=True,s=12)
+```
+
 A beaker is for holding and mixing. Its marks are only rough.
 
 To find the volume of an odd-shaped solid, drop it in water and see how far the level rises (**displacement**).
+
+```fig The water rises from 40 to 55 mL, so the stone takes up 15 mL, which is 15 cm³
+view(0,12,0,4.6,500)
+for X,h in ((3,2),(8,2.75)): rect(X,.5,1.8,h,"acc",solid=False,rx=0); seg(X,.5,X,4.2); seg(X+1.8,.5,X+1.8,4.2); seg(X-.3,.5,X+2.1,.5,w=4); seg(X,.5+h,X+1.8,.5+h,"acc",w=3)
+blob([(8.3,.8),(8.5,1.5),(9.1,1.6),(9.5,1.1),(9.3,.65),(8.7,.6)],"muted",True); label(2.7,2.5,"40 mL",a="end",b=True,s=15); label(10.1,3.25,"55 mL",a="start",b=True,s=15); seg(4.9,2.5,7.9,2.5,"muted",True,1.5); arrow(7.6,2.5,7.6,3.25,"c2",3); label(7.3,2.95,"+15","c2",a="end",b=True,s=15); arrow(5.3,1.4,7.3,1.4,"ink",2.5); label(6.3,1.75,"drop it in",s=13)
+```
 
 !!! trap "Clearing up spills"
     If a student spills acid, the first step is to protect people: rinse the skin and clear the area. Reporting and cleaning come next.
@@ -189,6 +216,12 @@ Keep these four apart. Questions mix them on purpose.
 | **Acid rain** | sulfur dioxide and nitrogen oxides from burning fuels | damages lakes, forests, stone |
 | **Eutrophication** | fertilizer washing into water | algae bloom, then rot and use up the oxygen, and fish die |
 
+```fig Eutrophication, one step at a time
+view(0,12,0,3.6,500)
+flow(.3,1.5,["fertilizer|washes in","algae bloom|at the top","algae die|and rot","oxygen is|used up","fish die"],1.95,1.2,.4,"acc",13,("c4","c5","c2","acc","bad"))
+rect(.3,.3,11.35,.5,"c5",solid=False); label(6,.55,"the cause is on the land, and the harm is in the lake",b=True,s=13)
+```
+
 Sea level rises for two reasons: water expands as it warms, and ice on **land** melts. Floating sea ice barely changes the level when it melts, just as ice cubes don't make a full glass overflow.
 
 ```fig The greenhouse effect: sunlight gets in, but some of the heat leaving is caught and sent back
@@ -198,6 +231,14 @@ blob([(-.1,0),(-.1,1),(3,1.25),(6,1.15),(10,1),(10.1,0),(5,-.05)],"c5",True); la
 arrow(1.5,4,3.1,1.35,"c4",5); label(2.95,2.3,"sunlight",b=True,a="start")
 curve([(5.2,1.3),(5.4,2),(5.1,2.7),(5.35,3.7),(5.2,4.9)],"c2",3,head=True); label(5.5,4.6,"some heat escapes",c="c2",b=True,a="start",s=13)
 curve([(6.6,1.3),(7.2,2.9),(7.9,2.9),(8.4,1.35)],"c2",3,head=True); label(7.55,2,"some is",c="c2",b=True,s=13) ; label(7.55,1.6,"sent back",c="c2",b=True,s=13)
+```
+
+```fig Ice that is already floating has pushed its water aside. Ice on land adds new water.
+view(0,12,0,4.6,500)
+for X,t,c in ((.4,"floating ice melts","c5"),(6.5,"land ice melts","bad")):
+    rect(X,.9,5.1,1.4,"acc",solid=False,rx=0); seg(X,2.3,X+5.1,2.3,"acc",w=3); label(X+2.55,.4,t,b=True,s=15)
+solid([(2,1.2),(3.5,1.1),(3.9,2.3),(3.3,2.75),(2.3,2.6),(1.7,2.3)],"acc"); label(2.9,3.4,"level stays the same","c5",b=True)
+solid([(9.4,.9),(11.6,.9),(11.6,3.3),(10.2,2.7)],"muted"); blob([(10.2,2.75),(10.6,3.6),(11.3,3.8),(11.65,3.3),(10.9,3)],"acc",True); curve([(10.1,3),(9.6,2.9),(9.3,2.45)],"acc",3,head=True); seg(6.5,2.75,9.7,2.75,"bad",True); arrow(7.3,2.3,7.3,2.75,"bad",3); label(7.9,3.2,"level rises","bad",b=True)
 ```
 
 ### Living things

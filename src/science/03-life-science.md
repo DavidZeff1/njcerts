@@ -38,9 +38,29 @@ for a,b,t,an in (((2.1,5.2),(2.4,5),"Cell wall","end"),((2.1,3.3),(2.52,3.3),"Me
 !!! ex "Cells in salt water"
     There is more dissolved salt outside than inside, so water moves *out* and the cell shrinks. In pure water, water moves *in*. An animal cell may burst, and a plant cell just becomes firm, because its wall holds it.
 
+```fig Blue arrows show water moving toward the saltier side
+view(0,12,0,4.8,500)
+for X,t,u,r,d in ((2,"salt water outside","shrinks",.75,1),(6,"equal","stays the same",1.05,0),(10,"pure water outside","swells",1.35,-1)):
+    circ(X,2.9,r,"c5",fill=True); label(X,.9,t,b=True,s=13); label(X,.4,u,"c2" if d else "muted",b=True,s=14)
+    for a in (45,135,225,315):
+        u_=(cos(radians(a)),sin(radians(a))); p,q=r*.55,r+.55
+        if d==0: p,q=q-.2,r*.6; arrow(X+u_[0]*(r+.5),2.9+u_[1]*(r+.5),X+u_[0]*r*.5,2.9+u_[1]*r*.5,"acc",2); arrow(X+u_[1]*r*.5,2.9-u_[0]*r*.5+0,X+u_[1]*(r+.5),2.9-u_[0]*(r+.5),"acc",2) if a in(45,225) else None; continue
+        if d<0: p,q=q-.0,r*.5
+        arrow(X+u_[0]*p,2.9+u_[1]*p,X+u_[0]*q,2.9+u_[1]*q,"acc",2.5)
+```
+
 ### Why cells are small
 
 As a cell grows, its volume grows faster than its surface. A cube with side 1 has 6 units of surface for each unit of volume. With side 3 it has only 2. A cell that's too large can't bring in enough food or get rid of its waste.
+
+```fig Three times as wide: the volume is 27 times as big, but the surface is only 9 times
+view(0,12,0,5,500)
+def cube(X,Y,n,s,c):
+    w=n*s; k=.4; poly([(X,Y),(X+w,Y),(X+w,Y+w),(X,Y+w)],c); poly([(X,Y+w),(X+w,Y+w),(X+w+k*w,Y+w+k*w),(X+k*w,Y+w+k*w)],c); poly([(X+w,Y),(X+w+k*w,Y+k*w),(X+w+k*w,Y+w+k*w),(X+w,Y+w)],c)
+    for i in range(1,n): o=i*s; seg(X+o,Y,X+o,Y+w,c,w=1); seg(X,Y+o,X+w,Y+o,c,w=1); seg(X+o,Y+w,X+o+k*w,Y+w+k*w,c,w=1); seg(X+w,Y+o,X+w+k*w,Y+o+k*w,c,w=1); seg(X+k*o,Y+w+k*o,X+w+k*o,Y+w+k*o,c,w=1); seg(X+w+k*o,Y+k*o,X+w+k*o,Y+w+k*o,c,w=1)
+cube(1.2,1.5,1,.75,"acc"); cube(6.3,1.5,3,.75,"c2")
+label(1.9,1,"surface 6, volume 1",b=True,s=13); label(1.9,.45,"6 for each unit","acc",b=True,s=15); label(7.9,1,"surface 54, volume 27",b=True,s=13); label(7.9,.45,"2 for each unit","c2",b=True,s=15)
+```
 
 ### Viruses
 
@@ -111,6 +131,12 @@ The body measures something, compares it with a target, and corrects it. When yo
 
 **Blood sugar:** after a meal it rises, and the pancreas releases **insulin**, which tells cells to take in sugar. When it's low, **glucagon** tells the liver to release some.
 
+```fig Blood sugar is pushed back toward its normal level from either side
+view(0,12,0,5,500)
+rect(3.4,2,8.2,1,"c5",solid=False,rx=0); label(3.2,2.5,"normal","c5",a="end",b=True,s=15); curve([(3.4,2.4),(4,2.5),(4.9,4.2),(5.7,3.9),(6.7,2.6),(7.6,2.4),(8.8,1),(9.7,1.1),(10.5,2.3),(11.5,2.5)],"acc",3.5)
+arrow(6.9,4.3,6.9,3.2,"c2",3); label(7.2,4.2,"insulin: cells take sugar in","c2",a="start",b=True,s=12); arrow(8.2,.6,8.2,1.7,"c3",3) ; label(8,.6,"glucagon: liver lets sugar out","c3",a="end",b=True,s=12); label(3.9,4.3,"meal",b=True,s=13); arrow(3.9,4,4.1,3.2,"ink",2)
+```
+
 ### Blood flow
 
 body → right side of the heart → lungs (picks up oxygen) → left side of the heart → body. **Arteries** carry blood *away* from the heart, **veins** bring it back, and exchange happens through the thin walls of **capillaries**.
@@ -130,11 +156,24 @@ lines(1.1,3.2,["low in","oxygen"],"acc",b=True); lines(9.1,3.2,["rich in","oxyge
 
 A **reflex** skips the brain at first: hot stove → spinal cord → arm muscle. You pull away before you feel pain, which saves time.
 
+```fig A reflex takes the short way, through the spinal cord. The news reaches your brain a moment later.
+view(0,12,0,5,500)
+circ(6,4.1,.75,"c3",fill=True); label(6,4.1,"brain","c3",b=True); rect(5.7,.6,.6,2.7,"muted",solid=False,rx=12); lines(7.9,.75,["spinal cord"],b=True,s=13)
+box(.4,1.6,2.2,1,"hot stove","bad"); box(9.3,1.6,2.3,1,"arm pulls","acc"); arrow(2.8,2.1,5.5,2.1,"bad",4); arrow(6.5,2.1,9.1,2.1,"acc",4); label(4.1,2.5,"1","bad",b=True,s=17); label(7.8,2.5,"2","acc",b=True,s=17); arrow(6,2.6,6,3.3,"c3",3); label(6.5,3.05,"3","c3",a="start",b=True,s=17); label(7,4.1,'"ouch!"',"c3",a="start",b=True,s=15)
+```
+
 Animals have senses that suit their lives. Bats use echoes, snakes sense infrared, and some birds sense Earth's magnetic field.
 
 ### Immunity
 
 Skin is the first barrier. White blood cells attack anything foreign. After an infection, **memory cells** remain and respond faster next time. That's how a **vaccine** works: it shows the immune system a harmless form of the germ, so that memory cells are ready.
+
+```fig The second time, memory cells answer sooner and more strongly. A vaccine gives you the first hump safely.
+view(0,12,0,4.8,500)
+arrow(.8,.9,11.5,.9,"ink"); arrow(.8,.9,.8,4.6,"ink"); curve([(1.5,.9),(2.6,1),(3.6,1.9),(4.4,1.5),(5.4,1.1),(6.5,1.05)],"acc",3.5); curve([(6.5,1.05),(7,1.4),(7.7,3.9),(8.6,3.9),(9.8,3),(11.2,2.5)],"c5",3.5)
+for x,t in ((1.5,"first time"),(6.5,"second time")): arrow(x,.1,x,.8,"bad",3); label(x+.2,.4,t,"bad",a="start",b=True,s=13)
+label(3.6,2.3,"slow, small","acc",b=True); label(6.9,3.5,"fast, large","c5",a="end",b=True); label(1,4.5,"antibodies",a="start",s=12)
+```
 
 !!! trap "Breathing isn't cellular respiration"
     Breathing moves air. **Cellular respiration** happens inside cells and releases energy from sugar.
@@ -207,6 +246,18 @@ Half plus half makes a whole: when an egg (23) and a sperm (23) join, the new ce
 
 A cell spends most of its time in **interphase**, growing and copying its DNA. Then in mitosis: **prophase** (chromosomes become visible), **metaphase** (line up in the *m*iddle), **anaphase** (pulled *a*part), **telophase** (*t*wo nuclei form). **Cancer** is cell division that has lost its controls.
 
+```fig Mitosis, with two pairs of copied chromosomes drawn for simplicity
+view(0,12,0,4.2,500)
+N=(("prophase","they appear"),("metaphase","middle"),("anaphase","apart"),("telophase","two nuclei"))
+def X_(x,y,c): seg(x-.16,y-.26,x+.16,y+.26,c,w=4.5); seg(x+.16,y-.26,x-.16,y+.26,c,w=4.5)
+for k,(t,u) in enumerate(N): x=1.5+3*k; label(x,.9,t,b=True,s=15); label(x,.4,u,"muted",s=13); (ell(x,2.6,1.15,1.15,"muted",fill=True) if k<3 else None)
+for (x,y),c in zip(((1,2.9),(1.9,3),(1.2,2.1),(2,2.2)),("acc","c2","acc","c2")): X_(x,y,c)
+for i,c in enumerate(("acc","c2","acc","c2")): X_(4.5,3.4-.55*i,c)
+for i,c in enumerate(("acc","c2","acc","c2")):
+    y=3.3-.45*i; [curve([(7.5+s*.45,y+.14),(7.5+s*.75,y),(7.5+s*.45,y-.14)],c,4) for s in (-1,1)]
+for s in (-1,1): circ(10.5+s*.68,2.6,.66,"muted",fill=True); circ(10.5+s*.68,2.6,.45,"c3"); [seg(10.5+s*.68+d-.06,2.6+e-.1,10.5+s*.68+d+.06,2.6+e+.1,c,w=3.5) for d,e,c in ((-.15,.13,"acc"),(.14,.13,"c2"),(-.15,-.14,"acc"),(.14,-.14,"c2"))]
+```
+
 ### Asexual and sexual
 
 | | Asexual | Sexual |
@@ -219,6 +270,16 @@ A cell spends most of its time in **interphase**, growing and copying its DNA. T
 ### Flowering plants
 
 Pollen from the **anther** lands on the **stigma** (pollination). It grows down to the ovary, where fertilization takes place. The **ovule** becomes the seed and the **ovary** becomes the fruit. Bright flowers attract insects, and wind-pollinated flowers are small and dull.
+
+```fig Inside a flower. Pollen travels from an anther to the stigma, then a tube grows down to an ovule.
+view(0,12,0,6,500)
+for s in (-1,1): blob([(6,1.2),(6+s*1.9,1.7),(6+s*3.1,3.4),(6+s*2.9,4.9),(6+s*2,4),(6+s*1,2)],"c3")
+seg(6,0,6,1,"c5",w=7); blob([(6,.8),(6.7,1.3),(6.6,2.1),(6,2.5),(5.4,2.1),(5.3,1.3)],"c5"); seg(6,2.45,6,4.5,"c5",w=6); ell(6,4.6,.45,.16,"c5",fill=True,w=4)
+for x in (5.7,6,6.3): disc(x,1.55,.14,"c4")
+for s in (-1,1): curve([(6+s*.6,1.6),(6+s*1.2,2.6),(6+s*1.5,3.9)],"muted",3); ell(6+s*1.5,4.1,.18,.35,"c2",fill=True,w=3)
+curve([(7.5,4.55),(7,5.3),(6.2,4.85)],"bad",2.5,head=True); label(7.1,5.55,"pollen","bad",b=True,s=13)
+label(1.6,5,"stigma","c5",a="end",b=True); seg(1.8,5,5.5,4.65,"muted",w=1.5); label(1.6,3.9,"anther","c2",a="end",b=True); seg(1.8,3.9,4.25,4.05,"muted",w=1.5); label(10.1,1.9,"ovary → fruit","c5",a="start",b=True,s=13); seg(10,1.9,6.7,1.9,"muted",w=1.5); label(10.1,1.2,"ovule → seed",a="start",b=True,s=13); seg(10,1.2,6.45,1.5,"muted",w=1.5); label(10.1,4,"petal","c3",a="start",b=True); seg(10,4,9,4.1,"muted",w=1.5)
+```
 
 ### Genes and environment
 
@@ -284,6 +345,12 @@ arrow(.5,4.6,1.3,3.5,"c4",4); label(.75,4.7,"light",a="start",b=True); arrow(8.7
 
 Mostly from **carbon dioxide in the air**, plus water. Not from the soil. Van Helmont grew a willow for five years. The tree gained about 74 kg, and the soil lost less than 100 g. Soil gives minerals, which are needed only in small amounts.
 
+```fig Van Helmont's willow: almost none of the new mass came out of the soil
+view(0,12,0,4.8,500)
+seg(2.2,1.4,2.2,2.9,"c2",w=8); blob([(1.2,2.9),(1.5,3.9),(2.2,4.4),(2.9,3.9),(3.2,2.9),(2.2,2.6)],"c5",True); solid([(1.1,1.5),(3.3,1.5),(3,.5),(1.4,.5)],"muted")
+label(4.9,3.4,"tree gained",a="start",b=True); rect(4.9,2.5,5.6,.6,"c5",rx=0); label(10.7,2.8,"74 kg","c5",a="start",b=True,s=15); label(4.9,1.7,"soil lost",a="start",b=True); rect(4.9,.8,.03,.6,"bad",rx=0); label(5.2,1.1,"under 0.1 kg","bad",a="start",b=True,s=15); arrow(.3,4.5,1.2,3.9,"acc",3); label(.3,4.7-.95,"CO₂","acc",b=True,a="start",s=14)
+```
+
 ### Without oxygen
 
 **Fermentation** releases a little energy when there's no oxygen. In yeast it makes alcohol and carbon dioxide, which makes bread rise. In hard-working muscles it makes lactic acid.
@@ -291,6 +358,11 @@ Mostly from **carbon dioxide in the air**, plus water. Not from the soil. Van He
 ### What limits photosynthesis
 
 Light, carbon dioxide, temperature, and water. Raise one and the rate goes up until something else becomes the limit.
+
+```fig More light helps until something else runs short. Then only more of that helps.
+view(0,12,0,5,500)
+arrow(1,.9,11.2,.9,"ink"); arrow(1,.9,1,4.8,"ink"); fn(lambda x:.9+1.7*(1-exp(-(x-1)/1.3)),1,10.6,"acc",w=3.5); fn(lambda x:.9+3*(1-exp(-(x-1)/2.3)),1,10.6,"c5",w=3.5); label(8.6,2.25,"normal CO₂","acc",b=True); label(8.6,4.25,"extra CO₂","c5",b=True); label(6,.4,"amount of light",b=True,s=13); label(1.2,4.6,"rate",a="start",b=True,s=13); label(2.6,1.3,"light is the limit",a="start",s=12); label(8.6,1.75,"CO₂ is the limit",s=12)
+```
 
 ### Molecules of life
 
@@ -374,6 +446,12 @@ That is why there are few top predators and why food chains are short. In a food
 
 **Carrying capacity** is the most that the environment can support. Limiting factors that get stronger with crowding (food, disease, predators) are **density-dependent**. Floods and fires aren't.
 
+```fig Growth is fast while there's room, then levels off near the carrying capacity
+view(0,12,0,5,500)
+arrow(1,.9,11.2,.9,"ink"); arrow(1,.9,1,4.8,"ink"); seg(1,3.9,11,3.9,"c2",True,2.5); curve([(1+.25*i,.9+3/(1+exp(-(i*.25-3.6)*1.5))+(.28*sin((i*.25-5)*2.6)*exp(-(i*.25-5)*.25) if i>20 else 0)) for i in range(40)],"acc",3.5)
+label(3,4.3,"carrying capacity","c2",b=True); label(6,.4,"time",b=True,s=13); label(1.2,4.75,"number",a="start",b=True,s=12); label(5.3,1.9,"plenty of food",a="start",b=True,s=13); label(8.6,2.9,"crowding pushes back",b=True,s=13)
+```
+
 ### Cycles
 
 - **Carbon:** photosynthesis takes it out of the air. Respiration, decay, and burning put it back.
@@ -386,6 +464,15 @@ That is why there are few top predators and why food chains are short. In a food
 
 !!! trap "Following a change through a food web"
     If snakes disappear, mice increase, so the grass that mice eat decreases. Take one arrow at a time.
+
+```fig Arrows point to the eater. Take away the snake, and follow the arrows one at a time.
+view(0,12,0,5,500)
+P_={"grass":(6,.6,"c5"),"rabbit":(2.4,2.4,"acc"),"mouse":(6,2.4,"acc"),"insects":(9.6,2.4,"acc"),"hawk":(3,4.3,"c2"),"snake":(6.8,4.3,"bad"),"frog":(10.2,4.3,"c3")}
+for a,b in (("grass","rabbit"),("grass","mouse"),("grass","insects"),("rabbit","hawk"),("mouse","hawk"),("mouse","snake"),("insects","frog")):
+    x,y,_=P_[a]; u,v,_=P_[b]; L=sqrt((u-x)**2+(v-y)**2); arrow(x+(u-x)*.5/L,y+.42,u-(u-x)*.5/L,v-.45,"ink",2.2)
+for t,(x,y,c) in P_.items(): chip(x,y,t,c,14,1.9)
+no(8.15,4.3); label(7.2,2.75,"more","bad",a="start",b=True,s=13); label(7.2,.6,"less","bad",a="start",b=True,s=13)
+```
 ---quiz
 Q: Producers in a field store 50,000 units of energy. About how much reaches the animals that eat the plant-eaters?
 * 5,000
@@ -468,6 +555,15 @@ for r in range(2):
 - **Sex-linked:** the gene is on the X chromosome. Males have only one X, so one recessive allele is enough. That's why color blindness is more common in males.
 - **Polygenic:** many genes, such as height.
 
+```fig Cross red with white. A blend is incomplete dominance. Both colors side by side is codominance.
+view(0,12,0,4.6,500)
+def fl(x,y,c,c2=None,op=None):
+    for i,(a,b) in enumerate(reg(x,y,.48,6)): disc(a,b,.3,"bg" if c=="white" else (c2 if c2 and i%2 else c),"bad")
+    disc(x,y,.25,"c4")
+for X,t in ((3,"incomplete dominance"),(9,"codominance")): fl(X-1.3,3.6,"bad"); fl(X+1.3,3.6,"white"); label(X,3.6,"×",b=True,s=20); arrow(X,3.1,X,2.5,"ink",2.5); label(X,.4,t,b=True,s=15)
+raw('<g opacity=".45">'); [disc(a,b,.3,"bad") for a,b in reg(3,1.6,.48,6)]; raw('</g>'); disc(3,1.6,.25,"c4"); fl(9,1.6,"bad","bg"); label(4.2,1.6,"pink",b=True,a="start"); label(10.2,1.6,"both",b=True,a="start")
+```
+
 ### DNA to protein
 
 DNA is a double helix with four bases that pair: **A–T** and **C–G**.
@@ -477,6 +573,16 @@ DNA is a double helix with four bases that pair: **A–T** and **C–G**.
 3. **Translation** (at a ribosome): each three bases (a **codon**) call for one amino acid, and the chain folds into a protein.
 
 DNA `TAC` → mRNA `AUG`.
+
+```fig Three bases at a time. Change one letter and one amino acid may change with it.
+view(0,12,0,5.4,500)
+L=(("DNA","TACAAACCG","acc"),("mRNA","AUGUUUGGC","c2"))
+for k,(t,s,c) in enumerate(L):
+    y=4.1-1.5*k; label(1.9,y+.4,t,c,a="end",b=True,s=16)
+    for i,l in enumerate(s): x=2.3+.95*i+.3*(i//3); rect(x,y,.9,.8,c,solid=False); label(x+.45,y+.4,l,b=True,s=17); (arrow(x+.45,y-.08,x+.45,y-.62,"muted",1.5) if k==0 else None)
+label(1.9,.9,"protein","c5",a="end",b=True,s=16)
+for j,a in enumerate(("Met","Phe","Gly")): x=2.3+3.15*j; arrow(x+1.4,2.5,x+1.4,1.5,"c5",2.5); disc(x+1.4,.9,.5,"c5"); label(x+1.4,.9,a,"on",b=True); (seg(x+1.9,.9,x+4.05,.9,"c5",w=4) if j<2 else None)
+```
 
 A **mutation** is a change in the DNA. Most have little or no effect, some are harmful, and a few help. Only mutations in egg or sperm cells are passed on.
 
@@ -547,6 +653,16 @@ for g in range(3):
 !!! ex "Antibiotic resistance"
     In a large group of bacteria, a few happen to be resistant *already*. The antibiotic kills the others, and the resistant ones multiply. The drug didn't cause the resistance. It removed the competition.
 
+```fig Orange bacteria were resistant from the start. The drug only cleared away the rest.
+view(0,12,0,4.6,500)
+pts=[(-.7,.7),(0,.9),(.7,.7),(-1,0),(-.35,.25),(.35,.2),(1,0),(-.7,-.65),(0,-.5),(.65,-.65),(0,-1.05)]
+for X,k in ((2,0),(6,1),(10,2)):
+    circ(X,2.7,1.5,"muted",fill=True)
+    for i,(x,y) in enumerate(pts):
+        r=i in (4,9); raw('<g%s>'%(' opacity=".25"' if k==1 and not r else '')); rect(X+x-.2,2.7+y-.11,.4,.22,"c2" if r or k==2 else "acc",rx=5); raw('</g>')
+arrow(3.65,2.7,4.35,2.7,"ink",3); arrow(7.65,2.7,8.35,2.7,"ink",3); [label(x,.75,t,b=True,s=14) for x,t in ((2,"before"),(6,"after the drug"),(10,"a few days later"))]
+```
+
 An **adaptation** is an inherited trait that helps an organism survive or reproduce in its environment. If the environment changes, the same trait can become a disadvantage.
 
 ### Evidence
@@ -557,6 +673,15 @@ An **adaptation** is an inherited trait that helps an organism survive or reprod
 - **Vestigial structures:** the hip bones in whales.
 - **Embryos** of related animals look alike at early stages.
 - **DNA:** the more similar it is, the more recently two species shared an ancestor. This is the strongest evidence.
+
+```fig Same bones in the same order, stretched for different jobs
+view(0,12,0,5.6,500)
+def limb(X,hum,fo,wr,fi,sp,w):
+    y=5; seg(X,y,X,y-hum,"bad",w=w+3); y-=hum+.1; seg(X-.13,y,X-.13,y-fo,"acc",w=w); seg(X+.13,y,X+.13,y-fo,"c5",w=w); y-=fo+.15; [disc(X+d,y,.09,"c4") for d in (-.2,0,.2)]; y-=.13
+    for i in range(5): a=radians(-90+sp*(i-2)); l=fi*(1,1.15,1.2,1.1,.75)[i] if fi<1.5 else fi*(.25,1,1.05,.95,.8)[i]; x0=X+.1*(i-2); seg(x0,y,x0+l*cos(a),y+l*sin(a),"c3",w=max(2,w-2))
+limb(2,1.5,1.3,1,.9,14,6); limb(5.9,.75,1.2,1,1.75,24,4); limb(10,.6,.7,1,1.35,9,9)
+[label(x,.35,t,b=True,s=15) for x,t in ((2,"human arm"),(5.9,"bat wing"),(10,"whale flipper"))]
+```
 
 ### New species
 

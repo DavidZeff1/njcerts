@@ -436,13 +436,6 @@ for k,(L,n) in enumerate((((7,3,9,1,5),0),((1,3,9,7,5),1),((1,3,9,7,5),2),((1,3,
     label(1.45+3*k,.15,"start" if k==0 else "pass "+str(k),b=True,s=13)
 ```
 
-```fig Selection sort on 7 3 9 1 5. Green bars are the ones each pass has put in their final places.
-view(0,12,0,4.2,480)
-for k,(L,n) in enumerate((((7,3,9,1,5),0),((1,3,9,7,5),1),((1,3,9,7,5),2),((1,3,5,7,9),3))):
-    for i,v in enumerate(L): rect(.15+3*k+.53*i,1,.47,.3*v,"c5" if i<n else "acc",rx=2); label(.385+3*k+.53*i,.65,v,s=13)
-    label(1.45+3*k,.15,"start" if k==0 else "pass "+str(k),b=True,s=13)
-```
-
 After $k$ passes, the first $k$ items are the smallest ones, in their final places.
 
 ### Insertion sort

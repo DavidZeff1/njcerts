@@ -31,6 +31,14 @@ A theory doesn't grow up to become a law. A law says **what** happens and a theo
 
 **Accurate** means close to the true value. **Precise** means that repeated measurements are close to each other. A scale that always reads 2 grams too high is precise but not accurate. That is a **systematic error**, and repeating the measurement won't remove it. **Random errors** scatter both ways, and averaging many trials reduces them.
 
+```fig Accuracy is about the bull's-eye. Precision is about the grouping.
+view(0,12,0,4,480)
+for X,a,b,pts in ((1.5,"accurate","and precise",((-.1,.12),(.14,.05),(-.02,-.14),(.1,-.1))),(4.5,"precise,","not accurate",((.72,.72),(.9,.62),(.8,.9),(.95,.82))),(7.5,"accurate on average,","not precise",((-.7,.5),(.75,.35),(.05,-.95),(-.1,.1))),(10.5,"neither","",((-.9,-.3),(.1,-.95),(-.5,-.85),(.6,-.3)))):
+    for r,c in ((1.3,"acc"),(.87,"bg"),(.43,"bad")): disc(X,2.5,r,c)
+    for p in pts: disc(X+p[0],2.5+p[1],.13,"c4","ink")
+    lines(X,.55,[a,b] if b else [a],b=True,s=12)
+```
+
 Scientists publish their methods so that others can repeat the work (**replication**) and experts can check it (**peer review**). Ideas change when better evidence appears. That's a strength.
 
 !!! trap "Only a theory"
@@ -83,6 +91,12 @@ sum: Science asks how the world works. Engineering asks how to solve a problem w
 2. **Think of several solutions.**
 3. **Build and test a prototype.**
 4. **Improve** and test again.
+
+```fig The design cycle. A failed test sends you back with better information.
+view(0,10,0,5)
+box(.2,3.3,3.3,1.2,"Define","acc","criteria and limits"); box(6.5,3.3,3.3,1.2,"Imagine","c3","several solutions"); box(6.5,.4,3.3,1.2,"Build and test","c2","a prototype"); box(.2,.4,3.3,1.2,"Improve","c5","trade-offs")
+arrow(3.5,3.9,6.5,3.9,"ink",3); arrow(8.15,3.3,8.15,1.6,"ink",3); arrow(6.5,.8,3.5,.8,"ink",3); curve([(3.3,1.65),(5,2.5),(6.7,1.75)],"c5",3,True,True); label(5,2.75,"test again",c="c5",b=True)
+```
 
 It's a cycle, and a failed test gives useful information. The best design is a **trade-off**: a stronger bridge may cost more. "Optimize" means find the best balance for the criteria, not the maximum of everything.
 
@@ -176,6 +190,15 @@ Keep these four apart. Questions mix them on purpose.
 | **Eutrophication** | fertilizer washing into water | algae bloom, then rot and use up the oxygen, and fish die |
 
 Sea level rises for two reasons: water expands as it warms, and ice on **land** melts. Floating sea ice barely changes the level when it melts, just as ice cubes don't make a full glass overflow.
+
+```fig The greenhouse effect: sunlight gets in, but some of the heat leaving is caught and sent back
+view(0,10,0,5.2)
+disc(.9,4.4,.65,"c4"); rect(0,2.85,10,.7,"acc",False,0); label(9.8,3.85,"carbon dioxide, methane",a="end",b=True,s=13)
+blob([(-.1,0),(-.1,1),(3,1.25),(6,1.15),(10,1),(10.1,0),(5,-.05)],"c5",True); label(5,.5,"Earth's surface",c="on",b=True)
+arrow(1.5,4,3.1,1.35,"c4",5); label(2.95,2.3,"sunlight",b=True,a="start")
+curve([(5.2,1.3),(5.4,2),(5.1,2.7),(5.35,3.7),(5.2,4.9)],"c2",3,head=True); label(5.5,4.6,"some heat escapes",c="c2",b=True,a="start",s=13)
+curve([(6.6,1.3),(7.2,2.9),(7.9,2.9),(8.4,1.35)],"c2",3,head=True); label(7.55,2,"some is",c="c2",b=True,s=13) ; label(7.55,1.6,"sent back",c="c2",b=True,s=13)
+```
 
 ### Living things
 

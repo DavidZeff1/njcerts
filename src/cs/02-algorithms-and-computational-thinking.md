@@ -70,6 +70,15 @@ In decimal, 253 means $2\times100+5\times10+3\times1$. Binary works the same way
 |---|---|---|---|---|---|---|---|---|
 | Bit | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
 
+```fig Eight switches. Add the place values of the ones that are on. Each group of four is one hex digit.
+view(0,10,0,4.6)
+for i,b in enumerate("10110101"):
+    x=.65+1.24*i+(.03 if i>3 else -.03); on=b=="1"
+    rect(x-.52,1.9,1.04,1.3,"c4" if on else "soft",rx=8,line="ink" if on else "muted"); label(x,2.55,b,c="on4" if on else "muted",b=True,s=22); label(x,3.65,2**(7-i),b=on,c="ink" if on else "muted")
+for a,c,t in ((.1,"acc","8 + 2 + 1 = 11 = B"),(5.1,"c3","4 + 1 = 5")): seg(a+.05,1.5,a+4.75,1.5,c,w=3); label(a+2.4,1.05,t,c=c,b=True,s=15)
+label(5,.3,"B5 in hex, 181 in decimal",b=True,s=15)
+```
+
 $10110101_2=128+32+16+4+1=181$.
 
 ### Decimal to binary
@@ -259,6 +268,13 @@ Suppose one program does $n^2$ steps and another does $100n$. For 10 items the f
 | $O(n^2)$ | quadratic | 4 times | comparing every pair |
 | $O(2^n)$ | exponential | squared | trying every subset |
 
+```fig The same input, five kinds of growth. Small differences on the left become enormous on the right.
+view(-1,21,-9,105,460,260)
+axes(5,25,xl="",yl="steps")
+fn(lambda x:log2(x),1,20,"c5"); fn(lambda x:x,0,20,"acc"); fn(lambda x:x*log2(x),1,20,"c3"); fn(lambda x:x*x,0,10.1,"c4",w=3); fn(lambda x:2**x,0,6.7,"c2")
+label(19,10,"log n",c="c5",b=True,s=13); label(19,27,"n",c="acc",b=True,s=13); label(16.2,76,"n log n",c="c3",b=True,s=13); label(10.6,90,"n²",b=True,s=14,a="start"); label(5.9,90,"2ⁿ",c="c2",b=True,a="end",s=14)
+```
+
 To find it in code, count loops. One loop over the items is $n$. A loop inside a loop is $n\times n$. Two loops one **after** the other are $n+n$, which is still $O(n)$. A loop that halves what's left is $\log n$.
 
 ### Reasonable and unreasonable time
@@ -329,6 +345,16 @@ sum: Binary search throws away half the list at each look, but it works only if 
     Low 0, high 10, middle 5: the item is 23. Found at the first look.
 
     For 41: middle 5 is 23, too small, so low = 6. Middle of 6 and 10 is 8: 56, too big, so high = 7. Middle of 6 and 7 is 6 (rounding down): 38, too small, so low = 7. Middle is 7: 41. Four looks.
+
+```fig Binary search for 41. Each look removes about half of what is left.
+view(0,11,-.2,5.2,480)
+L=(2,5,8,12,16,23,38,41,56,72,91)
+for r,(lo,hi,m) in enumerate(((0,10,5),(6,10,8),(6,7,6),(7,7,7))):
+    y=4.1-1.25*r
+    for i,v in enumerate(L):
+        live=lo<=i<=hi; rect(i+.04,y,.92,.9,("c5" if v==41 else "c4") if i==m else "blue1" if live else "soft",rx=4)
+        label(i+.5,y+.45,v,c=("on" if v==41 else "on4") if i==m else "ink" if live else "faint",b=i==m)
+```
 
 ```
 int binarySearch ( int[] a, int n, int target )
@@ -402,6 +428,20 @@ Start with **7 3 9 1 5** for each.
 Find the smallest item in the unsorted part and swap it to the front.
 
 `7 3 9 1 5` → `1 3 9 7 5` → `1 3 9 7 5` → `1 3 5 7 9`
+
+```fig Selection sort on 7 3 9 1 5. Green bars are in their final places.
+view(0,12,0,4.2,480)
+for k,(L,n) in enumerate((((7,3,9,1,5),0),((1,3,9,7,5),1),((1,3,9,7,5),2),((1,3,5,7,9),3))):
+    for i,v in enumerate(L): rect(.15+3*k+.53*i,1,.47,.3*v,"c5" if i<n else "acc",rx=2); label(.385+3*k+.53*i,.65,v,s=13)
+    label(1.45+3*k,.15,"start" if k==0 else "pass "+str(k),b=True,s=13)
+```
+
+```fig Selection sort on 7 3 9 1 5. Green bars are the ones each pass has put in their final places.
+view(0,12,0,4.2,480)
+for k,(L,n) in enumerate((((7,3,9,1,5),0),((1,3,9,7,5),1),((1,3,9,7,5),2),((1,3,5,7,9),3))):
+    for i,v in enumerate(L): rect(.15+3*k+.53*i,1,.47,.3*v,"c5" if i<n else "acc",rx=2); label(.385+3*k+.53*i,.65,v,s=13)
+    label(1.45+3*k,.15,"start" if k==0 else "pass "+str(k),b=True,s=13)
+```
 
 After $k$ passes, the first $k$ items are the smallest ones, in their final places.
 
@@ -502,6 +542,16 @@ factorial(2) = 2 * factorial(1)
 factorial(1) = 1 * factorial(0)
 factorial(0) = 1
 then 1, 1, 2, 6, 24
+```
+
+```fig Calls go down the stairs to the base case. Answers come back up.
+view(0,10,0,5.6)
+for i,(n,a) in enumerate(((4,24),(3,6),(2,2),(1,1),(0,1))):
+    x,y=1.05*i,4.5-1.05*i; rect(x,y,2.3,.8,"c5" if n==0 else "acc",rx=5); label(x+1.15,y+.4,f"factorial({n})",c="on",b=True,s=13)
+    if n: label(x+2.5,y+.4,f"waits, then returns {a}",a="start",s=13)
+    else: label(x+2.5,y+.4,"base case: returns 1",a="start",c="c5",b=True,s=13)
+curve([(.35,4.2),(.6,2.4),(3.8,.35)],"c2",2.5,head=True); label(.1,1.5,"calls",c="c2",b=True,a="start")
+curve([(9.6,.6),(9.75,2.6),(9.2,5)],"c5",2.5,head=True); label(9.2,5.35,"answers",c="c5",b=True)
 ```
 
 Each waiting call uses memory on the **call stack**. If the base case is missing or never reached, calls pile up until the memory is gone: a **stack overflow**. `factorial(-1)` does that here, since subtracting 1 moves away from 0.
@@ -610,6 +660,17 @@ If `randInt(a, b)` includes both ends, then `randInt(1, 6) + randInt(1, 6)` isn'
 - Algorithms: choosing a random pivot in quicksort, so that no particular input is always slow
 
 A **Monte Carlo** method estimates an answer by random trials. Throw random points at a square with a circle inside it. The fraction that lands in the circle is about $\frac\pi4$. More trials give a better estimate.
+
+```fig Monte Carlo: count the random points that land in the circle, and you can estimate π
+view(0,10,0,5)
+rect(.2,.2,4.6,4.6,"soft",rx=0,line="ink"); circ(2.5,2.5,2.3,"acc",True)
+s=[7]; n=[0]
+def r(): s[0]=(s[0]*16807)%2147483647; return s[0]/2147483647
+for i in range(8): r()
+for i in range(200):
+    a,b=r(),r(); q=(a-.5)**2+(b-.5)**2<=.25; n[0]+=q; disc(.2+4.6*a,.2+4.6*b,.055,"acc" if q else "c2")
+lines(7.5,3.6,[f"{n[0]} of 200 points","are in the circle"],b=True,s=15); lines(7.5,2.1,[f"4 × {n[0]}/200 = {4*n[0]/200:.2f}","π = 3.14…"],"muted",s=15)
+```
 
 !!! trap "One run proves little"
     The program's output changes from run to run. To test code that uses random numbers, fix the seed, or check the range and the average over many runs.

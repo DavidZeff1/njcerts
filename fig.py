@@ -19,10 +19,10 @@ def draw(code, caption=""):
         a, b = P(x1, y1), P(x2, y2)
         out.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" class="f-{c}" stroke-width="{w}"{" stroke-dasharray=\"5 5\"" if d else ""}/>')
     def arrow(x1, y1, x2, y2, c="acc", w=2):
-        seg(x1, y1, x2, y2, c, w=w)
         a, b = P(x1, y1), P(x2, y2)
-        t = math.atan2(b[1] - a[1], b[0] - a[0])
-        pts = [(b[0] - 9 * math.cos(t + s), b[1] - 9 * math.sin(t + s)) for s in (.45, -.45)]
+        t = math.atan2(b[1] - a[1], b[0] - a[0]); n = max(9, 3 * w)   # the head grows with the line
+        seg(x1, y1, x2 - n * .7 * math.cos(t) / st["kx"], y2 + n * .7 * math.sin(t) / st["ky"], c, w=w)
+        pts = [(b[0] - n * math.cos(t + s), b[1] - n * math.sin(t + s)) for s in (.45, -.45)]
         out.append(f'<polygon points="{f(*b)} {f(*pts[0])} {f(*pts[1])}" class="fill-{c}"/>')
     def poly(pts, c="acc", fill=True, d=False):
         s = " ".join(f(*P(*p)) for p in pts)
@@ -52,7 +52,8 @@ def draw(code, caption=""):
         while i * ystep <= y1:
             seg(x0, i * ystep, x1, i * ystep, "grid", w=1); i += 1
         seg(x0, 0, x1, 0, "axis", w=1.5); seg(0, y0, 0, y1, "axis", w=1.5)
-        if nums:
+        if nums:   # leave room for the numbers when an axis is at the edge
+            st["left"] = 26 if P(0, 0)[0] < 24 else 6; st["low"] = 22 if st["h"] - P(0, 0)[1] < 20 else 6
             i = math.ceil(x0 / step)
             while i * step <= x1:
                 v = i * step
@@ -93,7 +94,44 @@ def draw(code, caption=""):
         out.append(f'<rect x="{a[0]:.1f}" y="{a[1]:.1f}" width="{w*st["kx"]:.1f}" height="{h*st["ky"]:.1f}" rx="6" class="f-{c} tint" stroke-width="1.5"/>')
         if t: label(x + w / 2, y + h / 2 + ((8 / st["ky"]) if sub else 0), t, b=True, s=s)
         if sub: label(x + w / 2, y + h / 2 - 10 / st["ky"], sub, "muted", s=12)
+    def raw(s): out.append(s)
+    def disc(x, y, r, c="acc", line=None):
+        """Solid circle. r is in x units, so it stays round."""
+        a = P(x, y)
+        out.append(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{r*st["kx"]:.1f}" class="solid-{c}{" f-"+line if line else ""}"{" stroke-width=\"2\"" if line else ""}/>')
+    def rect(x, y, w, h, c="acc", solid=True, rx=4, line=None):
+        a = P(x, y + h)
+        out.append(f'<rect x="{a[0]:.1f}" y="{a[1]:.1f}" width="{w*st["kx"]:.1f}" height="{h*st["ky"]:.1f}" rx="{rx}" class="{"solid-"+c if solid else "tint f-"+c}{" f-"+line if line else ""}" stroke-width="{1.5 if line or not solid else 0}"/>')
+    def _smooth(pts, close=False):
+        q = [P(*p) for p in pts]; n = len(q)
+        g = (lambda i: q[i % n]) if close else (lambda i: q[max(0, min(n - 1, i))])
+        d = f"M{f(*q[0])}"
+        for i in range(n if close else n - 1):
+            a, b, c_, e = g(i - 1), g(i), g(i + 1), g(i + 2)
+            d += f"C{f(b[0]+(c_[0]-a[0])/6, b[1]+(c_[1]-a[1])/6, c_[0]-(e[0]-b[0])/6, c_[1]-(e[1]-b[1])/6, *c_)}"
+        return d + ("Z" if close else "")
+    def curve(pts, c="acc", w=2.5, d=False, head=False):
+        """Smooth line through the points. head=True ends it with an arrowhead."""
+        out.append(f'<path d="{_smooth(pts)}" class="f-{c} none" stroke-width="{w}"{" stroke-dasharray=\"6 5\"" if d else ""}/>')
+        if head:
+            a, b = P(*pts[-2]), P(*pts[-1]); t = math.atan2(b[1] - a[1], b[0] - a[0]); n = max(10, 3 * w)
+            h = [(b[0] - n * math.cos(t + s), b[1] - n * math.sin(t + s)) for s in (.45, -.45)]
+            out.append(f'<polygon points="{f(*b)} {f(*h[0])} {f(*h[1])}" class="fill-{c}"/>')
+    def blob(pts, c="acc", solid=False, w=2):
+        """Smooth closed shape through the points."""
+        out.append(f'<path d="{_smooth(pts, True)}" class="{"solid-"+c if solid else "tint f-"+c}" stroke-width="{0 if solid else w}"/>')
+    def solid(pts, c="acc"):
+        out.append(f'<polygon points="{" ".join(f(*P(*p)) for p in pts)}" class="solid-{c}"/>')
+    def lines(x, y, ts, c="ink", a="middle", b=False, s=13, gap=1.3):
+        """Several lines of text, centered on y."""
+        for i, t in enumerate(ts): label(x, y + ((len(ts) - 1) / 2 - i) * s * gap / st["ky"], t, c, a, b, s)
+    def chip(x, y, t, c="acc", s=13, w=None):
+        """Filled rounded label centered on (x, y)."""
+        a = P(x, y); w = w * st["kx"] if w else len(str(t)) * s * .6 + 18; h = s + 12
+        out.append(f'<rect x="{a[0]-w/2:.1f}" y="{a[1]-h/2:.1f}" width="{w:.1f}" height="{h}" rx="6" class="solid-{c}"/>')
+        label(x, y, t, "on" + ("4" if c == "c4" else ""), b=True, s=s)
     view(0, 10, 0, 6)
-    env = dict(NS, view=view, seg=seg, arrow=arrow, poly=poly, circ=circ, arc=arc, label=label, pt=pt, axes=axes, fn=fn, area=area, right=right, box=box, range=range, abs=abs, max=max, min=min, enumerate=enumerate, str=str, len=len, zip=zip)
+    env = dict(NS, raw=raw, disc=disc, rect=rect, curve=curve, blob=blob, solid=solid, lines=lines, chip=chip, math=math, view=view, seg=seg, arrow=arrow, poly=poly, circ=circ, arc=arc, label=label, pt=pt, axes=axes, fn=fn, area=area, right=right, box=box, range=range, abs=abs, max=max, min=min, enumerate=enumerate, str=str, len=len, zip=zip)
     exec(code, env)
-    return f'<svg viewBox="-6 -6 {st["w"]+12:.0f} {st["h"]+12:.0f}" style="max-width:{st["w"]+12:.0f}px" role="img" aria-label="{html.escape(caption, quote=True)}">{"".join(out)}</svg>'
+    L = st.get("left", 6)
+    return f'<svg viewBox="-{L} -6 {st["w"]+6+L:.0f} {st["h"]+6+st.get("low", 6):.0f}" style="max-width:{st["w"]+6+L:.0f}px" role="img" aria-label="{html.escape(caption, quote=True)}">{"".join(out)}</svg>'

@@ -10,6 +10,13 @@ sum: A variable is a named place holding one value of one type, and operators ru
 | `char` | one character | `'7'` isn't the number 7 |
 | `String` | text | `+` joins |
 
+```fig Each variable is a labeled jar that accepts only one type of thing
+view(0,10,0,3.9)
+for i,(t,v,n,c) in enumerate((("int","17","age","acc"),("double","3.9","gpa","c3"),("boolean","true","passed","c5"),("char","'7'","key","c2"),("String",'"Ana"',"name","c4"))):
+    x=.15+1.98*i; rect(x+.25,2.75,1.3,.32,c,rx=3); rect(x,.75,1.8,2,c,False,14); label(x+.9,1.95,v,b=True,s=18); chip(x+.9,1.15,t,c,12,1.45); label(x+.9,.35,n,b=True); 
+label(5,3.55,"the value is inside, the type is on the jar, the name is below",c="muted",s=13)
+```
+
 A **constant** is a value that is given a name and never changes, such as `TAX_RATE`. Names like that are easier to read than `0.06625`, and you change the value in one place.
 
 ### Integer division and remainder
@@ -86,6 +93,13 @@ else if ( score ≥ 80 )
 else
     grade ← "C"
 end if
+```
+
+```fig A score of 85 stops at the first gate that says yes
+view(0,10,0,5.2)
+def gate(x,y,t): solid([(x-1.35,y),(x,y+.85),(x+1.35,y),(x,y-.85)],"c4"); label(x,y,t,c="on4",b=True,s=14)
+chip(1.5,4.85,"score = 85","ink",14); arrow(1.5,4.55,1.5,4,"ink"); gate(1.5,3.1,"≥ 90?"); arrow(2.85,3.1,7,3.1,"muted"); label(4.9,3.4,"yes",c="muted"); box(7,2.6,2.2,1,"grade A","muted")
+arrow(1.5,2.25,1.5,1.85,"c5",3); label(1.75,2.07,"no",c="c5",b=True,a="start") ; gate(1.5,1,"≥ 80?"); arrow(2.85,1,7,1,"c5",3); label(4.9,1.3,"yes, so stop here",c="c5",b=True); rect(7,.5,2.2,1,"c5"); label(8.1,1,"grade B",c="on",b=True)
 ```
 
 If you test `≥ 80` first, a 95 gets a B, because the first true branch wins and the others are skipped. If you replace `else if` with separate `if` statements, *every* test runs, and a later one can overwrite the result.
@@ -189,6 +203,16 @@ print a + b
 | start | 2 | 10 | yes |
 | 1 | 4 | 9 | yes |
 | 2 | 8 | 8 | no, stop |
+
+```fig The loop runs while the a line is below the b line. They meet after pass 2.
+view(-.4,3.2,-1.2,12,420,220)
+axes(1,2,xl="",yl="")
+for c,L,d in (("c2",(2,4,8),1),("acc",(10,9,8),1)):
+    for i in range(2): seg(i,L[i],i+1,L[i+1],c,w=3)
+label(.12,1.1,"a = 2",c="c2",b=True,a="start"); label(1.1,3.2,"a = 4",c="c2",b=True,a="start"); label(.12,10.7,"b = 10",c="acc",b=True,a="start"); label(1.05,9.8,"b = 9",c="acc",b=True,a="start")
+for x,y,c in ((0,2,"c2"),(1,4,"c2"),(0,10,"acc"),(1,9,"acc")): pt(x,y,c=c)
+pt(2,8,c="c5"); label(2.1,8,"both 8: stop",a="start",c="c5",b=True); label(2.75,.7,"pass",c="muted",s=13)
+```
 
 It prints 16. The body always finishes before the condition is tested again.
 
@@ -301,6 +325,15 @@ end change
 int x ← 5
 int[] a ← { 1, 2, 3 }
 change( x, a )
+```
+
+```fig x is copied, so the original is safe. Both array names lead to the same array.
+view(0,10,0,4.8)
+label(1.9,4.5,"Your program",b=True,s=15); label(8,4.5,"Inside change()",b=True,s=15); seg(5,.1,5,4.2,"grid",w=2)
+box(1,3,1.8,.9,"x = 5","acc"); arrow(2.9,3.45,7,3.45,"muted"); chip(5,3.45,"copy","muted",13); box(7.1,3,1.8,.9,"n = 99","c2")
+label(.5,1.2,"a",b=True,s=18); arrow(.8,1.2,1.4,1.2,"acc",3)
+for i,v in enumerate((99,2,3)): rect(1.45+.95*i,.75,.9,.9,"c2" if i==0 else "blue1",rx=3); label(1.9+.95*i,1.2,v,b=True,c="on" if i==0 else "ink",s=16)
+label(9,1.2,"list",b=True,s=18); arrow(8.5,1.2,4.45,1.2,"c2",3); label(6.5,.7,"same array",c="c2",b=True)
 ```
 
 In languages such as Java, `x` is still 5, but `a[0]` is now 99. The array variable holds a reference, so the procedure works on the same array.
@@ -553,6 +586,13 @@ Account b ← new Account( 50 )
 a.deposit( 25 )
 ```
 
+```fig One plan, many objects. Each one keeps its own balance.
+view(0,10,0,4.8)
+rect(.2,.7,3.9,3.5,"acc",rx=6); label(2.15,3.75,"class Account",c="on",b=True,s=15); seg(.5,3.35,3.8,3.35,"on",w=1.5); lines(2.15,2.1,["balance","","deposit( )","getBalance( )"],"on",s=14); label(2.15,.3,"the plan",c="muted")
+for y,n,v,c in ((2.7,"a",125,"c5"),(.7,"b",50,"c2")): curve([(4.15,2.45),(5.2,2.5 if y>2 else 2.1),(6.2,y+.75)],c,3,head=True); rect(6.3,y,3.4,1.5,c,rx=12); label(6.9,y+.75,n,c="on",b=True,s=24); lines(8.4,y+.75,["balance",str(v)],"on",b=True,s=15)
+label(5,3.25,"new",b=True); label(8,.3,"the objects",c="muted")
+```
+
 `a` now holds 125 and `b` still holds 50. Each object, or **instance**, has its own copy of the **attributes**. **Methods** are its procedures. The **constructor** runs when you write `new`.
 
 ### Four ideas
@@ -627,6 +667,13 @@ If a grade must be from 0 to 100, good tests are:
 - **typical:** 75
 - **boundaries:** 0 and 100, and just outside, -1 and 101
 - **invalid:** "abc", or nothing
+
+```fig Test the middle once, and test the edges on both sides
+view(-22,122,0,5,460,160)
+rect(0,2,100,.9,"c5",rx=0); rect(-22,2,22,.9,"c2",rx=0); rect(100,2,22,.9,"c2",rx=0); label(50,2.45,"valid grades",c="on",b=True)
+for x,t,dx,y in ((-4,"-1",-5,3.9),(3,"0",3,3.9),(75,"75",0,3.9),(97,"100",-3,3.9),(104,"101",6,3.9)): pt(x,2.45,c="ink"); seg(x,2.6,x+dx,3.5,"ink",w=1.5); label(x+dx,y,t,b=True,s=15)
+label(-11,1.4,"reject",c="c2",b=True); label(111,1.4,"reject",c="c2",b=True); label(50,.5,"most bugs hide at the two borders",c="muted")
+```
 
 Also try an empty list, a list with one item, repeated values, and items already in order. Most bugs are at the edges. Work out the expected result **before** you run it.
 
@@ -712,6 +759,12 @@ when saveButton is clicked
 end when
 ```
 
+```fig The program waits. The user decides what happens next.
+view(0,10,0,5)
+box(3.3,3.7,3.4,1.1,"Event loop","muted","waiting"); box(7.2,1.9,2.7,1.2,"Event","c2","click, key, timer"); box(3.3,.2,3.4,1.1,"Event handler","acc","runs your code"); box(.1,1.9,2.7,1.2,"Feedback","c5",'"Saved"')
+curve([(6.75,4.3),(8.1,4),(8.5,3.2)],"ink",2.5,head=True); curve([(8.5,1.85),(8.1,1),(6.8,.7)],"ink",2.5,head=True); curve([(3.25,.7),(1.9,1),(1.5,1.8)],"ink",2.5,head=True); curve([(1.5,3.15),(1.9,4),(3.2,4.3)],"ink",2.5,head=True)
+```
+
 Because you can't predict the order, handlers must cope with anything: a double click, or Save pressed before anything is typed.
 
 ### Usability
@@ -788,6 +841,14 @@ Assembly is translated by an **assembler**. **Low-level** languages are close to
 | Syntax errors | reported before it runs | found when that line is reached |
 | Moving to another system | compile again | works wherever there's an interpreter |
 | Usual examples | C, C++, Rust | Python, JavaScript |
+
+```fig A compiler translates the whole book first. An interpreter translates as it reads aloud.
+view(0,10,0,4.8)
+label(0,4.5,"Compiler",c="acc",b=True,a="start",s=15); label(0,2,"Interpreter",c="c2",b=True,a="start",s=15)
+for x,w,t,s in ((0,2.5,"all the code",""),(3.7,2.7,"executable file",""),(7.6,2.3,"runs fast","")): box(x,2.9,w,1.1,t,"acc",s,13)
+arrow(2.5,3.45,3.7,3.45,"acc",3); arrow(6.4,3.45,7.6,3.45,"acc",3)
+for i in range(3): x=3.4*i; rect(x,.4,1.35,1.1,"c2"); label(x+.68,.95,"line "+str(i+1),c="on",b=True,s=13); arrow(x+1.38,.95,x+1.9,.95,"c2",2); label(x+2.45,.95,"run it",b=True,s=13) ; (arrow(x+2.98,.95,x+3.38,.95,"c2",2) if i<2 else None)
+```
 
 Some do both. Java compiles to **bytecode**, which a virtual machine then runs on any system.
 

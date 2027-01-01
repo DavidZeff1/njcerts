@@ -8,6 +8,13 @@ Read the question first, then the passage once with that question in mind. Every
 
 Ask what the author would say if you gave them only one sentence. Then test your choice: does *each* paragraph or sentence help to support it?
 
+```fig Each detail is a post that holds up the sign. If a sentence can't help hold it up, you have the wrong main idea.
+view(0,10,0,4.8)
+for x in (1.7,5,8.3): rect(x-.12,1.5,.24,1.7,"muted",rx=0)
+rect(.3,3,9.4,1.5,"c5",rx=10); lines(5,3.75,["Main idea","Wild bees are pollinators that people overlook"],"on",b=True,s=15)
+for x,a,b in ((1.7,"4,000 native","species"),(5,"fly in cool,","wet weather"),(8.3,"more wild species,","more fruit")): box(x-1.5,.3,3,1.2,"","acc"); lines(x,.9,[a,b])
+```
+
 Wrong options fail in predictable ways:
 
 - **Too narrow:** true, but only one detail.
@@ -119,6 +126,15 @@ tests: 5713:I
 sum: An inference is a small, safe step beyond what the text says, not a guess about what could be true.
 
 "It can reasonably be inferred", "the passage suggests", and "the author implies" all ask for something that isn't stated but **must be true, or almost certainly is,** if the passage is.
+
+```fig Take the smallest step the text allows. A guess needs facts that the passage never gave you.
+view(0,10,0,4.4)
+rect(0,0,3,1.5,"acc",rx=4); lines(1.5,.75,["The text:","evening visits rose"],"on",b=True)
+rect(3.5,0,2.7,1.9,"c5",rx=4); lines(4.85,.95,["Safe inference:","some people","prefer evenings"],"on",b=True)
+rect(8,0,2,3.1,"c2",rx=4); lines(9,1.55,["Guess:","the museum","earns more"],"on",b=True)
+curve([(1.5,1.7),(3,2.7),(4.7,2.05)],"c5",3,head=True); label(3,3,"small step",c="c5",b=True)
+curve([(5,2.1),(6.6,3.9),(8.8,3.25)],"c2",3,True,True); label(6.3,4.15,"leap over missing facts",c="c2",b=True)
+```
 
 ### Test an inference
 
@@ -233,6 +249,15 @@ Mark the words that carry a feeling. *Claims* is doubtful where *shows* is confi
 
 Most passages are measured, so the right answer is usually moderate: *cautious, skeptical, admiring, concerned, neutral*. Extreme options such as *furious* or *ecstatic* are rarely right. "Qualified approval" means approval with some reservations.
 
+```fig Most right answers sit in the middle of the dial. The ends are usually traps.
+view(-5.5,5.5,-.5,4.9)
+for i,c in enumerate(("c2","c4","c5","c4","c2")):
+    a0,a1=180-36*i,144-36*i
+    solid([(r*cos(radians(a0+(a1-a0)*k/12)),r*sin(radians(a0+(a1-a0)*k/12))) for r,ks in ((3.6,range(13)),(2.3,range(12,-1,-1))) for k in ks],c)
+for a,t,an in ((162,"furious","end"),(126,"skeptical","end"),(90,"neutral","middle"),(54,"admiring","start"),(18,"ecstatic","start")): label(3.85*cos(radians(a)),3.9*sin(radians(a))+.1,t,b=True,a=an)
+seg(0,0,-.9,2.5,"ink",w=5); disc(0,0,.3,"ink")
+```
+
 ### Words in context
 
 The test chooses common words with several meanings. Cover the word, put in your own, and find the closest option. The most familiar meaning is often the trap.
@@ -319,6 +344,18 @@ E: "Almost bare" explains the word. "Additional" is the familiar meaning.
 === structure | How a passage is organized
 tests: 5713:II
 sum: Follow the signal words, because they show how each part relates to the one before.
+
+```fig Six shapes a passage can take
+view(0,10,0,6.6)
+for i,t in enumerate(("Cause and effect","Problem and solution","Compare and contrast","Sequence","Claim and support","General to specific")): label(1.65+3.35*(i%3),.35+3.4*(1-i//3),t,b=True,s=13)
+disc(.7,5,.45,"acc"); arrow(1.25,5,2,5,"ink"); disc(2.5,5,.45,"c2")
+solid([(4.3,4.5),(5.3,4.5),(4.8,5.5)],"c2"); label(4.8,4.8,"!",c="on",b=True,s=16); arrow(5.35,5,5.85,5,"ink"); rect(5.95,4.65,.7,.7,"c5")
+circ(7.9,5,.8,"acc",True); circ(8.9,5,.8,"c2",True)
+for i in range(4): disc(.5+.78*i,1.7,.26,"c3"); label(.5+.78*i,1.7,i+1,c="on",b=True,s=13)
+for x in (4.1,5,5.9): seg(5,2.2,x,1.25,"ink"); disc(x,1.2,.24,"c4")
+rect(4.2,2,1.6,.55,"acc"); label(5,2.27,"claim",c="on",b=True,s=13)
+for i,w in enumerate((2.4,1.5,.7)): rect(8.35-w/2,2.1-.55*i,w,.42,("acc","c3","c2")[i])
+```
 
 | Pattern | Signals |
 |---|---|
@@ -436,6 +473,15 @@ sum: Separate the conclusion from the evidence, then find the unstated idea that
 
 !!! ex "Find the gap"
     "Sales rose after we changed the logo, so the new logo works." Evidence: sales rose. Conclusion: the logo caused it. Assumption: nothing else changed. If a competitor closed that month, the argument is weaker.
+
+```fig The assumption is the bridge. Knock it out and the conclusion can't be reached.
+view(0,10,0,3.8)
+rect(0,0,10,.5,"soft",rx=0)
+rect(0,.2,2.9,1.9,"acc",rx=3); lines(1.45,1.15,["Evidence","Sales rose after","the new logo"],"on",b=True)
+rect(7.1,.2,2.9,1.9,"c5",rx=3); lines(8.55,1.15,["Conclusion","The logo","works"],"on",b=True)
+rect(2.8,2.1,4.4,.35,"c2",rx=0); curve([(2.9,1.9),(5,.9),(7.1,1.9)],"c2",3,True)
+lines(5,3.1,["Unstated assumption:","nothing else changed"],"c2",b=True,s=14)
+```
 
 To test an assumption, **negate** it. "Something else caused the rise" destroys the argument, so the author was relying on the opposite.
 
@@ -579,6 +625,15 @@ These questions move an idea somewhere else. "Which situation is most similar?" 
     > Offering a reward for each rat's tail led people to breed rats.
 
     General idea: a reward for a sign of progress encourages people to produce the sign and not the progress. A match: paying programmers for each bug they repair leads some to write more bugs. Not a match: poison that kills rats also kills cats. That's an unintended effect, but not one caused by a reward.
+
+```fig Different subjects, same structure
+view(0,10,0,5.2)
+for y,a,b,c in ((3.5,"Reward for each","rat's tail","acc"),(.2,"Pay for each","bug repaired","c3")):
+    box(0,y,3.1,1.4,"",c); lines(1.55,y+.7,[a,b],b=True)
+    arrow(3.1,y+.7,6.9,y+.7,c,3)
+    box(6.9,y,3.1,1.4,"",c); lines(8.45,y+.7,["People breed","more rats"] if c=="acc" else ["Programmers write","more bugs"],b=True)
+chip(5,2.55,"reward the sign, get more of the sign","c4",14); seg(5,4.1,5,2.9,"muted",True); seg(5,2.2,5,1,"muted",True)
+```
 
 ### What would the author say?
 

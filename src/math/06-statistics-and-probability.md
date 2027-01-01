@@ -18,6 +18,20 @@ In an **experiment** the researcher decides who gets the treatment. In an **obse
 - **Cluster:** split into groups that are each a mix (such as homerooms), pick some groups, and survey everyone in them.
 - **Systematic:** every 10th person on a list, from a random start.
 
+```fig Stratified takes some from every group. Cluster takes everyone from some groups.
+view(0,10,0,4.8)
+for X,t,hit in ((.1,"Stratified",lambda g,k:k in ((1,6,8),(0,4,7),(2,3,8))[g]),(5.3,"Cluster",lambda g,k:g==1)):
+    label(X+2.3,4.5,t,b=True,s=15)
+    for g in range(3):
+        rect(X+1.55*g,1,1.45,3,"soft",rx=6,line="muted")
+        for k in range(9):
+            col=("acc","c3","c2")[g] if X<1 else ("acc","c3","c2")[(k+k//3+g)%3]
+            x,y=X+1.55*g+.35+.38*(k%3),1.55+.95*(k//3)
+            disc(x,y,.12,col)
+            if hit(g,k): circ(x,y,.175,"ink")
+label(5,.5,"Colors are kinds of people. A ring means chosen.",c="muted",s=13)
+```
+
 ### Bias
 
 A method is biased if it tends to miss in one direction. A bigger sample doesn't repair it.
@@ -255,6 +269,16 @@ $P(B\mid A)$ is the probability of $B$ given that $A$ happened. If knowing $A$ d
 !!! ex "With and without replacement"
     A bag has 5 red and 3 blue marbles. The chance of two reds *with* replacement is $\frac58\cdot\frac58=\frac{25}{64}$. *Without* it, the second draw is from 4 reds out of 7: $\frac58\cdot\frac47=\frac{5}{14}$.
 
+```fig Two draws without replacement. Multiply along a branch, and add between branches.
+view(0,10,0,5.6)
+B=(((.4,2.8),(3.3,4.2),"5/8","bad",.3),((.4,2.8),(3.3,1.4),"3/8","acc",-.3),((3.3,4.2),(6.2,5),"4/7","bad",.3),((3.3,4.2),(6.2,3.5),"3/7","acc",-.3),((3.3,1.4),(6.2,2.1),"5/7","bad",.3),((3.3,1.4),(6.2,.6),"2/7","acc",-.3))
+for a,b,*z in B: seg(*a,*b,"muted",w=2.5)
+for a,b,t,c,o in B:
+    label((a[0]+b[0])/2,(a[1]+b[1])/2+o*1.2,t,b=True); disc(*b,.3,c); label(*b,"R" if c=="bad" else "B",c="on",b=True,s=13)
+disc(.4,2.8,.14,"ink")
+for y,t in ((5,"red, red = 20/56"),(3.5,"red, blue = 15/56"),(2.1,"blue, red = 15/56"),(.6,"blue, blue = 6/56")): label(6.75,y,t,a="start",s=14,b=y==5)
+```
+
 !!! ex "At least one"
     Roll a die 3 times. The chance of at least one six is 1 minus the chance of none: $1-\left(\frac56\right)^3=\frac{91}{216}\approx0.42$. It isn't $\frac36$.
 
@@ -334,6 +358,12 @@ $p^k(1-p)^{n-k}$ is the chance of one particular order, and $\binom nk$ counts t
 
 !!! ex "Three heads in five flips"
     $\binom53\left(\frac12\right)^5=\frac{10}{32}=\frac5{16}$.
+
+```fig Heads in five fair flips: how many of the 32 orders give each count
+view(-.7,5.7,-1.6,11.6,440,220)
+for k,v in enumerate((1,5,10,10,5,1)): rect(k-.4,0,.8,v,"c2" if k==3 else "acc",rx=3); label(k,v+.75,f"{v}/32",b=True,s=13); label(k,-.8,str(k),b=k==3)
+seg(-.6,0,5.6,0,"axis",w=1.5)
+```
 
 !!! trap "At least"
     "At least 1" is 1 minus "none". "At least 3 of 5" means adding the chances of 3, 4, and 5.

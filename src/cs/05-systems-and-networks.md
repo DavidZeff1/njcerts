@@ -13,6 +13,15 @@ sum: The processor repeats one simple cycle billions of times a second, and the 
 
 Going down from registers to storage, each level is slower, cheaper, and larger.
 
+```fig Close to the processor is fast and tiny. Far away is slow and roomy.
+view(0,10,0,5)
+for i,(t,c) in enumerate((("Registers","c2"),("Cache","c4"),("RAM","c5"),("SSD or hard drive","acc"))):
+    y=3.75-1.2*i; 
+    w1=1.05+.75*i; w2=1.05+.75*(i+.85); solid([(5-w1,y+1.05),(5+w1,y+1.05),(5+w2,y),(5-w2,y)],c); label(5,y+.5,t,c="on4" if c=="c4" else "on",b=True)
+arrow(1,.5,1,4.5,"c2",3); label(1.2,4.3,"faster",c="c2",b=True,a="start")
+arrow(9,4.5,9,.5,"acc",3); label(8.8,4.3,"larger",c="acc",b=True,a="end")
+```
+
 ### Fetch, decode, execute
 
 1. **Fetch** the next instruction from memory. The **program counter** holds its address.
@@ -124,6 +133,20 @@ A satellite link can have high bandwidth and still feel bad in a video call beca
 
 In a **star**, every device connects to a central switch. If one cable fails, only that device is lost, but if the switch fails, everything stops. In a **mesh**, there are many paths between devices. If one breaks, data goes another way. That is **redundancy**, and it's why the internet keeps working when parts of it fail.
 
+```fig In a star, losing the center stops everyone. In a mesh, data finds another way around.
+view(0,10,0,5.2)
+label(2.3,.2,"Star",b=True,s=15); label(7.7,.2,"Mesh",b=True,s=15)
+p=[(2.3+1.8*cos(radians(90+60*i)),2.8+1.8*sin(radians(90+60*i))) for i in range(6)]
+for a in p: seg(2.3,2.8,*a,"muted",w=2.5)
+for a in p: disc(*a,.32,"acc")
+rect(1.65,2.4,1.3,.8,"c2"); label(2.3,2.8,"switch",c="on",b=True,s=13)
+m=[(7.7+1.8*cos(radians(90+72*i)),2.7+1.8*sin(radians(90+72*i))) for i in range(5)]
+for i in range(5):
+    for j in range(i): seg(*m[i],*m[j],"c2" if (i,j)==(1,0) else "c5" if (i,j) in ((4,0),(4,1)) else "muted",d=(i,j)==(1,0),w=4 if (i,j) in ((4,0),(4,1)) else 2)
+for a in m: disc(*a,.32,"acc")
+label(6.55,4.25,"✗",c="c2",b=True,s=20)
+```
+
 **Client–server:** clients ask a central server, which is easier to manage and secure, but one failure affects everyone. **Peer-to-peer:** devices share directly with one another. No central cost, but harder to control.
 
 !!! trap "Switch or router"
@@ -180,6 +203,16 @@ Each layer uses only the one below. You can change from Wi-Fi to a cable and you
 ### Packets
 
 A message is cut into **packets**. Each has a source address, a destination address, and a sequence number. Packets may take different routes and arrive out of order.
+
+```fig Packets can take different roads and arrive out of order. TCP puts them back in order.
+view(0,10,0,4.8)
+box(0,1.6,1.7,1.6,"Sender","acc",s=13); box(8.3,1.6,1.7,1.6,"Receiver","acc",s=13)
+R=dict(a=(3.5,4),b=(5,2.4),c=(3.5,.8),d=(6.6,4),e=(6.6,.8))
+for s in (((1.7,2.7),R["a"],"c2"),(R["a"],R["d"],"c2"),(R["d"],(8.3,2.8),"c2"),((1.7,2.4),R["b"],"c3"),(R["b"],(8.3,2.4),"c3"),((1.7,2.1),R["c"],"c5"),(R["c"],R["e"],"c5"),(R["e"],(8.3,2),"c5"),(R["a"],R["b"],"grid"),(R["c"],R["b"],"grid"),(R["b"],R["d"],"grid"),(R["b"],R["e"],"grid")): seg(*s[0],*s[1],s[2],w=3)
+for v in R.values(): disc(*v,.24,"ink")
+for x,y,t,c in ((5.05,4,"1","c2"),(3.6,2.4,"2","c3"),(5.05,.8,"3","c5")): rect(x-.3,y-.3,.6,.6,c,line="bg"); label(x,y,t,c="on",b=True,s=15)
+label(5,4.6,"routers pass each packet along",c="muted",s=13)
+```
 
 - **IP** gets each packet to the right address, but doesn't promise that it arrives.
 - **TCP** numbers the packets, asks again for missing ones, and puts them in order. Reliable. Used for web pages, email, and files.
@@ -261,6 +294,12 @@ sum: Security protects five things, and people are attacked more often than the 
 | **Non-repudiation** | Can the sender deny having sent it? | there's no signature or log |
 
 ETS names this list, so expect to match a situation to a pillar.
+
+```fig Take away any pillar and the roof comes down
+view(0,10,0,5.4,540)
+solid([(0,3.9),(5,5.3),(10,3.9)],"acc"); label(5,4.35,"Security",c="on",b=True,s=18); rect(0,3.5,10,.3,"acc",rx=0); rect(0,.1,10,.3,"ink",rx=0)
+for i,(t,a,b) in enumerate((("Confidentiality","Who can","see it?"),("Integrity","Is it","unchanged?"),("Availability","Is it there","when needed?"),("Authentication","Is it","really you?"),("Non-repudiation","Can you","deny it?"))): x=.08+2*i; rect(x,.4,1.84,3.1,("c5","c2","c3","c5","c2")[i],False,0); label(x+.92,2.9,t,b=True,s=12); lines(x+.92,1.7,[a,b],s=13)
+```
 
 ### Threats
 
@@ -347,6 +386,15 @@ sum: The cloud rents you someone else's computers. You gain flexibility and give
 - **Software (SaaS):** use a finished app in a browser, such as Google Docs.
 - **Platform (PaaS):** run your own code without managing servers.
 - **Infrastructure (IaaS):** rent virtual machines and storage.
+
+```fig The further right you go, the more the provider looks after
+view(0,11,0,5,480)
+for i,(t,n) in enumerate((("Local",0),("IaaS",2),("PaaS",3),("SaaS",4))):
+    for j,l in enumerate(("Hardware","Network","System","App")): prov=j<n; rect(.1+2.25*i,.9+.82*j,2.05,.74,"acc" if prov else "c4",rx=4); label(1.125+2.25*i,1.27+.82*j,l,c="on" if prov else "on4",b=True,s=13)
+    label(1.125+2.25*i,4.6,t,b=True,s=15)
+rect(.4,.15,.4,.4,"c4"); label(.95,.35,"you manage it",a="start",s=13); rect(4.4,.15,.4,.4,"acc"); label(4.95,.35,"the provider manages it",a="start",s=13)
+lines(10.05,2.6,["Your","passwords","and sharing","settings are","always yours"],"muted",s=12)
+```
 
 **Scalability** is the main reason that companies use the cloud. A ticket site can add servers for one hour and then let them go. If they owned the machines, most would sit idle.
 

@@ -15,6 +15,16 @@ sum: All living things are made of cells, all cells come from other cells, and e
 | Chloroplast | photosynthesis | plants, algae |
 | Large vacuole | stores water, keeps the cell firm | plants |
 
+```fig A plant cell. An animal cell has no wall, no chloroplasts, and no large vacuole.
+view(0,10,0,6,480)
+rect(2.3,.4,5.4,5.2,"c5",rx=26); rect(2.5,.58,5,4.84,"bg",rx=22); rect(2.5,.58,5,4.84,"c5",False,22)
+blob([(4.2,1.3),(6,1.1),(6.5,2),(6.2,3),(4.6,3),(3.8,2.2)],"acc",True); lines(5.15,2.1,["large","vacuole"],"on",b=True,s=13)
+disc(4,4.25,.75,"c3"); disc(4.1,4.3,.28,"ink")
+for x,y in ((5.7,4.7),(6.7,3.6),(3.2,1.5)): blob([(x-.48,y),(x,y+.25),(x+.48,y),(x,y-.25)],"c5",True)
+for x,y in ((5.6,3.7),(6.75,4.4)): blob([(x-.4,y),(x,y+.2),(x+.4,y),(x,y-.2)],"c2",True)
+for a,b,t,an in (((2.1,5.2),(2.4,5),"Cell wall","end"),((2.1,3.3),(2.52,3.3),"Membrane","end"),((2.1,4.25),(3.3,4.25),"Nucleus","end"),((2.1,1.5),(2.8,1.5),"Chloroplast","end"),((7.9,4.4),(7.1,4.4),"Mitochondrion","start"),((7.9,2.2),(6.9,2.2),"Cytoplasm","start")): seg(*a,*b,"ink",w=1.5); label(a[0]+(-.1 if an=="end" else .1),a[1],t,a=an,b=True,s=13)
+```
+
 **Prokaryotes** (bacteria) have no nucleus and are small and simple. **Eukaryotes** (plants, animals, fungi, protists) have a nucleus.
 
 **Plant cells have mitochondria too.** They make sugar in chloroplasts and then use it in mitochondria.
@@ -105,6 +115,15 @@ The body measures something, compares it with a target, and corrects it. When yo
 
 body → right side of the heart → lungs (picks up oxygen) → left side of the heart → body. **Arteries** carry blood *away* from the heart, **veins** bring it back, and exchange happens through the thin walls of **capillaries**.
 
+```fig Blood goes around in a figure eight: lungs, body, and back through the heart each time. The heart is drawn as if it faces you, so its right side is on your left.
+view(0,10,0,6.4,440)
+blob([(3.9,6.1),(4.7,6),(4.7,5),(3.5,4.9),(3.3,5.5)],"acc",True); blob([(6.1,6.1),(5.3,6),(5.3,5),(6.5,4.9),(6.7,5.5)],"acc",True); label(7,5.5,"Lungs",a="start",b=True,s=15)
+rect(3.5,2.4,1.45,1.6,"acc",rx=12); rect(5.05,2.4,1.45,1.6,"bad",rx=12); lines(4.22,3.2,["right","heart"],"on",b=True); lines(5.78,3.2,["left","heart"],"on",b=True)
+rect(3.3,.2,3.4,1,"c3",rx=14); label(5,.7,"Body",c="on",b=True,s=15)
+curve([(3.5,3.5),(2.3,4.2),(2.3,5.1),(3.2,5.5)],"acc",4,head=True); curve([(6.8,5.1),(7.9,4.6),(7.7,3.7),(6.6,3.4)],"bad",4,head=True); curve([(6.55,2.9),(8,2.5),(8,1.1),(6.8,.7)],"bad",4,head=True); curve([(3.2,.7),(2,1.1),(2,2.5),(3.4,2.9)],"acc",4,head=True)
+lines(1.1,3.2,["low in","oxygen"],"acc",b=True); lines(9.1,3.2,["rich in","oxygen"],"bad",b=True)
+```
+
 ### Senses and signals
 
 **Receptors** respond to light, sound, touch, or chemicals and turn it into electrical signals. **Neurons** carry them to the brain, which makes sense of them and may send a signal to a muscle.
@@ -168,6 +187,19 @@ sum: Mitosis makes identical copies for growth and repair. Meiosis makes sex cel
 | Cells made | 2 | 4 |
 | Chromosomes | same number (46 in people) | half (23) |
 | Compared with the parent cell | identical | all different |
+
+```fig Mitosis divides once and keeps 46 chromosomes. Meiosis divides twice and ends with 23.
+view(0,10,0,5.6)
+label(2.3,5.3,"Mitosis",b=True,s=15); label(7.5,5.3,"Meiosis",b=True,s=15); seg(4.6,.2,4.6,5.4,"grid",w=2)
+def c(x,y,n,k,r=.5): disc(x,y,r,k); label(x,y,n,c="on",b=True,s=14)
+for x in (1.3,3.3): arrow(2.3,3.9,x,2.6,"ink")
+c(2.3,4.3,46,"acc"); c(1.3,2.1,46,"acc"); c(3.3,2.1,46,"acc"); label(2.3,.9,"2 identical cells",s=13)
+for x in (6.3,8.7):
+    arrow(7.5,3.9,x,3.15,"ink")
+    for d in (-.6,.6): arrow(x,2.3,x+d,1.72,"ink"); c(x+d,1.3,23,("c2","c3","c5","bad")[int((x>7)*2+(d>0))],.45)
+    c(x,2.7,23,"muted",.45)
+c(7.5,4.3,46,"acc"); label(7.5,.35,"4 different cells",s=13)
+```
 
 Half plus half makes a whole: when an egg (23) and a sperm (23) join, the new cell has 46. Without meiosis the number would double in every generation.
 
@@ -238,6 +270,13 @@ $$\text{C}_6\text{H}_{12}\text{O}_6+6\text{O}_2\rightarrow6\text{CO}_2+6\text{H}
 | Where | chloroplasts | mitochondria |
 | When | in light | all the time |
 | Energy | stored | released |
+
+```fig Each one's output is the other one's input
+view(0,10,0,5)
+blob([(.3,2.5),(1.7,3.4),(3.3,2.5),(1.7,1.6)],"c5",True); lines(1.8,2.5,["Chloroplast","photosynthesis"],"on",b=True,s=12); blob([(6.7,2.5),(8.3,3.4),(9.7,2.5),(8.3,1.6)],"c2",True); lines(8.2,2.5,["Mitochondrion","respiration"],"on",b=True,s=12)
+curve([(2.5,3.4),(5,4.1),(7.4,3.4)],"c5",3.5,head=True); label(5,4.5,"sugar + oxygen",c="c5",b=True,s=15); curve([(7.4,1.6),(5,.9),(2.5,1.6)],"c2",3.5,head=True); label(5,.45,"carbon dioxide + water",c="c2",b=True,s=15)
+arrow(.5,4.6,1.3,3.5,"c4",4); label(.75,4.7,"light",a="start",b=True); arrow(8.7,3.45,9.3,4.4,"c4",4); label(9.3,4.7,"ATP",b=True)
+```
 
 **ATP** is the small molecule that cells spend directly.
 
@@ -410,6 +449,13 @@ Two parents who are both *Bb*:
 | **B** | BB | Bb |
 | **b** | Bb | bb |
 
+```fig One letter from each parent. Three of the four boxes have at least one B.
+view(0,7,0,5.4,340)
+for i,g in enumerate("Bb"): chip(2.9+2.1*i,4.9,g,"acc",18,1); chip(.9,3.4-2*i,g,"c3",18,1)
+for r in range(2):
+    for k in range(2): rr=r==1 and k==1; rect(1.9+2.1*k,2.45-2*r,2,1.9,"c4" if not rr else "blue1",rx=6); label(2.9+2.1*k,3.4-2*r,"Bb" if r!=k else ("BB","bb")[r],b=True,s=24,c="on4" if not rr else "ink")
+```
+
 1 *BB* : 2 *Bb* : 1 *bb*. So $\frac34$ show the dominant trait and $\frac14$ the recessive. These are **chances for each child**, not a guarantee for a family of four.
 
 !!! ex "Working backwards"
@@ -487,6 +533,16 @@ sum: Individuals don't evolve. Populations do, because those with helpful inheri
 2. **Inheritance:** some of the differences are passed on.
 3. **Struggle:** more are born than can survive.
 4. **Selection:** those whose traits suit the environment survive and reproduce more. Over generations, their traits become common.
+
+```fig The environment favors green beetles. No single beetle changes, but the population does.
+view(0,10,0,4.2)
+for g in range(3):
+    X=.15+3.4*g; rect(X,.8,2.9,3,"soft",rx=12); label(X+1.45,.35,("first generation","later","much later")[g],b=True,s=13)
+    for k in range(12):
+        x,y=X+.42+.69*(k%4),1.3+.95*(k//4); col="c5" if (k*5)%12<(3,7,11)[g] else "c2"
+        blob([(x-.24,y),(x,y+.17),(x+.24,y),(x,y-.17)],col,True); seg(x,y+.17,x,y-.17,"bg",w=1.5); disc(x+.25,y,.07,"ink")
+    if g<2: arrow(X+2.95,2.3,X+3.38,2.3,"ink",3)
+```
 
 !!! ex "Antibiotic resistance"
     In a large group of bacteria, a few happen to be resistant *already*. The antibiotic kills the others, and the resistant ones multiply. The drug didn't cause the resistance. It removed the competition.

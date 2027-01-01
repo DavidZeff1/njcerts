@@ -130,8 +130,47 @@ def draw(code, caption=""):
         a = P(x, y); w = w * st["kx"] if w else len(str(t)) * s * .6 + 18; h = s + 12
         out.append(f'<rect x="{a[0]-w/2:.1f}" y="{a[1]-h/2:.1f}" width="{w:.1f}" height="{h}" rx="6" class="solid-{c}"/>')
         label(x, y, t, "on" + ("4" if c == "c4" else ""), b=True, s=s)
+    def _dir(v, q):
+        return math.degrees(math.atan2(q[1] - v[1], q[0] - v[0]))
+    def wedge(x, y, r, a0, a1, c="acc", t="", at=1.55, s=14, tint=True):
+        """Filled angle mark from direction a0 to a1 (degrees), with a label just outside it."""
+        pts = [(x, y)] + [(x + r * math.cos(math.radians(a0 + (a1 - a0) * i / 24)), y + r * math.sin(math.radians(a0 + (a1 - a0) * i / 24))) for i in range(25)]
+        out.append(f'<polygon points="{" ".join(f(*P(*p)) for p in pts)}" class="{"tint f-" if tint else "solid-"}{c}" stroke-width="{2 if tint else 0}"/>')
+        m = math.radians((a0 + a1) / 2)
+        if t: label(x + r * at * math.cos(m), y + r * at * math.sin(m), t, c if tint else "on", b=True, s=s)
+    def ang(v, p, q, r=.6, c="acc", t="", at=1.55, s=14):
+        """Angle mark at v between the directions of p and q, the short way around."""
+        a, b = _dir(v, p), _dir(v, q)
+        if (b - a) % 360 > 180: a, b = b, a
+        wedge(*v, r, a, a + (b - a) % 360, c, t, at, s)
+    def sq(v, p, q, c="ink", n=11):
+        """Right-angle mark at v between the directions of p and q."""
+        a, b = math.radians(_dir(v, p)), math.radians(_dir(v, q)); n /= st["kx"]
+        u, w = (n * math.cos(a), n * math.sin(a)), (n * math.cos(b), n * math.sin(b))
+        pts = [(v[0] + u[0], v[1] + u[1]), (v[0] + u[0] + w[0], v[1] + u[1] + w[1]), (v[0] + w[0], v[1] + w[1])]
+        out.append(f'<polyline points="{" ".join(f(*P(*p)) for p in pts)}" class="f-{c} none" stroke-width="2"/>')
+    def tick(p, q, n=1, c="ink", at=.5):
+        """n short marks across a side: sides with the same marks are equal."""
+        a, b = P(*p), P(*q); L = math.hypot(b[0] - a[0], b[1] - a[1]); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
+        for i in range(n):
+            o = at * L + (i - (n - 1) / 2) * 5; x, y = a[0] + u[0] * o, a[1] + u[1] * o
+            out.append(f'<line x1="{x-6*u[1]:.1f}" y1="{y+6*u[0]:.1f}" x2="{x+6*u[1]:.1f}" y2="{y-6*u[0]:.1f}" class="f-{c}" stroke-width="2.2"/>')
+    def par(p, q, n=1, c="ink", at=.5):
+        """n arrowheads on a side: sides with the same arrowheads are parallel."""
+        a, b = P(*p), P(*q); L = math.hypot(b[0] - a[0], b[1] - a[1]); t = math.atan2(b[1] - a[1], b[0] - a[0])
+        for i in range(n):
+            o = at * L + (i - (n - 1) / 2) * 7 + 3; x, y = a[0] + math.cos(t) * o, a[1] + math.sin(t) * o
+            h = [(x - 8 * math.cos(t + k), y - 8 * math.sin(t + k)) for k in (.6, -.6)]
+            out.append(f'<polyline points="{f(*h[0])} {f(x, y)} {f(*h[1])}" class="f-{c} none" stroke-width="2.2"/>')
+    def ell(x, y, rx, ry, c="acc", a0=0, a1=360, fill=False, d=False, w=2):
+        """Ellipse, or part of one from a0 to a1 degrees."""
+        s_ = " ".join(f(*P(x + rx * math.cos(math.radians(a0 + (a1 - a0) * i / 60)), y + ry * math.sin(math.radians(a0 + (a1 - a0) * i / 60)))) for i in range(61))
+        out.append(f'<polyline points="{s_}" class="f-{c}{" tint" if fill else " none"}" stroke-width="{w}"{" stroke-dasharray=\"5 5\"" if d else ""}/>')
+    def reg(x, y, r, n, a0=90):
+        """Corners of a regular polygon."""
+        return [(x + r * math.cos(math.radians(a0 + 360 * i / n)), y + r * math.sin(math.radians(a0 + 360 * i / n))) for i in range(n)]
     view(0, 10, 0, 6)
-    env = dict(NS, raw=raw, disc=disc, rect=rect, curve=curve, blob=blob, solid=solid, lines=lines, chip=chip, math=math, view=view, seg=seg, arrow=arrow, poly=poly, circ=circ, arc=arc, label=label, pt=pt, axes=axes, fn=fn, area=area, right=right, box=box, range=range, abs=abs, max=max, min=min, enumerate=enumerate, str=str, len=len, zip=zip)
+    env = dict(NS, wedge=wedge, ang=ang, sq=sq, tick=tick, par=par, ell=ell, reg=reg, sum=sum, float=float, int=int, raw=raw, disc=disc, rect=rect, curve=curve, blob=blob, solid=solid, lines=lines, chip=chip, math=math, view=view, seg=seg, arrow=arrow, poly=poly, circ=circ, arc=arc, label=label, pt=pt, axes=axes, fn=fn, area=area, right=right, box=box, range=range, abs=abs, max=max, min=min, enumerate=enumerate, str=str, len=len, zip=zip)
     exec(code, env)
     L = st.get("left", 6)
     return f'<svg viewBox="-{L} -6 {st["w"]+6+L:.0f} {st["h"]+6+st.get("low", 6):.0f}" style="max-width:{st["w"]+6+L:.0f}px" role="img" aria-label="{html.escape(caption, quote=True)}">{"".join(out)}</svg>'

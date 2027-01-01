@@ -17,6 +17,15 @@ A complete sentence needs a subject, a verb, and a complete thought.
 | comma + *and, but, or, so, for, nor, yet* | It rained, so we stayed in. |
 | make one dependent | Because it rained, we stayed in. |
 
+```fig Two complete sentences are two train cars. Only some couplings hold.
+view(0,10,0,6.4)
+for i,(a,k,b,ok) in enumerate((("It rained",".","We stayed in",1),("It rained",";","we stayed in",1),("It rained",", so","we stayed in",1),("Because it rained",",","we stayed in",1),("It rained",",","we stayed in",0))):
+    y=5.3-1.28*i; c="acc" if ok else "c2"
+    for x,t in ((.1,a),(4.9,b)): rect(x,y,3.3,.8,c,rx=8); label(x+1.65,y+.42,t,c="on",b=True); disc(x+.6,y-.08,.14,"ink"); disc(x+2.7,y-.08,.14,"ink")
+    if ok: seg(3.4,y+.4,4.9,y+.4,"ink",w=3)
+    chip(4.15,y+.42,k,"c5" if ok else "c2",16); label(8.45,y+.42,"holds" if ok else "splice!",c="c5" if ok else "c2",a="start",b=True,s=13)
+```
+
 *However* and *therefore* aren't on that list. *It rained, however, we went out* is a comma splice. Write *It rained; however, we went out.*
 
 ### Parallel structure
@@ -90,6 +99,12 @@ sum: Cross out everything between the subject and the verb, and the right form i
 ### Subject and verb
 
 *The box ~~of old letters~~ **is** heavy.* The subject is *box*, not *letters*. Phrases that start with *of, with, along with, as well as,* or *including* don't change the number.
+
+```fig Skip the phrase in the middle, and connect the subject straight to its verb.
+view(0,10,0,3.4)
+label(.3,1,"The",a="start",s=18); chip(1.85,1,"box","acc",18,1.3); label(4.3,1,"of old letters",c="muted",s=18); seg(2.95,1,5.65,1,"c2",w=2); chip(6.5,1,"is","acc",18,1.1); label(7.4,1,"heavy.",a="start",s=18)
+curve([(1.85,1.45),(3,2.35),(5.3,2.35),(6.5,1.5)],"acc",3,head=True); label(4.15,2.9,"one box, so a singular verb",c="acc",b=True)
+```
 
 | Subject | Verb |
 |---|---|
@@ -174,6 +189,14 @@ E: The sentence is in the present tense, so it should be *discovers*. *Is* agree
 === pronouns-and-usage | Pronouns, adverbs, and confused words
 tests: 5723:II
 sum: Every pronoun needs one clear noun to point to, and it has to match that noun.
+
+```fig A pronoun must point to one noun only
+view(0,10,0,4.6)
+label(2.3,4.3,"Unclear",c="c2",b=True,s=15); label(7.7,4.3,"Clear",c="c5",b=True,s=15); seg(5,.1,5,4.5,"grid",w=2)
+chip(1,3,"Mia","acc",15,1.5); chip(3.6,3,"Rosa","acc",15,1.5); chip(2.3,1.1,"she","c2",15,1.4)
+curve([(2,1.5),(1.3,2),(1.05,2.6)],"c2",2.5,True,True); curve([(2.6,1.5),(3.3,2),(3.55,2.6)],"c2",2.5,True,True); label(2.3,2.1,"?",c="c2",b=True,s=24); label(2.3,.35,"Which one was nervous?",c="muted")
+chip(7.7,3,"the dog","acc",15,2); chip(7.7,1.1,"its","c5",15,1.4); arrow(7.7,1.5,7.7,2.6,"c5",3); label(7.7,.35,"Only one noun fits.",c="muted")
+```
 
 ### Which form?
 
@@ -271,6 +294,16 @@ E: The committee chose *him*, so use *whom*. (In everyday speech *who* is common
 tests: 5723:II
 sum: Every punctuation mark has a job. If you can't name the job, leave it out.
 
+```fig Read punctuation like road signs
+view(0,12,0,4.2,480)
+def dia(x,c): solid([(x-1.2,2.8),(x,4),(x+1.2,2.8),(x,1.6)],c)
+dia(1.5,"c4"); label(1.5,2.85,",",c="on4",b=True,s=40)
+solid([(3.4,3.9),(5.6,3.9),(4.5,1.8)],"c2"); label(4.5,3.2,";",c="on",b=True,s=32)
+rect(6.5,1.9,2,1.9,"acc",rx=6); label(7.5,2.9,":",c="on",b=True,s=40)
+solid([(10.5+1.25*cos(radians(22.5+45*k)),2.8+1.25*sin(radians(22.5+45*k))) for k in range(8)],"bad"); label(10.5,3.1,".",c="on",b=True,s=46)
+for x,a,b in ((1.5,"Slow down","inside a sentence"),(4.5,"Yield: another","full sentence comes"),(7.5,"Look ahead: the","list or reason comes"),(10.5,"Stop: the","sentence is over")): lines(x,.75,[a,b],b=False,s=12)
+```
+
 ### Commas
 
 1. **Before** *and, but, or, so…* when it joins two complete sentences: *I called, but nobody answered.* No comma in *I called and left a message*, because the second part has no subject.
@@ -364,6 +397,13 @@ A website ending in .gov or .edu is usually more reliable than a personal blog, 
 
 A **primary** source comes from the time or the event: a diary, a photo, raw data, a law, an interview. A **secondary** source discusses it: a textbook, a biography, a review article. The same work can be either. A 1950s textbook is a primary source for a study of 1950s teaching.
 
+```fig Primary sources come straight from the event. Secondary sources look back at it.
+view(0,10,0,4)
+disc(1.1,2,1.05,"c4"); lines(1.1,2,["The","event"],"on4",b=True,s=15)
+arrow(2.2,2,2.9,2,"ink",3); box(2.9,.6,3,2.8,"","acc"); label(4.4,3,"Primary",c="acc",b=True,s=15); lines(4.4,1.75,["diary, photo","raw data, law","interview"])
+arrow(5.9,2,6.8,2,"ink",3); box(6.8,.6,3.1,2.8,"","c3"); label(8.35,3,"Secondary",c="c3",b=True,s=15); lines(8.35,1.75,["textbook","biography","review article"])
+```
+
 ### Search
 
 Start with a question narrow enough to answer. "Pollution" is too broad. "How has lead in Newark's drinking water changed since 2016?" can be answered. Use key words, then follow the sources that good articles cite.
@@ -429,6 +469,12 @@ sum: Read the sentences before and after, because the best choice depends on wha
 In revision-in-context questions you get a draft with numbered sentences and choose the best change. Read the whole draft first.
 
 ### What to look for, in order
+
+```fig Work from the big problems down to the small ones. There's no point in repairing a sentence you'll delete.
+view(0,10,0,5.2)
+for i,(t,q) in enumerate((("Focus","Does it belong?"),("Order","Does it follow?"),("Transition","Does the link fit?"),("Clarity","Is it the shortest clear version?"),("Tone","Does it match the piece?"),("Grammar","Is it correct?"))):
+    x=.55*i; y=4.3-.82*i; rect(x,y,2.5,.68,("acc","acc","c3","c3","c5","c5")[i]); label(x+1.25,y+.34,t,c="on",b=True); label(x+2.75,y+.34,q,a="start",s=13)
+```
 
 1. **Focus.** Does the sentence belong? If it doesn't support the paragraph's main point, delete it, even if it's interesting.
 2. **Order.** Does each sentence follow from the one before? Watch *this*, *such*, and *these*, which must point back to something.
@@ -537,6 +583,13 @@ You have 30 minutes. The prompt gives a statement, and you say how far you agree
 | 5–25 | write four or five paragraphs |
 | 25–30 | read it through and correct errors |
 
+```fig Thirty minutes, drawn to scale
+view(0,30,0,9.4,460,150)
+for a,b,t,c in ((0,5,"Plan","c4"),(5,25,"Write four or five paragraphs","acc"),(25,30,"Check","c5")): rect(a+.1,5,b-a-.2,3,c,rx=6); label((a+b)/2,6.5,t,c="on4" if c=="c4" else "on",b=True)
+for m in (0,5,25,30): seg(m,4.6,m,3.8,"ink"); label(m,2.6,str(m),b=True,a="start" if m==0 else "end" if m==30 else "middle",s=13)
+label(15,1,"minutes",c="muted",s=13)
+```
+
 ### Structure
 
 1. **Introduction:** the issue in a sentence or two, then your thesis. *Schools should teach personal finance because it prepares students for decisions they'll face at once and because many families don't discuss it.*
@@ -614,6 +667,13 @@ It differs from the argumentative essay in one main way: this is an **explanatio
 Weak: paragraph 1 is about source A, and paragraph 2 is about source B. That's two summaries.
 
 Strong: each paragraph takes one concern and brings the sources **together**.
+
+```fig Every body paragraph draws on both sources
+view(0,10,0,5)
+for x,t,c in ((1.9,"Source A","acc"),(6.1,"Source B","c2")): rect(x,3.9,2.1,.9,c,rx=6); label(x+1.05,4.35,t,c="on",b=True,s=15)
+for x in (.2,3.5,6.8): arrow(2.95,3.85,x+1.2,1.95,"acc",2.5); arrow(7.15,3.85,x+1.8,1.95,"c2",2.5)
+for i,x in enumerate((.2,3.5,6.8)): rect(x,.3,3,1.6,"bg",rx=6); box(x,.3,3,1.6,"","c3"); lines(x+1.5,1.1,["Paragraph "+str(i+1),("one concern","a second concern","a third, if needed")[i]],s=13)
+```
 
 !!! ex "Synthesis"
     *A major concern is cost. Rivera estimates that the change would require 40 new buses, while Chen points out that the district already leaves a third of its seats empty (Chen). Together these suggest that the real question isn't how many buses there are but how they are scheduled.*

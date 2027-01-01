@@ -102,6 +102,15 @@ new → waxing crescent → first quarter → waxing gibbous → **full** → wa
 
 We always see the same side because the Moon turns once for each trip around Earth.
 
+```fig The Moon's phases as seen from the Northern Hemisphere. The bright part grows from the right.
+view(0,12,0,2.6,520)
+for i,t in enumerate(("new","crescent","first\nquarter","gibbous","full","gibbous","last\nquarter","crescent")):
+    x=.75+1.5*i; a,b=x*520/12,(2.6-1.75)*520/12; R=.58*520/12; disc(x,1.75,.58,"night")
+    k=-cos(pi*i/4); s=1 if i<=4 else 0
+    if i: raw(f'<path d="M{a:.1f} {b-R:.1f}A{R:.1f} {R:.1f} 0 0 {s} {a:.1f} {b+R:.1f}A{max(abs(k)*R,.1):.1f} {R:.1f} 0 0 {(1 if k>0 else 0) if s else (0 if k>0 else 1)} {a:.1f} {b-R:.1f}Z" class="solid-c4"/>')
+    lines(x,.6,t.split("\n"),b=i in (0,2,4,6),s=12)
+```
+
 ### Eclipses
 
 | | In the middle | Phase | Who sees it |
@@ -257,6 +266,15 @@ sum: Rocks are named for how they formed, and any type can become any other.
 
 melting → cooling → igneous. Weathering, erosion, pressing → sedimentary. Heat and pressure → metamorphic. There's no fixed order: a sedimentary rock can be weathered again and become new sedimentary rock. The energy comes from Earth's inside (melting, uplift) and from the Sun (weather).
 
+```fig The rock cycle has shortcuts in every direction
+view(0,10,0,5.8)
+blob([(3.6,4.9),(4.4,5.6),(5.8,5.5),(6.5,4.7),(5.5,4.2),(4.2,4.2)],"c2",True); label(5,4.9,"Igneous",c="on",b=True,s=15)
+blob([(6.8,1.2),(7.4,2),(9,2),(9.8,1.2),(8.8,.5),(7.4,.5)],"c4",True); label(8.3,1.25,"Sedimentary",c="on4",b=True); blob([(.2,1.2),(1,2),(2.6,2),(3.3,1.2),(2.4,.5),(.9,.5)],"c3",True); label(1.75,1.25,"Metamorphic",c="on",b=True)
+curve([(6.6,4.5),(8,3.5),(8.4,2.2)],"ink",2.5,head=True); lines(8.25,3.75,["weather, move,","press together"],a="start",s=12)
+arrow(6.7,1.2,3.5,1.2,"ink",2.5); label(5.05,.8,"heat and pressure",s=12); curve([(1.7,2.2),(2.1,3.5),(3.5,4.6)],"ink",2.5,head=True); lines(1.75,3.75,["melt, then","cool"],a="end",s=12)
+curve([(4.5,4.05),(4.1,3),(2.9,2.15)],"muted",2,True,True); curve([(3.3,1.8),(5,2.3),(6.7,1.75)],"muted",2,True,True)
+```
+
 Limestone becomes marble, shale becomes slate, and sandstone becomes quartzite.
 
 ### Minerals
@@ -341,6 +359,15 @@ We know about the inside mainly from **earthquake waves**. P waves go through so
 | Convergent, continent + continent | together, neither sinks | high mountains | Himalayas |
 | Transform | sideways | earthquakes, few volcanoes | San Andreas Fault |
 
+```fig Apart, together, and past each other
+view(0,12,0,4.4,500)
+for i,t in enumerate(("Divergent","Convergent","Transform")): label(2+4*i,4.1,t,b=True,s=15)
+for i in range(2): rect(.1+4*i,.7,3.8,.7,"c2",rx=0)
+solid([(.1,1.4),(1.75,1.4),(1.95,2.1),(.1,2.3)],"acc"); solid([(3.9,1.4),(2.25,1.4),(2.05,2.1),(3.9,2.3)],"acc"); solid([(1.75,1.4),(2.25,1.4),(2.05,2.15),(1.95,2.15)],"c2"); arrow(1.5,2.9,.5,2.9,"ink",3); arrow(2.5,2.9,3.5,2.9,"ink",3); label(2,.3,"ridge, new crust",s=13)
+solid([(4.1,1.5),(5.6,1.5),(7.1,.7),(6.5,.7),(5.5,1.1),(4.1,1.1)],"acc"); solid([(5.75,1.55),(6.5,1.2),(7.9,1.2),(7.9,2.1),(7.2,2.1),(6.85,2.75),(6.5,2.1)],"c5"); arrow(4.2,3.2,5.4,3.2,"ink",3); arrow(7.8,3.2,7,3.2,"ink",3); label(6,.3,"trench, volcanoes",s=13)
+solid([(8.3,.9),(11.1,.9),(11.7,1.75),(8.9,1.75)],"acc"); solid([(8.9,1.85),(11.7,1.85),(12,2.7),(9.5,2.7)],"c5"); arrow(9.3,1.3,10.9,1.3,"on",3); arrow(11.3,2.25,9.7,2.25,"on",3); label(10,.3,"earthquakes",s=13)
+```
+
 When a plate sinks under another it's called **subduction**. The denser one goes down.
 
 **Hot spots** make volcanoes in the *middle* of a plate. As the plate moves over one, a chain forms, such as Hawaii. The oldest island is the farthest from the hot spot.
@@ -410,6 +437,15 @@ About 97% is salt water. Of the 3% that is fresh, roughly two-thirds is frozen i
 ### The water cycle
 
 **Evaporation** (mostly from oceans) and **transpiration** (from plants) → **condensation** into clouds → **precipitation** → **runoff** to rivers, or **infiltration** into the ground → back to the sea. The Sun supplies the energy, and gravity brings the water down.
+
+```fig The water cycle. The Sun lifts the water, and gravity brings it back.
+view(0,10,0,5.8,480)
+disc(.9,5,.55,"c4"); solid([(4.6,0),(10,0),(10,3),(8.7,4.1),(7.2,2.4),(6,1.4),(4.6,1)],"c5"); solid([(0,0),(5,0),(4.6,1),(0,1)],"acc"); rect(4.6,0,5.4,.4,"blue1",rx=0); label(7.6,.2,"groundwater",s=12,b=True); label(2.1,.5,"ocean",c="on",b=True)
+for x,y in ((5.9,4.9),(6.6,5.1),(7.3,4.9)): disc(x,y,.45,"muted")
+for x in (6.2,6.7,7.2): seg(x,4.2,x-.2,3.4,"acc",w=3)
+curve([(2,1.15),(2.2,2.5),(3.1,3.8)],"c2",3,True,True); label(2,2.6,"evaporation",b=True,a="end",s=13); curve([(3.3,4.2),(4,4.8),(5.2,5)],"c2",3,True,True); label(3.9,5.25,"condensation",b=True,s=13); label(5.85,3.75,"precipitation",b=True,a="end",s=13)
+curve([(7.3,2.2),(6,1.3),(4.9,.95)],"on",3,head=True); label(7.4,1.5,"runoff",c="on",b=True,a="start",s=13); arrow(8.7,2.6,8.7,.6,"on",2.5); label(8.9,2.2,"soaks in",c="on",b=True,a="start",s=13)
+```
 
 **Groundwater** fills the spaces in rock and soil. An **aquifer** is rock that holds and passes water. The **water table** is the top of the filled part. Pumping faster than rain refills it lowers the table. Pollution spilled on the ground can end up in it.
 
@@ -486,6 +522,18 @@ Warm air rises and leaves **low** pressure. Cool air sinks and makes **high** pr
 | Cold | cold air pushes under warm air | short, heavy storms, then cooler |
 | Warm | warm air slides up over cold air | long, light rain, then warmer |
 | Stationary | neither moves | days of clouds and rain |
+
+```fig A cold front is steep, so the storm is short and heavy. A warm front slopes gently, so the rain is light and long.
+view(0,12,0,4.6,500)
+for X in (0,6.2): rect(X,.7,5.8,3.1,"soft",rx=0); seg(X,.7,X+5.8,.7,"ink",w=2)
+solid([(0,.7)]+[(3.3*k/40,.7+1.9*(1-(k/40)**3)**.6) for k in range(41)],"acc"); label(1.4,1.4,"cold air",c="on",b=True); label(4.5,1.2,"warm air",c="c2",b=True); curve([(3.9,1.6),(3.6,2.4),(3,3.1)],"c2",3.5,head=True)
+for x in (3.5,4,4.5): disc(x,3.3,.36,"muted")
+label(2.9,4.2,"Cold front",b=True,s=15)
+solid([(8,.72),(12,2.4),(12,.72)],"acc"); label(10.9,1.15,"cold air",c="on",b=True); label(7.2,1.3,"warm air",c="c2",b=True); arrow(8.15,1.35,10.3,2.25,"c2",3.5)
+for x,y in ((9.6,2.9),(10.3,3.1),(11,3.25),(11.5,3.4)): disc(x,y,.26,"muted")
+label(9.1,4.2,"Warm front",b=True,s=15)
+for X in (2.2,8.4): arrow(X,.32,X+1.5,.32,"ink",2)
+```
 
 An **air mass** takes on the character of where it formed: *maritime* is wet, *continental* dry, *tropical* warm, *polar* cold.
 

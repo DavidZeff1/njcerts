@@ -178,6 +178,19 @@ A **formula** starts with `=`. When you copy it, **relative** references shift a
 
 A **relational** database keeps data in tables. Each row is a **record** and each column is a **field**. A **primary key** identifies each record uniquely, such as a student ID (not a name, which can repeat). A **foreign key** in one table points to the primary key of another. That way each fact is stored once.
 
+```fig The phone number lives in one row. The foreign key leads every class to it.
+view(0,11,0,4.6,480)
+def tab(x,y,ws,rows,c,t):
+    label(x,y+.35,t,a="start",b=True,c=c,s=15)
+    for r,row in enumerate(rows):
+        xx=x
+        for w,v in zip(ws,row): rect(xx,y-.7*(r+1),w-.04,.66,c if r==0 else "soft",rx=2); label(xx+w/2,y-.7*(r+.53),v,c="on" if r==0 else "ink",b=r==0,s=13); xx+=w
+tab(0,3.8,(1.6,2),(("class","teacher_id"),("Art","T1"),("Math 6","T2"),("Math 7","T2")),"acc","Classes")
+tab(5.8,3.8,(.9,1.5,2.6),(("id","name","phone"),("T1","Ruiz","555-0101"),("T2","Chen","555-0102")),"c3","Teachers")
+arrow(3.62,2.73,5.75,2.73,"c2",2.5); arrow(3.62,2.03,5.75,2.03,"c2",2.5); curve([(3.62,1.33),(4.6,1.45),(5.72,1.88)],"c2",2.5,head=True)
+label(2.6,.5,"foreign key",c="c2",b=True); label(6.25,.9,"primary key",c="c2",b=True,a="start"); seg(6.25,1.15,6.2,1.65,"c2",w=1.5)
+```
+
 ```
 SELECT name, grade
 FROM students
@@ -261,6 +274,14 @@ A **model** is a simplified version of something real. A **simulation** runs a m
 The results follow from the assumptions. If a traffic model assumes that nobody ever has an accident, it can't tell you about delays from accidents. A simulation can also have bugs, and it can look more certain than it is.
 
 Check a model by comparing it with **known** real data. If it reproduces last year's results, you can trust it a little more for next year's. If it doesn't, change it and try again.
+
+```fig Check the model against what really happened, then adjust and run it again
+view(0,10,0,4.8)
+blob([(1.6,4.4),(3,3.7),(2.9,2.6),(1.5,2.3),(.3,2.9),(.35,3.9)],"c5",True); lines(1.65,3.35,["Real","world"],"on",b=True,s=15)
+arrow(3.1,3.4,4,3.4,"ink",2.5); label(3.45,4.4,"simplify",s=13); box(4,2.7,2.2,1.4,"Model","acc"); arrow(6.2,3.4,7.3,3.4,"ink",2.5); label(6.75,3.95,"run",s=13); box(7.3,2.7,2.5,1.4,"Results","c3")
+box(3.2,.2,3.8,1.1,"Compare with real data","c4",s=14)
+curve([(8.5,2.65),(8.4,1.2),(7.05,.75)],"ink",2.5,head=True); curve([(1.6,2.2),(1.8,1.1),(3.15,.75)],"ink",2.5,head=True); arrow(5.1,1.35,5.1,2.65,"c2",3); label(5.3,2,"adjust",c="c2",b=True,a="start",s=13)
+```
 
 !!! ex "Modeling an epidemic"
     Include: number of contacts per day, chance of infection per contact, and days until recovery. Leave out: names and eye color. Maybe include: age, travel, vaccination. Each addition makes the model more realistic, but slower, and it needs more data.

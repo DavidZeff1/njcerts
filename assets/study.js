@@ -70,14 +70,16 @@ function reveal(c, q, r) {
   fb.setAttribute("role", "status"); mathify(fb); c.append(fb); return ok;
 }
 
+const CAR = '<svg viewBox="0 0 60 36"><path d="M3 26V17q0-4 5-5l9-2 7-7q2-2 5-2h10q4 0 6 3l5 7 5 2q4 1 4 6v7z" fill="#e4352b"/><path d="M21 10l5-5q1-1 3-1h3v6zM35 4h5q2 0 3 2l3 4H35z" fill="#bfe6ff"/><circle cx="16" cy="27" r="7" fill="#16191c"/><circle cx="46" cy="27" r="7" fill="#16191c"/><circle cx="16" cy="27" r="3" fill="#dfe5ea"/><circle cx="46" cy="27" r="3" fill="#dfe5ea"/><path d="M55 16h4v4h-4z" fill="#ffe08a"/></svg>';
 /* untimed practice: a stack of cards with instant feedback */
 function stack(box, qs, opts = {}) {
   box.innerHTML = ""; let right = 0, done = 0; const seen = [];
+  const road = el("div", "road", CAR); road.setAttribute("aria-hidden", "true"); road.style.setProperty("--p", 0); if (!opts.again) box.append(road); // the car moves one stop for each answer
   qs.forEach((q, i) => {
     let r = null; const b = el("button", "", "Check answer"); b.type = "button"; b.disabled = true;
     const c = card(q, `Question ${i + 1} of ${qs.length}${opts.topics ? " · " + B.lessons[q.lesson].t : ""}`, null, v => { r = v; b.disabled = v == null; });
     b.onclick = () => {
-      b.remove(); const ok = reveal(c, q, r); record(q, ok); right += ok; done++;
+      b.remove(); const ok = reveal(c, q, r); record(q, ok); right += ok; done++; road.style.setProperty("--p", done / qs.length);
       if (q.gen) { const m = el("button", "ghost", "Try another like this"); m.type = "button"; m.style.marginTop = "10px"; m.onclick = () => { const n = make(q.id.slice(2)); const d = el("div"); c.after(d); stack(d, [n], { again: 1 }); m.remove(); d.querySelector("input")?.focus(); }; c.append(m); }
       if (done === qs.length && !opts.again) {
         const pct = Math.round(100 * right / done), s = el("p", "score", `${right} of ${done} correct (${pct}%). ${pct >= 80 ? "Good. Move on, and come back in a few days to check it stuck." : "Read the explanations for the ones you missed, then try again."}`);

@@ -294,6 +294,14 @@ Take $84=2^2\cdot3\cdot7$ and $90=2\cdot3^2\cdot5$.
 - **GCF** uses what they share, with the smaller power: $2\cdot3=6$.
 - **LCM** uses everything that appears, with the larger power: $2^2\cdot3^2\cdot5\cdot7=1260$.
 
+```fig Sort the primes of 84 and 90. The overlap is the GCF, and everything together is the LCM.
+view(0,10,-.3,5)
+circ(3.6,2.6,2.2,"acc",True); circ(6.4,2.6,2.2,"c2",True)
+label(1.7,4.65,"84",c="acc",b=True,s=18); label(8.3,4.65,"90",c="c2",b=True,s=18)
+for x,y,v,c in ((2.5,3.2,2,"acc"),(2.5,2,7,"acc"),(5,3.2,2,"c5"),(5,2,3,"c5"),(7.5,3.2,3,"c2"),(7.5,2,5,"c2")): disc(x,y,.42,c); label(x,y,v,c="on",b=True,s=17)
+label(2,-.1,"GCF = 2 · 3 = 6",c="c5",b=True,s=13); label(6.9,-.1,"LCM = 2 · 7 · 2 · 3 · 3 · 5 = 1260",b=True,s=13)
+```
+
 A quick check is that GCF × LCM equals the product of the two numbers: $6\times1260=7560=84\times90$.
 
 To choose between them in a word problem, ask whether you are **splitting things up** into equal groups (GCF) or **waiting for cycles to line up** (LCM).
@@ -366,6 +374,13 @@ $a^3\cdot a^2$ is three $a$'s times two more, so it is $a^5$. All the other rule
 | $a^0=1$ | $\frac{a^3}{a^3}$ is 1, and also $a^{3-3}$ |
 | $a^{-n}=\dfrac{1}{a^n}$ | $\frac{a^2}{a^5}$ leaves three $a$'s on the bottom |
 | $a^{1/n}=\sqrt[n]{a}$ | $(a^{1/2})^2$ must equal $a^1$ |
+
+```fig Each step to the right divides by 2, so 2⁰ has to be 1 and negative powers have to be fractions
+view(0,12,0,3.4,480)
+for i,(p,v) in enumerate((("2³","8"),("2²","4"),("2¹","2"),("2⁰","1"),("2⁻¹","½"),("2⁻²","¼"))):
+    c="acc" if i<3 else "c4" if i==3 else "c2"; rect(.1+2*i,.3,1.6,1.9,c,rx=8); label(.9+2*i,1.65,p,c="on4" if i==3 else "on",b=True,s=18); label(.9+2*i,.8,v,c="on4" if i==3 else "on",b=True,s=20)
+    if i<5: curve([(1+2*i,2.3),(1.9+2*i,2.75),(2.8+2*i,2.35)],"ink",2,head=True); label(1.9+2*i,3.1,"÷ 2",b=True,s=13)
+```
 
 So $a^{m/n}$ means take the $n$th root and raise it to the $m$th power. Do the root first to keep the numbers small: $27^{2/3}=(\sqrt[3]{27})^2=3^2=9$.
 

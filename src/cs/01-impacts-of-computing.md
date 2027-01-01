@@ -20,6 +20,15 @@ An effect nobody planned is an **unintended consequence**. It can be good: GPS w
 
 This is the gap between people who have useful access to computing and people who don't. It isn't only about owning a device.
 
+```fig Owning a device clears only one hurdle
+view(0,12,0,4.4,480)
+rect(0,0,12,.9,"soft",rx=0); seg(0,.9,12,.9,"ink")
+disc(.6,2.3,.28,"acc"); seg(.6,2,.6,1.5,"acc",w=5); seg(.6,1.5,.3,.95,"acc",w=4); seg(.6,1.5,.95,1,"acc",w=4)
+for i,t in enumerate(("Infrastructure","Cost","Skills","Design","Representation")):
+    x=1.9+1.75*i; seg(x-.45,.9,x-.45,2.1,"c2",w=3); seg(x+.45,.9,x+.45,2.1,"c2",w=3); rect(x-.6,1.7,1.2,.4,"c2",rx=2); label(x,2.6 if i%2==0 else .42,t,b=True,s=13)
+curve([(.75,2.75),(3.4,3.85),(8,3.9),(10.9,2.65)],"acc",2.5,True,True); rect(10.35,.9,1.5,1.6,"c5"); lines(11.1,1.7,["Useful","access"],"on",b=True,s=13)
+```
+
 - **Infrastructure:** no broadband in the area
 - **Cost:** a data plan or device is too expensive
 - **Skills:** nobody has shown you how
@@ -105,6 +114,12 @@ These licenses let creators share while keeping some control. Learn the four par
 - **NC** (NonCommercial): no making money from it
 - **ND** (NoDerivatives): don't change it
 
+```fig The more parts a license has, the less others may do. The taller the bar, the more freedom you have.
+view(0,12,0,5,480)
+for i,(t,n,c) in enumerate((("All rights\nreserved","ask first","c2"),("BY-NC-ND","share as is","c2"),("BY-NC","change, not sell","c4"),("BY-SA","same license","c4"),("BY","just credit","c5"),("CC0","anything","c5"))):
+    h=.5+.55*i; rect(.1+2*i,1.3,1.8,h,c,rx=3); lines(1+2*i,.8,t.split("\n"),b=True,s=12); lines(1+2*i,1.3+h+(.45 if " " in n and len(n)>12 else .3),n.split(", ") if ", " in n else [n],"muted",s=12)
+```
+
 So **CC BY-NC** means that you may use it and change it, with credit, but not commercially. **CC0** gives up all rights, which puts the work as close to the **public domain** as possible.
 
 ### Software licenses
@@ -177,6 +192,13 @@ You **give** some data on purpose: your name, posts, and photos. Much more is co
 - **Digital footprint:** everything about you online. The active part is what you post, and the passive part is what's recorded.
 - **Aggregation:** combining sources. A birth date, a zip code, and a gender are enough to identify a large share of people, even with no name.
 - **PII** (personally identifiable information): anything that can identify you, such as a Social Security number, an address, or fingerprints.
+
+```fig Three harmless facts can point to one person
+view(0,10,0,5.6,440)
+circ(3.9,3.5,1.75,"acc",True); circ(6.1,3.5,1.75,"c2",True); circ(5,1.9,1.75,"c3",True)
+label(3.12,4.1,"birth date",b=True); label(6.95,4.1,"zip code",b=True); label(5,.75,"gender",b=True)
+disc(5,2.9,.5,"ink"); label(5,2.9,"you",c="bg",b=True,s=15)
+```
 
 ### Why companies collect it, and the trade
 

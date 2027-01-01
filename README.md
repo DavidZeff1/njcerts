@@ -29,6 +29,9 @@ To put it online, import the repository in Vercel or turn on GitHub Pages for th
 | `assets/study.js` | quizzes, random timed tests, progress |
 | `assets/exam.js` | practice exams, calculator, estimated score |
 | `fig.py` | drawing commands for the ` ```fig ` blocks |
+| `art.py` | the scenery in the page headers, and the route shields |
+| `src/signs.json` | the symbol on each lesson's route shield |
+| `assets/study.css` | the look. Each subject has one road-sign color, `--sign` |
 
 After a change, rebuild:
 
@@ -38,6 +41,8 @@ python3 build.py --check
 ```
 
 `--check` also recalculates every answer that has a `V:` line and stops if one is wrong.
+
+Every lesson needs at least one ` ```fig ` block and a symbol in `src/signs.json`. The build stops if either is missing.
 
 ### Question format
 
@@ -71,4 +76,4 @@ The estimated score is a straight line between the chance score (`chance` in `sr
 
 Progress is saved in the browser only.
 
-Math is drawn with [KaTeX](https://katex.org) (MIT license, in `assets/katex`). Not affiliated with ETS or the New Jersey Department of Education.
+Math is drawn with [KaTeX](https://katex.org) (MIT license, in `assets/katex`). The typeface is [Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License, in `assets/fonts`), which is based on US highway sign lettering. Not affiliated with ETS or the New Jersey Department of Education.

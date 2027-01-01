@@ -16,6 +16,16 @@ sum: The number of protons says which element it is. The outer electrons say how
 !!! ex "Count the particles"
     Sodium-23 has atomic number 11. So it has 11 protons and $23-11=12$ neutrons. The ion Na⁺ has lost one electron and has 10.
 
+```fig Carbon-12: 6 protons, 6 neutrons, and 6 electrons, with 4 in the outer shell. Not to scale.
+view(0,10,0,5.2)
+circ(3.2,2.6,1.25,"muted"); circ(3.2,2.6,2.3,"muted")
+for i,(x,y) in enumerate(((0,.5),(.35,.38),(.5,0),(.38,-.35),(0,-.5),(-.38,-.35),(-.5,0),(-.35,.38),(.17,.17),(-.17,.17),(-.17,-.17),(.17,-.17))): disc(3.2+x,2.6+y,.2,("bad","muted")[(i+(i>7)*(i//10))%2],"bg")
+for r,ang in ((1.25,(60,240)),(2.3,(0,90,180,270))):
+    for a in ang: disc(3.2+r*cos(radians(a)),2.6+r*sin(radians(a)),.17,"acc","bg")
+for y,c,t in ((4.2,"bad","proton: +"),(3.3,"muted","neutron: 0"),(2.4,"acc","electron: −")): disc(6.5,y,.22,c); label(6.95,y,t,a="start",b=True)
+lines(6.3,1.1,["protons decide the element,","outer electrons the behavior"],"muted","start",s=13)
+```
+
 Atoms are mostly empty space. Rutherford fired particles at gold foil: most went straight through, but a few bounced back, so there had to be a tiny, dense nucleus.
 
 ### Reading the table
@@ -93,6 +103,14 @@ label(1.9,14,"melting",s=12); label(6.6,114,"boiling",s=12); label(1,-22,"ice",a
 ```
 
 Evaporation happens at the surface at any temperature. Boiling happens throughout the liquid at the boiling point. **Sublimation** goes straight from solid to gas, like dry ice.
+
+```fig Solid: fixed in place. Liquid: touching, but sliding past each other. Gas: far apart and fast.
+view(0,10,0,3.8)
+for X,t in ((.1,"Solid"),(3.55,"Liquid"),(7,"Gas")): rect(X,.7,2.9,2.9,"soft",rx=8,line="muted"); label(X+1.45,.3,t,b=True,s=15)
+for i in range(20): disc(.55+.5*(i%5),1+.5*(i//5),.235,"acc")
+for x,y in ((.3,.3),(.85,.28),(1.4,.36),(1.95,.29),(2.5,.33),(.45,.85),(1.05,.82),(1.65,.9),(2.25,.84),(.35,1.42),(.9,1.36),(1.5,1.45),(2.05,1.4),(2.58,1.3)): disc(3.58+x*.97,.72+y,.235,"c5")
+for x,y,a,b in ((.5,.6,.5,.3),(1.9,.5,.45,-.1),(1.1,1.4,-.5,.25),(2.2,1.7,.25,.5),(.6,2.4,.5,-.1)): arrow(7+x,.7+y,7+x+a*1.3,.7+y+b*1.3,"muted",2); disc(7+x,.7+y,.235,"c2")
+```
 
 ### Gases
 
@@ -181,6 +199,16 @@ In a closed container the mass before equals the mass after. When a log burns, t
 To balance an equation, change only the big numbers in front, never the small ones, because changing a small number changes the substance.
 
 $$2\text{H}_2+\text{O}_2\rightarrow2\text{H}_2\text{O}$$
+
+```fig The same six atoms, before and after
+view(0,11,0,3.4,480)
+def H(x,y): disc(x,y,.33,"c4","ink"); label(x,y,"H",c="on4",b=True,s=13)
+def O(x,y): disc(x,y,.5,"bad","ink"); label(x,y,"O",c="on",b=True,s=15)
+for y in (2.6,1.5): H(.6,y); H(1.2,y)
+label(2,2.05,"+",b=True,s=22); O(2.9,2.05); O(3.8,2.05); arrow(4.8,2.05,6.3,2.05,"ink",3)
+for x in (7.6,9.8): H(x-.55,1.65); H(x+.55,1.65); O(x,2.1)
+label(.9,.45,"2 H₂",b=True,s=16); label(3.35,.45,"O₂",b=True,s=16); label(8.7,.45,"2 H₂O",b=True,s=16)
+```
 
 4 hydrogen and 2 oxygen atoms on each side.
 
@@ -278,6 +306,13 @@ Without air, a feather and a hammer fall together. The hammer is pulled harder b
 
 **Net force:** add the forces with their directions. If they balance, the motion doesn't change, which can mean at rest **or** moving at constant velocity.
 
+```fig Up and down cancel. Sideways, 30 N beats 10 N, so the box speeds up to the right.
+view(0,10,0,5)
+rect(0,.5,10,.5,"soft",rx=0); seg(0,1,10,1,"ink",w=3); rect(3.9,1,2.2,1.7,"c4",rx=3,line="ink"); label(5,1.85,"box",c="on4",b=True,s=15)
+arrow(6.1,2.2,8.95,2.2,"acc",6); label(7.5,2.65,"push 30 N",c="acc",b=True); arrow(3.9,1.4,2.95,1.4,"c2",6); label(2.7,1.45,"friction 10 N",c="c2",b=True,a="end")
+arrow(5,2.7,5,4.2,"c5",5); label(5.25,3.8,"ground pushes up",c="c5",b=True,a="start"); arrow(5,1.5,5,0,"c3",5); label(5.3,.25,"gravity",c="c3",b=True,a="start")
+```
+
 ### Simple machines
 
 Levers, pulleys, ramps, screws, wedges, and wheels let you use a smaller force **over a longer distance**. They don't reduce the work.
@@ -351,6 +386,16 @@ Voltage (volts) = current (amps) × resistance (ohms). A 12 V battery across 4 �
 | Adding bulbs | each gets dimmer | each stays as bright |
 | Current | the same everywhere | splits among the branches |
 | Used in | old holiday lights | house wiring |
+
+```fig One loop, or a loop for each bulb
+view(0,10,-.3,4.8)
+def bulb(x,y): disc(x,y,.36,"c4","ink"); k=.25; seg(x-k,y-k,x+k,y+k,"ink",w=1.5); seg(x-k,y+k,x+k,y-k,"ink",w=1.5)
+def bat(x,y): rect(x-.45,y-.3,.9,.6,"bg",rx=0); seg(x-.14,y-.4,x-.14,y+.4,"ink",w=2); seg(x+.14,y-.22,x+.14,y+.22,"ink",w=5)
+for s in ((.4,1,4.4,1),(4.4,1,4.4,3.8),(4.4,3.8,.4,3.8),(.4,3.8,.4,1)): seg(*s,"acc",w=3)
+bulb(1.6,3.8); bulb(3.2,3.8); bat(2.4,1); lines(2.4,.15,["Series: one path"],b=True)
+for s in ((5.6,1,9.6,1),(9.6,1,9.6,4.2),(9.6,4.2,5.6,4.2),(5.6,4.2,5.6,1),(5.6,2.7,9.6,2.7)): seg(*s,"acc",w=3)
+bulb(7.6,4.2); bulb(7.6,2.7); bat(7.6,1); lines(7.6,.15,["Parallel: two paths"],b=True)
+```
 
 A **short circuit** is a path with almost no resistance, so a dangerous current flows. A **fuse** or circuit breaker stops the current.
 
@@ -492,7 +537,7 @@ sum: A wave carries energy from place to place, but not matter.
 
 ```fig Parts of a wave
 view(0,10,-1.9,2.1,460,200)
-seg(0,0,10,0,"axis",w=1); fn(lambda x:1.2*sin(pi*x/2.5+0)); arrow(1.25,1.55,6.25,1.55,"c2"); label(3.75,1.8,"wavelength",c="c2"); arrow(6.25,0,6.25,1.2,"c3"); label(6.1,.55,"amplitude",c="c3",a="end"); label(1.25,.85,"crest",s=12); label(3.75,-1.5,"trough",s=12)
+seg(0,0,10,0,"axis",w=1); fn(lambda x:1.2*sin(pi*x/2.5+0)); arrow(1.25,1.55,6.25,1.55,"c2"); label(3.75,1.8,"wavelength",c="c2"); arrow(6.25,0,6.25,1.2,"c3"); label(6.25,-.28,"amplitude",c="c3"); label(1.25,.85,"crest",s=12); label(3.75,-1.5,"trough",s=12)
 ```
 
 $$\text{speed}=\text{frequency}\times\text{wavelength}$$

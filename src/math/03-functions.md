@@ -312,6 +312,15 @@ Geometric: $S_n=\dfrac{a_1(1-r^n)}{1-r}$. If $|r|<1$, the terms shrink fast enou
 !!! ex "Growing patterns"
     A row of 1 square takes 4 toothpicks, 2 squares take 7, and 3 take 10. Each new square shares a side, so it adds 3. The rule is $4+3(n-1)=3n+1$. Another student might see $n$ squares with 4 sides, less the $n-1$ shared ones: $4n-(n-1)$. Both are correct, and showing they're equal is a good use of algebra.
 
+```fig Every new square adds 3 toothpicks (orange), because one side is already there
+view(0,12,-.9,1.9,480)
+for x0,n in ((.4,1),(3,2),(7.2,3)):
+    for i in range(n):
+        x=x0+1.3*i; c="c2" if i else "acc"
+        for a in ((x+.08,1.3,x+1.22,1.3),(x+.08,0,x+1.22,0),(x+1.3,.08,x+1.3,1.22)): seg(*a,c,w=5)
+    seg(x0,.08,x0,1.22,"acc",w=5); label(x0+.65*n,-.5,("4","4 + 3 = 7","4 + 3 + 3 = 10")[n-1],b=True,s=15)
+```
+
 !!! trap "Counting terms"
     From 12 to 50 in steps of 2 there are $\frac{50-12}{2}+1=20$ terms, not 19. Count the steps, then add 1 for the starting term.
 ---quiz

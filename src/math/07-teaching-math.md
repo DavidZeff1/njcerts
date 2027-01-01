@@ -14,6 +14,14 @@ About a quarter of 5165 and 30% of 5164 are set in a classroom. You see a studen
 !!! ex "Find the rule"
     A student writes $43-27=24$ and $61-38=37$. In the first, $7-3=4$ instead of regrouping. In the second, $8-1=7$ and $6-3=3$, which gives 37. The rule "take the smaller digit from the larger in each column" explains both. "Forgets to subtract the tens" explains neither.
 
+```fig The student follows a rule. Your job is to name it.
+view(0,10,0,4.8)
+for X,t,c,top,bot in ((.3,"Student","c2","24",["3 is smaller than 7,","so the student does 7 − 3"]),(5.4,"Correct","c5","16",["regroup: 13 − 7 = 6,","then 3 − 2 = 1"])):
+    rect(X,1.2,4.3,3.5,"soft",rx=10,line=c); label(X+.3,4.3,t,a="start",c=c,b=True,s=15)
+    for y,s in ((3.75,"43"),(3,"27")): label(X+2.2,y,s[0],s=24,b=True); label(X+2.8,y,s[1],s=24,b=True)
+    label(X+1.5,3,"−",s=24,b=True); seg(X+1.3,2.55,X+3.1,2.55,"ink"); label(X+2.2,2.05,top[0],s=24,b=True,c=c); label(X+2.8,2.05,top[1],s=24,b=True,c=c); lines(X+2.15,.55,bot,s=13)
+```
+
 ### Common misconceptions by topic
 
 | Topic | What students do | Why it seems right to them |
@@ -115,6 +123,13 @@ Go from simple to hard by adding **one** difficulty at a time. For linear equati
 - **Grouping (measuring):** 12 cookies, 3 to a bag. How many bags?
 
 For $2\div\frac14$, grouping makes sense: how many quarter-hours are in 2 hours? Sharing among a quarter of a person doesn't. You may be asked to choose a story for $\frac34\div\frac12$. "How many half-cup scoops fill three quarters of a cup?" is right. "What is half of three quarters?" is $\frac34\times\frac12$.
+
+```fig ¾ ÷ ½ asks how many half-cup scoops fit in three quarters of a cup: one and a half
+view(-.3,10.3,0,4.2)
+label(0,3.85,"¾ cup",b=True,a="start",c="acc",s=15)
+for i in range(4): rect(2.5*i,2.3,2.42,1.1,"acc" if i<3 else "soft",rx=4,line="acc"); label(2.5*i+1.2,2.85,"¼",c="on" if i<3 else "muted",b=True,s=16)
+rect(0,.9,4.92,1,"c2"); label(2.45,1.4,"1 scoop",c="on",b=True,s=15); rect(5,.9,2.42,1,"c2"); label(6.2,1.4,"½ scoop",c="on",b=True,s=15); rect(7.5,.9,2.42,1,"bg",rx=4,line="c2"); label(8.7,1.4,"not filled",c="muted",s=13); label(5,.35,"1½ scoops",b=True,s=15)
+```
 
 ### Judging an explanation
 

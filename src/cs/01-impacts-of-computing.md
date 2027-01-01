@@ -42,9 +42,26 @@ curve([(.75,2.75),(3.4,3.85),(8,3.9),(10.9,2.65)],"acc",2.5,True,True); rect(10.
 
 **Assistive technology** includes screen readers, captions, switch controls, and voice input. Good design supports it: text descriptions for images, captions on video, enough contrast, full keyboard control, and never using color alone to carry meaning. Accessible design often helps everyone, like captions in a noisy room. That idea is called **universal design**.
 
+```fig Color alone fails some readers. Labels and symbols work for everyone.
+view(0,12,0,5,500)
+for X,ok in ((.4,0),(6.4,1)):
+    rect(X,1,5.2,3.6,"muted",solid=False)
+    for k,(t,c) in enumerate((("Maria","c5"),("Devon","bad"),("Priya","c5"))):
+        y=3.95-1.05*k; label(X+.4,y,t,a="start",b=True,s=15)
+        if ok: (yes if c=="c5" else no)(X+2.6,y); label(X+3.1,y,"paid" if c=="c5" else "overdue",c,a="start",b=True,s=15)
+        else: disc(X+4.3,y,.25,"muted" if k!=1 else "muted")
+label(3,.5,"seen without color: who paid?","bad",b=True); label(9,.5,"clear without color","c5",b=True)
+```
+
 ### Bias in computing
 
 A program that learns from past data repeats the patterns in that data. If a company mostly hired men, a model trained on its hiring records may score women lower, even when "gender" is removed, because other details stand in for it. The best remedies are to use data that represents everyone, test the results for each group, and keep people responsible for the decision.
+
+```fig Yesterday's pattern becomes tomorrow's data, unless someone breaks the circle
+view(0,12,0,5.4,500)
+box(4.3,4,3.4,1.1,"past hiring data","acc",sub="mostly men"); box(8.3,2.1,3.3,1.1,"trained model","c3",sub="learns the pattern"); box(4.3,.3,3.4,1.1,"who gets hired","c2",sub="mostly men again"); box(.4,2.1,3.3,1.1,"new records","acc",sub="added to the data")
+curve([(7.8,4.5),(9.3,4.2),(9.9,3.3)],"ink",2.5,head=True); curve([(9.9,2),(9.3,1),(7.8,.8)],"ink",2.5,head=True); curve([(4.2,.8),(2.7,1),(2.1,2)],"ink",2.5,head=True); curve([(2.1,3.3),(2.7,4.2),(4.2,4.5)],"ink",2.5,head=True); lines(6,2.65,["test each group,","keep people in charge"],"c5",b=True,s=14)
+```
 
 ### Computing as a creative and collaborative tool
 
@@ -105,6 +122,11 @@ sum: If you didn't make it, you need permission. A license is that permission gi
 
 Copyright protects the way you wrote it, not the idea. Anyone can write their own to-do app.
 
+```fig Same idea, two separately written apps. Copyright covers the writing, so both are legal.
+view(0,12,0,4.8,500)
+cloud(6,4,4.4,1.3,"c4","idea: a to-do app"); arrow(4.6,3.3,3.2,2.75,"ink"); arrow(7.4,3.3,8.8,2.75,"ink"); page(1.9,.7,1.9,2,"acc",5); page(8.2,.7,1.9,2,"c2",5); label(2.85,.3,"Ana's code ©","acc",b=True); label(9.15,.3,"Ben's code ©","c2",b=True); lines(6,1.75,["copying Ana's code","is not allowed"],"bad",b=True,s=13); arrow(4,1.1,8,1.1,"muted"); no(6,1.1)
+```
+
 ### Creative Commons
 
 These licenses let creators share while keeping some control. Learn the four parts and combine them:
@@ -133,6 +155,17 @@ So **CC BY-NC** means that you may use it and change it, with credit, but not co
 | Open source, copyleft (GPL) | yes, but if you distribute your version it must also be open | free |
 
 "Free" has two meanings here. Freeware costs nothing but you can't see inside. Open source is about freedom to read, change, and share.
+
+```fig Two separate questions: does it cost money, and can you see inside?
+view(0,12,0,5.6,500)
+for c,t in enumerate(("code is hidden","code is open")):
+    label(4.5+4.8*c,5.2,t,b=True,s=15)
+    for r,u in enumerate(("costs money","costs nothing")):
+        X,Y=2.3+4.8*c,2.8-2.3*r; rect(X,Y,4.4,2,"c5" if c else "muted",solid=False); lines(X+2.9,Y+1,(("Proprietary",),("Paid support for","open source")) [c] if r==0 else (("Freeware","Shareware (trial)"),("MIT, BSD","GPL"))[c],b=True,s=13)
+        if c: page(X+.3,Y+.45,.8,1.1,"c5",4)
+        else: rect(X+.35,Y+.45,.8,.7,"ink"); arc(X+.75,Y+1.15,.25,0,180,"ink",3.5)
+for r,u in enumerate(("costs money","costs nothing")): lines(1.1,3.8-2.3*r,u.split(),b=True,s=14)
+```
 
 ### Fair use
 
@@ -188,6 +221,13 @@ sum: Services collect more than you type in. Small, harmless-looking pieces can 
 
 You **give** some data on purpose: your name, posts, and photos. Much more is collected as you go: location, pages visited, how long you paused, your device, and your contacts. Data about data is **metadata**. A photo's metadata can hold the time and GPS position even if the picture shows only a wall.
 
+```fig Three unrelated sites carry the same ad company's cookie, so it sees all three visits
+view(0,12,0,5.2,500)
+for k,(t,c) in enumerate((("shoe store","acc"),("news","c5"),("health advice","c3"))):
+    X=.5+4*k; rect(X,2.9,3,2,"muted",solid=False); rect(X,4.5,3,.4,c,rx=3); label(X+1.5,3.85,t,b=True); chip(X+1.5,3.25,"ad","c4",12); arrow(X+1.5,2.8,6+(k-1)*.9,1.55,"c2",2.5)
+box(3.2,.4,5.6,1.1,"one advertiser's profile of you","c2",sub="shoes + news + health worries")
+```
+
 - **Cookies** are small files a site stores in your browser. First-party cookies keep you signed in or remember a cart. Third-party cookies let an advertiser follow you across different sites.
 - **Digital footprint:** everything about you online. The active part is what you post, and the passive part is what's recorded.
 - **Aggregation:** combining sources. A birth date, a zip code, and a gender are enough to identify a large share of people, even with no name.
@@ -198,6 +238,18 @@ view(0,10,0,5.6,440)
 circ(3.9,3.5,1.75,"acc",True); circ(6.1,3.5,1.75,"c2",True); circ(5,1.9,1.75,"c3",True)
 label(3.12,4.1,"birth date",b=True); label(6.95,4.1,"zip code",b=True); label(5,.75,"gender",b=True)
 disc(5,2.9,.5,"ink"); label(5,2.9,"you",c="bg",b=True,s=15)
+```
+
+```fig The picture shows a wall. The file says where and when.
+view(0,12,0,4.6,500)
+rect(.5,.6,4.6,3.5,"muted",solid=False,rx=2)
+for r in range(6):
+    for k in range(5):
+        x=.7+.9*k-(.45 if r%2 else 0); w=.84; a=max(.7,x); b=min(4.9,x+w)
+        if b-a>.1: rect(a,.8+.52*r,b-a,.46,"c2",rx=1)
+label(2.8,.25,"what you see",b=True); arrow(5.4,2.4,6.3,2.4,"ink",3)
+for k,(a,b) in enumerate((("Taken","May 4, 7:52 am"),("Place","40.22° N, 74.76° W"),("Device","Ana's phone"))): y=3.7-.95*k; rect(6.6,y-.38,5,.76,"acc",solid=False); label(6.8,y,a,"muted",a="start",s=13); label(11.4,y,b,a="end",b=True,s=13)
+label(9.1,.25,"metadata inside the file",b=True)
 ```
 
 ### Why companies collect it, and the trade

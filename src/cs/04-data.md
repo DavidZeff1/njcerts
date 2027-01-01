@@ -63,7 +63,7 @@ Something is always lost between samples. That is the difference between analog 
 
 ```fig Run-length encoding counts repeats. Long runs shrink, and mixed pixels grow.
 view(0,12,0,4.4,500)
-def px(y,s): [rect(.3+.55*i,y,.55,.7,"ink" if l=="B" else "bg",rx=0,line="ink") for i,l in enumerate(s)]
+def px(y,s): [raw('<rect x="%.1f" y="%.1f" width="22.9" height="29" fill="%s" stroke="#7a828c" stroke-width="1.5"/>'%((.3+.55*i)*41.667,(4.4-y-.7)*41.667,"#111" if l=="B" else "#fff")) for i,l in enumerate(s)]
 px(3,"WWWWWWBBB"); arrow(5.5,3.35,6.5,3.35,"ink",2.5); cells(6.8,3,"6W3B",.65,.7,"c5",s=17); label(9.8,3.35,"9 becomes 4","c5",a="start",b=True,s=13)
 px(1.1,"WBWBBWBWB"); arrow(5.5,1.45,6.5,1.45,"ink",2.5); label(6.8,1.45,"1W1B1W2B1W1B1W1B","bad",a="start",b=True,s=15); label(6.8,.75,"9 becomes 16","bad",a="start",b=True,s=13)
 ```

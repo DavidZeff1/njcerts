@@ -793,7 +793,7 @@ Also try an empty list, a list with one item, repeated values, and items already
 
 ```fig Black box: compare what goes in with what comes out. White box: pick inputs that reach every branch.
 view(0,12,0,4.6,500)
-rect(1.7,1.3,2.4,2.4,"ink",rx=4); label(2.9,2.5,"?","on",b=True,s=30); arrow(.3,2.5,1.6,2.5,"acc",3); arrow(4.2,2.5,5.5,2.5,"acc",3); label(2.9,.6,"black box",b=True,s=15)
+raw('<rect x="70.8" y="37.5" width="100" height="100" rx="4" fill="#111" stroke="#7a828c" stroke-width="2"/><text x="120.8" y="98" text-anchor="middle" font-size="30" font-weight="700" style="fill:#fff">?</text>'); arrow(.3,2.5,1.6,2.5,"acc",3); arrow(4.2,2.5,5.5,2.5,"acc",3); label(2.9,.6,"black box",b=True,s=15)
 rect(7.4,1,3.4,3.1,"ink",solid=False,rx=4); poly([(9.1,3.8),(9.9,3.2),(9.1,2.6),(8.3,3.2)],"c2"); rect(7.7,1.4,1.1,.7,"acc",solid=False); rect(9.4,1.4,1.1,.7,"c5",solid=False); arrow(8.3,3.1,8.2,2.15,"acc",3); arrow(9.9,3.1,10,2.15,"c5",3); arrow(6.2,3.4,8.2,3.25,"ink",2.5); label(9.1,.5,"white box",b=True,s=15); yes(8.25,1.75); yes(9.95,1.75)
 ```
 

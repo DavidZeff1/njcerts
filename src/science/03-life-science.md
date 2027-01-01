@@ -557,11 +557,12 @@ for r in range(2):
 
 ```fig Cross red with white. A blend is incomplete dominance. Both colors side by side is codominance.
 view(0,12,0,4.6,500)
-def fl(x,y,c,c2=None,op=None):
-    for i,(a,b) in enumerate(reg(x,y,.48,6)): disc(a,b,.3,"bg" if c=="white" else (c2 if c2 and i%2 else c),"bad")
+def fl(x,y,*C):
+    for i,(a,b) in enumerate(reg(x,y,.48,6)): raw('<circle cx="%.1f" cy="%.1f" r="12.5" fill="%s" stroke="#a33" stroke-width="1.5"/>'%(a*41.667,(4.6-b)*41.667,C[i%len(C)]))
     disc(x,y,.25,"c4")
-for X,t in ((3,"incomplete dominance"),(9,"codominance")): fl(X-1.3,3.6,"bad"); fl(X+1.3,3.6,"white"); label(X,3.6,"×",b=True,s=20); arrow(X,3.1,X,2.5,"ink",2.5); label(X,.4,t,b=True,s=15)
-raw('<g opacity=".45">'); [disc(a,b,.3,"bad") for a,b in reg(3,1.6,.48,6)]; raw('</g>'); disc(3,1.6,.25,"c4"); fl(9,1.6,"bad","bg"); label(4.2,1.6,"pink",b=True,a="start"); label(10.2,1.6,"both",b=True,a="start")
+r_,w_="#d0352b","#ffffff"
+for X,t in ((3,"incomplete dominance"),(9,"codominance")): fl(X-1.3,3.6,r_); fl(X+1.3,3.6,w_); label(X,3.6,"×",b=True,s=20); arrow(X,3.1,X,2.5,"ink",2.5); label(X,.4,t,b=True,s=15)
+fl(3,1.6,"#f3a6b4"); fl(9,1.6,r_,w_); label(4.2,1.6,"pink",b=True,a="start"); label(10.2,1.6,"both",b=True,a="start")
 ```
 
 ### DNA to protein

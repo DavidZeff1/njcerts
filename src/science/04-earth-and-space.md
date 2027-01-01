@@ -139,7 +139,7 @@ They don't happen every month because the Moon's orbit is tilted by about 5°.
 view(0,12,0,5.4,500)
 for y,t,m,e in ((4,"solar eclipse",7.2,10),(1.4,"lunar eclipse",10.3,7.2)):
     disc(1.5,y,.95,"c4"); label(1.5,y,"Sun","on4",b=True,s=14); a,b,ra,rb=(m,e,.25,.6) if m<e else (e,m,.6,.25)
-    solid([(a,y+ra),(a,y-ra),(b,y-(.06 if m<e else .42)),(b,y+(.06 if m<e else .42))],"ink"); [seg(1.5,y+.95*s,a,y+ra*s,"c4",w=1.5) for s in (1,-1)]
+    solid([(a,y+ra),(a,y-ra),(b,y-(.06 if m<e else .42)),(b,y+(.06 if m<e else .42))],"muted"); [seg(1.5,y+.95*s,a,y+ra*s,"c4",w=1.5) for s in (1,-1)]
     disc(e,y,.6,"acc"); disc(m,y,.25,"bad" if m>e else "muted"); label(e,y-.9,"Earth","acc",b=True,s=13); label(m,y-.6 if m<e else y-.75,"Moon",b=True,s=13); label(4.5,y+1.15,t,b=True,s=16)
 ```
 
@@ -313,7 +313,7 @@ sum: Rocks are named for how they formed, and any type can become any other.
 ```fig The longer the magma takes to cool, the larger the crystals have time to grow
 view(0,12,0,5,500)
 solid([(0.3,.4),(11.7,.4),(11.7,3),(7.2,3),(6.3,4.4),(5.7,4.4),(4.8,3),(.3,3)],"muted") ; solid([(5.85,1.1),(6.15,1.1),(6.15,4.4),(5.85,4.4)],"bad"); blob([(4,1.1),(6,1.75),(8,1.1),(6,.55)],"bad",True); curve([(6.2,4.4),(7,3.5),(7.8,3.1),(9,3.1)],"bad",5)
-circ(10.2,3.9,.95,"ink"); disc(10.2,3.9,.93,"ink"); [disc(10.2+.75*cos(i*2.4)*sqrt(i/60),3.9+.75*sin(i*2.4)*sqrt(i/60)*1.1,.045,"bg") for i in range(60)]
+raw('<circle cx="425" cy="45.8" r="39" fill="#24272c" stroke="#7a828c" stroke-width="2"/>'); [raw('<circle cx="%.1f" cy="%.1f" r="1.9" fill="#fff"/>'%(425+31*cos(i*2.4)*sqrt(i/60),45.8+32*sin(i*2.4)*sqrt(i/60))) for i in range(60)]
 disc(1.8,1.7,1.05,"bg","ink"); [solid([(1.8+x,1.7+y) for x,y in p],c) for p,c in (([(-.8,.1),(-.3,.75),(.05,.2),(-.35,-.15)],"c2"),([(.15,.3),(.3,.85),(.8,.35),(.55,-.05)],"muted"),([(-.6,-.3),(-.2,-.25),(.1,-.8),(-.35,-.8)],"ink"),([(.1,.05),(.5,-.15),(.75,-.5),(.3,-.75),(.05,-.3)],"c2"))]
 label(8.9,4.6,"basalt",a="end",b=True,s=15); label(8.9,4.1,"fast, tiny",a="end",s=13); label(3.1,2.5,"granite","on",a="start",b=True,s=15); label(3.1,2,"slow, large","on",a="start",s=13)
 ```

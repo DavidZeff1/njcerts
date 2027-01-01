@@ -781,7 +781,7 @@ Because you can't predict the order, handlers must cope with anything: a double 
 !!! ex "Error messages"
     "Error 0x80" tells the user nothing. "The password needs at least 8 characters. Yours has 6." says what's wrong and what to do.
 
-### User-centerd design
+### User-centered design
 
 Find out who the users are and what they need, sketch a **prototype**, watch real people use it, and improve it. A paper prototype costs almost nothing, so problems are cheap to repair at that stage. The people you test with should be like the real users, not other programmers.
 

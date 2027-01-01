@@ -246,7 +246,7 @@ E: A short existence narrows the date, and a wide range lets you match layers fa
 Q: What first added large amounts of oxygen to Earth's atmosphere?
 * Volcanoes
 * Animals
-*= Photosynthesis by microscopic organizms
+*= Photosynthesis by microscopic organisms
 * An asteroid
 E: Cyanobacteria released it over hundreds of millions of years, long before there were land plants.
 

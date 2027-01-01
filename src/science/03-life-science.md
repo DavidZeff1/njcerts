@@ -48,7 +48,7 @@ A virus is DNA or RNA in a protein coat. It has no cells, doesn't use energy, an
 
 ### Levels
 
-cell → tissue → organ → organ system → organizm
+cell → tissue → organ → organ system → organism
 
 !!! trap "Specialized cells"
     A nerve cell and a muscle cell in the same person have the **same DNA**. They differ because different genes are switched on.
@@ -347,7 +347,7 @@ sum: Energy flows through an ecosystem once and is lost as heat. Matter is used 
 
 - **Producers** make food (plants, algae). **Consumers** eat other things. **Decomposers** (fungi, bacteria) break down dead material and return the nutrients.
 - **Biotic** factors are living, and **abiotic** ones aren't (light, water, temperature).
-- organizm → population (one species) → community (all species) → ecosystem (plus the abiotic factors) → biome
+- organism → population (one species) → community (all species) → ecosystem (plus the abiotic factors) → biome
 
 ### The 10% rule
 
@@ -427,7 +427,7 @@ E: It points in the direction the energy goes, toward the eater.
 Q: What happens to energy that isn't passed to the next level of a food chain?
 * It is destroyed
 * It returns to the Sun
-*= Most of it leaves the organizms as heat
+*= Most of it leaves the organisms as heat
 * It is recycled by decomposers for producers to use again
 E: Decomposers recycle matter. Energy flows one way and has to be replaced by sunlight.
 
@@ -547,7 +547,7 @@ for g in range(3):
 !!! ex "Antibiotic resistance"
     In a large group of bacteria, a few happen to be resistant *already*. The antibiotic kills the others, and the resistant ones multiply. The drug didn't cause the resistance. It removed the competition.
 
-An **adaptation** is an inherited trait that helps an organizm survive or reproduce in its environment. If the environment changes, the same trait can become a disadvantage.
+An **adaptation** is an inherited trait that helps an organism survive or reproduce in its environment. If the environment changes, the same trait can become a disadvantage.
 
 ### Evidence
 

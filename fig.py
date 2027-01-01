@@ -169,8 +169,59 @@ def draw(code, caption=""):
     def reg(x, y, r, n, a0=90):
         """Corners of a regular polygon."""
         return [(x + r * math.cos(math.radians(a0 + 360 * i / n)), y + r * math.sin(math.radians(a0 + 360 * i / n))) for i in range(n)]
+    def nl(y, a, b, step=1, fmt="{:g}", nums=True, c="ink"):
+        """Number line from a to b at height y."""
+        g = (b - a) * .04; arrow(a, y, b + g * 1.6, y, c); arrow(b, y, a - g * 1.6, y, c)
+        for i in range(int(round((b - a) / step)) + 1):
+            v = a + i * step; q = 5 / st["ky"]; seg(v, y - q, v, y + q, c, w=1.5)
+            if nums: label(v, y - 18 / st["ky"], fmt.format(v), "muted", s=12)
+    def cells(x, y, vals, w=1, h=.8, c="acc", hi=(), hc="c2", s=15, idx=False):
+        """Row of joined boxes. hi = positions drawn in hc; idx = show positions underneath."""
+        for i, v in enumerate(vals):
+            k = hc if i in hi else c
+            rect(x + i * w, y, w, h, k, solid=False, rx=0); label(x + (i + .5) * w, y + h / 2, v, b=True, s=s)
+            if idx: label(x + (i + .5) * w, y - 11 / st["ky"], i, "muted", s=11)
+    def bars(x, y, vals, w=.8, gap=.4, sc=1, c="acc", names=(), show=True, hi=(), hc="c2", s=13):
+        """Bar chart standing on y. sc = height of one unit."""
+        for i, v in enumerate(vals):
+            X = x + i * (w + gap); rect(X, y, w, v * sc, hc if i in hi else c, rx=2)
+            if show: label(X + w / 2, y + v * sc + 10 / st["ky"], f"{v:g}" if show is True else show[i], b=True, s=s)
+            if i < len(names): label(X + w / 2, y - 12 / st["ky"], names[i], s=12)
+        n = len(vals); seg(x - gap / 2, y, x + n * (w + gap) - gap / 2, y)
+    def flow(x, y, items, w=2, h=1, gap=.6, c="acc", s=13, cs=None):
+        """Row of boxes joined by arrows. "|" breaks a line."""
+        for i, t in enumerate(items):
+            X = x + i * (w + gap); box(X, y, w, h, c=cs[i] if cs else c); lines(X + w / 2, y + h / 2, t.split("|"), b=True, s=s)
+            if i: arrow(X - gap * .92, y + h / 2, X - gap * .08, y + h / 2, "ink")
+    def person(x, y, h=1.4, c="acc"):
+        """Person standing on y."""
+        k = st["ky"] / st["kx"]; r = h * .17 * k; disc(x, y + h * .82, r, c)
+        blob([(x - r * 1.5, y), (x - r * 1.45, y + h * .4), (x - r * .7, y + h * .58), (x + r * .7, y + h * .58), (x + r * 1.45, y + h * .4), (x + r * 1.5, y)], c, solid=True)
+    def page(x, y, w=1, h=1.3, c="acc", n=4, hi=()):
+        """Sheet of paper with n lines of writing; hi = lines drawn in orange."""
+        rect(x, y, w, h, c, solid=False, rx=3)
+        for i in range(n):
+            Y = y + h * (1 - (i + 1) / (n + 1)); seg(x + w * .15, Y, x + w * (.85 if i < n - 1 else .6), Y, "c2" if i in hi else "muted", w=4 if i in hi else 2)
+    def screen(x, y, w=1.6, h=1.1, c="acc", t="", s=12):
+        """Computer screen on a stand, bottom at y."""
+        rect(x, y + h * .2, w, h * .8, c, solid=False, rx=4); seg(x + w / 2, y + h * .2, x + w / 2, y + .03 * h, c, w=4); seg(x + w * .3, y, x + w * .7, y, c, w=4)
+        if t: lines(x + w / 2, y + h * .6, t.split("|"), b=True, s=s)
+    def drum(x, y, rx, h, c="acc", t="", s=13):
+        """Cylinder for a database, tank or beaker, centered on x with its bottom at y."""
+        ry = rx * .28 * st["kx"] / st["ky"]
+        ell(x, y, rx, ry, c, 180, 360); seg(x - rx, y, x - rx, y + h, c); seg(x + rx, y, x + rx, y + h, c); ell(x, y + h, rx, ry, c, fill=True)
+        if t: lines(x, y + h * .42, t.split("|"), b=True, s=s)
+    def cloud(x, y, w=3, h=1.4, c="acc", t="", s=14):
+        """Cloud centered on (x, y)."""
+        blob([(x + w * a, y + h * b) for a, b in ((-.5, -.2), (-.45, .15), (-.25, .2), (-.12, .48), (.15, .48), (.27, .22), (.46, .15), (.5, -.2), (.3, -.42), (0, -.45), (-.3, -.42))], c)
+        if t: lines(x, y, t.split("|"), b=True, s=s)
+    def yes(x, y, c="c5"):
+        a = P(x, y); out.append(f'<polyline points="{f(a[0]-8, a[1])} {f(a[0]-2, a[1]+6)} {f(a[0]+9, a[1]-8)}" class="f-{c} none" stroke-width="4"/>')
+    def no(x, y, c="bad"):
+        a = P(x, y)
+        for k in (1, -1): out.append(f'<line x1="{a[0]-7:.1f}" y1="{a[1]-7*k:.1f}" x2="{a[0]+7:.1f}" y2="{a[1]+7*k:.1f}" class="f-{c}" stroke-width="4"/>')
     view(0, 10, 0, 6)
-    env = dict(NS, wedge=wedge, ang=ang, sq=sq, tick=tick, par=par, ell=ell, reg=reg, sum=sum, float=float, int=int, raw=raw, disc=disc, rect=rect, curve=curve, blob=blob, solid=solid, lines=lines, chip=chip, math=math, view=view, seg=seg, arrow=arrow, poly=poly, circ=circ, arc=arc, label=label, pt=pt, axes=axes, fn=fn, area=area, right=right, box=box, range=range, abs=abs, max=max, min=min, enumerate=enumerate, str=str, len=len, zip=zip)
+    env = dict(NS, nl=nl, cells=cells, bars=bars, flow=flow, person=person, page=page, screen=screen, drum=drum, cloud=cloud, yes=yes, no=no, set=set, sorted=sorted, round=round, list=list, chr=chr, reversed=reversed, wedge=wedge, ang=ang, sq=sq, tick=tick, par=par, ell=ell, reg=reg, sum=sum, float=float, int=int, raw=raw, disc=disc, rect=rect, curve=curve, blob=blob, solid=solid, lines=lines, chip=chip, math=math, view=view, seg=seg, arrow=arrow, poly=poly, circ=circ, arc=arc, label=label, pt=pt, axes=axes, fn=fn, area=area, right=right, box=box, range=range, abs=abs, max=max, min=min, enumerate=enumerate, str=str, len=len, zip=zip)
     exec(code, env)
     L = st.get("left", 6)
     return f'<svg viewBox="-{L} -6 {st["w"]+6+L:.0f} {st["h"]+6+st.get("low", 6):.0f}" style="max-width:{st["w"]+6+L:.0f}px" role="img" aria-label="{html.escape(caption, quote=True)}">{"".join(out)}</svg>'

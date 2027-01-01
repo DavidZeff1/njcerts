@@ -31,7 +31,20 @@ A function is continuous at $a$ if three things hold: $f(a)$ exists, the limit e
 | jump | the two sides disagree | a step |
 | infinite | no finite limit | a vertical asymptote |
 
+```fig Three ways to break: a missing point, a step, and a run to infinity
+view(0,12,0,4.4,500)
+for i,(t,u) in enumerate((("removable","a hole"),("jump","a step"),("infinite","an asymptote"))): X=.1+4.1*i; rect(X,1.2,3.5,3,"muted",solid=False); label(X+1.75,.75,t,b=True,s=15); label(X+1.75,.3,u,"muted",s=13)
+curve([(.3,1.7),(1,2.6),(1.85,2.9),(2.7,3),(3.4,3.8)],"acc",3.5); pt(1.85,2.9,c="acc",hollow=True); pt(1.85,1.8,c="acc")
+curve([(4.4,1.7),(5.1,2.2),(5.9,2.3)],"c2",3.5); curve([(5.9,3.4),(6.7,3.5),(7.5,3.9)],"c2",3.5); pt(5.9,2.3,c="c2"); pt(5.9,3.4,c="c2",hollow=True)
+seg(10.05,1.3,10.05,4.1,"muted",True); fn(lambda x:1.45-.35/(x-10.2),8.4,9.95,"c5",w=3.5); fn(lambda x:1.45+.35/(x-9.9),10.15,11.7,"c5",w=3.5)
+```
+
 If a function is continuous on $[a,b]$, it hits every value between $f(a)$ and $f(b)$. This is the **Intermediate Value Theorem**. If $f(1)=-2$ and $f(3)=5$, there is a zero somewhere between 1 and 3.
+
+```fig To get from below the axis to above it without a break, the graph has to cross zero
+view(-.5,4,-3,6,420,260)
+axes(1,nums=False); curve([(1,-2),(1.5,-1.9),(2.1,.3),(2.6,2.2),(3,5)],"acc",3.5); pt(1,-2,c="ink"); pt(3,5,c="ink"); pt(2.03,0,c="c2"); label(1.15,-2.6,"f(1) = −2",b=True,a="start"); label(2.85,5,"f(3) = 5",b=True,a="end"); label(2.2,-.8,"a zero is in here","c2",b=True,a="start")
+```
 
 !!! trap "0/0 is not an answer"
     $\frac00$ doesn't mean 0, 1, or "does not exist". It means that you have more work to do.
@@ -84,6 +97,12 @@ axes(1); fn(lambda x:x*x); fn(lambda x:1+(x-1)*3.8,c="muted",d=True,w=1.5); fn(l
 
 For $f(x)=x^2$: $\frac{(x+h)^2-x^2}{h}=\frac{2xh+h^2}{h}=2x+h$, which goes to $2x$. Test questions often show a limit like $\lim_{h\to0}\frac{(3+h)^2-9}{h}$ and expect you to recognize $f'(3)$ for $f(x)=x^2$, which is 6.
 
+```fig The slope of x² at each point is 2x: −4, −2, 0, 2, 4
+view(-3,3,-1.2,5.6,420,320)
+axes(1,nums=False); fn(lambda x:x*x,w=3)
+for a,t in ((-2,"−4"),(-1,"−2"),(0,"0"),(1,"2"),(2,"4")): d=.62/sqrt(1+a*a*1.5); seg(a-d,a*a-2*a*d,a+d,a*a+2*a*d,"c2",w=4); pt(a,a*a,c="ink"); label(a+(.35 if a>0 else -.35 if a<0 else .3),a*a-.25 if a else .4,t,"c2",b=True,s=16,a="start" if a>=0 else "end")
+```
+
 If $s(t)$ is position, $s'(t)$ is velocity and $s''(t)$ is acceleration.
 
 ### Rules
@@ -107,6 +126,15 @@ The product, quotient, and chain rules are given on the test. Practice recognizi
 ### When there is no derivative
 
 At a corner ($|x|$ at 0), a cusp, a vertical tangent, or any break. Differentiable implies continuous, but continuous doesn't imply differentiable. $|x|$ is the standard counterexample.
+
+```fig No single tangent: the slopes from each side disagree, or the slope is vertical, or the graph is broken
+view(0,12,0,4.2,500)
+for i,(t,c) in enumerate((("corner","acc"),("cusp","c2"),("vertical tangent","c5"),("break","c3"))): X=1.5+3*i; seg(X-1.3,1.2,X+1.3,1.2,"muted",w=1); label(X,.5,t,c=c,b=True)
+seg(.4,3.7,1.5,1.7,"acc",w=3.5); seg(1.5,1.7,2.6,3.7,"acc",w=3.5)
+fn(lambda x:1.7+1.9*abs(x-4.5)**.5,3.4,4.5,"c2",w=3.5); fn(lambda x:1.7+1.9*abs(x-4.5)**.5,4.5,5.6,"c2",w=3.5)
+fn(lambda x:2.6+1.1*(abs(x-7.5)**(1/3))*(1 if x>7.5 else -1),6.4,8.6,"c5",w=3.5)
+curve([(9.4,1.7),(10,2.1),(10.5,2.2)],"c3",3.5); curve([(10.5,3.1),(11,3.2),(11.6,3.7)],"c3",3.5); pt(10.5,2.2,c="c3"); pt(10.5,3.1,c="c3",hollow=True)
+```
 
 !!! trap "A product's derivative isn't the product of derivatives"
     For $x\cdot x^2=x^3$, the derivative is $3x^2$. Multiplying the separate derivatives gives $1\cdot2x=2x$, which is wrong.
@@ -160,6 +188,11 @@ sum: The sign of f′ tells you up or down, and the sign of f″ tells you which
 
 A **critical point** is where $f'=0$ or $f'$ doesn't exist. It is a maximum if $f'$ goes from $+$ to $-$, a minimum if it goes from $-$ to $+$, and neither if the sign doesn't change. An **inflection point** is where $f''$ changes sign.
 
+```fig Four pieces to build any graph from: the sign of f′ tilts it and the sign of f″ bends it
+view(0,12,0,4.4,500)
+for i,(p,t,u,c) in enumerate((([(.5,1.7),(1.5,2),(2.5,3.9)],"f′ + , f″ +","rising faster","acc"),([(3.5,1.7),(4.5,3.5),(5.5,3.9)],"f′ + , f″ −","rising slower","c5"),([(6.5,3.9),(7.5,3.6),(8.5,1.7)],"f′ − , f″ −","falling faster","c2"),([(9.5,3.9),(10.5,2),(11.5,1.7)],"f′ − , f″ +","falling slower","c3"))): curve(p,c,4.5,head=True); label(1.5+3*i,1,t,c,b=True); label(1.5+3*i,.45,u,s=13)
+```
+
 !!! ex "Full analysis"
     $f(x)=x^3-3x^2-9x+5$. $f'(x)=3(x-3)(x+1)$, so the critical points are $-1$ and 3. Test values: $f'(-2)>0$, $f'(0)<0$, $f'(4)>0$. So there is a local maximum at $-1$ and a local minimum at 3. $f''(x)=6x-6$ changes sign at $x=1$, the inflection point.
 
@@ -185,6 +218,13 @@ On a closed interval, compare the values at the critical points **and the endpoi
 
 !!! ex "Fence"
     You have 120 m of fence for three sides of a rectangle against a wall. $2w+l=120$, so $A=w(120-2w)=120w-2w^2$. $A'=120-4w=0$ gives $w=30$, $l=60$, and $A=1800$ m².
+
+```fig Same 120 m of fence each time. The area climbs to 1800 and then falls.
+view(0,12,-.3,5,500)
+rect(.3,4.1,11.5,.25,"muted",rx=0); label(11.7,4.7,"wall",a="end",b=True)
+for X,w,l in ((.5,15,90),(5.3,30,60),(9,45,30)): k=.045; c="c2" if w==30 else "acc"; rect(X,4.1-w*k,l*k,w*k,c,solid=False,rx=0); label(X+l*k/2,4.1-w*k/2,f"{w*l}",b=True,s=15); label(X+l*k/2,1.55,f"{w} × {l}",c=c,b=True); rect(X+l*k/2-.5,0,1,w*l/1800*1.15,c,rx=2)
+seg(.3,0,11.8,0)
+```
 
 **Tangent line:** $y-f(a)=f'(a)(x-a)$. **L'Hôpital's rule:** if a limit gives $\frac00$ or $\frac\infty\infty$, you can differentiate the top and bottom separately and try again.
 
@@ -245,6 +285,12 @@ $$\int_a^b f(x)\,dx=F(b)-F(a)$$
 
 Accumulating a rate gives the total change. Integrating velocity gives displacement. Integrating liters per minute gives liters. It also says that $\frac{d}{dx}\int_a^x f(t)\,dt=f(x)$: the two operations undo each other.
 
+```fig Area above the axis counts as plus and area below counts as minus
+view(-.5,7,-1.6,2,460,240)
+g=lambda x:1.5*sin(x)
+poly([(pi*i/40,g(pi*i/40)) for i in range(41)],"acc"); poly([(pi+2.4*i/40,g(pi+2.4*i/40)) for i in range(41)]+[(pi+2.4,0)],"c2"); axes(1,nums=False,xl="time",yl="velocity"); fn(g,0,pi+2.4,"ink",w=3); label(pi/2,.65,"+","acc",b=True,s=26); label(4.5,-.65,"−","c2",b=True,s=26); label(3.35,1.5,"forward","acc",b=True,a="start"); label(3,-1.2,"backward","c2",b=True,a="end")
+```
+
 ### Antiderivatives
 
 $$\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\ (n\ne-1)\qquad\int\frac1x\,dx=\ln|x|+C\qquad\int e^x\,dx=e^x+C$$
@@ -260,6 +306,12 @@ Area below the axis counts as negative in an integral. For the area between two 
 
 !!! ex "Between two curves"
     $y=x+2$ and $y=x^2$ cross at $-1$ and 2, with the line on top. $\int_{-1}^{2}(x+2-x^2)\,dx=\left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^{2}=\frac{10}{3}-\left(-\frac76\right)=\frac92$.
+
+```fig Each thin strip is (top − bottom) tall. Add them from −1 to 2 to get 9/2.
+view(-2.2,3,-.7,5,400,320)
+for i in range(15): x=-1+.2*i; m=x+.1; rect(x,m*m,.2,m+2-m*m,"acc",solid=False,rx=0)
+axes(1,nums=False); fn(lambda x:x*x,w=3.5); fn(lambda x:x+2,c="c2",w=3.5); pt(-1,1,c="ink"); pt(2,4,c="ink"); label(-.1,2.75,"top: x + 2","c2",b=True,a="end"); label(1.5,1.3,"bottom: x²","acc",b=True,a="start")
+```
 
 !!! trap "Displacement or distance?"
     $\int v\,dt$ gives displacement, where backwards cancels forwards. For total distance, split where $v=0$ and add the sizes.

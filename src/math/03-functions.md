@@ -4,7 +4,23 @@ sum: A function gives exactly one output for each input. The domain is what may 
 
 A vending machine is a function if pressing B4 always gives the same snack. Two buttons may give the same snack, but one button can't give two different ones. That is why the **vertical line test** works: a vertical line that hits a graph twice shows one input with two outputs.
 
+```fig Left is a function: each button gives one snack. Right isn't: B4 could give two.
+view(0,12,0,4.6,500)
+for X,E,c in ((.6,((0,0),(1,0),(2,2)),"acc"),(6.8,((0,0),(1,1),(1,2),(2,2)),"bad")):
+    for k,t in enumerate(("A1","B4","C2")): chip(X+.5,3.9-1.2*k,t,"ink",14)
+    for k,t in enumerate(("chips","nuts","gum")): label(X+3.3,3.9-1.2*k,t,a="start",b=True,s=15)
+    for a,b in E: arrow(X+1.05,3.9-1.2*a,X+3.15,3.9-1.2*b,c,2.5)
+label(2.6,.4,"one arrow out of each","acc",b=True); label(8.8,.4,"two arrows out of B4","bad",b=True)
+```
+
 $f(3)$ means the output when the input is 3. It is not $f$ times 3. $f(x+h)$ means put $x+h$ in every place where $x$ was: for $f(x)=x^2-x$, $f(x+h)=(x+h)^2-(x+h)$.
+
+```fig The vertical line test: hit twice means one input with two outputs
+view(0,12,0,4.2,500)
+for X,c in ((3,"acc"),(9,"c2")): seg(X-2.2,.9,X+2.2,.9); seg(X-2.2 if X==3 else X-1.4,.5,X-2.2 if X==3 else X-1.4,4)
+fn(lambda x:1+.55*(x-3)**2,.7,5.3,"acc",w=3.5); seg(4.3,.5,4.3,4,"muted",True); disc(4.3,1+.55*1.69,.14,"ink"); label(3,.25,"function: one hit",b=True)
+curve([(10.9,3.8),(9.4,3.2),(8.2,2.4),(9.4,1.6),(10.9,1)],"c2",3.5); seg(9.9,.5,9.9,4,"muted",True); disc(9.9,3.44,.14,"bad"); disc(9.9,1.37,.14,"bad"); label(9,.25,"not a function: two hits","bad",b=True)
+```
 
 ### Finding a domain
 
@@ -30,6 +46,11 @@ An open circle means the point is left out. In the graph above, 4 is not in the 
 ### Piecewise functions
 
 Different rules apply on different intervals. Decide which interval the input is in, then use only that rule. Absolute value is one: $|x|$ is $-x$ when $x<0$ and $x$ when $x\ge0$.
+
+```fig |x| is two rules joined at 0: −x on the left, x on the right
+view(-4,4,-.8,4,420)
+axes(1,nums=False); fn(lambda x:-x,-4,0,"c2",w=4); fn(lambda x:x,0,4,"acc",w=4); pt(0,0,c="ink"); label(-2.1,3.1,"−x","c2",b=True,s=18); label(2.1,3.1,"x","acc",b=True,s=18); label(-2,-.45,"x < 0","c2",b=True); label(2,-.45,"x ≥ 0","acc",b=True)
+```
 
 !!! trap "Function of what?"
     "Is $y$ a function of $x$?" and "is $x$ a function of $y$?" are different questions. For $y=x^2$, each $x$ gives one $y$, so $y$ is a function of $x$. But $y=4$ comes from both 2 and $-2$, so $x$ is not a function of $y$.
@@ -89,15 +110,35 @@ $$\frac{f(b)-f(a)}{b-a}$$
 
 For a line it's the same everywhere. For a curve it depends on the interval. With $f(x)=x^2$, from 1 to 3 it is $\frac{9-1}{2}=4$, and from 3 to 5 it is $\frac{25-9}{2}=8$. If $f$ is a distance and $x$ is time, the average rate of change is the average speed. Calculus asks what happens as the interval shrinks to a point.
 
+```fig On x², the same step of 2 climbs 8 and then 16, so the average rate doubles from 4 to 8
+view(-.6,6.6,-4,27,440,300)
+axes(1,5); fn(lambda x:x*x,0,5.2,w=3); seg(1,1,3,9,"c2",w=3.5); seg(3,9,5,25,"c5",w=3.5); [pt(x,x*x,c="ink") for x in (1,3,5)]
+seg(1,1,3,1,"c2",True); seg(3,1,3,9,"c2",True); seg(3,9,5,9,"c5",True); seg(5,9,5,25,"c5",True); label(3.15,5,"rise 8: slope 4","c2",a="start",b=True); label(5.1,16,"rise 16:","c5",a="start",b=True); label(5.1,13.8,"slope 8","c5",a="start",b=True)
+```
+
 ### Symmetry
 
 - **Even:** $f(-x)=f(x)$, a mirror image in the $y$-axis. Example: $x^2$, $\cos x$.
 - **Odd:** $f(-x)=-f(x)$, unchanged by a half turn about the origin. Example: $x^3$, $\sin x$.
 - Most functions are neither. Test by substituting $-x$ and simplifying.
 
+```fig Even folds onto itself across the y-axis. Odd fits after a half turn.
+view(0,12,0,4.6,500)
+for X in (3,9): seg(X-2.3,2.6,X+2.3,2.6,"muted",w=1); seg(X,.9,X,4.5,"muted",w=1)
+fn(lambda x:2.6+.5*(x-3)**2-.6,1,5,"acc",w=3.5); disc(1.6,2.98,.14,"c2"); disc(4.4,2.98,.14,"c2"); seg(1.6,2.98,4.4,2.98,"c2",True); label(3,.4,"even: x², cos x",b=True,s=15)
+fn(lambda x:2.6+.35*(x-9)**3,7.25,10.75,"c5",w=3.5); disc(10.4,2.6+.35*2.744,.14,"c2"); disc(7.6,2.6-.35*2.744,.14,"c2"); seg(7.6,1.64,10.4,3.56,"c2",True); disc(9,2.6,.1,"ink"); label(9,.4,"odd: x³, sin x",b=True,s=15)
+```
+
 ### Graphs that tell a story
 
 On a distance–time graph, steepness is speed, a flat part means stopped, and a downward slope means coming back. Students often read the graph as a picture of the road, and think a rising line means going uphill. That misconception is a favorite for teaching questions.
+
+```fig A walk to the shop and back. The steeper the line, the faster the walk.
+view(-.8,10.6,-.6,5.2,480)
+axes(1,nums=False,xl="time",yl="distance from home")
+for a,b,c in (((0,0),(3,2),"acc"),((3,2),(4,4),"c2"),((4,4),(7,4),"muted"),((7,4),(10,0),"c5")): seg(*a,*b,c,w=4.5)
+label(1.9,.6,"slow","acc",b=True,a="start"); label(3.75,2.9,"fast","c2",b=True,a="start"); label(5.5,4.35,"stopped",b=True); label(8.75,2.5,"coming back","c5",b=True,a="start",s=13)
+```
 
 !!! trap "Which axis?"
     "What is the maximum?" asks for a $y$-value. "Where is the maximum?" asks for an $x$-value.
@@ -154,17 +195,41 @@ view(-3,6.5,-3,6,400)
 axes(1); fn(lambda x:x*x,c="muted",d=True); fn(lambda x:(x-3)**2-2); pt(0,0,c="muted"); pt(3,-2,"(3, −2)",dy=36)
 ```
 
+```fig Outside numbers move the height. Inside numbers work on x, so they look backwards.
+view(0,12,0,7.6,500)
+g=lambda x:1.5*max(0,1-abs(x)) 
+T=(("f(x) + 2","up 2",lambda x:g(x)+1,"acc"),("f(x − 3)","right 3",lambda x:g(x-1.1),"c2"),("2f(x)","twice as tall",lambda x:1.75*g(x),"c5"),("f(2x)","half as wide",lambda x:g(2*x),"c3"),("−f(x)","upside down",lambda x:-g(x),"acc"),("f(−x + 1)","mirror left–right",None,"c2"))
+for i,(t,u,h,c) in enumerate(T[:5]):
+    X,Y=(2+4*i,4.9) if i<3 else (4+4*(i-3),1.35+(.9 if i==4 else 0)*.5)
+    seg(X-1.7,Y,X+1.9,Y,"muted",w=1); seg(X,Y-.3,X,Y+2.4,"muted",w=1); fn(lambda x:Y+g(x-X),X-1.6,X+1.6,"muted",True); fn(lambda x:Y+h(x-X),X-1.6,X+2.15,c,w=3.5) if i==1 else fn(lambda x:Y+h(x-X),X-1.6,X+1.6,c,w=3.5)
+    B=Y-.65; a=1.55 if i==4 else .95
+    label(X-a,B,t,c,b=True,s=14); label(X+a,B,u,s=12)
+```
+
 ### Composition
 
 $(f\circ g)(x)=f(g(x))$ means do $g$ first, then $f$. Order matters. If $f(x)=x^2$ and $g(x)=x+1$, then $f(g(x))=(x+1)^2$ but $g(f(x))=x^2+1$.
 
 For the domain of $f(g(x))$, $x$ must be allowed in $g$, and $g(x)$ must be allowed in $f$.
 
+```fig Same two machines, different order, different result
+view(0,12,0,4,500)
+for y,a,b,m,e,ca,cb in ((2.4,"g: add 1","f: square","4","16","acc","c2"),(.5,"f: square","g: add 1","9","10","c2","acc")):
+    label(.5,y+.5,"3",b=True,s=18); arrow(.9,y+.5,1.9,y+.5,"ink"); box(2,y,2.6,1,a,ca); arrow(4.7,y+.5,5.5,y+.5,"ink"); label(6,y+.5,m,b=True,s=18); arrow(6.4,y+.5,7.2,y+.5,"ink"); box(7.3,y,2.6,1,b,cb); arrow(10,y+.5,10.9,y+.5,"ink"); label(11.4,y+.5,e,b=True,s=18)
+label(6,3.75,"f(g(3)) = 16",b=True); label(6,1.85,"g(f(3)) = 10",b=True)
+```
+
 ### Inverses
 
 An inverse undoes the function: $f^{-1}(f(x))=x$. To find one, write $y=f(x)$, swap $x$ and $y$, and solve for $y$. For $f(x)=\frac{2x-1}{3}$: $x=\frac{2y-1}{3}$ gives $y=\frac{3x+1}{2}$.
 
 Swapping $x$ and $y$ reflects the graph across the line $y=x$. It also swaps the domain and range. A function has an inverse function only if it is **one-to-one**, which means every horizontal line hits it at most once. $x^2$ fails, so we limit it to $x\ge0$ before calling $\sqrt x$ its inverse.
+
+```fig Swap the coordinates and every point jumps across the line y = x
+view(-.8,5,-.8,5,360)
+axes(1); seg(-.5,-.5,4.8,4.8,"muted",True); fn(lambda x:x*x,0,2.2,w=3.5); fn(lambda x:sqrt(x),0,4.9,"c2",w=3.5); pt(2,4,c="acc"); pt(4,2,c="c2"); seg(2.1,3.9,3.9,2.1,"ink",True,1.5)
+label(1.85,4.4,"(2, 4)","acc",b=True,a="end"); label(4.1,1.6,"(4, 2)","c2",b=True); label(1,3,"x², x ≥ 0","acc",b=True); label(3.2,1.25,"√x","c2",b=True,s=16)
+```
 
 !!! trap "Notation"
     $f^{-1}(x)$ is the inverse function, not $\frac{1}{f(x)}$. If $f(x)=2x$, then $f^{-1}(x)=\frac x2$, while $\frac1{f(x)}=\frac{1}{2x}$.
@@ -225,6 +290,12 @@ axes(1,20); fn(lambda x:10*x,c="c3"); fn(lambda x:x*x,c="c2"); fn(lambda x:2**x)
 label(8.4,92,"10x",c="c3"); label(8.6,62,"x²",c="c2"); label(6.1,84,"2ˣ",c="acc")
 ```
 
+```fig Adding 3 each time makes even steps. Multiplying by 2 makes steps that keep growing.
+view(0,12,-.5,5.2,500)
+bars(.6,0,[5,8,11,14],1,.25,.1,"acc",("0","1","2","3")); bars(6.6,0,[5,10,20,40],1,.25,.1,"c2",("0","1","2","3"))
+label(3,3.4,"linear: + 3","acc",b=True,s=16); label(8.1,3.4,"exponential: × 2","c2",b=True,s=16)
+```
+
 Any growing exponential eventually passes any polynomial, no matter how small it starts, because its increases keep growing in proportion to its size.
 
 ### Exponential models
@@ -235,6 +306,13 @@ $a$ is the starting amount and $b$ is the multiplier per step. For growth at rat
 
 - **Compound interest:** $A=P\left(1+\frac rn\right)^{nt}$ for $n$ times a year, or $A=Pe^{rt}$ if it is continuous.
 - **Half-life:** $A=A_0\left(\frac12\right)^{t/h}$. After $t$ years you have been through $\frac th$ half-lives.
+
+```fig Half-life: every equal step of time removes half of what is left
+view(-.35,4.5,-12,112,460,250)
+axes(1,25,nums=False,xl="",yl=""); fn(lambda x:100*.5**x,0,4.4,w=3.5)
+label(2.7,92,"percent left after each half-life",b=True)
+for k in range(5): v=100*.5**k; (seg(k,0,k,v,"c2",True) if k else None); pt(k,v,c="c2"); label(k+.08,v+7,f"{v:g}%",a="start",b=True); label(k if k else .1,-7,k,"muted",s=12)
+```
 
 !!! ex "Build a model from two points"
     A culture has 300 cells at hour 0 and 2400 at hour 3. Exponential: $300b^3=2400$, so $b^3=8$ and $b=2$. The model is $y=300\cdot2^t$. Linear: the slope is 700 per hour, so $y=300+700t$. At hour 5 they predict 9600 and 3800. The choice of model matters most when you go beyond your data.
@@ -307,7 +385,28 @@ $$S_n=\frac{n(a_1+a_n)}{2}$$
 
 So $1+2+\cdots+100=\frac{100(101)}{2}=5050$.
 
+```fig Two copies of 1 + 2 + 3 + 4 + 5 make a 5 by 6 rectangle, so one copy is half of 30
+view(0,12,0,4.4,480)
+def st(x,y,n,c,up):
+    for i in range(n):
+        for j in range(i+1 if up else n-i): rect(x+.6*i,y+.6*((n+1)-1-j if not up else j),.56,.56,c,rx=2)
+st(.4,.7,5,"acc",True); label(4.4,2.3,"× 2 =",b=True,s=17); st(6,.7,5,"acc",True)
+for i in range(5):
+    for j in range(i+1,6): rect(6+.6*i,.7+.6*j,.56,.56,"c2",rx=2)
+label(1.9,.3,"15",b=True,s=15); label(7.5,.3,"5 wide",b=True); label(9.3,2.5,"5 + 1 = 6 tall",a="start",b=True)
+```
+
 Geometric: $S_n=\dfrac{a_1(1-r^n)}{1-r}$. If $|r|<1$, the terms shrink fast enough that the infinite sum settles at $\dfrac{a_1}{1-r}$. For example $1+\frac12+\frac14+\cdots=2$. If $|r|\ge1$ there's no finite sum.
+
+```fig Each new piece fills half the space that's left, so the total closes in on 2 and never passes it
+view(0,12,0,4.6,480)
+x,y,w,h=1,1,3.3,3.3; rect(x,y,w,h,"acc",line="bg",rx=0); label(x+w/2,y+h/2,"1","on",b=True,s=20); x=4.3
+C=("c2","c5","c3","acc","c2","c5"); N=("1/2","1/4","1/8","1/16","","")
+for k in range(6):
+    if k%2==0: rect(x,y,w,h/2,C[k],line="bg",rx=0); label(x+w/2,y+h/4,N[k],"on",b=True,s=18-3*k//1 if k<4 else 8); y+=h/2; h/=2
+    else: rect(x,y,w/2,h,C[k],line="bg",rx=0); label(x+w/4,y+h/2,N[k],"on",b=True,s=(16 if k==1 else 9)); x+=w/2; w/=2
+poly([(4.3,1),(7.6,1),(7.6,4.3),(4.3,4.3)],"ink",False); lines(8,2.9,["1 + 1/2 = 1.5","+ 1/4 = 1.75","+ 1/8 = 1.875","+ 1/16 = 1.9375"],a="start",b=True,s=14,gap=1.6); label(4.3,.5,"all of it fits in an area of 2",b=True)
+```
 
 !!! ex "Growing patterns"
     A row of 1 square takes 4 toothpicks, 2 squares take 7, and 3 take 10. Each new square shares a side, so it adds 3. The rule is $4+3(n-1)=3n+1$. Another student might see $n$ squares with 4 sides, less the $n-1$ shared ones: $4n-(n-1)$. Both are correct, and showing they're equal is a good use of algebra.
@@ -361,6 +460,13 @@ $\log_2 8=3$ because $2^3=8$. The two statements say the same thing, so switch b
 
 $$\log_b x=y\quad\Longleftrightarrow\quad b^y=x$$
 
+```fig The same three numbers, asked a different way. The log is the exponent.
+view(0,10,0,3.6)
+for x,y,t,c in ((1.2,2,"2","acc"),(1.75,2.5,"3","c2"),(2.5,2,"=","ink"),(3.3,2,"8","c5")): label(x,y,t,c,b=True,s=34 if t!="3" else 22)
+for x,y,t,c,s in ((6.15,2,"log","ink",30),(6.85,1.75,"2","acc",20),(7.45,2,"8","c5",34),(8.2,2,"=","ink",34),(9,2,"3","c2",34)): label(x,y,t,c,b=True,s=s)
+arrow(4.2,2,5.1,2,"ink",2.5); arrow(5.1,2,4.2,2,"ink",2.5); label(2.2,.9,"2 to what power is 8?","muted"); label(7.4,.9,"power 3","c2",b=True)
+```
+
 $\log$ with no base means base 10, and $\ln$ means base $e\approx2.718$. You can only take the log of a positive number, because a positive base raised to any power is positive.
 
 ### The rules are the exponent rules
@@ -377,6 +483,13 @@ Logs turn multiplying into adding. To use a calculator for another base, change 
 view(-4,6,-4,6,340)
 axes(1); fn(lambda x:2**x); fn(lambda x:log2(x),.05,6,c="c2"); fn(lambda x:x,c="muted",d=True,w=1.5)
 label(1.2,4.6,"2ˣ",c="acc"); label(4.8,1.5,"log₂x",c="c2")
+```
+
+```fig On a log scale, each multiplication is one equal step: 4 × 8 is 2 steps + 3 steps
+view(-1.5,6.7,-1,2.9,480,220)
+for k in range(7): seg(k,-.12,k,.12); label(k,-.45,2**k,b=True,s=15); label(k,.38,k,"c2",s=13)
+seg(-.2,0,6.2,0); label(-.3,.38,"log₂","c2",a="end",b=True,s=13); label(-.3,-.45,"number",a="end",b=True,s=13)
+seg(0,1.1,2,1.1,"acc",w=9); seg(2,1.1,5,1.1,"c5",w=9); label(1,1.55,"log₂4 = 2","acc",b=True); label(3.5,1.55,"log₂8 = 3","c5",b=True); label(2.5,2.3,"log₂32 = 5",b=True,s=16)
 ```
 
 ### Solving equations
@@ -440,6 +553,11 @@ for a,t in ((30,"π/6: (√3/2, 1/2)"),(45,"π/4: (√2/2, √2/2)"),(60,"π/3: 
 label(.24,.055,"30°",s=11)
 ```
 
+```fig One radian: the arc is exactly as long as the radius
+view(-3,4.6,-2.3,2.4,440)
+circ(0,0,2,"muted"); wedge(0,0,2,0,57.3,"acc"); ell(0,0,2,2,"c2",0,57.3,w=7); seg(0,0,2,0,"c5",w=5); label(1,-.3,"radius","c5",b=True); label(2.2,1.1,"arc = radius","c2",a="start",b=True); label(.62,.33,"1 rad",b=True,s=13); label(0,-1.3,"about 6.28 of these",b=True,s=13); label(0,-1.65,"fill the circle (2π)",b=True,s=13)
+```
+
 You need only three pairs. The values $\frac12,\frac{\sqrt2}{2},\frac{\sqrt3}{2}$ go up in size. As the angle grows from 30° to 60°, sine goes up through them and cosine goes down.
 
 ### Other quadrants
@@ -452,6 +570,13 @@ You need only three pairs. The values $\frac12,\frac{\sqrt2}{2},\frac{\sqrt3}{2}
     $\frac{5\pi}{6}=150^\circ$ is 30° from the axis, in quadrant II, where $x$ is negative: $\cos\frac{5\pi}{6}=-\frac{\sqrt3}{2}$.
 
     $\frac{4\pi}{3}=240^\circ$ is 60° from the axis, in quadrant III, where both are negative: $\tan\frac{4\pi}{3}=\frac{-\sqrt3/2}{-1/2}=\sqrt3$.
+
+```fig Cosine is left–right and sine is up–down, so the quadrant gives the sign
+view(-3.2,3.2,-2.6,2.6,420)
+circ(0,0,2.1,"muted"); seg(-2.7,0,2.7,0,"ink"); seg(0,-2.5,0,2.5,"ink")
+for x,y,q,s,c in ((1,1,"I","+","+"),(-1,1,"II","+","−"),(-1,-1,"III","−","−"),(1,-1,"IV","−","+")):
+    label(x*.95,y*1.45 if y>0 else -.5,q,b=True,s=16); label(x*.95,y*1.45-.45 if y>0 else -.95,"sin "+s,"c5" if s=="+" else "bad",b=True); label(x*.95,y*1.45-.85 if y>0 else -1.35,"cos "+c,"c5" if c=="+" else "bad",b=True)
+```
 
 ### Identities that come straight from the circle
 
@@ -516,6 +641,16 @@ arrow(1.5,3,1.5,5,"c2"); label(2.1,3.9,"2",c="c2"); arrow(1.5,5.5,7.5,5.5,"c3");
 !!! ex "Build a model from a description"
     A Ferris wheel is 40 m across, its lowest point is 2 m up, and it turns once every 60 seconds. You start at the bottom. The highest point is 42, so the midline is $\frac{42+2}{2}=22$, and the amplitude is 20. The period is 60, so $B=\frac{2\pi}{60}=\frac{\pi}{30}$. Cosine starts at its *top*, so flip it to start at the bottom: $h=-20\cos\left(\frac{\pi t}{30}\right)+22$. Check $t=0$: $-20+22=2$ ✓.
 
+```fig The seat's height traces a wave: one full turn of the wheel is one period, 60 seconds
+view(-46,68,-5,48,500,233)
+
+for k in range(8): t=radians(45*k); seg(-23,22,-23+20*cos(t),22+20*sin(t),"muted",w=1.2)
+ell(-23,22,20,20,"acc",w=3); disc(-23,2,1.7,"c2"); disc(-23,22,1.1,"ink"); seg(3,0,68,0); seg(3,0,3,46); 
+curve([(3+i,22-20*cos(pi*i/30)) for i in range(0,62)],"c2",3.5)
+for y,t in ((2,"2 m"),(22,"22 m"),(42,"42 m")): seg(-20,y,68,y,"muted",True,1); label(68,y+2.6,t,a="end",b=True,s=13)
+label(3,-3,"0 s",s=12); label(33,-3,"30 s",s=12); label(63,-3,"60 s",s=12)
+```
+
 Tangent has period $\pi$, not $2\pi$, with vertical asymptotes where $\cos x=0$.
 
 ### Solving trig equations
@@ -523,6 +658,12 @@ Tangent has period $\pi$, not $2\pi$, with vertical asymptotes where $\cos x=0$.
 To solve $2\sin x-1=0$ on $[0,2\pi)$: $\sin x=\frac12$. The reference angle is $\frac\pi6$, and sine is positive in quadrants I and II, so $x=\frac\pi6$ or $\frac{5\pi}6$. A calculator's $\sin^{-1}$ gives only the first. For all solutions, add $2\pi n$.
 
 If you see a squared function, treat it as a quadratic. $2\cos^2x-\cos x-1=0$ factors as $(2\cos x+1)(\cos x-1)=0$. If sine and cosine are mixed, use $\sin^2x=1-\cos^2x$ to get only one of them.
+
+```fig The wave reaches ½ twice in one turn. The calculator gives only the first.
+view(-.6,6.7,-1.4,1.5,480,240)
+axes(1,nums=False); fn(lambda x:sin(x),0,6.28,w=3.5); seg(0,.5,6.28,.5,"c2",True,2.5); [(pt(x,.5,c="c2"),seg(x,.5,x,0,"c2",True)) for x in (pi/6,5*pi/6)]
+label(pi/6,-.2,"π/6","c2",b=True,s=16); label(5*pi/6,-.2,"5π/6","c2",b=True,s=16); label(5.6,.7,"y = ½","c2",b=True)
+```
 
 ### Inverse functions return one angle
 

@@ -14,6 +14,14 @@ box(7,0,3,5.2,"","c2"); label(8.5,4.8,"Irrational",b=True); label(8.5,2.8,"√2,
 
 To turn a repeating decimal into a fraction, line up two copies and subtract the repeating part away. For $x = 0.\overline{27}$: $100x = 27.\overline{27}$, so $99x = 27$ and $x = \frac{27}{99} = \frac{3}{11}$. You multiply by 100 because the block that repeats has two digits.
 
+```fig The endless tails match, so subtracting wipes them out
+view(0,10,0,3.8)
+rect(5,1.5,4.2,2.1,"c4",solid=False)
+for y,l,w,t in ((3.1,"100x =","27.","272727…"),(2,"− x =","0.","272727…")):
+    label(3.4,y,l,a="end",b=True,s=18); label(4.9,y,w,a="end",b=True,s=18); label(5.2,y,t,"c2",a="start",b=True,s=18)
+seg(1.6,1.35,9.2,1.35); label(3.4,.8,"99x =",a="end",b=True,s=18); label(4.9,.8,"27",a="end",b=True,s=18); label(5.3,.8,"so x = 27/99 = 3/11","acc",a="start",b=True,s=15)
+```
+
 ### What happens when you combine them
 
 | Combine | Result | Why |
@@ -30,6 +38,16 @@ A set is **closed** under an operation if you can never leave the set by doing i
 - **Commutative:** order doesn't matter. $a+b=b+a$. Fails for subtraction and division.
 - **Associative:** grouping doesn't matter. $(a+b)+c=a+(b+c)$. The order stays the same and the parentheses move.
 - **Distributive:** $a(b+c)=ab+ac$. It is the only one that connects two operations, and it explains factoring, combining like terms, and the standard multiplication algorithm.
+
+```fig Swap, regroup, split: the number of dots never changes
+view(0,12,0,5,500)
+def dots(x,y,n,c): [disc(x+.42*i,y,.16,c) for i in range(n)]
+label(0,4.4,"Commutative",b=True,a="start"); dots(3.4,4.4,3,"acc"); dots(4.8,4.4,2,"c2"); label(6.35,4.4,"=",b=True,s=18); dots(7.2,4.4,2,"c2"); dots(8.2,4.4,3,"acc"); label(11.9,4.4,"order",a="end")
+label(0,3.2,"Associative",b=True,a="start"); dots(3.4,3.2,2,"acc"); dots(4.6,3.2,1,"c2"); dots(5.3,3.2,2,"c5"); rect(3.1,2.85,1.85,.7,"muted",solid=False,rx=12); label(6.35,3.2,"=",b=True,s=18); dots(7.2,3.2,2,"acc"); dots(8.4,3.2,1,"c2"); dots(9.1,3.2,2,"c5"); rect(8.1,2.85,1.75,.7,"muted",solid=False,rx=12); label(11.9,3.2,"grouping",a="end")
+label(0,1.2,"Distributive",b=True,a="start")
+for j in range(3): dots(3.4,1.7-.5*j,4,"acc"); dots(5.3,1.7-.5*j,2,"c2"); dots(7.2,1.7-.5*j,4,"acc"); dots(9.9,1.7-.5*j,2,"c2")
+label(6.5,1.2,"=",b=True,s=18); label(9.25,1.2,"+",b=True,s=18); label(4.6,.15,"3 × (4 + 2)",b=True,s=13); label(7.85,.15,"3 × 4",b=True,s=13); label(10.1,.15,"3 × 2",b=True,s=13)
+```
 
 !!! trap "Order of operations"
     Multiplication and division have equal rank and go left to right, and so do addition and subtraction. $24 \div 6 \times 2$ is $4 \times 2 = 8$, not $24 \div 12 = 2$. Also, $-3^2 = -9$ because the exponent applies only to the 3, while $(-3)^2 = 9$.
@@ -77,6 +95,16 @@ A fraction $\frac{a}{b}$ is a division, $a \div b$. A percent is a fraction out 
 
 **Adding** needs a common denominator because you can only count pieces of the same size. $\frac23+\frac14 = \frac{8}{12}+\frac{3}{12}=\frac{11}{12}$.
 
+```fig Cut both into twelfths and the pieces are the same size, so you can count them
+view(0,10,0,4.4)
+def bar(y,n,k,c,t,X=1.6):
+    for i in range(n): rect(X+7.8*i/n,y,7.8/n,.7,c if i<k else "muted",solid=i<k,rx=0,line="bg" if i<k else None)
+    label(X-.25,y+.35,t,b=True,a="end",s=16)
+bar(3.5,3,2,"acc","2/3"); bar(2.5,4,1,"c2","1/4")
+for i in range(12): rect(1.6+.65*i,.9,.65,.7,("acc" if i<8 else "c2") if i<11 else "muted",solid=i<11,rx=0,line="bg" if i<11 else None)
+label(1.35,1.25,"sum",b=True,a="end"); label(4.2,.4,"8 twelfths",c="acc",b=True); label(7.78,.4,"3 twelfths",c="c2",b=True)
+```
+
 **Multiplying** takes a part of a part. Shading $\frac34$ of a square one way and $\frac25$ the other way leaves $3\times2$ small boxes out of $4\times5$.
 
 ```fig 3/4 × 2/5 is 6 of the 20 equal boxes
@@ -98,11 +126,24 @@ For percent change, divide by where you started: $\dfrac{\text{new}-\text{old}}{
 !!! ex "Same percent up and down"
     A \$50 jacket goes up 20% to \$60, then comes down 20%. The second 20% is taken from \$60, so it is \$12, and the price ends at \$48. As multipliers: $1.2 \times 0.8 = 0.96$, a 4% loss overall. The two percents don't cancel because they are percents of different amounts.
 
+```fig 20% of 50 is 10, but 20% of 60 is 12, so you end below where you began
+view(0,10,-.5,5.2)
+for x,v,c in ((1,50,"acc"),(4.2,60,"c5"),(7.4,48,"c2")): rect(x,0,1.6,v*.07,c); label(x+.8,v*.035,f"${v}","on",b=True,s=18)
+seg(.5,0,9.5,0); seg(.5,3.5,9.5,3.5,"muted",True,1.5); arrow(2.7,3.7,4.1,4.15,"ink"); arrow(5.9,4.1,7.3,3.5,"ink"); label(3,4.45,"+20% = +$10",b=True); label(7.5,4.3,"−20% = −$12",b=True)
+```
+
 !!! ex "Working backwards"
     A shirt costs \$34 after a 15% discount. The original is *not* \$34 plus 15%. The \$34 is 85% of the original, so the original is $34\div0.85=\$40$.
 
 !!! trap "Comparing decimals"
     Students often think 0.45 is bigger than 0.6 because 45 is bigger than 6. They are reading the decimal part as a whole number. Writing both to the same place, 0.45 and 0.60, fixes it. This misconception shows up in teaching questions.
+
+```fig 0.6 is 60 hundredths, so it covers more of the square than 0.45
+view(0,10,0,4.8)
+for X,n,t in ((1,45,"0.45 = 45 of 100"),(5.7,60,"0.6 = 60 of 100")):
+    for k in range(100): a,b=divmod(k,10); rect(X+.35*a,1+.35*b,.35,.35,("acc" if n==45 else "c2") if k<n else "muted",solid=k<n,rx=0,line="bg" if k<n else None)
+    label(X+1.75,.5,t,b=True,s=15)
+```
 ---quiz
 Q: A store raises a price by 25% and later cuts the new price by 20%. How does the final price compare with the original?
 * 5% higher
@@ -163,12 +204,28 @@ If the ratio of red to blue is $3:5$, then red is $\frac35$ of *blue* and $\frac
 !!! ex "Splitting a total"
     A class of 32 has boys and girls in the ratio $3:5$. There are 8 parts, so each part is $32\div8=4$ students: 12 boys and 20 girls.
 
+```fig Eight equal boxes share 32 students, so each box is 4
+view(0,10,0,4.2)
+cells(1,1.8,[4]*3,1,.9,"acc"); cells(4,1.8,[4]*5,1,.9,"c2")
+label(2.5,3,"boys: 3 × 4 = 12","acc",b=True); label(6.5,3,"girls: 5 × 4 = 20","c2",b=True)
+seg(1,1.4,9,1.4,"ink"); seg(1,1.25,1,1.55); seg(9,1.25,9,1.55); label(5,.95,"32 students ÷ 8 boxes = 4 per box",b=True); label(5,.35,"boys are 3/5 of the girls, but 3/8 of the class","muted",s=13)
+```
+
 ### Two kinds of proportion
 
 - **Direct:** both go up together. 5 notebooks cost \$8, so 15 cost \$24.
 - **Inverse:** one goes up as the other goes down, and the *product* stays fixed. Four painters take 6 days, which is 24 painter-days, so three painters take 8 days.
 
 Ask whether more of one means more of the other. If it does, set up equal ratios. If it means less, set up equal products.
+
+```fig Fewer painters, more days. The number of painter-days stays at 24.
+view(0,12,0,4.6,480)
+for X,p,d,c in ((1.1,4,6,"acc"),(6.3,3,8,"c2")):
+    for i in range(d):
+        for j in range(p): rect(X+.6*i,1+.6*j,.6,.6,c,solid=False,rx=0)
+    for j in range(p): person(X-.4,1.03+.6*j,.52,c)
+    label(X+.3*d,.55,f"{d} days",b=True); label(X+.3*d,1+.6*p+.35,f"{p} painters × {d} = 24",b=True,c=c)
+```
 
 !!! trap "Averaging speeds"
     You drive 60 miles at 60 mph and return at 30 mph. The average is not 45. The trip is 120 miles and takes $1+2=3$ hours, so the average speed is 40 mph. Always divide total distance by total time.
@@ -232,11 +289,25 @@ label(3.5,1.5,"3 ft"); label(1.5,-.3,"3 ft")
 |---|---|---|---|---|---|---|
 | 1000 | 100 | 10 | 1 | 0.1 | 0.01 | 0.001 |
 
+```fig Going down to a smaller unit, you need ten times as many
+view(0,12,-.3,5.4,500)
+for i,(t,v) in enumerate((("kilo","1000"),("hecto","100"),("deka","10"),("base","1"),("deci","0.1"),("centi","0.01"),("milli","0.001"))):
+    h=3.9-.5*i; rect(.2+1.66*i,0,1.6,h,"c4" if t=="base" else "acc",solid=t=="base"); label(1+1.66*i,h+.28,t,b=True); label(1+1.66*i,.3,v,"on4" if t=="base" else "ink",s=13)
+curve([(3.6,4.1),(6.4,4.2),(9.6,2.2)],"c2",3,head=True); label(8.2,4.4,"number × 10 each step","c2",b=True)
+```
+
 Each step is a factor of 10. Going to a smaller unit makes the number bigger: 3.2 km is 3200 m. A milliliter of water is 1 cubic centimeter and has a mass of about 1 gram.
 
 ### Precision
 
 A length recorded as 12.4 cm means it was measured to the nearest tenth, so the true value is between 12.35 and 12.45. If you use it to compute an area and your calculator shows 153.76, reporting all those digits claims more than you know. Round to match the least precise measurement.
+
+```fig Anything in the shaded band rounds to 12.4
+view(12.28,12.52,-1,1.5,460,170)
+rect(12.35,-.12,.1,.75,"c4",solid=False,rx=0); arrow(12.3,0,12.515,0,"ink"); arrow(12.5,0,12.285,0,"ink")
+for i in range(5): v=12.3+.05*i; seg(v,-.12,v,.12); label(v,-.42,f"{v:.2f}" if i%2 else f"{v:.1f}",b=i%2==0,s=14)
+label(12.4,.9,"true length is somewhere here",b=True); disc(12.4,0,.0028,"c2")
+```
 
 !!! trap "Check the size of the answer"
     Before you calculate, decide whether the number should go up or down. Many wrong options come from multiplying where you should divide, and they are off by a factor of the conversion squared.
@@ -287,6 +358,15 @@ A **prime** has exactly two factors, 1 and itself. That's why 1 is not prime (it
 
 Break a number down until only primes are left, and you always get the same list. That is the Fundamental Theorem of Arithmetic. $360=2^3\cdot3^2\cdot5$ and nothing else.
 
+```fig Two different trees, the same primes at the bottom: 2³ · 3² · 5
+view(0,12,0,5.6,500)
+def tree(E,N):
+    for a,b in E: seg(N[a][0],N[a][1]-.3,N[b][0],N[b][1]+.3,"muted")
+    for x,y,t,p in N: (disc(x,y,.36,"c2"),label(x,y,t,"on",b=True,s=15)) if p else label(x,y,t,b=True,s=16)
+tree(((0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(3,7),(3,8),(4,9),(4,10)),((3,5,360,0),(1.7,3.7,36,0),(4.5,3.7,10,0),(.9,2.4,4,0),(2.6,2.4,9,0),(4,2.4,2,1),(5.1,2.4,5,1),(.45,1,2,1),(1.35,1,2,1),(2.2,1,3,1),(3.1,1,3,1)))
+tree(((0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(4,7),(4,8),(6,9),(6,10)),((9,5,360,0),(7.7,3.7,20,0),(10.3,3.7,18,0),(7,2.4,5,1),(8.3,2.4,4,0),(9.7,2.4,2,1),(10.9,2.4,9,0),(7.85,1,2,1),(8.75,1,2,1),(10.45,1,3,1),(11.35,1,3,1)))
+```
+
 ### GCF and LCM from the prime lists
 
 Take $84=2^2\cdot3\cdot7$ and $90=2\cdot3^2\cdot5$.
@@ -310,6 +390,15 @@ To choose between them in a word problem, ask whether you are **splitting things
     *You have 24 pencils and 36 pens and want identical packs with nothing left over. What is the greatest number of packs?* You are splitting, so it's the GCF: 12 packs.
 
     *One bus comes every 24 minutes and another every 36. They leave together now. When do they next leave together?* Cycles are lining up, so it's the LCM: 72 minutes.
+
+```fig The first time both rows land together is the LCM, 72 minutes
+view(-12,84,-.4,3.4,500,170)
+for y,n,c,t in ((2.3,24,"acc","bus A"),(.9,36,"c2","bus B")):
+    seg(0,y,80,y,"muted"); label(-3,y,t,c,a="end",b=True,s=13)
+    for k in range(0,73,n): disc(k,y,1.5,c)
+    for k in range(0,72,n): curve([(k,y+.15),(k+n/2,y+.65),(k+n,y+.15)],c,2); label(k+n/2,y+.28,n,c,s=12)
+seg(72,-.0,72,3.1,"c5",True,2.5); label(72,-.25,"72",c="c5",b=True,s=15); label(0,-.25,"0",s=13)
+```
 
 ### Divisibility tests
 
@@ -366,6 +455,16 @@ sum: Every exponent rule comes from counting factors, and fractional exponents a
 
 $a^3\cdot a^2$ is three $a$'s times two more, so it is $a^5$. All the other rules come from the same kind of counting.
 
+```fig Count the factors: adding, cancelling and grouping
+view(0,12,0,4.6,500)
+def A(x,y,n,c,cut=0):
+    for i in range(n): rect(x+.62*i,y,.55,.55,c,solid=False); label(x+.62*i+.275,y+.275,"a",b=True,s=15); (seg(x+.62*i,y,x+.62*i+.55,y+.55,"bad",w=3) if i<cut else None)
+A(.3,3.6,3,"acc"); A(2.5,3.6,2,"c2"); label(2.33,3.87,"·",b=True,s=18); label(4.4,3.87,"a³ · a² = a⁵",a="start",b=True,s=16); label(8,3.87,"3 + 2 factors",a="start")
+A(.3,2.4,5,"acc",2); seg(.25,2.25,3.4,2.25); A(.3,1.55,2,"c2",2); label(4.4,2.25,"a⁵ ÷ a² = a³",a="start",b=True,s=16); label(8,2.25,"5 − 2 left over",a="start")
+for k in range(2): A(.3+2.15*k,.3,3,"c5")
+label(4.9,.57,"(a³)² = a⁶",a="start",b=True,s=16); label(8,.57,"2 groups of 3",a="start")
+```
+
 | Rule | Because |
 |---|---|
 | $a^m a^n=a^{m+n}$ | you are combining the factors |
@@ -396,6 +495,12 @@ To clear a root from a denominator like $\frac{6}{3-\sqrt5}$, multiply top and b
     $\sqrt{9+16}=\sqrt{25}=5$, but $\sqrt9+\sqrt{16}=7$. In the same way $(a+b)^2\ne a^2+b^2$. Roots and powers split over multiplication, never over addition.
 
     Also, $\sqrt{x^2}=|x|$, not $x$. If $x=-3$, then $\sqrt{(-3)^2}=3$.
+
+```fig √9 + √16 walks the two legs: 7. √(9 + 16) is the straight shortcut: 5.
+view(-.6,7.5,-.7,3.7,420)
+poly([(0,0),(4,0),(4,3)],"acc"); seg(0,0,4,0,"c2",w=5); seg(4,0,4,3,"c2",w=5); seg(0,0,4,3,"acc",w=5)
+label(2,-.4,"√16 = 4","c2",b=True,s=16); label(4.25,1.5,"√9 = 3","c2",b=True,a="start",s=16); label(1.9,2.1,"√25 = 5","acc",b=True,a="end",s=16)
+```
 
 ### Scientific notation
 
@@ -459,6 +564,15 @@ $$\frac{2+i}{3-i}=\frac{(2+i)(3+i)}{(3-i)(3+i)}=\frac{6+2i+3i+i^2}{10}=\frac{5+5
 
 They cycle every four: $i,\ -1,\ -i,\ 1$. Divide the exponent by 4 and use the remainder. $i^{39}$: 39 leaves remainder 3, so $i^{39}=i^3=-i$.
 
+```fig Every multiplication by i is a quarter turn, so four of them bring you back
+view(-3.6,3.6,-2.5,2.5,400)
+circ(0,0,1.6,"muted"); seg(-2.2,0,2.2,0,"grid"); seg(0,-2.2,0,2.2,"grid")
+for k,(x,y,t,u) in enumerate(((1.6,0,"1","i⁴"),(0,1.6,"i","i¹"),(-1.6,0,"−1","i²"),(0,-1.6,"−i","i³"))):
+    arc(0,0,1.15,90*k+14,90*k+70,("acc","c2","c5","c3")[k],3); a=radians(90*k+76); b=radians(90*k+62); arrow(1.15*cos(b),1.15*sin(b),1.15*cos(a),1.15*sin(a),("acc","c2","c5","c3")[k],3)
+    disc(x,y,.3,"ink"); label(x,y,t,"on",b=True,s=15); label(x*1.45+(.25 if x==0 else 0),y*1.38,u,b=True,s=16)
+chip(0,0,"× i","ink",14)
+```
+
 ### On the plane
 
 Plot $a+bi$ at the point $(a,b)$. The **modulus** $|a+bi|=\sqrt{a^2+b^2}$ is the distance from the origin. The conjugate is the reflection across the real axis. Multiplying by $i$ turns a number 90° counterclockwise.
@@ -468,6 +582,12 @@ view(-2,5,-3.2,3.6,340)
 axes(1,xl="real",yl="imaginary")
 arrow(0,0,3,2); pt(3,2,"3 + 2i",dx=26); pt(3,-2,"3 − 2i",c="c2",dx=26,dy=34)
 label(1.1,1.4,"√13",c="acc")
+```
+
+```fig Multiply 3 + 2i by i and you get −2 + 3i: same length, turned 90°
+view(-3.6,4.6,-1,4,420)
+axes(1,nums=False,xl="real",yl="imaginary"); arrow(0,0,3,2,"acc",3); arrow(0,0,-2,3,"c2",3); arc(0,0,1.1,33.7,123.7,"ink",2); sq((0,0),(3,2),(-2,3),"ink",16)
+label(3.1,2.35,"3 + 2i","acc",b=True,s=16); label(-2,3.4,"−2 + 3i","c2",b=True,s=16); label(.75,1.55,"90°",b=True)
 ```
 
 ### Where they appear

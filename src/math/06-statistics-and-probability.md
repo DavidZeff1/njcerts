@@ -11,6 +11,11 @@ A **population** is everyone you want to know about. A **sample** is the part yo
 
 In an **experiment** the researcher decides who gets the treatment. In an **observational study** the researcher only records what happens. In an observational study you can't rule out a **confounding variable**. People who carry lighters get more lung cancer, but the lighters don't cause it.
 
+```fig The lighter and the cancer move together because smoking is behind both
+view(0,10,0,4.2)
+box(3.6,2.9,2.8,1.1,"smoking","c2",sub="confounding variable"); box(.4,.5,2.8,1.1,"carries a lighter"); box(6.8,.5,2.8,1.1,"lung cancer"); arrow(4.1,2.85,2.3,1.7,"c2",3); arrow(5.9,2.85,7.7,1.7,"c2",3); seg(3.3,1.05,6.7,1.05,"muted",True,2); no(5,1.05); label(5,.4,"no cause here","bad",b=True)
+```
+
 ### Sampling methods
 
 - **Simple random:** every group of that size is equally likely, like names from a hat.
@@ -41,6 +46,13 @@ A method is biased if it tends to miss in one direction. A bigger sample doesn't
 - **Nonresponse:** the people who don't answer are different from those who do.
 - **Question wording:** "Do you support wasting money on…?"
 
+```fig A bigger sample tightens the random scatter, but bias keeps missing on the same side
+view(0,12,0,4.4,500)
+D=((.3,.5),(-.6,.2),(.1,-.6),(.65,-.2),(-.3,-.35),(-.1,.75),(.45,-.65),(-.7,-.35))
+for i,(t,u,ox,k) in enumerate((("unbiased, small n","centered, spread out",0,1.25),("unbiased, large n","centered, tight",0,.4),("biased, small n","off to one side",.75,.6),("biased, large n","still off",.75,.25))):
+    X=1.5+3*i; [circ(X,2.9,r,"muted") for r in (1.3,.85,.4)]; [disc(X+ox+a*k,2.9+ox*.5+b*k,.09,"c2" if ox else "acc") for a,b in D]; label(X,1.1,t,b=True,s=13); label(X,.6,u,"muted",s=12)
+```
+
 ### Margin of error
 
 A random sample gives an estimate that is off by chance. For a proportion, the 95% margin of error is about $\frac{1}{\sqrt n}$. With $n=400$ that is 5 points, so 52% means roughly 47% to 57%. That doesn't show a majority. To cut the margin in half you need **four times** as many people.
@@ -49,6 +61,11 @@ A **simulation** asks whether a result could be luck. If a coin lands heads 14 t
 
 !!! trap "Sample size and population size"
     1,000 random people give about the same accuracy for a town of 50,000 as for the whole country. The size of the sample matters, not the fraction of the population.
+
+```fig 52% with a 5-point margin could still be below half
+view(44,60,-1.2,2,480,150)
+rect(47,-.3,10,.6,"acc",solid=False,rx=3); nl(0,45,59,1,nums=False); disc(52,0,.2,"acc"); seg(50,-.75,50,1.1,"bad",True,2.5); label(49.8,1.35,"half","bad",b=True); [label(v,-.75,f"{v}%",b=True) for v in (47,52,57)]; label(54.6,.8,"about 47% to 57%",b=True)
+```
 ---quiz
 Q: A school wants to know students' opinion of the lunch menu. Which method is least likely to be biased?
 * Asking the first 40 students in the lunch line
@@ -101,6 +118,12 @@ fn(lambda x:4.6*(x/1.5)**1.5*exp(1.5-x),.01,10); seg(0,0,10,0,"axis",w=1.5)
 seg(2.18,0,2.18,4.08,"c2",True,1.5); seg(2.5,0,2.5,3.64,"c3",True,1.5); label(2.05,.5,"median",c="c2",s=12,a="end"); label(2.65,.5,"mean",c="c3",a="start",s=12)
 ```
 
+```fig One 400 drags the balance point to 115. The middle person is still at 45.
+view(0,440,-1.5,2.6,490,190)
+seg(20,0,420,0,"ink",w=3); [disc(v,.28+.02*i,5,"acc") for i,v in enumerate((40,48,400))]; disc(44,.75,5,"acc"); disc(52,.75,5,"c2")
+solid([(115,0),(103,-.55),(127,-.55)],"c5"); label(115,-.95,"mean 115","c5",b=True); arrow(52,1.75,52,1.1,"c2",2.5); label(52,2.1,"median 45","c2",b=True); label(400,.95,"400",b=True); label(270,.45,"salaries in thousands","muted",s=13)
+```
+
 ### Spread
 
 - **Range:** maximum − minimum. One outlier ruins it.
@@ -118,6 +141,12 @@ A value is usually called an **outlier** if it is more than $1.5\times\text{IQR}
 
 Sliding the data doesn't spread it out. Stretching it does.
 
+```fig Adding 5 slides the dots. Doubling also spreads them.
+view(0,30,0,6,480,270)
+for y,t,V,c in ((4.9,"data",(2,4,5,7),"ink"),(2.9,"+ 5",(7,9,10,12),"acc"),(.9,"× 2",(4,8,10,14),"c2")):
+    label(3.5,y,t,a="end",b=True,s=16); seg(5,y-.35,29,y-.35,"muted"); [(disc(5+1.5*v,y,.55,c),label(5+1.5*v,y-.7,v,s=12)) for v in V]; seg(5+1.5*V[0],y+.55,5+1.5*V[-1],y+.55,c,w=3); label(5+.75*(V[0]+V[-1]),y+.9,f"range {V[-1]-V[0]}",c,b=True,s=12)
+```
+
 ### Displays
 
 - **Dot plot, stem-and-leaf:** show every value. Good for small sets.
@@ -130,6 +159,13 @@ Sliding the data doesn't spread it out. Stretching it does.
 
 !!! trap "Reading a box plot"
     Each section holds about 25% of the data, no matter how wide it is. A long section means that those values are spread out, not that there are more of them.
+
+```fig Every section holds a quarter of the values. The last one is only more spread out.
+view(0,21,-1,4.6,490,230)
+Q=(1,5,7,10,19); rect(5,1.2,5,1.4,"acc",solid=False,rx=2); seg(7,1.2,7,2.6,"acc",w=4); seg(1,1.9,5,1.9,"acc",w=3); seg(10,1.9,19,1.9,"acc",w=3); [seg(v,1.5,v,2.3,"acc",w=3) for v in (1,19)]
+for a,b,V in ((1,5,(1,2.3,3.6,4.6)),(5,7,(5.3,5.8,6.3,6.8)),(7,10,(7.3,8.1,8.9,9.7)),(10,19,(10.6,13,16,19))): [disc(v,3.4,.2,"c2") for v in V]; label((a+b)/2,4.1,"25%",b=True)
+for v,t in zip(Q,("min","Q₁","median","Q₃","max")): label(v,.6,t,s=13)
+```
 ---quiz
 Q: A set of data has mean 50 and standard deviation 6. Every value is multiplied by 2 and then 10 is added. What are the new mean and standard deviation?
 * 110 and 22
@@ -198,6 +234,13 @@ The least-squares line makes the sum of the *squared* residuals as small as poss
 - $r^2$ is the fraction of the variation in $y$ that the line explains. If $r=-0.9$, then $r^2=0.81$.
 - $r$ near 0 doesn't mean no relationship. A perfect U shape can have $r=0$.
 
+```fig The sign of r is the direction. The size is how close to a line. A perfect U can score 0.
+view(0,12,0,4.2,500)
+N=(.25,-.3,.1,-.15,.35,-.25,.05,.3,-.35,.15)
+for i,(t,g,k,c) in enumerate((("r ≈ 0.95",lambda u:u,.8,"acc"),("r ≈ 0.5",lambda u:.35*u,1.6,"c5"),("r ≈ −0.95",lambda u:-u,.8,"c2"),("r = 0",lambda u:1.9*u*u-.9,0,"c3"))):
+    X=1.5+3*i; rect(X-1.3,1.1,2.6,2.8,"muted",solid=False); [disc(X+(-1+2*j/9),2.5+g(-1+2*j/9)*.95+N[(j*3)%10]*k,.1,c) for j in range(10)]; label(X,.55,t,c=c,b=True,s=15)
+```
+
 **Interpolating** inside the range of your data is reasonable. **Extrapolating** beyond it is risky, because the pattern may not continue.
 
 ### Two-way tables
@@ -209,6 +252,12 @@ The least-squares line makes the sum of the *squared* residuals as small as poss
 | Total | 135 | 115 | 250 |
 
 Compare **percents within each group**, not raw counts: 45% of grade 7 and 60% of grade 8 play a sport. If the percents were equal, the variables would show no association.
+
+```fig Compare the blue share of each bar: 45% and 60%. The raw counts hide it.
+view(0,10,0,3.6)
+for y,t,p in ((2.5,"Grade 7",45),(1.2,"Grade 8",60)): label(1.8,y+.35,t,a="end",b=True); rect(2.1,y,7.4*p/100,.7,"acc",rx=0); rect(2.1+7.4*p/100,y,7.4*(100-p)/100,.7,"muted",solid=False,rx=0); label(2.1+3.7*p/100,y+.35,f"{p}% play a sport","on",b=True); label(2.1+7.4*p/100+3.7*(100-p)/100,y+.35,f"{100-p}% don't",b=True)
+label(5.8,.5,"percents within each grade","muted",s=13)
+```
 
 !!! trap "Correlation isn't cause"
     Ice cream sales and drownings rise together because hot weather raises both. Even $r=0.99$ from an observational study doesn't show that one causes the other.
@@ -260,6 +309,15 @@ $$P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$$
 
 You subtract the overlap because it was counted twice. For drawing a king or a heart: $\frac{4}{52}+\frac{13}{52}-\frac1{52}=\frac{16}{52}$. If the events can't both happen (**mutually exclusive**), the overlap is 0.
 
+```fig 4 kings + 13 hearts counts the king of hearts twice, so take one away: 16 cards
+view(0,12,0,4.6,500)
+for r,s in enumerate("♠♣♦♥"):
+    for k,t in enumerate("A23456789TJQK"):
+        a,b=t=="K",s=="♥"; c="c2" if a and b else "acc" if a else "c5" if b else None; X,Y=.9+.84*k,3.5-.85*r
+        rect(X,Y,.78,.78,c or "muted",solid=bool(c),rx=3); label(X+.39,Y+.39,("10" if t=="T" else t)+s,"on" if c else "muted",b=bool(c),s=12)
+label(4.5,.45,"13 hearts","c5",b=True); label(10.8,.45,"4 kings","acc",b=True)
+```
+
 ### And
 
 $$P(A\text{ and }B)=P(A)\cdot P(B\mid A)$$
@@ -289,8 +347,20 @@ $P(A\mid B)=\dfrac{P(A\text{ and }B)}{P(B)}$. Shrink the sample space to $B$, th
 !!! ex "Positive test"
     A disease affects 1% of people. A test catches 90% of cases and wrongly flags 5% of healthy people. Of 10,000 people, 100 are ill, and 90 of them test positive. Of 9,900 healthy people, 495 test positive. So the chance that a person with a positive test is ill is $\frac{90}{585}\approx15\%$.
 
+```fig Among everyone who tests positive, the truly ill are the small piece: 90 out of 585
+view(0,12,0,5,500)
+label(6,4.7,"10,000 people",b=True,s=15); rect(.5,3.5,11,.7,"muted",solid=False,rx=2); rect(.5,3.5,.18,.7,"bad",rx=0); label(.9,3.85,"100 ill","bad",a="start",b=True); label(7,3.85,"9,900 healthy",b=True)
+arrow(1.2,3.4,1.6,2.55,"ink"); arrow(7,3.4,6.6,2.55,"ink"); label(1.9,3,"90% caught",a="start",s=13); label(7.1,3,"5% wrongly flagged",a="start",s=13)
+rect(.5,1.5,11*90/585,.9,"bad",rx=2); rect(.5+11*90/585,1.5,11*495/585,.9,"c4",rx=2); label(1.35,1.95,"90","on",b=True,s=16); label(6.8,1.95,"495","on4",b=True,s=16); label(1.35,1.1,"ill",b=True,c="bad"); label(6.8,1.1,"healthy",b=True); label(6,.45,"585 positive tests: 90 ÷ 585 ≈ 15%",b=True,s=15)
+```
+
 !!! trap "Exclusive isn't independent"
     If two events can't happen together, then knowing that one happened tells you that the other didn't. So mutually exclusive events (with nonzero probability) are *never* independent.
+
+```fig Early luck fades as the number of flips grows. The line settles near one half.
+view(-30,620,-.12,1.08,480,230)
+seg(0,0,610,0); seg(0,0,0,1); seg(0,.5,610,.5,"c2",True,2.5); curve([(4,1),(12,.75),(22,.82),(40,.6),(60,.64),(90,.45),(130,.55),(170,.47),(230,.53),(300,.485),(380,.515),(470,.495),(600,.503)],"acc",3); label(600,.6,"½","c2",b=True,s=18); label(300,-.08,"number of flips",s=13); label(75,.95,"share of heads so far","acc",a="start",b=True)
+```
 ---quiz
 Q: Two fair dice are rolled. What is the probability that the sum is 9?
 N: 1/9
@@ -330,12 +400,31 @@ sum: Decide whether order matters, and find the long-run average by weighting ea
 
 **Multiplication principle:** if there are 4 shirts and 3 pairs of pants, there are $4\times3=12$ outfits. Multiply the number of choices at each step.
 
+```fig 4 shirts, each with 3 choices of pants: 12 paths
+view(0,12,0,4.6,500)
+for i in range(4):
+    X=1.6+2.95*i; seg(6,4.2,X,2.95,"muted"); rect(X-.45,2.2,.9,.7,("acc","c2","c5","c3")[i],rx=4); rect(X-.72,2.55,1.44,.35,("acc","c2","c5","c3")[i],rx=4)
+    for j in range(3): Y=X+.85*(j-1); seg(X,2.15,Y,1.5,"muted"); c=("ink","muted","acc")[j]; rect(Y-.25,1.15,.5,.25,c,rx=1); rect(Y-.25,.5,.2,.7,c,rx=1); rect(Y+.05,.5,.2,.7,c,rx=1)
+disc(6,4.2,.13,"ink"); label(6,.1,"4 × 3 = 12",b=True,s=15)
+```
+
 | | Formula | Order matters? | Example |
 |---|---|---|---|
 | Permutation | ${}_nP_r=\dfrac{n!}{(n-r)!}$ | yes | president, vice president, secretary |
 | Combination | ${}_nC_r=\dfrac{n!}{r!\,(n-r)!}$ | no | a committee of 3 |
 
 A combination is a permutation divided by $r!$, because each group of $r$ was counted once for each order. To decide which to use, swap two of the chosen people. If the result is different, order matters.
+
+```fig Six different officer lists, but all six are the same committee
+view(0,12,0,4.3,500)
+C=dict(A="acc",B="c2",C="c5")
+for k,w in enumerate(("ABC","ACB","BAC","BCA","CAB","CBA")):
+    X,Y=.5+2*(k%3),2.5-1.5*(k//3)
+    for j,l in enumerate(w): disc(X+.28+.52*j,Y+.5,.24,C[l]); label(X+.28+.52*j,Y+.5,l,"on",b=True,s=13)
+arrow(6.6,2.3,8.1,2.3,"ink",3); label(7.3,2.75,"÷ 3!",b=True,s=16); circ(10,2.3,1.35,"muted",True)
+for l,x,y in (("A",10,2.95),("B",9.5,2),("C",10.5,2)): disc(x,y,.33,C[l]); label(x,y,l,"on",b=True,s=16)
+label(3.3,.45,"order matters: 6",b=True); label(10,.45,"order doesn't: 1",b=True); label(3.3,3.75,"president, vice president, secretary","muted",s=13)
+```
 
 For arrangements with repeated letters, divide by the factorial of each repeat: LEVEL has $\frac{5!}{2!\,2!}=30$.
 
@@ -423,6 +512,14 @@ This is how many standard deviations $x$ is above the mean. It lets you compare 
 !!! ex "Which score is better?"
     Maya got 86 on a test with mean 80 and SD 4. Leo got 90 on one with mean 82 and SD 8. Maya's $z$ is 1.5 and Leo's is 1.0, so Maya did better compared with her class.
 
+```fig Maya is 1.5 standard deviations up and Leo is 1.0, so Maya stands out more
+view(-3.4,3.4,-1.6,1.5,480,250)
+g=lambda z:1.25*exp(-z*z/2); area(g,-3.3,1); fn(g,-3.3,3.3,"ink",w=3); seg(-3.3,0,3.3,0)
+for z,c,t,u in ((1,"c2","Leo","90"),(1.5,"acc","Maya","86")): seg(z,0,z,g(z)+(.12 if z==1 else .3),c,w=3); label(z+.08,g(z)+(.24 if z==1 else .38),t,c,b=True,a="start",s=15)
+label(-3.3,-.35,"z",a="start",b=True); label(-3.3,-.8,"Maya",c="acc",a="start",b=True,s=13); label(-3.3,-1.25,"Leo",c="c2",a="start",b=True,s=13)
+for z in range(-2,4): label(z,-.35,z,b=True,s=13); label(z,-.8,80+4*z,"acc",s=13); label(z,-1.25,82+8*z,"c2",s=13)
+```
+
 !!! ex "Working backwards"
     Battery lives have mean 40 hours and SD 5. How long do the top 2.5% last? The top 2.5% starts at $z=2$: $40+2(5)=50$ hours or more.
 
@@ -431,6 +528,12 @@ On the test, the graphing calculator can give areas for other $z$-values, but mo
 ### Sample means
 
 Averages vary less than single values. The standard deviation of the mean of $n$ values is $\frac{\sigma}{\sqrt n}$. By the **Central Limit Theorem**, for large samples the averages are close to normal even if the original data aren't.
+
+```fig Averages of 4 spread half as much as single values. Averages of 16, a quarter as much.
+view(-3.4,3.4,-.5,4.4,460,250)
+for n,c in ((1,"acc"),(4,"c5"),(16,"c2")): s=1/sqrt(n); fn(lambda x:exp(-x*x/(2*s*s))/s,-3.3,3.3,c,w=3.5)
+seg(-3.3,0,3.3,0); label(-1.5,.75,"single values","acc",b=True,a="end"); label(.85,1.55,"averages of 4","c5",b=True,a="start"); label(.45,3.2,"averages of 16","c2",b=True,a="start"); label(0,-.3,"μ",b=True,s=16)
+```
 
 !!! trap "Check the shape first"
     The 68–95–99.7 rule applies only to roughly normal data. Using it for skewed data such as incomes gives nonsense, sometimes including negative incomes.

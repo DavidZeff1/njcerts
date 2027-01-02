@@ -13,6 +13,16 @@ sum: The number of protons says which element it is. The outer electrons say how
 - A neutral atom has as many electrons as protons. An **ion** has gained electrons (negative) or lost them (positive).
 - **Isotopes** are atoms of the same element with different numbers of neutrons. Carbon-12 has 6 neutrons and carbon-14 has 8.
 
+```fig Two isotopes of carbon. Six blue protons make both of them carbon.
+view(0,12,0,4.4,500)
+Q=[(0,0),(.5,0),(-.5,0),(.25,.43),(-.25,.43),(.25,-.43),(-.25,-.43),(.75,.43),(-.75,.43),(.75,-.43),(-.75,-.43),(0,.86),(0,-.86),(.5,.86)]
+for X,n,t in ((3,6,"carbon-12"),(8.8,8,"carbon-14")):
+    L=[1,0,1,0,1,0,1,0,1,0,1,0]+[0,0]
+    for (x,y),p in zip(Q[:6+n],L): disc(X+x,2.6+y,.25,"acc" if p else "c2","bg")
+    label(X,1.05,t,b=True,s=16); label(X,.5,f"6 protons + {n} neutrons",s=13)
+disc(5.5,3.1,.18,"acc"); label(5.8,3.1,"proton","acc",a="start",b=True,s=13); disc(5.5,2.4,.18,"c2"); label(5.8,2.4,"neutron","c2",a="start",b=True,s=13)
+```
+
 !!! ex "Count the particles"
     Sodium-23 has atomic number 11. So it has 11 protons and $23-11=12$ neutrons. The ion Na⁺ has lost one electron and has 10.
 
@@ -28,6 +38,14 @@ lines(6.3,1.1,["protons decide the element,","outer electrons the behavior"],"mu
 
 Atoms are mostly empty space. Rutherford fired particles at gold foil: most went straight through, but a few bounced back, so there had to be a tiny, dense nucleus.
 
+```fig The gold foil test: nearly all go through, and a few bounce off something tiny and dense
+view(0,12,0,4.8,500)
+for i in range(4):
+    for j in range(3): circ(5.3+1.2*j,.9+1.0*i,.5,"c4",fill=True); disc(5.3+1.2*j,.9+1.0*i,.09,"ink")
+for y in (.45,1.35,2.35,3.3,4.35): arrow(1.6,y,11,y,"acc",2)
+arrow(1.6,2.95,5.05,2.95,"bad",2.5); arrow(5.05,2.95,2.9,4.4,"bad",2.5); label(1.3,2.4,"particles","acc",a="end",b=True,s=13) ; label(2.7,4.6,"bounced back","bad",b=True,s=13)
+```
+
 ### Reading the table
 
 - **Columns (groups):** the same number of outer (**valence**) electrons, so similar behavior.
@@ -42,6 +60,13 @@ Atoms are mostly empty space. Rutherford fired particles at gold foil: most went
 | 18 | noble gases | full outer shell, hardly react |
 
 Atoms get **smaller** across a row, because more protons pull the same shells in. They get **larger** down a column, because there are more shells.
+
+```fig The first 20 elements, drawn to show relative size: smaller across a row, larger down a column
+view(0,12,0,5.4,500)
+R=(("H",53,0,0),("He",31,7,0),("Li",167,0,1),("Be",112,1,1),("B",87,2,1),("C",67,3,1),("N",56,4,1),("O",48,5,1),("F",42,6,1),("Ne",38,7,1),("Na",190,0,2),("Mg",145,1,2),("Al",118,2,2),("Si",111,3,2),("P",98,4,2),("S",88,5,2),("Cl",79,6,2),("Ar",71,7,2),("K",243,0,3),("Ca",194,1,3))
+for s,r,c,w in R: x=1.5+1.35*c; y=4.3-1.15*w; k="c3" if s in ("B","Si") else "c5" if s in ("H","He","C","N","O","F","Ne","P","S","Cl","Ar") else "acc"; disc(x,y,.06+.0021*r,k); label(x+(0 if r>80 else .3+.0021*r),y,s,"on" if r>80 else "ink",b=True,s=12)
+arrow(3,5.1,9.5,5.1,"ink",2.5); label(6.2,4.75,"more protons pull harder",s=12); label(5.6,.85,"metals","acc",b=True,s=13); label(7.5,.85,"metalloids","c3",b=True,s=13); label(9.5,.85,"nonmetals","c5",b=True,s=13)
+```
 
 !!! trap "Mass number isn't on the table"
     The table shows *average atomic mass*, such as 35.45 for chlorine. That's a weighted average of its isotopes, which is why it isn't a whole number.
@@ -116,6 +141,13 @@ for x,y,a,b in ((.5,.6,.5,.3),(1.9,.5,.45,-.1),(1.1,1.4,-.5,.25),(2.2,1.7,.25,.5
 
 Squeeze a gas to a smaller volume and the pressure rises. Heat it in a rigid container and the pressure rises. Heat it at constant pressure and it expands.
 
+```fig Same gas, less room: the particles hit the walls more often, so the pressure goes up
+view(0,12,0,4.8,500)
+pts=[(.4,.5),(1.3,.3),(2.2,.7),(.7,1.1),(1.7,1.2),(2.4,1.4),(.3,1.7),(1.2,1.9),(2,2),(2.5,.2)]
+for X,s,t,n in ((1.5,1,"1 L","1 atm"),(7.5,.5,"½ L","2 atm")):
+    rect(X,.9,2.9,2.3*s+.1,"acc",solid=False,rx=0); [disc(X+.05+x*1,1+y*s,.1,"acc") for x,y in pts]; seg(X,.9,X,4.2); seg(X+2.9,.9,X+2.9,4.2); seg(X,.9,X+2.9,.9,w=4); rect(X+.03,.9+2.3*s+.1,2.84,.25,"ink",rx=0); arrow(X+1.45,4.5,X+1.45,1.4+2.3*s,"c2",3); label(X+1.45,.4,t,b=True,s=15); label(X+3.1,2,n,"c2",a="start",b=True,s=15)
+```
+
 ### Pure or mixed
 
 - **Element:** one kind of atom. **Compound:** elements chemically joined in a fixed ratio, such as water.
@@ -132,6 +164,16 @@ Squeeze a gas to a smaller volume and the pressure rises. Heat it in a rigid con
 | Ionic | electrons are **transferred** | metal and nonmetal | crystals, high melting point, conducts when dissolved |
 | Covalent | electrons are **shared** | nonmetals | low melting point, usually doesn't conduct |
 | Metallic | electrons move freely among all atoms | metals | conducts, bends |
+
+```fig Transferred, shared, or free to roam
+view(0,12,0,4.8,500)
+circ(1,2.9,.75,"acc",fill=True); circ(3,2.9,.75,"c5",fill=True); label(1,2.9,"Na⁺",b=True,s=16); label(3,2.9,"Cl⁻",b=True,s=16); curve([(1.2,3.75),(2,4.3),(2.8,3.75)],"c2",2.5,head=True); disc(2,4.28,.13,"c2"); label(2,1.5,"ionic",b=True,s=16); label(2,.95,"electron handed over",s=12)
+circ(5.5,2.9,.8,"c5",fill=True); circ(6.6,2.9,.8,"c5",fill=True); label(5.2,2.9,"Cl",b=True,s=16); label(6.9,2.9,"Cl",b=True,s=16); disc(6.05,3.1,.12,"c2"); disc(6.05,2.7,.12,"c2"); label(6.05,1.5,"covalent",b=True,s=16); label(6.05,.95,"pair shared",s=12)
+for i in range(3):
+    for j in range(3): circ(8.9+.95*i,4.15-.9*j,.33,"acc",fill=True); label(8.9+.95*i,4.15-.9*j,"+",b=True,s=14)
+for x,y in ((9.4,3.65),(10.3,3.8),(9.35,2.75),(10.35,2.85),(11.25,3.65),(8.5,2.85)): disc(x,y,.1,"c2")
+label(9.85,1.5,"metallic",b=True,s=16,c="ink"); label(9.85,.95,"electrons wander",s=12)
+```
 
 A water molecule has slightly charged ends, so the molecules attract each other through **hydrogen bonds**. These cause surface tension and a high boiling point, and make ice less dense than water.
 
@@ -230,6 +272,12 @@ label(.9,.45,"2 H₂",b=True,s=16); label(3.35,.45,"O₂",b=True,s=16); label(8.
 
 Particles must collide with enough energy. So reactions go faster with higher temperature, higher concentration, more surface area (powder rather than lumps), or a **catalyst**. A catalyst lowers the energy needed and isn't used up. **Enzymes** are the catalysts in living things.
 
+```fig A catalyst lowers the hill. The start, the finish, and the energy released don't change.
+view(0,12,0,5,500)
+seg(1,.6,11,.6); seg(1,.6,1,4.8); g=lambda h:(lambda x:2.3-1.1/(1+exp(-(x-6.6)*2))+h*exp(-(x-5.2)**2/1.6))
+fn(g(2.2),1.4,10.6,"c2",w=3.5); fn(g(1),1.4,10.6,"c5",w=3.5); label(2.2,1.9,"reactants",b=True,s=13); label(9.8,.9,"products",b=True,s=13); label(6.5,4.3,"without","c2",a="start",b=True); label(5,2.5,"with catalyst","c5",b=True,s=13); label(1.15,4.65,"energy",a="start",s=12); seg(7.5,2.3,9.5,2.3,"muted",True,1.5); arrow(9.1,2.3,9.1,1.25,"bad",3); label(9.35,1.9,"heat given off","bad",a="start",b=True,s=12); label(6,.25,"time",s=12)
+```
+
 ### Acids and bases
 
 | | Acid | Base |
@@ -239,6 +287,13 @@ Particles must collide with enough energy. So reactions go faster with higher te
 | Litmus | turns red | turns blue |
 
 Each step on the pH scale is a factor of 10, so pH 3 is 100 times as acidic as pH 5. An acid and a base **neutralize** each other to give water and a salt.
+
+```fig Each step is ten times. Going from pH 5 to pH 3 is two steps, so 10 × 10 = 100.
+view(-1,15,-1.6,3.4,500,170)
+for i in range(15): rect(i-.5,.3,1,1,"bad" if i<7 else "c5" if i==7 else "acc",solid=i in(0,1,2,7,12,13,14),rx=0); label(i,.8,i,"on" if i in(0,1,2,7,12,13,14) else "ink",b=True,s=14)
+for x,t in ((2.2,"lemon"),(7,"pure water"),(8.6,""),(10,"soap"),(13,"bleach")): label(x,-.2,t,s=12)
+curve([(5,1.4),(4.5,2.1),(4.05,1.45)],"ink",2,head=True); curve([(4,1.4),(3.5,2.1),(3.05,1.45)],"ink",2,head=True); label(4.5,2.5,"×10",b=True,s=13); label(3.4,2.5,"×10",b=True,s=13); label(1,-1.1,"acid","bad",b=True,s=15); label(7,-1.1,"neutral","c5",b=True,s=15); label(13,-1.1,"base","acc",b=True,s=15)
+```
 
 !!! trap "Dissolving isn't disappearing"
     If you dissolve 5 g of sugar in 100 g of water, the solution has a mass of 105 g.
@@ -287,6 +342,14 @@ sum: Forces don't keep things moving. They change motion.
 
 On a distance–time graph the slope is speed. On a speed–time graph the slope is acceleration.
 
+```fig The same trip on two graphs: walk, wait, then run back
+view(0,12,0,5,500)
+for X,t in ((.9,"distance from home"),(7.1,"speed")): arrow(X,1.1,X+4.6,1.1,"ink"); arrow(X,1.1,X,4.3,"ink"); label(X-.1,4.65,t,a="start",b=True,s=13); label(X+2.2,.6,"time",s=12)
+for a,b,c in (((.9,1.1),(2.9,3.3),"acc"),((2.9,3.3),(4.1,3.3),"c2"),((4.1,3.3),(5,1.1),"c5")): seg(*a,*b,c,w=4)
+seg(7.1,2,9.1,2,"acc",w=4); seg(9.1,1.13,10.3,1.13,"c2",w=4); seg(10.3,3.1,11.2,3.1,"c5",w=4); [seg(x,1.1,x,3.1,"muted",True,1.2) for x in (9.1,10.3)]
+label(1.6,2.8,"walk","acc",b=True,s=13); label(3.5,3.65,"wait","c2",b=True,s=13); label(5.1,2.5,"run","c5",b=True,s=13); label(8.1,2.35,"walk","acc",b=True,s=13); label(9.7,1.5,"wait","c2",b=True,s=13); label(10.75,3.5,"run","c5",b=True,s=13)
+```
+
 ### Newton's laws
 
 1. **Inertia.** An object stays at rest or keeps moving in a straight line at a constant speed unless an unbalanced force acts. When a car stops suddenly, your body keeps going.
@@ -294,6 +357,13 @@ On a distance–time graph the slope is speed. On a speed–time graph the slope
 3. **Action and reaction.** If A pushes on B, B pushes back on A equally hard in the opposite direction. A rocket pushes gas down, and the gas pushes the rocket up.
 
 Action and reaction act on **different objects**, so they don't cancel. If a truck hits a bicycle, the forces on each are equal. The bicycle is thrown farther because its mass is smaller.
+
+```fig Equal forces, unequal masses: the bicycle's motion changes far more
+view(0,12,0,4.6,500)
+rect(.5,1.6,3,1.8,"acc"); rect(3.6,1.6,1.1,1.2,"acc"); [disc(x,1.45,.32,"ink") for x in (1.2,2.6,4.2)]; label(2,2.5,"10,000 kg","on",b=True)
+circ(7.5,1.65,.5,"c2"); circ(9.2,1.65,.5,"c2"); [seg(*a,"c2",w=3) for a in ((7.5,1.65,8,2.45),(8,2.45,9,2.45),(9,2.45,9.2,1.65),(8,2.45,8.3,1.65),(8.3,1.65,9,2.45),(7.5,1.65,8.3,1.65),(9,2.45,8.95,2.75))]; label(8.4,.8,"100 kg with rider",b=True,s=13)
+arrow(7,3.1,9.4,3.1,"c5",4); arrow(6.8,3.9,4.4,3.9,"bad",4); label(8.4,3.5,"truck on bike: 5,000 N","c5",b=True,s=13); label(5.6,4.3,"bike on truck: 5,000 N","bad",b=True,s=13); label(2.5,.75,"slows by 0.5 m/s²","acc",b=True,s=13); label(8.4,.3,"speeds up by 50 m/s²","c2",b=True,s=13)
+```
 
 ### Forces to know
 
@@ -316,6 +386,12 @@ arrow(5,2.7,5,4.2,"c5",5); label(5.25,3.8,"ground pushes up",c="c5",b=True,a="st
 ### Simple machines
 
 Levers, pulleys, ramps, screws, wedges, and wheels let you use a smaller force **over a longer distance**. They don't reduce the work.
+
+```fig Half the force for twice the distance. Lifting or pushing, the work is 600 J either way.
+view(0,12,0,4.6,500)
+poly([(5,.6),(10.9,.6),(10.9,4)],"muted"); raw('<g transform="rotate(-30 %.1f %.1f)">'%(8.12*41.667,2.2*41.667)); rect(7.52,2.4,1.2,.85,"c2"); label(8.12,2.8,"box","on",b=True,s=13); raw('</g>'); arrow(5.83,1.56,7.34,2.44,"c2",4); label(5.9,2.4,"150 N","c2",b=True,s=15); label(8.9,1,"along the ramp: 4 m",b=True,s=13)
+arrow(11.3,.6,11.3,4,"acc",4); label(10.6,4.35,"300 N, 2 m up","acc",b=True,s=14); label(2,3.6,"300 × 2 = 600","acc",b=True,s=14); label(2,3.05,"150 × 4 = 600","c2",b=True,s=14)
+```
 
 !!! trap "Moving means a force is acting"
     This is the most common misconception. A puck sliding on perfect ice needs no force to keep going. Things on Earth stop because friction is a force.
@@ -369,6 +445,13 @@ sum: Voltage pushes, resistance opposes, and current is what flows.
 
 Like charges repel and opposite charges attract. Rubbing moves **electrons** from one thing to another. A charged balloon sticks to a neutral wall because it pushes the wall's electrons slightly away, which leaves the surface with the opposite charge.
 
+```fig The wall stays neutral overall. Its electrons just shift away, and the + side faces the balloon.
+view(0,12,0,4.6,500)
+ell(3.2,2.5,1.5,1.8,"c2",fill=True); [label(x,y,"−",b=True,s=20) for x,y in ((2.5,3.3),(3.4,3.5),(4.1,2.9),(4.2,2.1),(3.5,1.5),(2.6,1.6),(3.2,2.5),(2.3,2.4))]; rect(5.6,.5,3,3.9,"muted",solid=False,rx=0)
+for y in (1,1.8,2.6,3.4): label(5.95,y+.2,"+","bad",b=True,s=18); arrow(6.4,y+.2,7.4,y+.2,"acc",2); label(7.8,y+.2,"−","acc",b=True,s=20)
+arrow(4.75,2.5,5.5,2.5,"c5",3.5); label(3.2,.3,"charged balloon","c2",b=True,s=13); label(10.3,2.8,"neutral wall",b=True,s=13); label(10.3,2.2,"4 plus, 4 minus",s=12)
+```
+
 **Conductors** (metals, salt water) let charge move easily. **Insulators** (rubber, plastic, glass) don't.
 
 ### Circuits
@@ -402,6 +485,12 @@ A **short circuit** is a path with almost no resistance, so a dangerous current 
 ### Magnetism
 
 Every magnet has a north and a south pole. Cut it in half and you get two whole magnets. Only a few metals are strongly attracted: iron, nickel, and cobalt. Aluminum and copper aren't.
+
+```fig There is no such thing as half a magnet: every cut makes a new pair of poles
+view(0,12,0,4.4,500)
+def mg(x,y,w): rect(x,y,w/2,.8,"bad",rx=0); rect(x+w/2,y,w/2,.8,"acc",rx=0); label(x+w/4,y+.4,"N","on",b=True,s=15); label(x+.75*w,y+.4,"S","on",b=True,s=15)
+mg(3,3.3,6); mg(2.6,1.9,3); mg(6.4,1.9,3); [mg(1.9+2.15*i,.5,1.6) for i in range(4)]; seg(6,1.8,6,4.3,"ink",True)
+```
 
 Earth acts like a giant magnet, because of moving liquid iron in its outer core.
 
@@ -469,6 +558,12 @@ view(0,10,0,5,400)
 arc(5,7.2,6,222,318,"muted",1.5); pt(.54,3.19,"all potential",dx=36); pt(9.46,3.19,"all potential",dx=-36); pt(5,1.2,"all kinetic",c="c2")
 ```
 
+```fig Going twice as fast takes four times the energy, and about four times the distance to stop
+view(0,12,0,4.6,500)
+for y,v,w,c in ((3.1,"30 mph",1.9,"acc"),(1.1,"60 mph",7.6,"c2")): label(1.9,y+.4,v,a="end",b=True,s=15); rect(2.3,y,w,.8,c,rx=0); [seg(2.3+1.9*i,y,2.3+1.9*i,y+.8,"bg",w=2) for i in range(1,4) if 1.9*i<w]; label(2.5+w,y+.4,"1×" if w<2 else "4×",c,a="start",b=True,s=18)
+label(6.1,.5,"each block is the same amount of energy",s=13)
+```
+
 **Conservation of energy:** the total stays the same. A real swing slows down because friction and air turn its energy into heat.
 
 A flashlight changes chemical → electrical → light and heat. A plant changes light → chemical. **Efficiency** is useful output ÷ input, and is always less than 100%.
@@ -488,6 +583,13 @@ A flashlight changes chemical → electrical → light and heat. A plant changes
 | Conduction | particle to particle, by contact | a spoon in hot soup |
 | Convection | a warm fluid rises and a cool one sinks | boiling water, sea breezes, Earth's mantle |
 | Radiation | waves, no matter needed | sunlight, heat from a fire |
+
+```fig All three at one stove
+view(0,12,0,5.2,500)
+rect(3.6,1.6,3.4,2.1,"acc",solid=False,rx=2); seg(3.6,1.6,3.6,4); seg(7,1.6,7,4); seg(3.6,1.6,7,1.6,w=5); seg(7,3.5,9.2,3.5,w=6); [curve([(x+.15*sin(k*1.4),.95+.14*k) for k in range(5)],"bad",3) for x in (4,4.7,5.4,6.1,6.7)]; seg(3.4,.8,7.2,.8,w=3)
+for a in (1,-1): curve([(5.3+.15*a,1.95),(5.3+.15*a,3.2),(5.3+.8*a,3.35),(5.3+1.3*a,3),(5.3+1.3*a,2.1),(5.3+.7*a,1.9)],"c2",2.5,head=True)
+arrow(7.2,3.95,9,3.95,"bad",3); label(9.4,3.9,"conduction","bad",a="start",b=True); label(9.4,3.4,"along the handle",a="start",s=12); label(5.3,4.5,"convection","c2",b=True); [arrow(3.3,y,2.3,y+(y-1.4)*.4,"c3",2.5) for y in (.9,1.4,1.9)]; label(2,1.6,"radiation","c3",a="end",b=True); label(2,1.1,"felt at a distance",a="end",s=12)
+```
 
 **Insulators** such as wool and foam slow the movement of heat, mostly by trapping air.
 
@@ -549,6 +651,13 @@ $$\text{speed}=\text{frequency}\times\text{wavelength}$$
 | Vibrates | across the direction of travel | along the direction of travel |
 | Example | light, a shaken rope | sound |
 
+```fig Both waves travel right. The rope moves across, and the air moves back and forth.
+view(0,12,0,5,500)
+fn(lambda x:3.9+.6*sin(x*pi/1.5),1,10,"acc",w=3.5); arrow(10.3,3.9,11.6,3.9,"ink",3); arrow(1.75,3.9,1.75,4.95-.1,"c2",3); arrow(1.75,3.9,1.75,2.95,"c2",3); label(5.5,2.75,"transverse: rope, light",b=True)
+for i in range(34): x=1+9*i/33; d=x+.28*sin(x*2*pi/2.25); seg(d,1.1,d,2.1,"acc",w=2)
+arrow(10.3,1.6,11.6,1.6,"ink",3); arrow(4.4,.75,5.1,.75,"c2",3); arrow(4.4,.75,3.7,.75,"c2",3); label(6.5,.3,"longitudinal: sound",b=True)
+```
+
 ### Sound
 
 A vibration that travels through matter. It can't cross a vacuum. It is fastest in solids, then liquids, and slowest in gases, because closer particles pass it on faster.
@@ -564,6 +673,15 @@ Light needs no matter and travels at 300,000 km per second in space. From longes
 
 Shorter wavelength means higher frequency and more energy. That's why ultraviolet, X-rays, and gamma rays can damage cells.
 
+```fig Shorter waves carry more energy. What we can see is one thin slice.
+view(0,12,0,4.6,500)
+pts=[]; u=.4; ph=0
+for i in range(561): x=.4+.02*i; k=.9*exp(.235*(x-.4)); ph+=k*.02*2.2; pts.append((x,3.4+.6*sin(ph)))
+curve(pts,"acc",2.2)
+for i,(t,c) in enumerate((("radio","muted"),("micro","muted"),("infrared","bad"),("visible","c5"),("ultra|violet","c3"),("X-ray","muted"),("gamma","muted"))): rect(.4+1.6*i,1.3,1.55,1,c,solid=t=="visible"); lines(1.17+1.6*i,1.8,t.split("|"),"on" if t=="visible" else "ink",b=True,s=13)
+arrow(1,.6,11.4,.6,"ink",2.5); label(1.2,.95,"long waves, low energy",a="start",s=12); label(11.2,.95,"short waves, high energy",a="end",s=12)
+```
+
 ### What waves do
 
 - **Reflection:** bounce. The angle in equals the angle out.
@@ -571,6 +689,12 @@ Shorter wavelength means higher frequency and more energy. That's why ultraviole
 - **Diffraction:** spread around corners. You hear someone in the next room.
 - **Interference:** two waves combine, and add or cancel.
 - **Absorption:** the energy is taken in. A **red** shirt reflects red and absorbs other colors. White reflects all of them and black absorbs them.
+
+```fig A mirror sends light back at the same angle. Water slows light, so it bends toward the dashed line.
+view(0,12,0,5,500)
+seg(.5,1.3,5.5,1.3,w=5); seg(3,1.3,3,4.5,"muted",True); arrow(1,4,2.95,1.4,"c2",3.5); arrow(3.05,1.4,5,4,"c2",3.5); wedge(3,1.35,1.4,90,126.9,"acc"); wedge(3,1.35,1.4,53.1,90,"acc"); label(3,.7,"reflection",b=True,s=16)
+rect(6.5,1.3-.2,5,1.5,"acc",solid=False,rx=0); seg(6.5,2.6,11.5,2.6,"acc",w=3); seg(9,1.1,9,4.5,"muted",True); arrow(7.1,4.5,8.95,2.65,"c2",3.5); arrow(9,2.6,9.94,1.15,"c2",3.5); label(7,1.4,"water","acc",b=True,s=13); label(7,2.9,"air",b=True,s=13); label(9,.7,"refraction",b=True,s=16)
+```
 
 **Digital** signals send information as separate values (0 and 1). They resist noise better than **analog** signals, because small distortions can be corrected.
 

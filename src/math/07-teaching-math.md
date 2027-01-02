@@ -22,6 +22,15 @@ for X,t,c,top,bot in ((.3,"Student","c2","24",["3 is smaller than 7,","so the st
     label(X+1.5,3,"−",s=24,b=True); seg(X+1.3,2.55,X+3.1,2.55,"ink"); label(X+2.2,2.05,top[0],s=24,b=True,c=c); label(X+2.8,2.05,top[1],s=24,b=True,c=c); lines(X+2.15,.55,bot,s=13)
 ```
 
+```fig The same wrong rule, "small digit from large digit", gives both answers
+view(0,12,0,4.4,500)
+for X,a,b,r in ((.8,"43","27","24"),(6.8,"61","38","37")):
+    for y,t,c in ((3.7,a,"ink"),(2.9,b,"ink"),(1.9,r,"bad")):
+        for j,d in enumerate(t): label(X+1+.75*j,y,d,c,b=True,s=24)
+    label(X+.3,2.9,"−",b=True,s=24); seg(X+.2,2.4,X+2.2,2.4,w=3); rect(X+1.4,2.55,.7,1.5,"c4",solid=False); arrow(X+3,2.6,X+2.25,3.1,"c2",2.5)
+    lines(X+3.05,2.3,[f"{max(a[1],b[1])} − {min(a[1],b[1])} = {r[1]}","upside down"],"c2",a="start",b=True,s=13); label(X+1.8,1,"correct: "+str(int(a)-int(b)),"c5",b=True,s=15)
+```
+
 ### Common misconceptions by topic
 
 | Topic | What students do | Why it seems right to them |
@@ -36,6 +45,15 @@ for X,t,c,top,bot in ((.3,"Student","c2","24",["3 is smaller than 7,","so the st
 | Distributing | $3(x+4)=3x+4$ | the 3 is next to $x$ |
 | Squaring | $(a+b)^2=a^2+b^2$ | it works for $(ab)^2$ |
 
+```fig 2/5 is less than the 1/2 you started with. A picture shows the rule can't be right.
+view(0,10,0,4.7)
+def bar(y,n,k,c,t):
+    for i in range(n): rect(2.4+7*i/n,y,7/n,.65,c if i<k else "muted",solid=i<k,rx=0,line="bg" if i<k else None)
+    label(2.15,y+.32,t,c if c!="muted" else "ink",b=True,a="end",s=15)
+bar(3.8,2,1,"acc","1/2"); bar(2.9,3,1,"c5","1/3"); bar(1.7,5,2,"bad","student: 2/5"); bar(.8,6,5,"c2","correct: 5/6"); seg(5.9,.6,5.9,4.6,"ink",True)
+label(5.9,.3,"half",b=True,s=13)
+```
+
 ### Right answer, wrong thinking
 
 Some questions show a correct answer that came from bad reasoning. Reducing $\frac{16}{64}$ by crossing out the 6s gives $\frac14$, which is correct by luck. Try the method on $\frac{13}{39}$ to expose it. A good follow-up problem is one where the student's method gives a **different** result from the correct method.
@@ -43,6 +61,12 @@ Some questions show a correct answer that came from bad reasoning. Reducing $\fr
 ### Unusual but valid methods
 
 Don't mark a method wrong because it's unfamiliar. To compute $52-28$, a student who adds 2 to both numbers to get $54-30$ is using the fact that shifting both numbers keeps the difference. It always works. To judge a method, ask whether it works for all numbers, then try to say why with algebra: $(a+c)-(b+c)=a-b$.
+
+```fig Slide both numbers up 2 and the gap between them stays 24
+view(24,58,-1.2,2.5,490,170)
+seg(25,0,57,0); [(seg(v,-.12,v,.12),label(v,-.5,v,"muted",s=12)) for v in (28,30,40,50)]; [(seg(v,-.12,v,.12),label(v,-.5,v,"muted",s=12)) for v in (52,54)]
+seg(28,.6,52,.6,"acc",w=6); label(40,1,"52 − 28 = 24","acc",b=True); seg(30,1.5,54,1.5,"c2",w=6); label(42,1.95,"54 − 30 = 24","c2",b=True)
+```
 
 !!! trap "Tempting options that are true but not the answer"
     Wrong options are often true statements about math that don't describe this student. Before choosing, check that your option predicts exactly what the student wrote.
@@ -122,6 +146,13 @@ Go from simple to hard by adding **one** difficulty at a time. For linear equati
 - **Sharing:** 12 cookies among 3 children. How many each?
 - **Grouping (measuring):** 12 cookies, 3 to a bag. How many bags?
 
+```fig Both are 12 ÷ 3 = 4. On the left 4 is the size of a share; on the right it's the number of bags.
+view(0,12,0,4.4,500)
+for i in range(3): X=1+1.7*i; circ(X,2.3,.72,"acc",True); [disc(X+a,2.3+b,.17,"c2") for a,b in ((-.24,.24),(.24,.24),(-.24,-.24),(.24,-.24))]; person(X,3.25,.95,"acc")
+for i in range(4): X=6.9+1.35*i; rect(X-.5,1.6,1,1.5,"c5",solid=False,rx=8); [disc(X,1.95+.4*b,.17,"c2") for b in range(3)]
+label(2.7,1,"sharing: 3 children",b=True); label(2.7,.5,"how many each?","muted",s=13); label(8.9,1,"grouping: 3 to a bag",b=True); label(8.9,.5,"how many bags?","muted",s=13)
+```
+
 For $2\div\frac14$, grouping makes sense: how many quarter-hours are in 2 hours? Sharing among a quarter of a person doesn't. You may be asked to choose a story for $\frac34\div\frac12$. "How many half-cup scoops fill three quarters of a cup?" is right. "What is half of three quarters?" is $\frac34\times\frac12$.
 
 ```fig ¾ ÷ ½ asks how many half-cup scoops fit in three quarters of a cup: one and a half
@@ -137,6 +168,13 @@ A valid explanation says *why*, applies to every case, and doesn't assume its co
 
 !!! ex "Odd plus odd is even"
     "Because $3+5=8$ and $7+9=16$" is only evidence. "Each odd number is pairs plus one left over, and the two leftovers make another pair" explains every case. In algebra: $(2a+1)+(2b+1)=2(a+b+1)$.
+
+```fig Each odd number is pairs plus one left over, and the two leftovers pair up
+view(0,12,0,3.6,500)
+def prs(x,n,c): [(disc(x+.55*i,2.6,.2,c),disc(x+.55*i,2.05,.2,c)) for i in range(n)]
+prs(.7,3,"acc"); disc(2.35,2.05,.2,"c2"); label(3.1,2.3,"+",b=True,s=22); prs(3.9,4,"c5"); disc(6.1,2.05,.2,"c2"); label(6.9,2.3,"=",b=True,s=22); prs(7.7,3,"acc"); prs(9.35,4,"c5"); disc(11.55,2.6,.2,"c2"); disc(11.55,2.05,.2,"c2"); rect(11.25,1.7,.6,1.25,"c2",solid=False,rx=8)
+label(1.5,1.2,"odd",b=True,s=15); label(4.9,1.2,"odd",b=True,s=15); label(9.6,1.2,"all in pairs: even",b=True,s=15)
+```
 
 !!! trap "Tricks that expire"
     "Multiplying makes bigger", "you can't take a big number from a small one", and "to multiply by 10, add a zero" all fail later: with fractions, negatives, and decimals. Questions like to ask which rule won't hold for new kinds of numbers.

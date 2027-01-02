@@ -27,6 +27,12 @@ In most languages, dividing two ints drops the decimal part. ETS says in the que
 - `n % 10` gives the last digit
 - `i % 7` cycles through 0 to 6, like days of the week
 
+```fig 17 % 5: fill groups of 5, and the 2 that don't fit are the answer
+view(0,12,0,3.4,500)
+for g in range(3): rect(.4+2.9*g,1.3,2.7,1.2,"acc",solid=False); [disc(.75+2.9*g+.5*i,1.9,.18,"acc") for i in range(5)]
+[disc(9.5+.55*i,1.9,.18,"c2") for i in range(2)]; label(4.6,.7,"17 / 5 gives 3 full groups","acc",b=True); label(9.8,.7,"17 % 5 is 2","c2",b=True); label(9.8,2.85,"left over","c2",b=True)
+```
+
 ### Order of operations
 
 1. parentheses
@@ -39,6 +45,13 @@ In most languages, dividing two ints drops the decimal part. ETS says in the que
 8. `or`
 
 So `a or b and c` means `a or (b and c)`. Use parentheses when it isn't obvious.
+
+```fig i % 7 goes round and round like the days of the week, so day 10 lands on 3
+view(-4.2,5.6,-2.6,2.7,440)
+circ(0,0,1.9,"muted")
+for k in range(7): a=radians(90-k*360/7); disc(1.9*cos(a),1.9*sin(a),.33,"c2" if k==3 else "acc"); label(1.9*cos(a),1.9*sin(a),k,"on",b=True,s=15)
+curve([(1.25*cos(radians(90-t)),1.25*sin(radians(90-t))) for t in range(0,500,25)],"c2",2.5,head=True); lines(2.9,1.1,["day 10:","one full lap,","then 3 more"],a="start",b=True,s=14)
+```
 
 ### Joining text and numbers
 
@@ -115,6 +128,17 @@ If you test `≥ 80` first, a 95 gets a B, because the first true branch wins an
 
 `or` is true when both are true. **XOR** (exclusive or) is true when exactly one is.
 
+```fig The shaded part is where the whole condition is true
+view(0,12,0,4.2,500)
+for i,(t,c) in enumerate((("A and B","acc"),("A or B","c5"),("A xor B","c2"))):
+    X=2+4*i; r=1.05; a,b=X-.6,X+.6; y=2.5
+    lens=[(a+r*cos(radians(k)),y+r*sin(radians(k))) for k in range(-55,56,5)]+[(b+r*cos(radians(k)),y+r*sin(radians(k))) for k in range(125,236,5)]
+    if i==0: solid(lens,c)
+    if i==1: disc(a,y,r,c); disc(b,y,r,c)
+    if i==2: disc(a,y,r,c); disc(b,y,r,c); solid(lens,"bg")
+    circ(a,y,r,"ink"); circ(b,y,r,"ink"); label(X-1.1,y,"A","on" if i else "ink",b=True,s=16); label(X+1.1,y,"B","on" if i else "ink",b=True,s=16); label(X,.6,t,c,b=True,s=16)
+```
+
 ### De Morgan's laws
 
 - `not (A and B)` is the same as `(not A) or (not B)`
@@ -128,6 +152,12 @@ Say it in words. "It isn't true that I have both cash and a card" means that I'm
 ### Short-circuiting
 
 In `A and B`, if A is false the answer is already false, so many languages skip B. That protects you: `if ( n ≠ 0 and total / n > 5 )` never divides by zero. In the other order it crashes.
+
+```fig With "and" only the overlap passes. With "or" every number passes at least one test.
+view(-7,15.5,-1.4,4.2,500,210)
+for y,a,b,t in ((3.3,1,13,"x ≥ 1"),(2.2,-3,10,"x ≤ 10")): label(-3.6,y,t,a="end",b=True); seg(a,y,b,y,"acc",w=6); disc(1 if a==1 else 10,y,.28,"acc")
+label(-3.6,1.1,"and",a="end",c="c5",b=True,s=16); seg(1,1.1,10,1.1,"c5",w=9); label(-3.6,0,"or",a="end",c="bad",b=True,s=16); seg(-3,0,13,0,"bad",w=9); [label(v,-.95,v,b=True,s=13) for v in (1,10)]; seg(1,-.6,1,3.7,"muted",True,1.5); seg(10,-.6,10,3.7,"muted",True,1.5)
+```
 
 !!! trap "Ranges"
     "Between 1 and 10" is `x ≥ 1 and x ≤ 10`. With `or`, every number passes. Writing `1 ≤ x ≤ 10` doesn't work in most languages.
@@ -220,7 +250,21 @@ It prints 16. The body always finishes before the condition is tested again.
 
 `for ( int i ← 0; i < n; i ← i + 1 )` runs $n$ times. With `i ≤ n` it runs $n+1$ times. This is the **off-by-one error**, the most common loop bug. Test the first and last values.
 
+```fig One character makes the difference: i ≤ 5 also runs for i = 5
+view(0,12,0,3.4,500)
+for y,t,n,u in ((2.1,"i < 5",5,"5 passes"),(.6,"i ≤ 5",6,"6 passes")): label(1.9,y+.4,t,a="end",b=True,s=17); cells(2.3,y,range(n),1,.85,"acc",hi=(5,),hc="bad",s=17); label(8.8,y+.4,u,"acc" if n==5 else "bad",a="start",b=True,s=16)
+```
+
 For nested loops, the inner loop runs completely for each pass of the outer one. If the outer runs 4 times and the inner 3, the body runs 12 times. If the inner limit depends on the outer variable, add: 1 + 2 + 3 + 4.
+
+```fig A fixed inner loop fills a rectangle. An inner limit that grows with the outer variable makes a staircase.
+view(0,12,0,4.6,500)
+for i in range(4):
+    for j in range(3): disc(1.9+.65*j,3.6-.65*i,.23,"acc")
+    for j in range(i+1): disc(8+.65*j,3.6-.65*i,.23,"c2")
+    label(1.3,3.6-.65*i,i,"muted",s=13); label(7.4,3.6-.65*i,i+1,"muted",s=13)
+label(2.5,4.3,"inner: 3 every time",b=True); label(9,4.3,"inner: up to i",b=True); label(2.5,.9,"4 × 3 = 12","acc",b=True,s=16); label(9,.9,"1 + 2 + 3 + 4 = 10","c2",b=True,s=16)
+```
 
 ### Common patterns
 
@@ -307,9 +351,23 @@ print average( 6, 9 )                // 6 and 9 are arguments
 
 **Returning** isn't printing. `return` hands a value back so that the program can use it. `print` only shows it on the screen. A `void` procedure returns nothing, so `x ← sayHello()` makes no sense. Code after a `return` that runs is never reached.
 
+```fig return hands the value back to the program. print only puts it on the screen.
+view(0,12,0,5,500)
+for y,t,c in ((3,"return","acc"),(.6,"print","c2")):
+    label(.5,y+.95,"6",b=True,s=17); label(.5,y+.35,"9",b=True,s=17); arrow(.9,y+.95,1.9,y+.8,"ink"); arrow(.9,y+.35,1.9,y+.5,"ink"); rect(2,y,3,1.3,c,solid=False); label(3.5,y+.85,"average",b=True,s=15); label(3.5,y+.4,t,c,b=True); arrow(5.2,y+.65,6.6,y+.65,c,3)
+label(7.1,3.65,"7.5",b=True,s=17); arrow(7.6,3.65,8.6,3.65,"ink"); rect(8.7,3.15,2.9,1,"muted",solid=False); label(10.15,3.65,"x ← 7.5","acc",b=True,s=15); screen(6.8,.6,1.9,1.35,"c2","7.5",15); lines(10.2,1.3,["nothing left","to store"],"muted",b=True,s=13)
+```
+
 ### Scope
 
 A **local** variable exists only inside the procedure (or block) where it's declared. A **global** one can be used everywhere. Avoid globals when you can, because any part of the program could change one, and that makes bugs hard to find. If a local and a global share a name, the local one is used inside.
+
+```fig Code can see outward but not inward: inner boxes read the global, and nobody outside reads the locals
+view(0,12,0,4.8,500)
+rect(.3,.3,11.4,4.3,"muted",solid=False); label(.6,4.2,"the whole program",a="start",b=True); chip(9.6,4.15,"global: taxRate","c5",13,3.1)
+for X,t,l,c in ((.8,"makeBill","local: total","acc"),(6.4,"makeTip","local: tip","c2")): rect(X,.7,4.8,2.3,c,solid=False); label(X+.3,2.6,t,a="start",b=True,s=15); chip(X+2.4,1.3,l,c,14,2.6)
+arrow(9,3.05,9.4,3.75,"c5",2.5); arrow(4.5,3.05,8,3.95,"c5",2.5); arrow(6.3,1.3,4.6,1.3,"bad",2.5); no(6,1.3)
+```
 
 ### Pass by value or by reference
 
@@ -415,11 +473,24 @@ int[][] m ← { { 1, 2, 3 }, { 4, 5, 6 } }
 print m[1][2]      // row 1, column 2: prints 6
 ```
 
+```fig m[1][2]: go down to row 1, then across to column 2
+view(0,10,0,3.8)
+for r,V in enumerate(((1,2,3),(4,5,6))): cells(3.2,1.7-1.1*r,V,1.5,1.1,"muted",hi=(2,) if r else (),s=20); label(2.7,2.25-1.1*r,r,"acc",b=True,s=17)
+for c in range(3): label(3.95+1.5*c,3.1,c,"c5",b=True,s=17)
+label(1.9,1.15,"row →","acc",a="end",b=True); label(8.1,3.1,"← column","c5",a="start",b=True)
+```
+
 ### Common array tasks
 
 - **Sum, count, maximum:** one pass.
 - **Reverse in place:** swap `a[i]` with `a[n - 1 - i]`, going only to the middle. If you go all the way, you swap everything back.
 - **Shift left:** go from left to right: `a[i] ← a[i + 1]`. To shift *right*, go from right to left, or you copy the first value everywhere.
+
+```fig Reversing in place: swap the ends and work inward. Stop at the middle.
+view(0,10,0,4.4)
+cells(1.5,2.3,"ABCDE",1.4,1,"acc",hi=(2,),hc="muted",s=19); cells(1.5,.3,"EDCBA",1.4,1,"c5",hi=(2,),hc="muted",s=19)
+curve([(2.2,3.4),(5,4.25),(7.8,3.4)],"c2",2.5,head=True); curve([(7.8,3.4),(5,4.25),(2.2,3.4)],"c2",2.5,head=True); curve([(3.6,3.4),(5,3.8),(6.4,3.4)],"c3",2.5,head=True); curve([(6.4,3.4),(5,3.8),(3.6,3.4)],"c3",2.5,head=True); label(9,1.8,"2 swaps",b=True,s=15); arrow(5,2.15,5,1.45,"ink",2.5)
+```
 
 ### Strings
 
@@ -427,6 +498,12 @@ A string acts like an array of characters. In `"praxis"`, index 0 is `p` and the
 
 !!! trap "Removing while looping"
     If you remove item 2 while going forward, item 3 moves into its place and you skip it. Loop from the end to the start.
+
+```fig Remove B while moving forward: C slides into slot 1, and the loop goes on to slot 2 without seeing it
+view(0,10,-.5,4.2)
+cells(2,2.6,"ABCD",1.4,.95,"muted",hi=(1,),hc="bad",s=18,idx=True); no(4.1,3.85); cells(2,.7,"ACD",1.4,.95,"muted",hi=(1,),hc="c2",s=18,idx=True); arrow(5.3,2.15,4.5,1.75,"c2",2.5)
+label(1.7,3.07,"i = 1",a="end",b=True); label(1.7,1.17,"i = 2",a="end",b=True); label(4.1,-.1,"skipped","c2",b=True); arrow(7.3,1.17,6.35,1.17,"ink",2.5); label(7.45,1.17,"looks here next",a="start",b=True,s=13)
+```
 ---quiz
 Q: An array `a` has 12 items. Which loop header visits every item exactly once with no error?
 * `for ( int i ← 1; i ≤ 12; i ← i + 1 )`
@@ -511,6 +588,13 @@ for each word in text
 end for
 ```
 
+```fig The hash function turns the key straight into a slot number, so there's no searching
+view(0,12,0,4.6,500)
+for k,(t,s,n) in enumerate((("Dana",3,"555-0142"),("Omar",0,"555-0117"),("Lee",1,"555-0199"))):
+    c=("acc","c2","c5")[k]; y=3.6-1.3*k; chip(1.1,y,t,c,14,1.5); arrow(2,y,3.7,2.5+(y-2.3)*.35,c,2.5); arrow(6.1,2.5-(k-1)*.3,7.5,3.9-1.05*s,c,2.5); rect(8.2,3.5-1.05*s,3.4,.85,c,solid=False,rx=0); label(9.9,3.92-1.05*s,f"{t}: {n}",b=True,s=13)
+rect(3.8,1.6,2.2,1.5,"c4",solid=False); label(4.9,2.35,"hash",b=True,s=16); rect(8.2,3.5-2.1,3.4,.85,"muted",solid=False,rx=0); [label(7.85,3.92-1.05*s,s,"muted",b=True,s=13) for s in range(4)]
+```
+
 A **set** is like a dictionary with only keys. Use it for "have I seen this?" and removing duplicates.
 
 ### Choosing
@@ -526,6 +610,14 @@ A **set** is like a dictionary with only keys. Use it for "have I seen this?" an
 
 !!! trap "Stack plus stack"
     If you move everything from one stack to another, the order reverses. Doing it twice restores it. Moving a queue into another queue keeps the order.
+
+```fig Pour one stack into another and the order flips. The last plate off is now on top.
+view(0,12,0,4.4,500)
+for X,V in ((2,"ABC"),(6,"CBA"),(10,"ABC")):
+    for j,l in enumerate(V): rect(X-1,.9+.8*j,2,.7,("acc","c2","c5")["ABC".index(l)],rx=8); label(X,1.25+.8*j,l,"on",b=True,s=16)
+    seg(X-1.3,.8,X+1.3,.8)
+arrow(3.5,2.1,4.5,2.1,"ink",3); arrow(7.5,2.1,8.5,2.1,"ink",3); label(2,.4,"start",b=True); label(6,.4,"moved once: reversed",b=True); label(10,.4,"moved twice: restored",b=True)
+```
 ---quiz
 Q: A program checks whether brackets match in `{ [ ( ) ] }`. Which structure is the natural choice?
 * Queue
@@ -604,12 +696,25 @@ label(5,3.25,"new",b=True); label(8,.3,"the objects",c="muted")
 
 When a subclass writes its own version of an inherited method, it **overrides** it. Two methods in the same class with the same name but different parameters are **overloaded**.
 
+```fig balance is locked inside. The only way in is through deposit, and deposit checks.
+view(0,12,0,4.4,500)
+rect(5.2,.5,6.3,3.4,"acc",solid=False,rx=24); rect(8.6,1.4,2.3,1.6,"ink",rx=4); label(9.75,2.2,"balance","on",b=True,s=15); arc(9.75,3,.5,0,180,"ink",5); rect(4.7,2.2,2.1,1,"c5",rx=4); label(5.75,2.7,"deposit","on",b=True); arrow(6.9,2.6,8.4,2.4,"c5",3)
+arrow(2.7,2.9,4.5,2.8,"c5",3); label(.3,2.95,"deposit(25)","c5",a="start",b=True,s=15); arrow(3.3,1.2,5,1.2,"bad",3); no(5.2,1.2); label(.3,1.2,"balance ← −500","bad",a="start",b=True,s=15)
+```
+
 ### Is a, or has a?
 
 A car **is a** vehicle, so use inheritance. A car **has an** engine, so make the engine an attribute (**composition**). If "is a" sounds wrong when you say it aloud, don't use inheritance.
 
 !!! trap "Two names, one object"
     `Account c ← a` doesn't copy the account. Both names refer to the same object, so `c.deposit( 10 )` changes what `a` shows.
+
+```fig One call, shape.area(), and each object answers with its own formula
+view(0,12,0,5,500)
+box(4.2,3.9,3.6,.9,"Shape: area()","muted"); 
+for X,t,u,c in ((2,"Circle","πr²","acc"),(6,"Square","s²","c2"),(10,"Triangle","½bh","c5")): seg(6,3.85,X,3.15,"muted"); label(X,2.85,t,b=True,s=15); label(X,.35,u,c,b=True,s=17)
+disc(2,1.6,.85,"acc"); rect(5.2,.8,1.6,1.6,"c2",rx=0); solid([(9,.8),(11,.8),(10,2.4)],"c5"); label(1.2,4.3,'"is a"',b=True,c="muted",s=15)
+```
 ---quiz
 Q: What does this print? `Account` is the class in this lesson.
 
@@ -660,6 +765,13 @@ sum: Tests can show that a bug exists but not that none do, so choose the cases 
 
 Logic errors are the hardest, because the computer doesn't complain.
 
+```fig How far each bug lets you get before you find out
+view(0,12,0,4.6,500)
+label(4,4.25,"compile",b=True); label(7.4,4.25,"run",b=True); label(10.5,4.25,"result",b=True); seg(5.3,.4,5.3,4.5,"muted",True,1.5); seg(9.3,.4,9.3,4.5,"muted",True,1.5)
+for y,t,x,c in ((3.3,"syntax",4,"bad"),(2.1,"runtime",7.4,"bad"),(.9,"logic",10,"bad")): label(2.1,y,t,a="end",b=True,s=16); seg(2.5,y,x-.3,y,"c5",w=7); 
+no(4.1,3.3); label(4.5,2.8,"won't start",s=12); no(7.5,2.1); label(7.8,1.6,"crashes",s=12); arrow(9.5,.9,10.1,.9,"c5",3); label(10.3,1.1,"2 + 2 = 5","bad",a="start",b=True); label(10.3,.6,"no warning",a="start",s=12)
+```
+
 ### Choosing test cases
 
 If a grade must be from 0 to 100, good tests are:
@@ -678,6 +790,12 @@ label(-11,1.4,"reject",c="c2",b=True); label(111,1.4,"reject",c="c2",b=True); la
 Also try an empty list, a list with one item, repeated values, and items already in order. Most bugs are at the edges. Work out the expected result **before** you run it.
 
 **Unit tests** check one procedure. **Integration tests** check that parts work together. **Regression tests** are old tests that you run again after a change, to be sure nothing broke. In **black-box** testing you look only at inputs and outputs, and in **white-box** testing you use the code to choose cases that reach every branch.
+
+```fig Black box: compare what goes in with what comes out. White box: pick inputs that reach every branch.
+view(0,12,0,4.6,500)
+raw('<rect x="70.8" y="37.5" width="100" height="100" rx="4" fill="#111" stroke="#7a828c" stroke-width="2"/><text x="120.8" y="98" text-anchor="middle" font-size="30" font-weight="700" style="fill:#fff">?</text>'); arrow(.3,2.5,1.6,2.5,"acc",3); arrow(4.2,2.5,5.5,2.5,"acc",3); label(2.9,.6,"black box",b=True,s=15)
+rect(7.4,1,3.4,3.1,"ink",solid=False,rx=4); poly([(9.1,3.8),(9.9,3.2),(9.1,2.6),(8.3,3.2)],"c2"); rect(7.7,1.4,1.1,.7,"acc",solid=False); rect(9.4,1.4,1.1,.7,"c5",solid=False); arrow(8.3,3.1,8.2,2.15,"acc",3); arrow(9.9,3.1,10,2.15,"c5",3); arrow(6.2,3.4,8.2,3.25,"ink",2.5); label(9.1,.5,"white box",b=True,s=15); yes(8.25,1.75); yes(9.95,1.75)
+```
 
 ### Finding the bug
 
@@ -781,9 +899,26 @@ Because you can't predict the order, handlers must cope with anything: a double 
 !!! ex "Error messages"
     "Error 0x80" tells the user nothing. "The password needs at least 8 characters. Yours has 6." says what's wrong and what to do.
 
-### User-centerd design
+```fig The same mistake, two messages. Only one tells you what to do next.
+view(0,12,0,4.4,500)
+for X,ok in ((.4,0),(6.4,1)):
+    rect(X,.9,5.2,3.2,"muted",solid=False); label(X+.4,3.6,"Password",a="start",b=True); rect(X+.4,2.5,4.4,.75,"bad" if ok else "muted",solid=False); label(X+.7,2.85,"••••••",a="start",b=True,s=18)
+    if ok: label(X+.4,2,"Needs at least 8 characters.","bad",a="start",b=True,s=13); label(X+.4,1.5,"Yours has 6.","bad",a="start",b=True,s=13)
+    else: label(X+.4,1.8,"Error 0x80","bad",a="start",b=True,s=14)
+label(3,.4,"now what?","muted",b=True); label(9,.4,"what's wrong and how to fix it","c5",b=True)
+```
+
+### User-centered design
 
 Find out who the users are and what they need, sketch a **prototype**, watch real people use it, and improve it. A paper prototype costs almost nothing, so problems are cheap to repair at that stage. The people you test with should be like the real users, not other programmers.
+
+```fig Each lap costs more to change, so start on paper
+view(0,12,0,4.6,500)
+K=((2,3.7,"find out what|users need","acc"),(6.2,3.7,"sketch a|prototype","c3"),(6.2,1.1,"watch real|people use it","c2"),(2,1.1,"improve it","c5"))
+for x,y,t,c in K: box(x-1.3,y-.6,2.6,1.2,c=c); lines(x,y,t.split("|"),b=True,s=13)
+arrow(3.4,3.7,4.8,3.7,"ink",2.5); arrow(6.2,3,6.2,1.8,"ink",2.5); arrow(4.8,1.1,3.4,1.1,"ink",2.5); arrow(3.3,1.8,4.9,3,"ink",2.5)
+bars(8.6,1,[.25,1,2.6],.8,.35,1,"c2",("paper","app","released"),show=False); label(10.2,4.1,"cost of a fix","c2",b=True)
+```
 
 !!! trap "What users say and do"
     Asking "Do you like it?" gets polite answers. Watching someone try to complete a task shows where they get stuck.
@@ -831,6 +966,14 @@ sum: The processor runs only machine code, so every other language must be trans
 
 Assembly is translated by an **assembler**. **Low-level** languages are close to the hardware. They're used for device drivers and small embedded systems, where every byte counts.
 
+```fig One instruction at three heights. Higher is easier for people, and lower is closer to the machine.
+view(0,12,0,4.8,500)
+for k,(t,u,c) in enumerate((("high-level","x ← 97","acc"),("assembly","MOV AL, 61h","c5"),("machine code","10110000 01100001","c2"))):
+    y=3.5-1.5*k; rect(2.6-.5*k,y,5.8+k,1,c,solid=False); label(5.5,y+.5,u,b=True,s=17-k); label(9.9,y+.5,t,c,b=True,a="start",s=13)
+    if k: arrow(5.5,y+1.45,5.5,y+1.05,"ink",2.5)
+person(1.1,3.5,1.1,"acc"); rect(.25,.6,.9,.7,"c2",rx=2); [seg(.4+.2*i,.45,.4+.2*i,.6,"c2",w=2) for i in range(4)]; [seg(.4+.2*i,1.3,.4+.2*i,1.45,"c2",w=2) for i in range(4)]; label(.7,.95,"CPU","on",b=True,s=12)
+```
+
 ### Compiled or interpreted
 
 | | Compiler | Interpreter |
@@ -863,6 +1006,13 @@ Libraries save time and are usually better tested than what you'd write. The cos
 An **integrated development environment** puts an editor, compiler or interpreter, and debugger together. Syntax coloring, auto-complete, and error underlining help you find mistakes early. It can't find logic errors for you.
 
 **Version control** (such as Git) keeps every version, shows who changed what, and lets a team work on separate branches and merge them.
+
+```fig Version control: two people work on separate branches, then merge. Every dot can be restored.
+view(0,12,0,4,500)
+seg(.6,2,11.4,2,"acc",w=5); curve([(2.2,2),(3.2,3.1),(4.4,3.2),(6.2,3.2),(7.2,2)],"c2",5); curve([(3.9,2),(4.9,.9),(6.1,.8),(8.4,.8),(9.6,2)],"c5",5)
+for x,y,c in ((.9,2,"acc"),(2.2,2,"acc"),(3.9,2,"acc"),(7.2,2,"acc"),(9.6,2,"acc"),(11,2,"acc"),(4.4,3.2,"c2"),(5.7,3.2,"c2"),(6.1,.8,"c5"),(7.9,.8,"c5")): disc(x,y,.2,c)
+label(5,3.7,"Ana: new menu","c2",b=True); label(7,.3,"Ben: fix login","c5",b=True); label(1.3,1.5,"main","acc",b=True); label(7.5,2.5,"merge",b=True,a="start"); label(9.8,2.5,"merge",b=True)
+```
 
 ### Paradigms
 

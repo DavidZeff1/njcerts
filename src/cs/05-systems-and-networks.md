@@ -30,9 +30,23 @@ arrow(9,4.5,9,.5,"acc",3); label(8.8,4.3,"larger",c="acc",b=True,a="end")
 
 Then the counter moves on and it starts again. Programs and data share the same memory, which is the **von Neumann** design. More cores let several instruction streams run at once, but only if the task can be split.
 
+```fig Three steps, billions of times a second
+view(0,12,0,4.8,500)
+K=((6,3.9,"1 Fetch","get the next instruction","acc"),(9.3,1.2,"2 Decode","work out what it asks","c2"),(2.7,1.2,"3 Execute","do it, store the result","c5"))
+for x,y,t,u,c in K: rect(x-2.1,y-.6,4.2,1.3,c,solid=False); label(x,y+.3,t,c,b=True,s=16); label(x,y-.2,u,s=13)
+curve([(8.2,3.7),(9.3,3.1),(9.5,2.05)],"ink",3,head=True); arrow(7.1,1.2,4.9,1.2,"ink",3); curve([(2.5,2.05),(2.7,3.1),(3.8,3.7)],"ink",3,head=True); label(6,2.3,"counter moves on",b=True,s=13)
+```
+
 ### What slows a computer down
 
 If you have too many programs open, RAM fills up and the system uses storage as **virtual memory**. That is far slower, so more RAM helps. A faster CPU wouldn't.
+
+```fig When RAM is full, programs spill onto the much slower drive
+view(0,12,0,4.4,500)
+rect(.5,1,5.2,2.5,"acc",solid=False); label(3.1,3.9,"RAM (fast)","acc",b=True,s=15); rect(7.2,1,4.3,2.5,"muted",solid=False); label(9.35,3.9,"storage (slow)",b=True,s=15)
+for k,(t,c) in enumerate((("browser","acc"),("game","c2"),("music","c5"),("video","c3"))): x,y=.7+2.5*(k%2),2.3-1.15*(k//2); rect(x,y,2.3,1,c); label(x+1.15,y+.5,t,"on",b=True)
+rect(7.5,2.3,2.3,1,"bad"); label(8.65,2.8,"editor","on",b=True); curve([(5.9,2.6),(6.5,3),(7.3,2.8)],"bad",3,head=True); label(9.35,1.6,"virtual memory","bad",b=True); label(6,.4,"more RAM fixes this, and a faster CPU doesn't",b=True)
+```
 
 ### The operating system
 
@@ -129,6 +143,12 @@ sum: A network moves data in small packets. How well it works depends on bandwid
 
 A satellite link can have high bandwidth and still feel bad in a video call because of the long trip up and back.
 
+```fig A wide pipe carries more at once. A short pipe delivers sooner.
+view(0,12,0,4.8,500)
+rect(.5,2.9,11,1.5,"acc",solid=False); [disc(.9+.75*i+(.3 if j%2 else 0),3.15+.33*j,.11,"acc") for i in range(14) for j in range(4)]; label(6,2.5,"satellite: high bandwidth, long trip","acc",b=True)
+rect(.5,1.1,4,.55,"c2",solid=False); [disc(.9+.75*i,1.37,.11,"c2") for i in range(5)]; label(4.8,1.37,"short cable: less at once, quick to arrive","c2",a="start",b=True,s=13); label(6,.4,"download: want wide. video call: want short.",b=True)
+```
+
 ### Layout
 
 In a **star**, every device connects to a central switch. If one cable fails, only that device is lost, but if the switch fails, everything stops. In a **mesh**, there are many paths between devices. If one breaks, data goes another way. That is **redundancy**, and it's why the internet keeps working when parts of it fail.
@@ -148,6 +168,13 @@ label(6.55,4.25,"✗",c="c2",b=True,s=20)
 ```
 
 **Client–server:** clients ask a central server, which is easier to manage and secure, but one failure affects everyone. **Peer-to-peer:** devices share directly with one another. No central cost, but harder to control.
+
+```fig The switch connects devices inside one network. The router connects that network to others.
+view(0,12,0,4.8,500)
+rect(.2,.3,6.7,4.3,"acc",solid=False,rx=12); label(3.5,4.2,"home network","acc",b=True); screen(.6,2.6,1.3,1,"acc"); screen(.6,.8,1.3,1,"acc"); rect(2.3,.9,.6,1,"acc",solid=False)
+chip(4.1,2.4,"switch","c5",14); chip(6.6,2.4,"router","c2",14); cloud(10.3,2.4,3,1.7,"muted","internet")
+seg(2,3.1,3.45,2.6,"ink"); seg(2,1.5,3.4,2.2,"ink") ; seg(4.8,2.4,5.9,2.4,"ink"); seg(7.3,2.4,8.8,2.4,"ink"); curve([(3,1.9),(3.5,1.9),(4.1,2.1)],"ink",2)
+```
 
 !!! trap "Switch or router"
     Inside one network: switch. Between networks: router. A home "router" box is usually a router, switch, access point, and sometimes modem in one.
@@ -229,6 +256,12 @@ label(5,4.6,"routers pass each packet along",c="muted",s=13)
 5. The server replies with the page and a status code. 200 means OK, 404 means not found, and 500 means that the server had an error.
 6. The browser reads the HTML, requests the images and other files, and draws the page.
 
+```fig First ask DNS where the site is, then ask the site for the page
+view(0,12,0,5.8,500)
+for x,t,c in ((1.7,"browser","acc"),(6,"DNS","c3"),(10.3,"web server","c2")): chip(x,5.3,t,c,14,2.5); seg(x,4.9,x,.2,"muted",True,1.5)
+for y,a,b,t,c in ((4.2,1.7,6,"where is example.org?","acc"),(3.4,6,1.7,"203.0.113.10","c3"),(2.5,1.7,10.3,"GET /index.html","acc"),(1.6,10.3,1.7,"200 OK, here is the HTML","c2"),(.7,1.7,10.3,"images and styles, please","acc")): arrow(a+(.1 if b>a else -.1),y,b-(.1 if b>a else -.1),y,c,2.5); label((a+b)/2 if abs(a-b)<5 else 3.9,y+.3,t,b=True,s=13)
+```
+
 ### Parts of the Web
 
 - **URL:** `https://www.example.org/news/today.html` is the protocol, the domain, and the path.
@@ -241,6 +274,13 @@ Open standards, set by groups such as the W3C and IETF, are what let anybody bui
 
 !!! trap "HTTPS means private, not honest"
     The padlock shows that the connection is encrypted and that you reached the domain in the address bar. A scammer can have a padlock on a look-alike domain.
+
+```fig Read the domain just before the first single slash. That's who you are really talking to.
+view(0,12,0,4.2,500)
+x=.2
+for t,w,c,u in (("https://",1.9,"c5","protocol"),("www.example.org",3.8,"acc","domain"),("/news/today.html",3.9,"c2","path")): rect(x,2.8,w,.85,c,solid=False,rx=0); label(x+w/2,3.22,t,b=True,s=16); label(x+w/2,2.4,u,c,b=True); x+=w+.05
+rect(.2,.9,1.9,.85,"c5",solid=False,rx=0); label(1.15,1.32,"https://",b=True,s=16); rect(2.15,.9,6.3,.85,"bad",solid=False,rx=0); label(5.3,1.32,"example.org.login-help.net",b=True,s=16); label(8.7,1.32,"a look-alike","bad",a="start",b=True); label(5.3,.45,"the real domain here is login-help.net","bad",b=True,s=13)
+```
 ---quiz
 Q: What does DNS do?
 * Encrypts web pages
@@ -311,6 +351,12 @@ for i,(t,a,b) in enumerate((("Confidentiality","Who can","see it?"),("Integrity"
 - **SQL injection:** typing database commands into a form. Prevented by checking and safely handling input.
 - **Brute force:** trying every password.
 
+```fig A botnet: thousands of infected computers ask at once, and the real visitor can't get through
+view(0,12,0,5,500)
+for k in range(5): screen(.5,.3+.95*k,.95,.75,"bad"); arrow(1.7,.7+.95*k,7.4,1.9+.35*k,"bad",1.8)
+rect(7.7,1.1,2,3,"muted",solid=False); [(seg(7.9,1.6+.6*i,9.5,1.6+.6*i,"muted"),disc(9.3,1.35+.6*i,.07,"bad")) for i in range(5)]; label(8.7,.6,"server",b=True); person(11.2,1.7,1.6,"acc"); arrow(10.9,2.6,10.1,2.6,"acc",2.5); no(10.05,3.3); label(11.2,1.2,"visitor","acc",b=True)
+```
+
 ### Defenses
 
 | Digital | Physical |
@@ -325,6 +371,14 @@ for i,(t,a,b) in enumerate((("Confidentiality","Who can","see it?"),("Integrity"
 **Multi-factor authentication** combines different *kinds* of proof: something you **know** (password), something you **have** (phone), or something you **are** (fingerprint). A password plus a security question is two of the same kind.
 
 Long passwords beat complicated ones. Going from 8 to 12 lowercase letters multiplies the possibilities by $26^4$, which is about 457,000.
+
+```fig Two factors means two different kinds. A password and a security question are both things you know.
+view(0,12,0,4.4,500)
+for X,t,u,c in ((2,"know","password, PIN","acc"),(6,"have","phone, key card","c2"),(10,"are","fingerprint, face","c5")): rect(X-1.7,1.2,3.4,2.9,c,solid=False); label(X,.75,"something you "+t,c,b=True); label(X,.3,u,"muted",s=13)
+rect(.7,2.3,2.6,.8,"bg",line="acc"); label(2,2.62,"••••••",b=True,s=20); rect(5.4,1.6,1.2,2.1,"c2",rx=6); rect(5.55,1.95,.9,1.4,"bg",rx=1); label(6,2.65,"492","ink",b=True,s=13)
+for r in (.3,.6,.9): ell(10,2.5,r*.75,r*1.05,"c5",-40,220,w=3)
+seg(10,2.1,10,2.6,"c5",w=3)
+```
 
 **Backups** are the best answer to ransomware, because you can restore without paying. They have to be separate, or they get encrypted too.
 
@@ -398,6 +452,16 @@ lines(10.05,2.6,["Your","passwords","and sharing","settings are","always yours"]
 
 **Scalability** is the main reason that companies use the cloud. A ticket site can add servers for one hour and then let them go. If they owned the machines, most would sit idle.
 
+```fig Own enough for the busiest hour and most of it sits idle. The cloud follows the demand.
+view(0,12,0,4.6,500)
+D=(1,1.1,.9,1.2,1,3.6,1.1,1,.9,1.1)
+for X,own,t in ((.4,1,"own the machines"),(6.5,0,"rent from the cloud")):
+    if own: rect(X,.9,5,3.6,"muted",solid=False,rx=0)
+    for i,v in enumerate(D): rect(X+.5*i+.04,.9,.42,v,"c2" if i==5 else "acc",rx=1)
+    seg(X,.9,X+5,.9); label(X+2.5,.4,t,b=True,s=15)
+label(1.6,3.4,"idle","muted",b=True,s=16); label(4.5,3.4,"idle","muted",b=True,s=16); label(8.9,3.9,"tickets on sale","c2",a="end",b=True,s=13)
+```
+
 ### Risks
 
 You need a connection. The provider can raise prices, change terms, or have an outage. Moving away can be hard (**vendor lock-in**). Laws may limit where personal data can be stored. The provider protects its data centers, but **you** are responsible for strong passwords and correct sharing settings. Many "cloud leaks" are folders that the owner accidentally made public.
@@ -409,6 +473,11 @@ Some work must happen near the device. A self-driving car can't wait for a dista
 ### Parallel and distributed computing
 
 Splitting a job among processors makes it faster, but only the part that can be split. If a task takes 100 seconds, of which 20 must be done in order, then even with unlimited processors it can't go below 20 seconds. **Speedup** is the sequential time divided by the parallel time: from 100 seconds to 25 is a speedup of 4.
+
+```fig The 20 seconds that must happen in order never shrink, however many processors you add
+view(0,12,0,4.8,500)
+for k,(t,p,n) in enumerate((("1 processor",80,100),("4 processors",20,40),("16 processors",5,25),("no limit",0,20))): y=3.9-1.1*k; label(3,y+.35,t,a="end",b=True); rect(3.3,y,1.5,.7,"c2",rx=0); rect(4.8,y,p*.075,.7,"acc",rx=0); label(4.95+p*.075,y+.35,f"{n} s",a="start",b=True,s=15)
+```
 
 !!! trap "The cloud isn't automatically a backup"
     Syncing copies your *deletions* too. A backup keeps earlier versions that you can go back to.

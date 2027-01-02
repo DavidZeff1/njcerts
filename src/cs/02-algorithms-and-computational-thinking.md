@@ -9,9 +9,23 @@ sum: Break the problem into parts, notice what repeats, and hide the details tha
 
 ETS asks you to tell these apart. Listing the parts of a job is decomposition. Replacing four similar blocks of code with one procedure that has parameters is abstraction, and it was noticing that they were similar (pattern recognition) that made it possible.
 
+```fig Four blocks that differ in one word become one procedure with a parameter
+view(0,12,0,5,500)
+for k,t in enumerate(("up","down","left","right")): rect(.3,3.95-1.05*k,4.4,.85,"muted",solid=False); label(.55,4.37-1.05*k,"check wall, go",a="start",s=13); chip(3.85,4.37-1.05*k,t,("acc","c2","c5","c3")[k],12,1.3)
+arrow(5,2.6,6.5,2.6,"ink",3); rect(6.9,1.7,4.8,1.8,"acc",solid=False); label(9.3,2.95,"move(direction)",b=True,s=16); label(9.3,2.25,"check wall, go direction",s=13); label(2.5,.3,"four copies to fix",b=True); label(9.3,1.2,"one place to fix","acc",b=True)
+```
+
 ### Abstraction is everywhere
 
 A subway map leaves out streets and true distances because you need only the order of the stops. Calling `sqrt(x)` lets you use a square root without knowing how it's computed. A variable is an abstraction of a memory address. A Student object is an abstraction of a person that keeps the name and grades and leaves out the shoe size.
+
+```fig The real tracks twist. The map keeps only the order of the stops, which is all a rider needs.
+view(0,12,0,4.4,500)
+Pt=((.6,1.2),(1.3,2.5),(1.9,2.9),(3.6,2.2),(4,3.6),(5.2,3.9))
+for i in range(7): seg(.3+.8*i,.8,.3+.8*i,4.2,"grid",w=1); seg(.3,.9+.52*i,5.4,.9+.52*i,"grid",w=1)
+curve(Pt,"c2",4); [disc(x,y,.16,"ink") for x,y in Pt]; label(2.8,.35,"the city",b=True)
+arrow(5.7,2.5,6.5,2.5,"ink",3); seg(6.9,2.5,11.6,2.5,"c2",w=7); [(disc(6.9+.94*i,2.5,.22,"bg","ink"),label(6.9+.94*i,3.05,"ABCDEF"[i],b=True)) for i in range(6)]; label(9.2,.35,"the map",b=True)
+```
 
 Computing itself is built in layers. Each layer uses the one below without needing its details:
 
@@ -85,6 +99,13 @@ $10110101_2=128+32+16+4+1=181$.
 
 Take out the largest power of 2 that fits, and repeat. $77=64+8+4+1$, so 1001101. Or divide by 2 repeatedly and read the remainders from **last to first**.
 
+```fig 77 is filled by the largest power that fits, then the next: 64 + 8 + 4 + 1
+view(0,80,-1.6,3,500,170)
+x=0
+for v,c in ((64,"acc"),(8,"c2"),(4,"c5"),(1,"c3")): rect(x,1,v,1.2,c,rx=1,line="bg"); label(x+v/2 if v>1 else 77.8,1.6 if v>1 else 2.6,v,"on" if v>1 else c,b=True,s=15); x+=v
+for i,(p,b) in enumerate(((64,1),(32,0),(16,0),(8,1),(4,1),(2,0),(1,1))): X=10+9*i; label(X,.1,p,"muted",s=13); label(X,-.9,b,"acc" if b else "muted",b=True,s=22)
+```
+
 ### Hexadecimal
 
 Base 16 uses 0–9 and then A = 10 to F = 15. Since $16=2^4$, each hex digit is exactly four bits.
@@ -96,6 +117,13 @@ To go from hex to binary, write four bits for every digit and keep the leading z
 ### Ranges
 
 $n$ bits give $2^n$ patterns. For whole numbers that is 0 to $2^n-1$, so 8 bits go from 0 to 255. Adding one more bit **doubles** the number of values. If a result needs more bits than there are, you get **overflow**: in 8 bits, $255+1$ wraps around to 0.
+
+```fig With 8 bits the numbers sit on a wheel. One step past 255 lands on 0.
+view(-5,5,-3,3,440)
+circ(0,0,2.1,"muted"); 
+for v,t in ((0,"0"),(32,"32"),(64,"64"),(96,"96"),(128,"128"),(160,"160"),(192,"192"),(224,"224")): a=radians(90-v*360/256); disc(2.1*cos(a),2.1*sin(a),.1,"ink"); label(2.62*cos(a),2.55*sin(a),t,b=True) if v else label(.25,2.55,"0",b=True,s=17,c="c2")
+disc(-.44,2.05,.13,"c2"); label(-.85,2.55,"255","c2",b=True,s=17); curve([(-.42,1.8),(-.3,1.4),(-.08,1.4),(0,1.85)],"c2",3,head=True); label(0,.6,"255 + 1 = 0","c2",b=True,s=17); label(0,.05,"overflow",b=True)
+```
 
 ### Adding in binary
 
@@ -195,12 +223,26 @@ box(2.6,1.7,2.8,.9,"print i","c3"); arrow(4,3.2,4,2.6,"ink"); label(4.35,2.95,"y
 seg(2.6,.65,1.2,.65,"ink"); seg(1.2,.65,1.2,4.1,"ink"); arrow(1.2,4.1,2.4,4.1,"ink"); arrow(5.6,4.1,7.6,4.1,"ink"); label(6.4,4.4,"no",s=12); circ(8.15,4.1,.55,"acc",True); label(8.15,4.1,"End",s=12)
 ```
 
+```fig The shape tells you the job before you read the words
+view(0,12,0,2.8,500)
+ell(1.5,1.7,1.2,.65,"c5",fill=True); label(1.5,1.7,"start, end",b=True); rect(3.4,1.05,2.4,1.3,"acc",solid=False,rx=0); label(4.6,1.7,"x ← x + 1",b=True); poly([(7.6,2.65),(9,1.7),(7.6,.75),(6.2,1.7)],"c2"); label(7.6,1.7,"x > 5 ?",b=True); poly([(9.7,2.35),(11.9,2.35),(11.5,1.05),(9.3,1.05)],"c3"); label(10.6,1.7,"print x",b=True)
+for x,t in ((1.5,"oval"),(4.6,"process"),(7.6,"decision"),(10.6,"input, output")): label(x,.3,t,"muted",b=True,s=13)
+```
+
 ### Same result or not?
 
 Questions often show two versions and ask whether they're equivalent. Try ordinary values, then edge cases: 0, a negative, equal values, an empty list, and the first and last items.
 
 !!! trap "Swapping two variables"
     `a ← b` then `b ← a` leaves both with the old value of b. You need a third variable: `temp ← a`, `a ← b`, `b ← temp`.
+
+```fig To swap two full glasses you need an empty third one
+view(0,12,0,5,500)
+def glass(x,y,c,t): (rect(x-.35,y,.7,.75,c,rx=2) if c else None); seg(x-.38,y,x-.38,y+1); seg(x+.38,y,x+.38,y+1); seg(x-.38,y,x+.38,y); label(x,y-.3 if t=="temp" else y+1.25,t,b=True,s=13)
+for k,(A,B,T,u) in enumerate((("acc","c2",None,"start"),(None,"c2","acc","temp ← a"),("c2",None,"acc","a ← b"),("c2","acc",None,"b ← temp"))):
+    X=1.5+3*k; glass(X-.65,2.6,A,"a"); glass(X+.65,2.6,B,"b"); glass(X,.9,T,"temp"); label(X,4.6,u,b=True,s=15)
+    if k: arrow(*((X-.55,2.2,X-.3,1.95),(X+.2,3.1,X-.2,3.1),(X+.3,1.95,X+.55,2.2))[k-1],"ink")
+```
 ---quiz
 Q: After this code runs, what are the values of `x` and `y`?
 
@@ -277,6 +319,14 @@ label(19,10,"log n",c="c5",b=True,s=13); label(19,27,"n",c="acc",b=True,s=13); l
 
 To find it in code, count loops. One loop over the items is $n$. A loop inside a loop is $n\times n$. Two loops one **after** the other are $n+n$, which is still $O(n)$. A loop that halves what's left is $\log n$.
 
+```fig A loop inside a loop fills a square. One loop after another only adds a second row.
+view(0,12,0,4.8,500)
+for i in range(8):
+    for j in range(8): disc(.9+.42*i,1.2+.42*j,.15,"c2")
+    disc(7+.5*i,3,.15,"acc"); disc(7+.5*i,2.3,.15,"acc")
+label(2.37,.6,"n × n = 64 steps","c2",b=True,s=15); label(8.75,1.6,"n + n = 16 steps","acc",b=True,s=15); label(8.75,3.6,"n = 8 items","muted",s=13)
+```
+
 ### Reasonable and unreasonable time
 
 ETS calls polynomial growth ($n$, $n^2$, $n^3$) **reasonable** and exponential or factorial growth **unreasonable**. With 60 items, $2^{60}$ is about a billion billion. Faster hardware barely helps: a computer twice as fast lets a $2^n$ algorithm handle one more item in the same time.
@@ -284,6 +334,18 @@ ETS calls polynomial growth ($n$, $n^2$, $n^3$) **reasonable** and exponential o
 ### Heuristics
 
 When an exact answer would take too long, use a rule that gives a good answer quickly. For the **traveling salesperson problem** (the shortest route through every city), "always go to the nearest unvisited city" is a **heuristic**. It's fast and usually decent, but not guaranteed to be the best.
+
+```fig Always going to the nearest city starts well and can end with a long trip back
+view(0,12,0,4.8,500)
+N=((0.5, 2.8), (1.6, 3.0), (0.8, 1.7), (4.5, 1.7), (2.1, 1.9), (3.4, 2.7), (3.2, 3.7))
+D=lambda a,b:sqrt((a[0]-b[0])**2+(a[1]-b[1])**2)
+def tour(X,o,c): L=sum(D(N[o[i]],N[o[i-1]]) for i in range(7)); [seg(X+N[o[i-1]][0],N[o[i-1]][1],X+N[o[i]][0],N[o[i]][1],c,w=3) for i in range(7)]; [disc(X+x,y,.15,"ink") for x,y in N]; disc(X+N[0][0],N[0][1],.2,"c4"); return L
+g=[0]; 
+while len(g)<7: g.append(min([k for k in range(7) if k not in g],key=lambda k:D(N[k],N[g[-1]])))
+def perm(L): return [L] if len(L)<2 else [[a]+r for a in L for r in perm([b for b in L if b!=a])]
+P=min(([0]+p for p in perm(list(range(1,7)))),key=lambda o:sum(D(N[o[i]],N[o[i-1]]) for i in range(7)))
+a=tour(.1,g,"c2"); b=tour(6.5,P,"c5"); label(2.8,.6,f"nearest city first: {a:.1f}","c2",b=True,s=15); label(9.2,.6,f"shortest possible: {b:.1f}","c5",b=True,s=15)
+```
 
 ### Undecidable problems
 
@@ -380,6 +442,13 @@ If you wrote `low ← mid` instead of `mid + 1`, the search could get stuck on t
 
 Halving 1000 repeatedly gives 500, 250, 125, 62, 31, 15, 7, 3, 1. So 10 looks are enough at worst. In general it's the smallest $k$ with $2^k>n$. Doubling the list costs one more look. A million items need only 20.
 
+```fig The most looks each search could need. The blue bars barely grow.
+view(0,12,0,4.6,500)
+for k,(n,b,w) in enumerate((("10","4",.55),("1,000","10",3.4),("1 million","20",7.6))):
+    y=3.5-1.45*k; label(2.1,y+.35,n+" items",a="end",b=True); rect(2.4,y+.38,(.2,.32,.5)[k],.38,"acc",rx=1); label(2.55+(.2,.32,.5)[k],y+.57,f"binary: {b}","acc",a="start",b=True,s=13); rect(2.4,y-.1,w,.38,"c2",rx=1); label(2.55+w,y+.09,n,"c2",a="start",b=True,s=13)
+solid([(9,.45),(9.2,.45),(9.4,1.05),(9.2,1.05)],"bg"); label(6.5,.15,"orange = linear (bars not to scale)","muted",s=12)
+```
+
 ### Which to use
 
 - Unsorted and searched once: linear. Sorting first costs more than the search saves.
@@ -388,6 +457,11 @@ Halving 1000 repeatedly gives 500, 250, 125, 62, 31, 15, 7, 3, 1. So 10 looks ar
 
 !!! trap "Unsorted data"
     Binary search on an unsorted list doesn't crash. It just may miss an item that is there, which is worse because nobody notices.
+
+```fig Looking for 9 in an unsorted list. The middle is 7, so it goes right and throws away the half with the 9.
+view(0,10,0,3)
+cells(1.5,1.4,(3,9,7,2,5),1.4,1,"muted",hi=(2,),hc="acc",s=18); rect(1.5,1.4,2.8,1,"bad",solid=False,rx=0); label(2.9,2.75,"thrown away","bad",b=True); label(5,1,"9 > 7","acc",b=True); arrow(5.75,1,7.4,1,"acc",2.5); label(7.1,2.75,"searched, never found",b=True)
+```
 ---quiz
 Q: What must be true of a list before binary search can be used?
 * It has an even number of items
@@ -436,13 +510,6 @@ for k,(L,n) in enumerate((((7,3,9,1,5),0),((1,3,9,7,5),1),((1,3,9,7,5),2),((1,3,
     label(1.45+3*k,.15,"start" if k==0 else "pass "+str(k),b=True,s=13)
 ```
 
-```fig Selection sort on 7 3 9 1 5. Green bars are the ones each pass has put in their final places.
-view(0,12,0,4.2,480)
-for k,(L,n) in enumerate((((7,3,9,1,5),0),((1,3,9,7,5),1),((1,3,9,7,5),2),((1,3,5,7,9),3))):
-    for i,v in enumerate(L): rect(.15+3*k+.53*i,1,.47,.3*v,"c5" if i<n else "acc",rx=2); label(.385+3*k+.53*i,.65,v,s=13)
-    label(1.45+3*k,.15,"start" if k==0 else "pass "+str(k),b=True,s=13)
-```
-
 After $k$ passes, the first $k$ items are the smallest ones, in their final places.
 
 ### Insertion sort
@@ -465,6 +532,16 @@ After $k$ passes, the **last** $k$ items are the largest, in their final places.
 
 Split the list in half until each piece has one item, then merge pairs of sorted pieces. It is recursive, and needs extra memory for the merging.
 
+```fig Split down to single items, then merge in order on the way back up
+view(0,12,0,6.6,500)
+def row(y,G,c,w=.72):
+    for x,V in G: cells(x-len(V)*w/2,y,V,w,.7,c,s=14)
+row(5.7,((6,(7,3,9,1,5)),),"muted"); row(4.5,((3.3,(7,3)),(8.6,(9,1,5))),"muted"); row(3.3,((2.2,(7,)),(4.4,(3,)),(7.1,(9,)),(9.8,(1,5))),"muted")
+row(2.1,((3.3,(3,7)),(8.6,(1,5,9))),"acc"); row(.9,((6,(1,3,5,7,9)),),"c5")
+for a,b,c,d in ((5,5.65,3.6,5.25),(7,5.65,8.3,5.25),(3,4.45,2.4,4.05),(3.6,4.45,4.2,4.05),(8.1,4.45,7.3,4.05),(9.1,4.45,9.6,4.05),(2.4,3.25,3,2.85),(4.2,3.25,3.6,2.85),(7.3,3.25,8.1,2.85),(9.6,3.25,9.1,2.85),(3.6,2.05,5.2,1.65),(8.3,2.05,6.8,1.65)): arrow(a,b,c,d,"ink",1.5)
+label(11.9,4.85,"split",a="end",b=True); label(11.9,2.45,"merge","acc",a="end",b=True); label(6,.4,"1 and 5 also split and merge in between","muted",s=12)
+```
+
 ### Quicksort
 
 Choose a pivot, put smaller items before it and larger ones after, then do the same to each side.
@@ -481,6 +558,12 @@ For 1000 items, $n^2$ is a million and $n\log_2n$ is about 10,000.
 
 !!! trap "Identify it from a snapshot"
     Look at the ends. Smallest items fixed at the front suggests selection. Largest items fixed at the end suggests bubble. A front part that's in order but missing small values that appear later is insertion.
+
+```fig The same list after two passes of each sort. The outlined part gives it away.
+view(0,12,0,4.8,500)
+for k,(t,V,H,u) in enumerate((("selection",(1,3,9,7,5),(0,1),"smallest, final"),("insertion",(3,7,9,1,5),(0,1,2),"in order, but 1 is still to come"),("bubble",(3,1,5,7,9),(3,4),"largest, final"))):
+    y=3.6-1.5*k; label(2.1,y+.4,t,a="end",b=True,s=15); cells(2.4,y,V,.85,.8,"muted",hi=H,hc=("c5","c4","c5")[k],s=16); label(6.95,y+.4,u,a="start",b=True,s=13)
+```
 ---quiz
 Q: A list starts as 8 4 6 2 9 1. After two passes of a sort it is 1 2 6 4 9 8. Which sort is it?
 *= Selection sort
@@ -569,12 +652,28 @@ end show
 
 `show(3)` prints 1 2 3, because each print waits until the smaller call is finished. Put the print *before* the call and it prints 3 2 1.
 
+```fig A folder holds files and more folders, and each of those is the same problem, only smaller
+view(0,12,0,4.8,500)
+def fold(x,y,w,h,c,t): rect(x,y+h-.1,w*.35,.3,c,rx=3); rect(x,y,w,h,c,solid=False,rx=4); label(x+.2,y+h-.32,t,a="start",b=True,s=13)
+fold(.4,.3,11.2,4,"acc","school"); page(.8,.7,.8,1.1,"muted"); page(1.9,.7,.8,1.1,"muted"); fold(3.1,.6,8.1,2.9,"c2","math"); page(3.5,.9,.8,1.1,"muted"); fold(4.8,.85,6,1.95,"c5","unit 1"); page(5.3,1.1,.75,1,"muted"); page(6.4,1.1,.75,1,"muted"); lines(9,1.6,["only files here:","base case"],"c5",b=True,s=13)
+```
+
 ### Recursion or a loop?
 
 Anything you can do with recursion you can do with a loop, and the reverse. Recursion is clearer for things that contain smaller copies of themselves: folders inside folders, trees, and merge sort. A loop usually uses less memory.
 
 !!! trap "Calls that branch"
     `fib(n) ← fib(n-1) + fib(n-2)` recomputes the same values many times. `fib(5)` makes 15 calls in total. The number of calls grows exponentially, while a loop needs about $n$ steps.
+
+```fig fib(5) makes 15 calls. The same answers are worked out again and again.
+view(0,12,0,5.2,500)
+C={3:"c2",2:"c5",1:"muted",0:"muted",4:"acc",5:"acc"}
+def T(n,x,y,w):
+    if n>1:
+        for m,d in ((n-1,-w),(n-2,w)): seg(x,y,x+d,y-1,"muted"); T(m,x+d,y-1,w*.53)
+    disc(x,y,.33,C[n]); label(x,y,n,"on",b=True,s=14)
+T(5,6.2,4.7,2.9); lines(8.2,.55,["3 worked out 2 times","2 worked out 3 times"],"ink",a="start",b=True,s=13,gap=1.6)
+```
 ---quiz
 Q: What does `mystery( 4 )` return?
 
@@ -641,6 +740,13 @@ A **pseudorandom number generator** starts from a number called a **seed** and a
 
 That repeatability is useful. With a fixed seed you can rerun a simulation exactly, which makes it possible to debug. For passwords and encryption it's a weakness: if someone can guess the seed (say, the clock time), they can work out the "random" key. Security needs a special unpredictable generator.
 
+```fig Same seed in, same "random" numbers out, every time
+view(0,12,0,4,500)
+for k,(s,V,c) in enumerate(((42,(6,1,4,4,2),"acc"),(42,(6,1,4,4,2),"acc"),(7,(3,5,1,6,6),"c2"))):
+    y=3-1.2*k; chip(1.2,y+.35,f"seed {s}",c,14,1.9); arrow(2.3,y+.35,3.2,y+.35,"ink"); rect(3.4,y,2.3,.75,"muted",solid=False); label(4.55,y+.37,"formula",b=True); arrow(5.9,y+.35,6.8,y+.35,"ink"); cells(7,y,V,.8,.75,c,s=16)
+label(11.3,2.75,"=",b=True,s=22)
+```
+
 ### Getting the range you want
 
 If `random()` gives a decimal from 0 up to but not including 1, then this gives a whole number from `low` to `high`:
@@ -650,6 +756,12 @@ If `random()` gives a decimal from 0 up to but not including 1, then this gives 
 The $+1$ is there because you need to count both ends. For a die: `floor( random() * 6 ) + 1`.
 
 If `randInt(a, b)` includes both ends, then `randInt(1, 6) + randInt(1, 6)` isn't the same as `randInt(2, 12)`. Two dice make 7 more likely than 2, while the second version makes every total equally likely.
+
+```fig Two dice pile up at 7. randInt(2, 12) treats every total the same.
+view(0,12,-.5,4.6,500)
+bars(.3,0,[1,2,3,4,5,6,5,4,3,2,1],.4,.08,.55,"acc",[str(k) for k in range(2,13)],show=False,hi=(5,)); bars(6.5,0,[3.27]*11,.4,.08,.55,"c5",[str(k) for k in range(2,13)],show=False)
+label(2.9,4.2,"randInt(1, 6) + randInt(1, 6)",b=True,s=13); label(9.1,4.2,"randInt(2, 12)",b=True,s=13); label(2.9,3.6,"6 of 36 ways","c2",b=True,s=12)
+```
 
 ### What it's used for
 

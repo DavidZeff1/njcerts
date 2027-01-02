@@ -4,6 +4,12 @@ sum: Rewriting an expression doesn't change its value, but each form makes a dif
 
 $x^2-6x+5$, $(x-1)(x-5)$, and $(x-3)^2-4$ are the same expression. The first shows where the graph crosses the $y$-axis (5), the second shows the zeros (1 and 5), and the third shows the lowest point $(3,-4)$. Questions often ask which form shows a given feature.
 
+```fig Three forms of one expression, and the point each one hands you
+view(-1.5,8,-5,7,460,330)
+axes(1,nums=False); fn(lambda x:x*x-6*x+5,w=3); pt(0,5,c="c2"); pt(1,0,c="c5"); pt(5,0,c="c5"); pt(3,-4,c="c3")
+label(1,5.6,"x² − 6x + 5: starts at 5","c2",a="start",b=True); label(3,1,"(x − 1)(x − 5)","c5",b=True); label(3,.4,"zeros 1 and 5","c5",s=13); lines(4.55,-3.6,["(x − 3)² − 4","lowest (3, −4)"],"c3",a="start",b=True,s=13)
+```
+
 ### Factoring, in order
 
 1. **Take out the common factor.** $6x^3-24x = 6x(x^2-4)$
@@ -16,6 +22,12 @@ $x^2-6x+5$, $(x-1)(x-5)$, and $(x-3)^2-4$ are the same expression. The first sho
 For $ax^2+bx+c$ with $a\ne1$, find two numbers that multiply to $ac$ and add to $b$, then split the middle term. For $6x^2+11x-10$: $ac=-60$, and 15 and $-4$ add to 11.
 
 $$6x^2+15x-4x-10=3x(2x+5)-2(2x+5)=(3x-2)(2x+5)$$
+
+```fig Factoring 6x² + 11x − 10 is finding the sides of this rectangle
+view(0,10,0,4.7)
+for x,y,w,h,t,c in ((2.4,2,3.4,1.7,"6x²","acc"),(5.8,2,2.4,1.7,"15x","c5"),(2.4,.7,3.4,1.3,"−4x","c5"),(5.8,.7,2.4,1.3,"−10","c2")): rect(x,y,w,h,c,solid=False,rx=0); label(x+w/2,y+h/2,t,b=True,s=18)
+label(4.1,4.1,"2x",b=True,s=17); label(7,4.1,"+ 5",b=True,s=17); label(1.9,2.85,"3x",b=True,s=17); label(1.9,1.35,"− 2",b=True,s=17); label(5.3,.25,"15 and −4 multiply to −60 and add to 11",s=13)
+```
 
 ### Why area models help
 
@@ -94,11 +106,25 @@ Name the unknown, then translate one phrase at a time. "Five less than twice a n
 !!! ex "Mixture"
     How many liters of 20% acid must be added to 6 liters of 50% acid to make 30% acid? Track the pure acid. $0.20x+0.50(6)=0.30(x+6)$, so $3-1.8=0.10x$ and $x=12$ liters. This makes sense: the target is closer to 20%, so you need more of the 20% solution.
 
+```fig More of the weak acid goes in, because 30% is closer to 20% than to 50%
+view(0,12,0,4.8,500)
+def jar(x,w,h,p,t,u,c):
+    rect(x-w/2,1.1,w,h,c,solid=False,rx=2); rect(x-w/2,1.1,w,h*p,c,rx=2); [seg(x+k*w/2,1.1,x+k*w/2,1.1+h+.45) for k in (-1,1)]; seg(x-w/2,1.1,x+w/2,1.1); label(x,.65,t,b=True); label(x,.2,u,"muted",s=13)
+jar(2,2,2.4,.2,"12 L of 20%","2.4 L acid","acc"); label(3.9,2.3,"+",b=True,s=22); jar(5.4,1.4,1.7,.5,"6 L of 50%","3 L acid","c2"); label(7,2.3,"=",b=True,s=22); jar(9.6,2.5,2.9,.3,"18 L of 30%","5.4 L acid","c5"); label(6,4.5,"solid color = pure acid","muted",s=13)
+```
+
 ### Inequalities
 
 Everything works as before except one thing. Multiplying or dividing by a negative **reverses the sign**. You can see why with numbers: $2<5$, but $-2>-5$. Negating reflects the number line, so left and right swap.
 
 $$7-2x<15\;\Rightarrow\;-2x<8\;\Rightarrow\;x>-4$$
+
+```fig Multiplying by −1 flips the line over, so the point on the left ends up on the right
+view(-6.4,6.4,-1,2.7,480,190)
+nl(0,-6,6); [disc(v,0,.17,c) for v,c in ((2,"acc"),(5,"c2"),(-2,"acc"),(-5,"c2"))]
+curve([(2,.2),(1.4,.75),(0,.95),(-1.4,.75),(-2,.25)],"acc",2.5,head=True); curve([(5,.2),(3.6,1.55),(0,2),(-3.6,1.55),(-4.95,.25)],"c2",2.5,head=True)
+label(4.1,2.35,"2 < 5",b=True,s=16); label(-4.1,2.35,"−2 > −5",b=True,s=16)
+```
 
 ### Absolute value is distance
 
@@ -116,6 +142,12 @@ seg(-2,0,8,0,"acc",w=6); pt(-2,0,hollow=True); pt(8,0,hollow=True); pt(3,0,"cent
 
 !!! trap "Isolate the absolute value first"
     In $2|x+1|-4=6$, get $|x+1|=5$ before splitting into two cases. And $|x+1|=-5$ has no solution, because a distance can't be negative.
+
+```fig |x − 3| > 5 is everything farther than 5 from 3: two separate pieces
+view(-5,11,-1.1,1.9,480,160)
+nl(0,-4,10); seg(-4.3,0,-2,0,"c2",w=6); seg(8,0,10.3,0,"c2",w=6); pt(-2,0,c="c2",hollow=True); pt(8,0,c="c2",hollow=True); disc(3,0,.16,"ink")
+arrow(3,.75,-1.9,.75,"acc"); arrow(3,.75,7.9,.75,"acc"); label(.5,1.25,"5 away","acc",b=True); label(5.5,1.25,"5 away","acc",b=True)
+```
 ---quiz
 Q: For what value of $k$ does $4x+k=2(2x-3)$ have infinitely many solutions?
 N: -6
@@ -154,6 +186,13 @@ sum: Slope is the change in y for each step of 1 in x, and one point plus a slop
 
 Slope is a rate: $m=\dfrac{y_2-y_1}{x_2-x_1}$. If a taxi charges \$3 plus \$2.50 a mile, the slope is 2.50 dollars per mile and the $y$-intercept is the \$3 you pay before moving.
 
+```fig You pay $3 before moving, then $2.50 for each mile
+view(-.6,6.4,-2,18.5,440,280)
+axes(1,5,xl="miles",yl="$"); fn(lambda x:3+2.5*x,0,6,w=3.5); pt(0,3,c="c2"); label(.35,1.5,"starts at 3","c2",a="start",b=True)
+for x in (1,3): seg(x,3+2.5*x,x+1,3+2.5*x,"c5",w=3); seg(x+1,3+2.5*x,x+1,5.5+2.5*x,"c5",w=3)
+label(2.15,6.6,"+2.50","c5",a="start",b=True); label(4.15,11.6,"+2.50","c5",a="start",b=True)
+```
+
 On a line, every pair of points gives the same slope. Any two slope triangles are similar, so rise over run is always the same ratio.
 
 ```fig Both slope triangles on y = ½x + 1 give the ratio 1/2
@@ -177,6 +216,14 @@ From standard form the slope is $-\frac AB$. To find an intercept, set the other
 
 - Horizontal line $y=c$: slope 0. Vertical line $x=c$: slope **undefined**, because the run is 0.
 - Parallel lines: equal slopes. Perpendicular lines: slopes multiply to $-1$, so flip the fraction and change the sign. The line perpendicular to slope $\frac23$ has slope $-\frac32$.
+
+```fig Flat is 0, upright is undefined, and a quarter turn flips the fraction and its sign
+view(0,12,0,4.4,500)
+def fr(X,t): rect(X,1,3.4,3.1,"muted",solid=False); label(X+1.7,.5,t,b=True,s=13)
+fr(.1,"slope 0"); seg(.5,2.55,3.1,2.55,"acc",w=4); label(1.8,3,"rise 0",s=13)
+fr(4.3,"slope undefined"); seg(6,1.3,6,3.8,"c2",w=4); label(6.3,2.55,"run 0",a="start",s=13)
+fr(8.5,"2/3 and −3/2"); O=(10.2,2.3); seg(O[0]-1.35,O[1]-.9,O[0]+1.35,O[1]+.9,"acc",w=4); seg(O[0]-.8,O[1]+1.2,O[0]+.8,O[1]-1.2,"c2",w=4); sq(O,(O[0]+3,O[1]+2),(O[0]-2,O[1]+3),n=13)
+```
 
 !!! ex "Perpendicular through a point"
     Find the line through $(4,1)$ perpendicular to $2x-3y=6$. That line has slope $\frac23$, so use $-\frac32$: $y-1=-\frac32(x-4)$, or $y=-\frac32x+7$.
@@ -230,6 +277,16 @@ A single linear equation in two variables has a whole line of solutions. A secon
 | parallel (same slope, different intercept) | none | $0=7$ |
 | the same line | infinitely many | $0=0$ |
 
+```fig One crossing, no crossing, or the same line twice
+view(0,12,0,4.4,500)
+for i,(t,u) in enumerate((("one solution","x = 4"),("no solution","0 = 7"),("infinitely many","0 = 0"))):
+    X=.1+4.1*i; rect(X,1.2,3.5,3,"muted",solid=False); label(X+1.75,.75,t,b=True); label(X+1.75,.28,u,"muted",s=13)
+    seg(X+.4,1.7,X+3.1,3.5,"acc",w=8 if i==2 else 3.5)
+    if i==0: seg(X+.4,3.6,X+3.1,1.9,"c2",w=3.5); disc(X+1.84,2.66,.15,"ink")
+    if i==1: seg(X+.4,2.4,X+2.8,4,"c2",w=3.5)
+    if i==2: seg(X+.4,1.7,X+3.1,3.5,"c2",w=3)
+```
+
 ### Substitution or elimination
 
 Use **substitution** when a variable is already alone, such as $y=2x-1$. Use **elimination** when both equations look like $Ax+By=C$. Multiply so that one variable has opposite coefficients, then add.
@@ -243,6 +300,11 @@ Use **substitution** when a variable is already alone, such as $y=2x-1$. Use **e
 ### A line and a parabola
 
 Set them equal and solve the quadratic. For $y=x^2$ and $y=x+2$: $x^2-x-2=0$, so $x=2$ or $x=-1$, giving $(2,4)$ and $(-1,1)$. There can be 0, 1, or 2 solutions, and the discriminant tells you which.
+
+```fig y = x² and y = x + 2 agree at two points
+view(-3,3.6,-.8,6,420,330)
+axes(1); fn(lambda x:x*x,w=3); fn(lambda x:x+2,c="c2",w=3); pt(-1,1,c="ink"); pt(2,4,c="ink"); label(-1.3,1.3,"(−1, 1)",b=True,a="end"); label(2.3,3.8,"(2, 4)",b=True,a="start")
+```
 
 ### Inequalities
 
@@ -309,6 +371,14 @@ pt(1,0); pt(3,0); pt(2,-1,"(2, −1)",dy=36,dx=26); pt(0,3,"(0, 3)",dx=30,dy=6)
 
 **Completing the square** turns $x^2+bx$ into a square by adding $\left(\frac b2\right)^2$. For $x^2-6x+2$: half of $-6$ is $-3$, its square is 9, so it equals $(x-3)^2-9+2=(x-3)^2-7$. Now you can read the vertex, $(3,-7)$. The quadratic formula is this process done once with letters.
 
+```fig Move the small strips around the square and a corner is missing. Fill it and the square is complete.
+view(0,12,0,5.2,500)
+def sqr(X,full):
+    rect(X,1.9,2.4,2.4,"acc",solid=False,rx=0); label(X+1.2,3.1,"x²",b=True,s=18); rect(X+2.4,1.9,1,2.4,"c2",solid=False,rx=0); rect(X,.9,2.4,1,"c2",solid=False,rx=0); label(X+2.9,3.1,"3x",b=True,s=15); label(X+1.2,1.4,"3x",b=True,s=15); label(X+1.2,4.65,"x",b=True); label(X+2.9,4.65,"3",b=True)
+sqr(.8,0); poly([(3.2,.9),(4.2,.9),(4.2,1.9),(3.2,1.9)],"bad",False,True); label(3.7,1.4,"?","bad",b=True,s=17); label(2.5,.4,"x² + 6x",b=True,s=16)
+arrow(5,2.6,6.6,2.6,"ink",3); label(5.8,3,"+ 9",b=True,s=16,c="c5"); sqr(7.3,1); rect(9.7,.9,1,1,"c5",rx=0); label(10.2,1.4,"9","on",b=True,s=16); label(9,.4,"(x + 3)²",b=True,s=16)
+```
+
 ### The discriminant
 
 $b^2-4ac$ is the part under the root, so it tells you the kind of solutions before you solve.
@@ -319,10 +389,22 @@ $b^2-4ac$ is the part under the root, so it tells you the kind of solutions befo
 | zero | one | touches it at the vertex |
 | negative | none (two complex) | misses it |
 
+```fig The sign of b² − 4ac counts the crossings
+view(0,12,0,4.6,500)
+for i,(k,t,u,c) in enumerate(((-.9,"positive","2 real solutions","acc"),(0,"zero","1 real solution","c5"),(.7,"negative","none (2 complex)","c2"))):
+    X=2+4*i; seg(X-1.6,2.3,X+1.6,2.3,"ink"); fn(lambda x:2.3+k+1.5*(x-X)**2,X-1.3,X+1.3,c,w=3.5); label(X,.8,t,c=c,b=True,s=15); label(X,.3,u,s=13)
+    for s in ((-1,1) if k<0 else (0,) if k==0 else ()): disc(X+s*sqrt(-k/1.5),2.3,.13,"ink")
+```
+
 For $ax^2+bx+c=0$ the solutions add to $-\frac ba$ and multiply to $\frac ca$. That's a fast way to check your work.
 
 !!! ex "Projectile"
     A ball's height is $h=-16t^2+64t+80$ feet. The highest point is at $t=-\frac{64}{2(-16)}=2$ seconds, where $h=144$ feet. It lands when $h=0$: $-16(t^2-4t-5)=0$ gives $t=5$ or $t=-1$. Reject $-1$, because time starts at 0.
+
+```fig The ball's height over time. The other zero, t = −1, is before the throw.
+view(-1.6,5.8,-22,165,460,270)
+axes(1,40,xl="seconds",yl="feet"); fn(lambda t:-16*t*t+64*t+80,0,5,w=3.5); fn(lambda t:-16*t*t+64*t+80,-1,0,"muted",True,2); pt(2,144,c="c2"); pt(0,80,c="c5"); pt(5,0,c="ink"); pt(-1,0,c="bad",hollow=True); label(2,118,"144 ft at 2 s","c2",b=True) ; label(4.75,14,"lands at 5 s",b=True,a="end"); label(.35,68,"starts at 80 ft","c5",b=True,a="start")
+```
 
 !!! trap "Set it equal to zero first"
     $(x-2)(x+3)=6$ does *not* mean $x-2=6$ or $x+3=6$. Expand to $x^2+x-12=0$, then factor. Also don't divide $x^2=5x$ by $x$, because that throws away the solution $x=0$.
@@ -379,6 +461,13 @@ Far from zero the leading term outgrows everything else, so look only at its deg
 | even | up on both sides | down on both sides |
 | odd | down on the left, up on the right | up on the left, down on the right |
 
+```fig Even degree: both ends agree. Odd degree: the ends go opposite ways. A minus sign flips everything.
+view(0,12,0,4.4,500)
+for i,(t,u,g,c) in enumerate((("even, +","up, up",lambda x:x**4-1.6*x*x,"acc"),("even, −","down, down",lambda x:-x**4+1.6*x*x,"c2"),("odd, +","down, up",lambda x:1.1*(x**3-1.1*x),"c5"),("odd, −","up, down",lambda x:-1.1*(x**3-1.1*x),"c3"))):
+    X=1.5+3*i; seg(X-1.3,2.7,X+1.3,2.7,"muted",w=1); fn(lambda x:2.7+g(1.13*(x-X)),X-1.25,X+1.25,c,w=3.5); label(X,.85,t,c=c,b=True,s=15); label(X,.35,u,s=13)
+    for s in (-1,1): y=g(1.41*s); q=1 if y>0 else -1; arrow(X+1.21*s,2.7+g(1.367*s),X+1.28*s,2.7+y+.15*q,c,3.5)
+```
+
 ### Multiplicity
 
 If a factor appears twice, as in $(x-1)^2$, the graph **touches** the axis at 1 and turns back, because a square doesn't change sign. If it appears an odd number of times, the graph **crosses**.
@@ -396,6 +485,12 @@ For integer coefficients, any rational zero is $\pm\frac{\text{factor of the con
 
 !!! ex "Full factorization"
     $f(x)=x^3-2x^2-5x+6$. Candidates are $\pm1,\pm2,\pm3,\pm6$. $f(1)=0$, so $x-1$ is a factor. Dividing leaves $x^2-x-6=(x-3)(x+2)$. The zeros are 1, 3, and $-2$. With the graphing calculator you can find a zero quickly by graphing, then divide.
+
+```fig Three zeros, three factors: f(x) = (x + 2)(x − 1)(x − 3)
+view(-3.4,4.4,-7,10.5,460,300)
+axes(1,2,nums=False); fn(lambda x:x**3-2*x*x-5*x+6,w=3.5)
+for x,t,c,dx,a in ((-2,"x + 2","c2",-.25,"end"),(1,"x − 1","c5",.3,"start"),(3,"x − 3","c3",.3,"start")): pt(x,0,c=c); label(x+dx,1,t,c,a=a,b=True,s=15) if x!=3 else label(x+.3,-1.2,t,c,a="start",b=True,s=15)
+```
 
 !!! trap "Signs"
     A zero at $x=-2$ gives the factor $(x+2)$, not $(x-2)$. And dividing by $x+2$ means evaluating at $-2$.
@@ -461,12 +556,27 @@ Multiply both sides by the common denominator. For $\frac{x}{x-2}=\frac{2}{x-2}+
 
 For a radical equation, isolate the root and square: $\sqrt{x+7}=x-5$ becomes $x+7=x^2-10x+25$, so $x^2-11x+18=0$ and $x=9$ or $x=2$. Check: $\sqrt{16}=4$ works, but $\sqrt9=3\ne-3$, so 2 is extraneous.
 
+```fig The line meets the root curve at 9. Squaring lets in the dashed half too, and that's where 2 comes from.
+view(-8,13,-6,6.5,480,290)
+axes(2,2,nums=False); fn(lambda x:sqrt(x+7),-7,13,w=3.5); fn(lambda x:-sqrt(x+7),-7,13,"muted",True); fn(lambda x:x-5,c="c2",w=3); pt(9,4,c="c5"); pt(2,-3,c="bad",hollow=True)
+label(8.6,5.4,"x = 9 works","c5",b=True,a="end"); label(1.3,-5.1,"x = 2 is extraneous","bad",b=True,a="start"); label(-3.4,2.9,"√(x + 7)","acc",b=True); label(5.3,-1.2,"x − 5","c2",b=True,a="start")
+```
+
 ### Why extra answers appear
 
 Squaring isn't reversible. $3\ne-3$, yet $3^2=(-3)^2$. So the squared equation accepts solutions of $\sqrt{x+7}=-(x-5)$ as well. In the same way, multiplying by $x-2$ is multiplying by 0 when $x=2$, and $0=0$ is always true. Your steps show that *if* there is a solution, it is in your list. Checking tells you which ones really are.
 
 !!! trap "Rational inequalities"
     Don't multiply $\frac{x-1}{x+2}>0$ by $x+2$, because you don't know its sign. Find where the top and bottom are zero ($1$ and $-2$) and test a number in each interval: the answer is $x<-2$ or $x>1$.
+
+```fig Signs of (x − 1)/(x + 2): the top changes sign at 1, the bottom at −2
+view(-6.5,5.5,-1,4.5,480,220)
+def row(y,t,z,s):
+    label(-6.4,y,t,a="start",b=True)
+    for k,x in enumerate((-3.2,-.5,2.8)): label(x,y,s[k],"c5" if s[k]=="+" else "bad",b=True,s=20)
+row(3.9,"x − 1",1,"−−+"); row(3,"x + 2",-2,"−++"); seg(-6.4,2.5,5,2.5,"muted",w=1); row(2,"quotient",0,"+−+")
+seg(-2,.3,-2,4.3,"muted",True,1.5); seg(1,.3,1,4.3,"muted",True,1.5); nl(0,-4,4); seg(-4.5,0,-2,0,"c5",w=6); seg(1,0,4.5,0,"c5",w=6); pt(-2,0,c="c5",hollow=True); pt(1,0,c="c5",hollow=True)
+```
 ---quiz
 Q: What is the solution set of $\sqrt{2x+3}=x$?
 * $\{-1,3\}$

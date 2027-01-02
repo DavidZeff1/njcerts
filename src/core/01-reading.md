@@ -24,6 +24,12 @@ Wrong options fail in predictable ways:
 
 The main idea is often in the first or last sentence. Also look right after words like *but*, *however*, and *yet*. Writers often give the common view first and their own point second.
 
+```fig Too narrow, too broad, or just right: the shaded part is what each option covers
+view(0,12,0,4.4,500)
+for X,t,c,w,h in ((2,"too narrow","bad",.9,.35),(6,"main idea","c5",1.9,2.3),(10,"too broad","bad",3.5,3.2)):
+    (rect(X-w/2,2.45-h/2,w,h,c,solid=False) if w>3 else None); page(X-.85,1.45,1.7,2,"ink",5); (rect(X-w/2,2.45-h/2,w,h,c,solid=False) if w<3 else None); label(X,.45,t,c,b=True,s=15)
+```
+
 ### Purpose
 
 The **main idea** is *what* the author says. The **primary purpose** is *why*: to inform, persuade, describe, compare, or question. Check the verb in each option first. If the passage is neutral, "argue" and "criticize" are out.
@@ -31,6 +37,11 @@ The **main idea** is *what* the author says. The **primary purpose** is *why*: t
 ### Supporting details
 
 For "According to the passage", find the exact line. The right option usually says it in different words. An option that copies the passage's words is often a trap.
+
+```fig The main idea is what is on the page. The purpose is why someone wrote it.
+view(0,12,0,4.4,500)
+person(1.6,1.3,2,"acc"); page(5.2,1.1,1.8,2.4,"ink",6); person(10.4,1.3,2,"c2"); arrow(2.6,2.3,4.9,2.3,"c3",3.5); arrow(7.3,2.3,9.5,2.3,"c3",3.5); label(1.6,.6,"author",b=True); label(10.4,.6,"you",b=True); label(6.1,.6,"what? main idea","acc",b=True,s=15); label(6.1,4,"why? to inform, persuade, describe…","c3",b=True,s=15)
+```
 
 !!! ex "Try it"
     > Honeybees get most of the attention, but wild bees do much of the work. Many of the 4,000 native species in North America visit flowers in cooler, wetter weather, when honeybees stay in the hive. In one study of orchards, fruit set rose with the number of wild bee species present, whether or not honeybees were nearby.
@@ -145,6 +156,12 @@ Ask: *Could the passage be true and this option be false?* If yes, reject it.
 
     Safe: some people prefer to visit, or can only visit, in the evening. Unsafe: the museum makes more money now (evenings may be free), or people work longer hours than before (nothing says so).
 
+```fig Does the passage leave any room for the option to be false?
+view(0,12,0,4.8,500)
+box(3.6,3.7,4.8,.9,"Passage true, option false:","c3"); lines(6,3.1,["can you imagine it?"],"c3",b=True,s=14); arrow(4.4,2.9,3,2.1,"bad",3); arrow(7.6,2.9,9,2.1,"c5",3); label(3.1,2.7,"yes","bad",b=True,s=15); label(8.9,2.7,"no","c5",b=True,s=15)
+box(.8,.9,4.3,1.1,"reject it","bad","“The museum earns more”"); box(6.9,.9,4.3,1.1,"keep it","c5","“Some prefer the evening”")
+```
+
 ### Look for
 
 - **Contrast words** (*although, unlike, until*). "Unlike earlier maps, hers showed the river's true length" implies that earlier maps got it wrong.
@@ -154,6 +171,12 @@ Ask: *Could the passage be true and this option be false?* If yes, reject it.
 ### Applying an idea
 
 Some questions ask which new situation fits the author's idea. Say the idea in general terms first, then look for the option with the same **structure**, not the same topic.
+
+```fig One little word tells you about the other side
+view(0,12,0,4.6,500)
+for y,a,w,b,c in ((3.1,"","Unlike","earlier maps, hers was right.","earlier maps were wrong"),(1,"She","no longer","writes by hand.","she once did")):
+    x=.5; (label(x,y,a,a="start",s=16) if a else None); x+=.9 if a else 0; k=len(w)*.24+.4; chip(x+k/2,y,w,"c2",16,k); label(x+k+.2,y,b,a="start",s=16); arrow(x+k/2,y-.4,x+k/2+.9,y-.9,"c2",2.5); label(x+k/2+1.1,y-.95,c,"c2",a="start",b=True,s=15)
+```
 
 !!! trap "The strongest option"
     The most interesting or dramatic option usually goes too far. Choose the dullest one that you can point to evidence for.
@@ -265,6 +288,12 @@ The test chooses common words with several meanings. Cover the word, put in your
 !!! ex "Same word, different meaning"
     "The treaty *checked* the empire's growth." Here *checked* means stopped or limited, not examined or marked.
 
+```fig One word, four meanings. The sentence around it picks one.
+view(0,12,0,5,500)
+chip(6,2.5,"checked","acc",18,2.6)
+for x,y,t,u,c,h in ((2.3,4.1,"looked over","checked my work","muted",0),(9.7,4.1,"ticked","checked the box","muted",0),(2.3,.9,"left with staff","checked her coat","muted",0),(9.7,.9,"held back","checked its growth","c5",1)): box(x-1.9,y-.6,3.8,1.2,t,c,u); arrow(6+(1.4 if x>6 else -1.4),2.5+(.4 if y>2.5 else -.4),x+(-.6 if x>6 else .6),y+(-.75 if y>2.5 else .75),"c5" if h else "muted",3.5 if h else 2)
+```
+
 ### Fact or opinion
 
 A **fact** can be shown to be true or false by looking it up or measuring. A false statement can still be a *statement of fact*. An **opinion** is a judgment, a preference, or a prediction of worth.
@@ -276,6 +305,12 @@ A **fact** can be shown to be true or false by looking it up or measuring. A fal
 | Most residents say that the bridge is beautiful. | fact, about what residents say |
 
 Look for judging words: *should, best, too, beautiful, unfortunate, important*.
+
+```fig Could you look it up or measure it? That's the whole test, even if the answer turns out to be no.
+view(0,12,0,4.8,500)
+box(3.7,3.6,4.6,1,"Can it be checked?","acc",s=16); arrow(4.6,3.5,3.1,2.7,"c5",3); arrow(7.4,3.5,8.9,2.7,"c2",3); label(3.2,3.3,"yes","c5",b=True,s=15); label(8.8,3.3,"no","c2",b=True,s=15)
+box(.5,.4,5.2,2.2,"","c5"); label(3.1,2.15,"FACT","c5",b=True,s=16); label(3.1,1.5,"It opened in 1931.",s=14); label(3.1,.9,"Most residents like it.",s=14); box(6.3,.4,5.2,2.2,"","c2"); label(8.9,2.15,"OPINION","c2",b=True,s=16); label(8.9,1.5,"It is the most beautiful.",s=14); label(8.9,.9,"It should be repainted.",s=14)
+```
 
 !!! trap "Opinions with numbers"
     "At 400 pages, the book is far too long." The page count is a fact. "Far too long" is an opinion, so the sentence as a whole gives an opinion.
@@ -379,6 +414,12 @@ For "What is the function of the third sentence?" look at what comes just before
 - draw a conclusion
 - move to a new topic
 
+```fig The job of a sentence depends on its neighbors
+view(0,12,0,5,500)
+L=(("The town should plant more trees.","claim","acc"),("Shaded streets were 4 degrees cooler.","evidence","c5"),("Some say that trees cost too much.","objection","bad"),("But the shade cuts cooling bills.","answer","c3"))
+for i,(t,u,c) in enumerate(L): y=3.9-1.15*i; rect(.4,y,7.9,.85,c,solid=False); label(.7,y+.42,t,a="start",s=14,b=True); chip(10.1,y+.42,u,c,14,2.6)
+```
+
 ### Choosing a transition
 
 Cover the blank. Decide how the two ideas relate, and only then look at the options.
@@ -390,6 +431,13 @@ Cover the blank. Decide how the two ideas relate, and only then look at the opti
 | result | therefore, consequently, thus |
 | example | for instance, specifically |
 | concession | admittedly, although, granted |
+
+```fig A transition is a road sign: it tells the reader which way the next idea goes
+view(0,12,0,4.4,500)
+K=(("moreover","acc"),("however","bad"),("therefore","c5"),("for instance","c3"))
+for i,(t,c) in enumerate(K): X=1.5+3*i; rect(X-1.1,1.4,2.2,2.2,c,solid=False,rx=10); label(X,.8,t,c,b=True,s=16); label(X,.3,("same way","turn back","leads to","zoom in")[i],s=12)
+arrow(.8,2.5,2.2,2.5,"acc",5); curve([(4,1.8),(4,2.7),(4.45,3.15),(4.95,2.7),(4.95,1.9)],"bad",5,head=True); disc(6.9,2.5,.24,"c5"); arrow(7.2,2.5,7.75,2.5,"c5",4); disc(8.1,2.5,.28,"c5"); circ(10.4,2.65,.55,"c3"); seg(10.8,2.25,11.25,1.75,"c3",w=6); disc(10.4,2.65,.14,"c3")
+```
 
 *Nevertheless* means "in spite of what I just said". *Granted* admits a point before arguing against it.
 
@@ -490,6 +538,11 @@ To test an assumption, **negate** it. "Something else caused the rise" destroys 
 
 You're asked to judge the *effect if the option is true*. Don't argue with the option itself.
 
+```fig To weaken a cause, offer another one
+view(0,12,0,4.8,500)
+box(.5,2.9,3.7,1.1,"new logo","acc"); box(7.8,1.9,3.7,1.1,"sales rose","c5"); box(.5,.8,3.7,1.1,"competitor closed","c2"); arrow(4.4,3.4,7.6,2.7,"acc",3); arrow(4.4,1.4,7.6,2.2,"c2",3); label(6,3.6,"maybe","acc",b=True,s=15); label(6,1.2,"or this?","c2",b=True,s=15)
+```
+
 ### Common weak arguments
 
 - **After, therefore because of:** one thing followed another.
@@ -500,6 +553,12 @@ You're asked to judge the *effect if the option is true*. Don't argue with the o
 ### Charts and graphs
 
 Read the title, the axes, the units, and the key before the numbers. Then answer only from what's shown. Watch the difference between *a percent* and *a number*: 40% of a small group can be fewer than 10% of a large one. A graph shows *what* happened and almost never *why*.
+
+```fig 40% of 50 people is 20. 10% of 1,000 people is 100.
+view(0,12,0,4.8,500)
+r1=sqrt(50)*.062; r2=sqrt(1000)*.062; circ(2.6,2.7,r1,"acc",fill=True); wedge(2.6,2.7,r1,90-144,90,"c2",tint=False); circ(8,2.7,r2,"acc",fill=True); wedge(8,2.7,r2,54,90,"c2",tint=False)
+label(2.6,3.7,"40%","c2",b=True,s=18); label(2.6,1.6,"20 people","c2",b=True,s=15); label(2.6,.35,"small group",b=True,s=13); label(9.9,4.5,"10%","c2",a="start",b=True,s=18); label(9.9,4,"100 people","c2",a="start",b=True,s=15); label(8,.35,"large group",b=True,s=13)
+```
 
 ### Paired passages
 
@@ -635,6 +694,12 @@ for y,a,b,c in ((3.5,"Reward for each","rat's tail","acc"),(.2,"Pay for each","b
 chip(5,2.55,"reward the sign, get more of the sign","c4",14); seg(5,4.1,5,2.9,"muted",True); seg(5,2.2,5,1,"muted",True)
 ```
 
+```fig Swap the topic out and keep the shape
+view(0,12,0,5,500)
+box(3.4,3.7,5.2,1.1,"pay for a sign of progress","c3","→ people make the sign"); 
+for X,t,u,c,ok in ((.3,"pay per rat tail","people breed rats","acc",1),(4.3,"pay per bug fixed","more bugs written","c5",1),(8.3,"poison the rats","cats die too","bad",0)): box(X,1,3.4,1.3,t,c,u); arrow(6+(X-4.3)*.35,3.6,X+1.7,2.45,c,2.5); (yes if ok else no)(X+1.7,.5)
+```
+
 ### What would the author say?
 
 Collect the author's stated views and their strength. If the author says a method is "promising", don't choose an option in which they call for it to be required everywhere.
@@ -642,6 +707,11 @@ Collect the author's stated views and their strength. If the author says a metho
 ### Two texts on one subject
 
 They can differ in **purpose** (one explains, one persuades), **evidence** (a story or a study), **scope** (one town or the world), or **tone**. A question may ask which feature is in one passage and *not* in the other. Check both.
+
+```fig What both passages say goes in the middle. What only one says stays on its own side.
+view(0,12,0,4.8,500)
+circ(4.75,2.4,2.3,"acc",fill=True); circ(7.25,2.4,2.3,"c2",fill=True); label(3.5,3.5,"Text 1","acc",b=True,s=15); label(8.5,3.5,"Text 2","c2",b=True,s=15); lines(3.6,2.3,["one town","a story"],s=13); lines(8.4,2.3,["the world","a study"],s=13); lines(6,2.4,["rivers are","getting","warmer"],b=True,s=13)
+```
 
 ### Judging evidence
 

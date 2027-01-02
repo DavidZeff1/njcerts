@@ -28,6 +28,12 @@ for i,(a,k,b,ok) in enumerate((("It rained",".","We stayed in",1),("It rained","
 
 *However* and *therefore* aren't on that list. *It rained, however, we went out* is a comma splice. Write *It rained; however, we went out.*
 
+```fig Three tests. Fail one and it's a fragment.
+view(0,12,0,4.4,500)
+for i,t in enumerate(("subject","verb","finished?")): label(6.9+1.9*i,4,t,b=True,s=13)
+for y,t,k in ((3.1,"The dog barked.",(1,1,1)),(2,"The dog barking all night",(1,0,0)),(.9,"Because the bus was late",(1,1,0))): label(.4,y,t,a="start",b=True,s=15); [(yes if v else no)(6.9+1.9*i,y) for i,v in enumerate(k)]; seg(.4,y-.55,11.6,y-.55,"muted",w=1)
+```
+
 ### Parallel structure
 
 Items in a list or a comparison need the same form.
@@ -45,6 +51,12 @@ A describing phrase belongs next to what it describes. An opening phrase describ
 - ✓ *As I was running for the bus, my hat blew off.*
 
 *Only*, *almost*, and *nearly* also go right before the word they limit. *She almost ate all the bread* and *She ate almost all the bread* mean different things.
+
+```fig The opening phrase grabs whatever noun comes right after the comma
+view(0,12,0,4.6,500)
+for y,n,u,c in ((3,"my hat","blew off.","bad"),(1,"I","lost my hat.","c5")):
+    label(.4,y,"Running for the bus,",a="start",s=17,b=True); w=len(n)*.25+.5; chip(6.2+w/2,y,n,c,17,w); label(6.4+w,y,u,a="start",s=17,b=True); curve([(2.8,y+.4),(4,y+1),(5.6,y+.95),(6.2+w/2,y+.42)],c,2.5,head=True); (no if c=="bad" else yes)(11.3,y)
+```
 
 !!! trap "Long doesn't mean run-on"
     A 40-word sentence can be correct, and a 5-word one can be a run-on: *It rained we stayed in.*
@@ -119,6 +131,12 @@ curve([(1.85,1.45),(3,2.35),(5.3,2.35),(6.5,1.5)],"acc",3,head=True); label(4.15
 
 If the verb comes first, find the real subject: *There **are** three reasons*. *Here **come** the buses*.
 
+```fig With "or" and "nor", the verb listens to the nearer one
+view(0,12,0,4.2,500)
+for y,a,b,v,u,p in ((2.9,"the cat","the dogs","are","outside.",1),(.9,"the dogs","the cat","is","outside.",0)):
+    label(.3,y,"Neither",a="start",s=16); label(2.9,y,a,s=16,c="muted",b=True); label(4.6,y,"nor",s=16); chip(6.3,y,b,"c2" if p else "acc",16,2.2); chip(8.5,y,v,"c2" if p else "acc",16,1.1); label(9.3,y,u,a="start",s=16); curve([(6.3,y+.4),(7,y+.8),(7.8,y+.8),(8.5,y+.4)],"ink",2.5,head=True)
+```
+
 ### Verb tense
 
 Keep the tense unless the time changes. *She opened the door and **sees** a cat* should be *saw*.
@@ -127,6 +145,11 @@ Keep the tense unless the time changes. *She opened the door and **sees** a cat*
 - **Present perfect** (*has lived*) connects the past with now: *She **has lived** here since 2010.*
 - Conditions: *If I **had known**, I **would have** called.* Not *If I would have known*.
 - *If I **were** you* is used for something that isn't true.
+
+```fig "Had left" goes further back. "Has lived" reaches up to now.
+view(0,12,0,5,500)
+arrow(.4,2.4,11.6,2.4,"ink",3); disc(2.2,2.4,.2,"c2"); disc(4.8,2.4,.2,"acc"); disc(10,2.4,.2,"ink"); label(2.2,3.05,"the train had left","c2",b=True,s=14); label(5.1,1.8,"we arrived","acc",b=True,s=14); label(10,3.05,"now",b=True,s=15); seg(6.2,1,10,1,"c5",w=8); disc(6.2,1,.2,"c5"); label(8.1,.4,"she has lived here since 2010","c5",b=True,s=14); seg(10,1,10,2.2,"muted",True); label(3.5,4.2,"earlier of two past events",b=True,s=12); arrow(2.9,3.95,2.4,3.35,"muted",2)
+```
 
 Watch irregular forms after *has* or *had*: *has **gone***, *had **written***, *had **drunk***, *has **begun***.
 
@@ -207,6 +230,13 @@ Take out the other person and listen: *Give it to Sam and (I / me)* → *Give it
 - *Who* or *whom*: if *he* fits, use *who*. If *him* fits, use *whom*.
 - *Myself* is only for when the subject is also *I* (*I hurt myself*) or for emphasis (*I baked it myself*). *Contact Ana or myself* is wrong.
 
+```fig Cover the other person and your ear gives you the answer
+view(0,12,0,4.4,500)
+label(.5,3.5,"Give it to",a="start",s=18); label(3.5,3.5,"Sam and",a="start",s=18); label(5.9,3.5,"I / me ?","c3",a="start",b=True,s=18); arrow(4.3,2.9,4.3,2.2,"ink",2.5)
+for y,w,c in ((1.5,"me.","c5"),(.5,"I.","bad")): label(.5,y,"Give it to",a="start",s=18); rect(3.4,y-.35,2.2,.7,"muted"); label(5.9,y,w,c,a="start",b=True,s=18); (yes if c=="c5" else no)(7.4,y)
+label(8.2,1.5,"so: Sam and me","c5",a="start",b=True,s=15)
+```
+
 ### Clear reference
 
 *When Mia met Rosa, **she** was nervous.* Who was? Replace the pronoun with a name. *This*, *it*, and *they* also need something definite: *They say it will rain* → *Forecasters say…*
@@ -233,6 +263,14 @@ Adjectives describe nouns, and adverbs describe verbs: *She drives **carefully**
 | imply, infer | the speaker implies, the listener infers |
 | lie, lay | you *lie* down, you *lay* something down |
 | who, which, that | people, things |
+
+```fig Count it, and it's "fewer". Measure it, and it's "less".
+view(0,12,0,4.4,500)
+for i in range(5): c=("acc","c2","c5","c3","c4")[i]; rect(1+.6*i,1.3,.5,2+.3*(i%2),c if i<3 else "muted",solid=i<3,rx=2)
+label(2.5,.7,"fewer books","acc",b=True,s=17)
+for X,h in ((7.2,1.9),(9.7,.8)): rect(X,1.3,1.5,h,"acc",rx=0); seg(X,1.3,X,3.7); seg(X+1.5,1.3,X+1.5,3.7); seg(X,1.3,X+1.5,1.3)
+arrow(8.85,2.4,9.55,2.4,"ink",2.5); label(9.2,.7,"less water","acc",b=True,s=17)
+```
 
 ### Idioms and wordiness
 
@@ -314,6 +352,11 @@ for x,a,b in ((1.5,"Slow down","inside a sentence"),(4.5,"Yield: another","full 
 
 **Never** put a single comma between a subject and its verb: ✗ *The man in the red coat, is my uncle.*
 
+```fig Lift out the part between the commas. If the meaning holds, both commas are right.
+view(0,12,0,4.6,500)
+label(.5,1.2,"My brother",a="start",b=True,s=18); label(6.7,1.2,"is visiting.",a="start",b=True,s=18); label(3.05,1.15,",","c2",b=True,s=30); label(6.35,1.15,",","c2",b=True,s=30); rect(3.3,.8,2.8,.8,"muted",solid=False); box(3.1,2.7,3.3,.9,"who lives in Ohio","c2",s=16); arrow(4.7,1.7,4.7,2.6,"c2",3); label(7,3.15,"extra information","c2",a="start",b=True,s=14)
+```
+
 ### Semicolon and colon
 
 - A **semicolon** joins two complete sentences that are closely related. It also separates list items that already have commas: *Paris, France; Rome, Italy; and Bern, Switzerland*.
@@ -328,6 +371,13 @@ for x,a,b in ((1.5,"Slow down","inside a sentence"),(4.5,"Yield: another","full 
 | plural that doesn't | the children's books |
 
 Never use an apostrophe to make a plural: ✗ *apple's for sale*. The words *its, hers, ours, theirs, whose* have none.
+
+```fig Find the owner first, then put the apostrophe right after it
+view(0,12,0,4.6,500)
+for X,n,o,t in ((2,1,"dog","the dog's bowl"),(6,2,"dogs","the dogs' bowls"),(10,2,"children","the children's books")):
+    for i in range(n): person(X+(i-(n-1)/2)*1,2.5,1.2,"c5") if o=="children" else (ell(X+(i-(n-1)/2)*1.3,2.95,.42,.45,"c2",fill=True),[ell(X+(i-(n-1)/2)*1.3+s*.42,3.05,.13,.35,"c2",fill=True) for s in (-1,1)],[disc(X+(i-(n-1)/2)*1.3+s*.15,3.05,.05,"ink") for s in (-1,1)],disc(X+(i-(n-1)/2)*1.3,2.82,.08,"ink"))
+    label(X,1.6,"owner: "+o,"muted",b=True,s=13); label(X,.8,t,"acc",b=True,s=17)
+```
 
 ### Capitals
 
@@ -408,6 +458,12 @@ arrow(5.9,2,6.8,2,"ink",3); box(6.8,.6,3.1,2.8,"","c3"); label(8.35,3,"Secondary
 
 Start with a question narrow enough to answer. "Pollution" is too broad. "How has lead in Newark's drinking water changed since 2016?" can be answered. Use key words, then follow the sources that good articles cite.
 
+```fig Narrow the topic until one paper could answer it
+view(0,12,0,4.8,500)
+for i,(t,w,c) in enumerate((("pollution",9.5,"bad"),("water pollution",7.9,"c2"),("lead in drinking water",6.3,"c3"),("lead in Newark's water since 2016",5.9,"c5"))): y=3.8-1.1*i; rect(5-w/2+.2,y,w,.85,c,solid=False,rx=10); label(5.2,y+.42,t,b=True,s=14)
+label(10.2,4.2,"too broad","bad",a="start",b=True,s=13); label(8.4,.9,"can be answered","c5",a="start",b=True,s=13)
+```
+
 ### Citations
 
 A book entry needs the author, title, publisher, and year. An article needs the author, article title, journal, volume and issue, year, and pages. For a website, add the site name, the URL, and often the date you visited.
@@ -419,6 +475,11 @@ A book entry needs the author, title, publisher, and year. An article needs the 
 - **Common knowledge** (water freezes at 0°C) needs none.
 
 Changing a few words of the original is plagiarism, even with a citation, if you don't mark the borrowed words.
+
+```fig Three honest ways to use a source, and one that isn't
+view(0,12,0,4.6,500)
+for i,(t,u,v,c,ok) in enumerate((("quote","“exact words”","+ citation","c5",1),("paraphrase","your own words","+ citation","c5",1),("common fact","ice melts at 0°C","no citation","c5",1),("a few words|changed","no quote marks","even if cited","bad",0))): X=.25+2.95*i; rect(X,1.1,2.7,3.1,c,solid=False); lines(X+1.35,3.5,t.split("|"),c,b=True,s=15); label(X+1.35,2.4,u,s=13); label(X+1.35,1.75,v,b=True,s=13); (yes if ok else no)(X+1.35,.6)
+```
 
 !!! trap "The best source for this question"
     Several options may be good sources. Choose the one that answers *this* question most directly.
@@ -487,6 +548,12 @@ for i,(t,q) in enumerate((("Focus","Does it belong?"),("Order","Does it follow?"
 
 *The bridge was old. The bridge was narrow. The city replaced it.* → *Because the bridge was old and narrow, the city replaced it.* The best combination shows how the ideas are related and repeats nothing.
 
+```fig Three choppy sentences become one, and now you can see why the city acted
+view(0,12,0,4.6,500)
+for i,t in enumerate(("The bridge was old.","The bridge was narrow.","The city replaced it.")): rect(.3,3.3-1.15*i,3.9,.85,("acc","acc","c2")[i],solid=False); label(2.25,3.72-1.15*i,t,s=14); arrow(4.35,3.72-1.15*i,5.5,2.85-.3*i,"ink",2)
+rect(5.7,1.7,6,1.7,"c5",solid=False); lines(8.7,2.55,["Because the bridge was old and","narrow, the city replaced it."],b=True,s=14)
+```
+
 ### Precise words
 
 *The thing had a bad effect on a lot of people* → *The closure left 300 workers without jobs.* Choose the option that says what happened to whom.
@@ -498,6 +565,15 @@ for i,(t,q) in enumerate((("Focus","Does it belong?"),("Order","Does it follow?"
 ### Topic and closing sentences
 
 A topic sentence covers the paragraph and no more. A closing sentence should finish the idea without a new subject.
+
+```fig In the active version, the doer comes first and the sentence gets shorter
+view(0,12,0,4.4,500)
+for y,L,t in ((3,(("The ball","c2",2.1),("was thrown by","muted",3.1),("Sam.","acc",1.3)),"passive"),(1,(("Sam","acc",1.2),("threw","muted",1.5),("the ball.","c2",2.1)),"active")):
+    x=2.6; label(2.2,y,t,a="end",b=True,s=15)
+    for w,c,k in L: chip(x+k/2,y,w,c,16,k); x+=k+.15
+    label(x+.25,y,"6 words" if y==3 else "4 words",a="start",s=14,b=True)
+arrow(8.4,2.55,3.4,1.5,"acc",2.5); arrow(3.7,2.55,6.3,1.5,"c2",2.5)
+```
 
 !!! trap "Correct isn't always best"
     Several options may be grammatical. The answer is the one that's clearest *and* fits the paragraph.
@@ -598,6 +674,13 @@ label(15,1,"minutes",c="muted",s=13)
 4. **Objection and reply:** *Some say the day is already full. But a unit could replace part of an existing math course.*
 5. **Conclusion:** say why it matters. Don't only repeat.
 
+```fig Each paragraph has one job, and every one of them leans on the thesis
+view(0,12,0,5.2,500)
+rect(1.5,4.1,9,.85,"acc"); label(6,4.52,"Introduction: issue, then thesis","on",b=True,s=15)
+for i,(t,u,c) in enumerate((("Reason 1","example + why","c5"),("Reason 2","example + why","c5"),("Objection","and your reply","c2"))): X=1.5+3.1*i; box(X,1.6,2.8,1.8,t,c,u,s=15); arrow(X+1.4,3.45,X+1.4,4.05,"ink",2.5)
+rect(1.5,.3,9,.85,"acc"); label(6,.72,"Conclusion: why it matters","on",b=True,s=15)
+```
+
 ### What separates a 4 from a 6
 
 Scores go from 1 to 6 and depend on the overall quality. A 4 has a position and adequate support. A 6 has **insightful, well-developed** support, clear links between ideas, varied sentences, and few errors.
@@ -606,6 +689,12 @@ Scores go from 1 to 6 and depend on the overall quality. A 4 has a position and 
     Thin: *Financial education is useful because people get into debt.*
 
     Developed: *My cousin signed up for three credit cards in his first month of college because each came with a free shirt. Nobody had told him what 27 percent interest means. One class period on how interest compounds would have cost his school less than those shirts cost him.*
+
+```fig Thin examples stop at the first step. Strong ones climb all the way.
+view(0,12,0,4.8,500)
+for i,(t,u,c) in enumerate((("claim","debt is common","muted"),("who and when","cousin, month one","acc"),("detail","3 cards, 27 percent","acc"),("so what?","a lesson costs less","c5"))): X=.4+2.85*i; h=1+.75*i; rect(X,.3,2.75,h,c,solid=False,rx=2); label(X+1.37,h-.05,t,c if c!="muted" else "ink",b=True,s=15); label(X+1.37,h-.5,u,s=11.5)
+label(1.8,1.9,"thin stops here","bad",b=True,s=13); arrow(1.8,1.7,1.8,1.38,"bad",2)
+```
 
 ### Practice prompts
 
@@ -662,6 +751,12 @@ It differs from the argumentative essay in one main way: this is an **explanatio
 | 10–26 | write |
 | 26–30 | check that each source is credited, and correct errors |
 
+```fig Spend a third of the time before you write a word
+view(-1.5,31.5,-2.2,6,500,170)
+for a,b,t,c in ((0,8,"read","acc"),(8,10,"","c3"),(10,26,"write","c5"),(26,30,"check","c2")): rect(a,1.5,b-a,2.2,c,rx=0); label((a+b)/2,2.6,t,"on",b=True,s=15)
+[label(v,.6,v,b=True,s=13) for v in (0,8,10,26,30)]; label(9,5,"choose 2 or 3 concerns","c3",b=True,s=13); seg(9,3.9,9,4.5,"c3"); label(15,-1,"minutes",s=13)
+```
+
 ### Organize by concern, not by source
 
 Weak: paragraph 1 is about source A, and paragraph 2 is about source B. That's two summaries.
@@ -679,6 +774,11 @@ for i,x in enumerate((.2,3.5,6.8)): rect(x,.3,3,1.6,"bg",rx=6); box(x,.3,3,1.6,"
     *A major concern is cost. Rivera estimates that the change would require 40 new buses, while Chen points out that the district already leaves a third of its seats empty (Chen). Together these suggest that the real question isn't how many buses there are but how they are scheduled.*
 
     The last sentence is the synthesis. It says something that neither source says alone.
+
+```fig Synthesis: put two facts side by side and say what neither says alone
+view(0,12,0,5,500)
+box(.4,3.3,4.6,1.3,"Rivera","acc","40 new buses needed"); box(7,3.3,4.6,1.3,"Chen","c2","a third of seats are empty"); arrow(3.4,3.15,4.9,2.1,"acc",3); arrow(8.6,3.15,7.1,2.1,"c2",3); rect(2.2,.5,7.6,1.5,"c5"); lines(6,1.25,["The problem isn't the number of buses.","It's how they're scheduled."],"on",b=True,s=14)
+```
 
 ### Citing
 

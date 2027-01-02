@@ -4,6 +4,13 @@ sum: Everything is stored as numbers. More bits per sample means better quality 
 
 A **bit** is 0 or 1. A **byte** is 8 bits. A byte has no meaning of its own: `01000001` could be the number 65, the letter A, or a shade of gray. The program decides how to read it.
 
+```fig The same eight bits. The program decides what they mean.
+view(0,12,0,4.4,500)
+cells(.3,1.8,"01000001",.6,.85,"muted",hi=(1,7),s=16)
+for k,(t,c) in enumerate((("as a number","acc"),("as text","c2"),("as a gray","c5"))): y=3.6-1.4*k; arrow(5.3,2.22,6.8,y,c,2.5); label(7,y,t,a="start",b=True,s=15)
+label(10.6,3.6,"65","acc",b=True,s=24); label(10.6,2.2,"A","c2",b=True,s=24); raw('<rect x="%.1f" y="%.1f" width="42" height="30" fill="#414141"/>'%(10.6*500/12-21,(4.4-.8)*500/12-15))
+```
+
 ### Text
 
 **ASCII** uses 7 bits for 128 characters, enough for English. `A` is 65, `B` is 66, and `a` is 97, so uppercase letters sort before lowercase. **Unicode** covers the world's writing systems and emoji. UTF-8 is the usual way to store it, with 1 to 4 bytes for each character.
@@ -15,6 +22,16 @@ A **bitmap** is a grid of pixels.
 $$\text{size in bits}=\text{width}\times\text{height}\times\text{bits per pixel}$$
 
 With 8 bits for each of red, green, and blue, a pixel takes 24 bits and can be about 16.7 million colors. **Vector** graphics store shapes as instructions ("circle here, radius 5"), so they stay sharp at any size. Use them for logos and bitmaps for photos.
+
+```fig Zoom in: the bitmap shows its squares, and the vector is drawn fresh at any size
+view(0,12,0,5,500)
+def q(X,Y,s,n):
+    for i in range(n):
+        for j in range(n):
+            if (i+.5-n/2)**2+(j+.5-n/2)**2<(n/2)**2: rect(X+i*s,Y+j*s,s*1.02,s*1.02,"acc",rx=0)
+q(.5,2.3,.11,10); arrow(1.8,2.85,2.5,2.85,"ink"); q(2.7,1.3,.32,10); label(3.2,.6,"bitmap: a grid of pixels","acc",b=True)
+disc(7.05,2.85,.55,"c2"); arrow(7.8,2.85,8.5,2.85,"ink"); disc(10.3,2.9,1.6,"c2"); label(9.3,.6,"vector: circle, radius 5","c2",b=True)
+```
 
 ### Sound
 
@@ -43,6 +60,13 @@ Something is always lost between samples. That is the difference between analog 
 | Formats | ZIP, PNG, FLAC | JPEG, MP3, MP4 |
 
 **Run-length encoding** is a simple lossless method: `WWWWWWBBB` becomes `6W3B`. It works well on drawings with large areas of one color and badly on photos, where it can make the file *larger*.
+
+```fig Run-length encoding counts repeats. Long runs shrink, and mixed pixels grow.
+view(0,12,0,4.4,500)
+def px(y,s): [raw('<rect x="%.1f" y="%.1f" width="22.9" height="29" fill="%s" stroke="#7a828c" stroke-width="1.5"/>'%((.3+.55*i)*41.667,(4.4-y-.7)*41.667,"#111" if l=="B" else "#fff")) for i,l in enumerate(s)]
+px(3,"WWWWWWBBB"); arrow(5.5,3.35,6.5,3.35,"ink",2.5); cells(6.8,3,"6W3B",.65,.7,"c5",s=17); label(9.8,3.35,"9 becomes 4","c5",a="start",b=True,s=13)
+px(1.1,"WBWBBWBWB"); arrow(5.5,1.45,6.5,1.45,"ink",2.5); label(6.8,1.45,"1W1B1W2B1W1B1W1B","bad",a="start",b=True,s=15); label(6.8,.75,"9 becomes 16","bad",a="start",b=True,s=13)
+```
 
 !!! trap "Bits and bytes"
     Network speeds are in **bits** (Mbps) and file sizes in **bytes** (MB). A 40 MB file at 20 Mbps takes $40\times8\div20=16$ seconds, not 2.
@@ -92,6 +116,11 @@ sum: Encryption scrambles a message so that only someone with the right key can 
 
 Shift every letter by a fixed amount. With a shift of 3, `CAT` → `FDW`. There are only 25 useful shifts, so trying all of them (**brute force**) breaks it at once. Any cipher that always replaces a letter with the same letter also gives itself away by **frequency**: the most common letter in the ciphertext is probably E.
 
+```fig Shift 3: slide the second alphabet over and read straight down. C becomes F, A becomes D, T becomes W.
+view(0,26,-.3,4.6,500,150)
+for i in range(26): l=chr(65+i); m=chr(65+(i+3)%26); h=l in "CAT"; rect(i+.05,2.6,.9,1.3,"acc" if h else "muted",solid=h,rx=2); label(i+.5,3.25,l,"on" if h else "ink",b=h,s=13); rect(i+.05,.4,.9,1.3,"c2" if h else "muted",solid=h,rx=2); label(i+.5,1.05,m,"on" if h else "ink",b=h,s=13); (arrow(i+.5,2.5,i+.5,1.8,"ink",2) if h else None)
+```
+
 ### Symmetric and asymmetric
 
 | | Symmetric | Asymmetric (public key) |
@@ -118,6 +147,12 @@ Go the other way. You sign with your **private** key, and anyone can check it wi
 ### Hashing isn't encryption
 
 A **hash** turns data into a fixed-length code and can't be reversed. Sites store hashes of passwords and not the passwords. When you sign in, the site hashes what you typed and compares.
+
+```fig Encryption can be undone with the key. A hash can't be undone at all.
+view(0,12,0,4.8,500)
+label(1.3,3.6,"hello",b=True,s=16); box(4,3.1,2.6,1,"encrypt","acc"); arrow(2.2,3.75,3.9,3.75,"acc",2.5); arrow(6.7,3.75,8.3,3.75,"acc",2.5); arrow(8.3,3.4,6.7,3.4,"c5",2.5); arrow(3.9,3.4,2.2,3.4,"c5",2.5); label(8.5,3.6,"x9$Kq",a="start",b=True,s=16); label(5.3,2.7,"back again with the key","c5",b=True,s=13)
+label(1.3,1.3,"hello",b=True,s=16); box(4,.8,2.6,1,"hash","c2"); arrow(2.2,1.45,3.9,1.45,"c2",2.5); arrow(6.7,1.45,8.3,1.45,"c2",2.5); label(8.5,1.3,"2cf24dba…",a="start",b=True,s=16); arrow(8.3,1.05,7.3,1.05,"bad",2.5); no(7.05,1.05); label(5.3,.35,"no way back","bad",b=True,s=13)
+```
 
 ### Key length
 
@@ -165,6 +200,16 @@ sum: Tools turn raw data into answers, but the answer is only as good as the dat
 
 A **formula** starts with `=`. When you copy it, **relative** references shift and **absolute** references (with `$`) don't. If C2 holds `=B2*$F$1` and you copy it down to C3, you get `=B3*$F$1`. That suits a fixed tax rate in F1.
 
+```fig Copy the formula down: B2 moves to B3, and $F$1 stays put
+view(0,12,0,4.8,500)
+W=(0.6,2.5,2.5,3.4,1.6); X=[.2,.8,3.3,5.8,9.2]; 
+for c,t in enumerate(("","A","B","C","F")): rect(X[c],4,W[c],.6,"muted",solid=False,rx=0); label(X[c]+W[c]/2,4.3,t,b=True,s=13)
+for r,V in enumerate((("","Price","Tax","7%"),("Pen","2.00","=B2*$F$1",""),("Book","9.00","=B3*$F$1",""),("Bag","25.00","=B4*$F$1",""))):
+    y=3.1-.9*r; rect(X[0],y,.6,.9,"muted",solid=False,rx=0); label(.5,y+.45,r+1,b=True,s=13)
+    for c,v in enumerate(V): rect(X[c+1],y,W[c+1],.9,"c4" if v=="7%" else "acc" if c==1 and r else "muted",solid=False,rx=0); label(X[c+1]+W[c+1]/2,y+.45,v,b=r>0 and c==2 or v=="7%",s=14)
+label(11.45,3.55,"fixed","c2",b=True)
+```
+
 | Function | Gives |
 |---|---|
 | `SUM(A1:A10)` | the total |
@@ -210,6 +255,14 @@ Data comes from surveys, sensors, web pages, transactions, and public sets. Befo
 - check impossible values, such as an age of 212
 
 Cleaning isn't the same as deleting results you don't like. An unusual value may be true.
+
+```fig Cleaning fixes the form of the data. It doesn't drop answers you don't like.
+view(0,12,0,5,500)
+def tb(X,R): 
+    for k,(a,b,c) in enumerate(R): y=3.7-.75*k; rect(X,y,4.6,.7,c or "muted",solid=False,rx=2); label(X+.25,y+.35,a,a="start",b=True,s=13); label(X+4.35,y+.35,b,a="end",b=True,s=13)
+tb(.2,(("NJ","34",None),("New Jersey","41","c4"),("N.J.","212","bad"),("NJ","34","c4"),("PA","97",None))); tb(7.2,(("NJ","34",None),("NJ","41","c5"),("NJ","missing","c5"),("PA","97","c2")))
+arrow(5.1,2.5,6.9,2.5,"ink",3); label(2.5,4.75,"raw",b=True,s=15); label(9.5,4.75,"clean",b=True,s=15); label(9.5,.95,"97 is unusual but possible: keep it","c2",b=True,s=12); label(2.5,.35,"yellow: same place, or a repeat","muted",s=12)
+```
 
 ### Big data
 
@@ -269,6 +322,15 @@ A **model** is a simplified version of something real. A **simulation** runs a m
 - you can change one thing and run it again
 - you can test designs before you build one
 
+```fig Change one thing and run it again: half the contacts gives a lower, later peak
+view(-.5,10.5,-.8,5,470)
+def run(b):
+    S,I,o=.99,.01,[]
+    for k in range(100): o.append((k*.1,I*9)); n=b*S*I; S-=n; I+=n-.1*I
+    return o
+curve(run(.5)[::4],"c2",3.5); curve(run(.25)[::4],"acc",3.5); seg(0,0,10.2,0); seg(0,0,0,4.8); label(3,4.4,"usual contacts","c2",a="start",b=True); label(6.3,1.9,"half the contacts","acc",a="start",b=True); label(5,-.45,"days",s=13); label(.2,4.75,"number ill",a="start",s=13)
+```
+
 ### What it can't do
 
 The results follow from the assumptions. If a traffic model assumes that nobody ever has an accident, it can't tell you about delays from accidents. A simulation can also have bugs, and it can look more certain than it is.
@@ -289,6 +351,13 @@ curve([(8.5,2.65),(8.4,1.2),(7.05,.75)],"ink",2.5,head=True); curve([(1.6,2.2),(
 ### Random or fixed
 
 A **deterministic** model gives the same result every time for the same inputs, such as a falling ball. A **stochastic** model uses random numbers, like customers arriving at a shop. Run it many times and look at the spread of results, not at one run.
+
+```fig Run it twice. The falling ball repeats exactly, and the shop's line doesn't.
+view(0,12,0,4.6,500)
+for X,t in ((.5,"deterministic: one answer"),(6.8,"stochastic: a spread of answers")): seg(X,1.1,X+4.7,1.1); seg(X,1.1,X,4.4); label(X+2.35,.5,t,b=True,s=13)
+fn(lambda x:4.2-.14*(x-.5)**2,.5,5.1,"acc",w=6); fn(lambda x:4.2-.14*(x-.5)**2,.5,5.1,"c4",w=2)
+for c,V in (("acc",(1,2,1.5,3,2.4,2.8,1.8,2.2)),("c2",(1,1.2,2.4,2,3.2,3.4,2.9,3.5)),("c5",(1,1.6,.9,1.4,1.1,2,1.3,1.5)),("c3",(1,1.4,2,2.6,1.8,1.6,2.5,1.9))): curve([(6.8+.64*i,.95+v*.85) for i,v in enumerate(V)],c,2.5)
+```
 
 ### Too simple, or too complex
 

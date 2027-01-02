@@ -23,6 +23,16 @@ for X,n,t in ((3,6,"carbon-12"),(8.8,8,"carbon-14")):
 disc(5.5,3.1,.18,"acc"); label(5.8,3.1,"proton","acc",a="start",b=True,s=13); disc(5.5,2.4,.18,"c2"); label(5.8,2.4,"neutron","c2",a="start",b=True,s=13)
 ```
 
+Why does the number of protons decide the element? The protons set how many electrons a neutral atom has, and the electrons do all the reacting. Add a neutron and the atom gets heavier but reacts in the same way, so it's the same element. Add a proton and everything changes: a nitrogen atom is a carbon atom's neighbor with one more proton, and it behaves nothing like carbon.
+
+To keep them straight, ask which particle changed:
+
+| Changed | You get |
+|---|---|
+| protons | a different element |
+| neutrons | a different isotope |
+| electrons | an ion |
+
 !!! ex "Count the particles"
     Sodium-23 has atomic number 11. So it has 11 protons and $23-11=12$ neutrons. The ion Na⁺ has lost one electron and has 10.
 
@@ -36,6 +46,8 @@ for y,c,t in ((4.2,"bad","proton: +"),(3.3,"muted","neutron: 0"),(2.4,"acc","ele
 lines(6.3,1.1,["protons decide the element,","outer electrons the behavior"],"muted","start",s=13)
 ```
 
+Losing an electron makes an ion *positive*, and that feels backwards. Count the charges: 11 positive protons and 10 negative electrons leave $11-10=+1$. You took away a negative, so what's left is more positive.
+
 Atoms are mostly empty space. Rutherford fired particles at gold foil: most went straight through, but a few bounced back, so there had to be a tiny, dense nucleus.
 
 ```fig The gold foil test: nearly all go through, and a few bounce off something tiny and dense
@@ -45,6 +57,8 @@ for i in range(4):
 for y in (.45,1.35,2.35,3.3,4.35): arrow(1.6,y,11,y,"acc",2)
 arrow(1.6,2.95,5.05,2.95,"bad",2.5); arrow(5.05,2.95,2.9,4.4,"bad",2.5); label(1.3,2.4,"particles","acc",a="end",b=True,s=13) ; label(2.7,4.6,"bounced back","bad",b=True,s=13)
 ```
+
+How empty? If the nucleus were a pea in the middle of a football stadium, the electrons would be somewhere out in the stands. Scientists had expected the positive charge to be spread thinly through the atom, like the dough in a raisin bun. Then nothing could have bounced back. Rutherford compared it to firing a cannon shell at tissue paper and having it come back. The old model couldn't explain the result, so the model changed.
 
 ### Reading the table
 
@@ -59,6 +73,11 @@ arrow(1.6,2.95,5.05,2.95,"bad",2.5); arrow(5.05,2.95,2.9,4.4,"bad",2.5); label(1
 | 17 | halogens | 7 outer electrons, very reactive |
 | 18 | noble gases | full outer shell, hardly react |
 
+Why do valence electrons matter so much? Atoms are most stable with a full outer shell, which usually means 8 electrons. Sodium has 1 in its outer shell, and losing it is easier than gaining 7. Chlorine has 7, and gaining 1 is easier than losing 7. So sodium gives and chlorine takes, and together they make table salt. Noble gases are already full, so they have nothing to gain.
+
+!!! ex "Predict from the position"
+    Calcium is in group 2. It has 2 outer electrons, so it loses both and forms Ca²⁺. Chlorine is in group 17 and forms Cl⁻. To balance a +2 you need two −1s, so the compound is CaCl₂. You found the formula from the table, with no memorizing.
+
 Atoms get **smaller** across a row, because more protons pull the same shells in. They get **larger** down a column, because there are more shells.
 
 ```fig The first 20 elements, drawn to show relative size: smaller across a row, larger down a column
@@ -68,8 +87,13 @@ for s,r,c,w in R: x=1.5+1.35*c; y=4.3-1.15*w; k="c3" if s in ("B","Si") else "c5
 arrow(3,5.1,9.5,5.1,"ink",2.5); label(6.2,4.75,"more protons pull harder",s=12); label(5.6,.85,"metals","acc",b=True,s=13); label(7.5,.85,"metalloids","c3",b=True,s=13); label(9.5,.85,"nonmetals","c5",b=True,s=13)
 ```
 
+This explains reactivity as well. Going *down* group 1, the outer electron is farther from the nucleus and easier to lose, so potassium reacts more violently than sodium. Group 17 goes the other way. Those atoms want to *pull in* an electron, and a small atom pulls harder, so fluorine at the top is the most reactive.
+
 !!! trap "Mass number isn't on the table"
     The table shows *average atomic mass*, such as 35.45 for chlorine. That's a weighted average of its isotopes, which is why it isn't a whole number.
+
+For chlorine, about three atoms in four have mass 35 and one in four has mass 37. The average is $0.75(35)+0.25(37)=35.5$. It's close to 35 because there are more of those. No single chlorine atom has a mass of 35.5.
+
 ---quiz
 Q: An atom has 17 protons, 18 neutrons, and 18 electrons. What is it?
 * A neutral atom of argon
@@ -127,6 +151,10 @@ seg(1.2,0,2.6,0,"c2",w=3); seg(4.8,100,8.4,100,"c2",w=3)
 label(1.9,14,"melting",s=12); label(6.6,114,"boiling",s=12); label(1,-22,"ice",a="start",s=12); label(4,45,"water",a="start",s=12); label(9,106,"steam",a="start",s=12)
 ```
 
+Follow the graph from left to right. On a *slope*, the heat makes particles move faster, so the temperature rises. On a *flat* part, the heat is being spent on pulling particles apart, so nothing speeds up. The boiling part is much longer than the melting part. Melting only loosens the particles, but boiling has to separate them completely.
+
+It works in reverse, too. When steam turns back into water it gives out all that energy again. That's why a steam burn is worse than a burn from water at the same temperature.
+
 Evaporation happens at the surface at any temperature. Boiling happens throughout the liquid at the boiling point. **Sublimation** goes straight from solid to gas, like dry ice.
 
 ```fig Solid: fixed in place. Liquid: touching, but sliding past each other. Gas: far apart and fast.
@@ -136,6 +164,8 @@ for i in range(20): disc(.55+.5*(i%5),1+.5*(i//5),.235,"acc")
 for x,y in ((.3,.3),(.85,.28),(1.4,.36),(1.95,.29),(2.5,.33),(.45,.85),(1.05,.82),(1.65,.9),(2.25,.84),(.35,1.42),(.9,1.36),(1.5,1.45),(2.05,1.4),(2.58,1.3)): disc(3.58+x*.97,.72+y,.235,"c5")
 for x,y,a,b in ((.5,.6,.5,.3),(1.9,.5,.45,-.1),(1.1,1.4,-.5,.25),(2.2,1.7,.25,.5),(.6,2.4,.5,-.1)): arrow(7+x,.7+y,7+x+a*1.3,.7+y+b*1.3,"muted",2); disc(7+x,.7+y,.235,"c2")
 ```
+
+Why does sweating cool you? The particles in a liquid don't all move at the same speed. The fastest ones escape first. Those left behind are slower on average, and a lower average speed means a lower temperature.
 
 ### Gases
 
@@ -148,6 +178,8 @@ for X,s,t,n in ((1.5,1,"1 L","1 atm"),(7.5,.5,"½ L","2 atm")):
     rect(X,.9,2.9,2.3*s+.1,"acc",solid=False,rx=0); [disc(X+.05+x*1,1+y*s,.1,"acc") for x,y in pts]; seg(X,.9,X,4.2); seg(X+2.9,.9,X+2.9,4.2); seg(X,.9,X+2.9,.9,w=4); rect(X+.03,.9+2.3*s+.1,2.84,.25,"ink",rx=0); arrow(X+1.45,4.5,X+1.45,1.4+2.3*s,"c2",3); label(X+1.45,.4,t,b=True,s=15); label(X+3.1,2,n,"c2",a="start",b=True,s=15)
 ```
 
+All three come from one picture. Gas particles fly around and hit the walls, and **pressure** is the total push of those hits. In a smaller space they reach the walls more often. When they are hotter, they hit harder and more often. That's why a can thrown into a fire may burst, and why car tires show a lower pressure on a cold morning.
+
 ### Pure or mixed
 
 - **Element:** one kind of atom. **Compound:** elements chemically joined in a fixed ratio, such as water.
@@ -156,6 +188,19 @@ for X,s,t,n in ((1.5,1,"1 L","1 atm"),(7.5,.5,"½ L","2 atm")):
 - In a solution, the **solute** dissolves in the **solvent**. Heat, stirring, and small pieces make a solid dissolve faster. A **saturated** solution can't dissolve any more at that temperature.
 
 **Density** $=\frac{\text{mass}}{\text{volume}}$. It doesn't depend on the size of the sample. Objects less dense than water (1 g/cm³) float in it.
+
+!!! ex "Separate a mixture"
+    You have sand, salt, and iron filings. Use what's *different* about each one.
+
+    1. A magnet pulls out the iron, because only iron is magnetic.
+    2. Add water. The salt dissolves, and the sand doesn't.
+    3. Filter. The sand stays in the paper.
+    4. Let the water evaporate. The salt is left.
+
+    No new substance was made at any step, so these are all physical changes.
+
+!!! ex "Will it float?"
+    A block has a mass of 120 g and a volume of 150 cm³. Its density is $120\div150=0.8$ g/cm³. That's less than 1, so it floats, with about 80% of it under the water. Cut it in half and each piece has half the mass *and* half the volume, so the density is still 0.8.
 
 ### Bonds
 
@@ -175,10 +220,15 @@ for x,y in ((9.4,3.65),(10.3,3.8),(9.35,2.75),(10.35,2.85),(11.25,3.65),(8.5,2.8
 label(9.85,1.5,"metallic",b=True,s=16,c="ink"); label(9.85,.95,"electrons wander",s=12)
 ```
 
+The properties follow from the bonds. In an ionic crystal, every ion is held on all sides by opposite charges, so it takes a lot of heat to loosen them. In the solid, the ions can't move, so it doesn't conduct. Dissolve it and the charged ions are free to move, so now it does. In a metal, the free electrons carry a current, and they let the layers slide without breaking apart. That's why metals bend and salt crystals shatter.
+
 A water molecule has slightly charged ends, so the molecules attract each other through **hydrogen bonds**. These cause surface tension and a high boiling point, and make ice less dense than water.
 
 !!! trap "Bubbles in boiling water"
     They're water vapor, not air and not hydrogen and oxygen. Boiling doesn't break up the molecules.
+
+Ice floating is a strange fact that matters a great deal. Most solids sink in their own liquid. In ice, hydrogen bonds hold the molecules in an open pattern with more space between them. So lakes freeze from the top down, and the ice shelters the water and the fish below it.
+
 ---quiz
 Q: A solid is heated steadily. While it melts, its temperature stays the same. Why?
 * The heater turns off
@@ -234,9 +284,25 @@ A **chemical** change makes a new substance. Signs are a gas, a solid forming fr
 
 Burning, rusting, cooking an egg, and digesting are chemical. Boiling and breaking are physical.
 
+A good test is to ask, "Is it still the same substance?" Melted ice is water, and steam is water too. Ash isn't wood, and you can't turn it back. But "can it be reversed?" isn't a perfect test. Tearing paper can't be undone, and it's physical. Charging a battery reverses a chemical change.
+
+Dissolving salt is usually called physical, because evaporating the water gives you the same salt back.
+
 ### Conservation of mass
 
 In a closed container the mass before equals the mass after. When a log burns, the ash weighs less because gases escaped. When iron rusts it gets heavier because oxygen joined it.
+
+Why must it balance? A reaction only *rearranges* atoms. None are made and none disappear. So if 4 hydrogen atoms go in, 4 must come out somewhere.
+
+!!! ex "Balance methane burning"
+    $\text{CH}_4+\text{O}_2\rightarrow\text{CO}_2+\text{H}_2\text{O}$
+
+    1. Carbon: 1 on each side ✓.
+    2. Hydrogen: 4 on the left and 2 on the right. Put a 2 in front of $\text{H}_2\text{O}$.
+    3. Oxygen: the right side now has $2+2=4$. The left has 2. Put a 2 in front of $\text{O}_2$.
+    4. Result: $\text{CH}_4+2\text{O}_2\rightarrow\text{CO}_2+2\text{H}_2\text{O}$.
+
+    Leave oxygen until last, because it appears in two products. Writing $\text{H}_4\text{O}$ would also give 4 hydrogens, but no such substance is being made.
 
 To balance an equation, change only the big numbers in front, never the small ones, because changing a small number changes the substance.
 
@@ -264,9 +330,15 @@ label(.9,.45,"2 H₂",b=True,s=16); label(3.35,.45,"O₂",b=True,s=16); label(8.
 | Double replacement | AB + CD → AD + CB | acid with base |
 | Combustion | fuel + oxygen → carbon dioxide + water | burning methane |
 
+To recognize the type, count the substances. Two into one is synthesis. One into two is decomposition. An element together with a compound is single replacement, and two compounds trading partners is double. If oxygen goes in and carbon dioxide and water come out, it's combustion.
+
 ### Energy
 
 **Exothermic** reactions give off heat (burning, hand warmers). **Endothermic** ones take it in and feel cold (instant ice packs, photosynthesis).
+
+Where does the heat come from? Breaking a bond *always takes* energy, and forming one *always gives* energy. When methane burns, the new bonds in carbon dioxide and water give out more than it took to break the old ones, and you feel the difference as heat. In a cold pack it's the other way around: more goes in than comes out, and the extra is taken from your hand.
+
+That also explains why a match is needed. The first bonds have to be broken before the reaction can pay for itself. This starting cost is the **activation energy**.
 
 ### Speed
 
@@ -277,6 +349,13 @@ view(0,12,0,5,500)
 seg(1,.6,11,.6); seg(1,.6,1,4.8); g=lambda h:(lambda x:2.3-1.1/(1+exp(-(x-6.6)*2))+h*exp(-(x-5.2)**2/1.6))
 fn(g(2.2),1.4,10.6,"c2",w=3.5); fn(g(1),1.4,10.6,"c5",w=3.5); label(2.2,1.9,"reactants",b=True,s=13); label(9.8,.9,"products",b=True,s=13); label(6.5,4.3,"without","c2",a="start",b=True); label(5,2.5,"with catalyst","c5",b=True,s=13); label(1.15,4.65,"energy",a="start",s=12); seg(7.5,2.3,9.5,2.3,"muted",True,1.5); arrow(9.1,2.3,9.1,1.25,"bad",3); label(9.35,1.9,"heat given off","bad",a="start",b=True,s=12); label(6,.25,"time",s=12)
 ```
+
+Connect each change to collisions:
+
+- **Hotter:** particles move faster, so they collide more often *and* harder. Food keeps longer in a refrigerator because the reactions that spoil it slow down.
+- **More concentrated:** more particles in the same space, so more collisions.
+- **Powder:** only particles at the surface can react. Grinding exposes the ones that were inside. Flour dust in the air can explode, and a bag of flour can't.
+- **Catalyst:** an easier path, like a tunnel through a mountain. It changes the speed, but not the amount of product you end up with.
 
 ### Acids and bases
 
@@ -295,8 +374,13 @@ for x,t in ((2.2,"lemon"),(7,"pure water"),(8.6,""),(10,"soap"),(13,"bleach")): 
 curve([(5,1.4),(4.5,2.1),(4.05,1.45)],"ink",2,head=True); curve([(4,1.4),(3.5,2.1),(3.05,1.45)],"ink",2,head=True); label(4.5,2.5,"×10",b=True,s=13); label(3.4,2.5,"×10",b=True,s=13); label(1,-1.1,"acid","bad",b=True,s=15); label(7,-1.1,"neutral","c5",b=True,s=15); label(13,-1.1,"base","acc",b=True,s=15)
 ```
 
+Be careful with the scale. From pH 5 to pH 3 is two steps, and each step multiplies by 10, so it's $10\times10=100$ and not 20. Lower numbers mean *more* acidic. Adding pure water to an acid moves its pH up toward 7 but never past it, because water isn't a base.
+
 !!! trap "Dissolving isn't disappearing"
     If you dissolve 5 g of sugar in 100 g of water, the solution has a mass of 105 g.
+
+The sugar is still there, as single molecules too small to see. You can taste it, and if the water evaporates, it comes back. To show this to a class, weigh the water and sugar before mixing and again after.
+
 ---quiz
 Q: Which is a chemical change?
 * Ice melting
@@ -350,11 +434,26 @@ seg(7.1,2,9.1,2,"acc",w=4); seg(9.1,1.13,10.3,1.13,"c2",w=4); seg(10.3,3.1,11.2,
 label(1.6,2.8,"walk","acc",b=True,s=13); label(3.5,3.65,"wait","c2",b=True,s=13); label(5.1,2.5,"run","c5",b=True,s=13); label(8.1,2.35,"walk","acc",b=True,s=13); label(9.7,1.5,"wait","c2",b=True,s=13); label(10.75,3.5,"run","c5",b=True,s=13)
 ```
 
+!!! ex "Speed and acceleration"
+    A cyclist covers 60 m in 12 s. The average speed is $60\div12=5$ m/s. Then she goes from 5 m/s to 11 m/s in 3 s. The acceleration is $\frac{11-5}{3}=2$ m/s², which means that her speed rises by 2 m/s *every second*.
+
+How do you read the graphs? On a distance–time graph, a flat line means standing still. On a speed–time graph, a flat line means a *steady speed*, and not stopped. Before you answer anything, look at the label on the vertical axis.
+
 ### Newton's laws
 
 1. **Inertia.** An object stays at rest or keeps moving in a straight line at a constant speed unless an unbalanced force acts. When a car stops suddenly, your body keeps going.
 2. $F=ma$. A bigger force gives more acceleration, and more mass gives less. A 10 N force on 2 kg gives 5 m/s².
 3. **Action and reaction.** If A pushes on B, B pushes back on A equally hard in the opposite direction. A rocket pushes gas down, and the gas pushes the rocket up.
+
+Inertia isn't a force. It's the *tendency* of things to go on doing what they're doing. When the car stops, no force throws you forward. The car stops, and you simply haven't stopped yet. The seat belt supplies the force that slows you down.
+
+!!! ex "Using F = ma"
+    Two people push a 50 kg crate to the right with 80 N and 60 N. Friction pushes back with 40 N.
+
+    1. Net force: $80+60-40=100$ N to the right.
+    2. $a=\frac Fm=\frac{100}{50}=2$ m/s².
+
+    The $F$ in $F=ma$ is always the *net* force. Using 140 N leaves out the friction.
 
 Action and reaction act on **different objects**, so they don't cancel. If a truck hits a bicycle, the forces on each are equal. The bicycle is thrown farther because its mass is smaller.
 
@@ -365,6 +464,10 @@ circ(7.5,1.65,.5,"c2"); circ(9.2,1.65,.5,"c2"); [seg(*a,"c2",w=3) for a in ((7.5
 arrow(7,3.1,9.4,3.1,"c5",4); arrow(6.8,3.9,4.4,3.9,"bad",4); label(8.4,3.5,"truck on bike: 5,000 N","c5",b=True,s=13); label(5.6,4.3,"bike on truck: 5,000 N","bad",b=True,s=13); label(2.5,.75,"slows by 0.5 m/s²","acc",b=True,s=13); label(8.4,.3,"speeds up by 50 m/s²","c2",b=True,s=13)
 ```
 
+If action and reaction are equal, how does anything ever move? Think of a horse and a cart. The horse pulls the cart forward, and the cart pulls the horse back. But whether the *cart* moves depends only on the forces *on the cart*: the horse's pull against friction. The force on the horse belongs to a different list. So draw one object at a time, and include only the forces that act on it.
+
+To find a pair, swap the names: "the foot pushes the ball" goes with "the ball pushes the foot". A book's weight and the table's push on it *aren't* an action–reaction pair, because both act on the book.
+
 ### Forces to know
 
 - **Gravity** pulls all masses together. It is stronger with more mass and weaker with more distance. Double the distance and it falls to a quarter.
@@ -373,6 +476,8 @@ arrow(7,3.1,9.4,3.1,"c5",4); arrow(6.8,3.9,4.4,3.9,"bad",4); label(8.4,3.5,"truc
 - **Buoyancy:** a fluid pushes up with a force equal to the weight of the fluid pushed aside (Archimedes). A steel ship floats because its shape pushes aside a lot of water.
 
 Without air, a feather and a hammer fall together. The hammer is pulled harder but also has more mass to move, and the two effects cancel.
+
+Work it out for the feather and hammer. A 1 kg object weighs about 10 N, so $a=\frac{10}{1}=10$ m/s². A 5 kg object weighs about 50 N, so $a=\frac{50}{5}=10$ m/s². Five times the pull acts on five times the mass. In air, the feather falls slowly only because air resistance is large compared with its tiny weight.
 
 **Net force:** add the forces with their directions. If they balance, the motion doesn't change, which can mean at rest **or** moving at constant velocity.
 
@@ -393,8 +498,16 @@ poly([(5,.6),(10.9,.6),(10.9,4)],"muted"); raw('<g transform="rotate(-30 %.1f %.
 arrow(11.3,.6,11.3,4,"acc",4); label(10.6,4.35,"300 N, 2 m up","acc",b=True,s=14); label(2,3.6,"300 × 2 = 600","acc",b=True,s=14); label(2,3.05,"150 × 4 = 600","c2",b=True,s=14)
 ```
 
+!!! ex "What a ramp does"
+    You need to raise a 200 N box by 1 m. Lifting it straight up takes 200 N over 1 m: $200\times1=200$ joules of work. Push it up a smooth ramp 4 m long and you need only 50 N: $50\times4=200$ joules. The same work, with a quarter of the force over four times the distance.
+
+    With real friction you do a little *more* work on the ramp. You use it because 50 N is a push you can manage.
+
 !!! trap "Moving means a force is acting"
     This is the most common misconception. A puck sliding on perfect ice needs no force to keep going. Things on Earth stop because friction is a force.
+
+It's a natural mistake, because in daily life things do stop when you stop pushing. Ask students to imagine the same push on carpet, then on wood, then on ice. The smoother the surface, the farther it slides. With no friction at all, there's nothing left to stop it.
+
 ---quiz
 Q: A net force of 24 N acts on a 6 kg object. What is its acceleration, in m/s²?
 N: 4
@@ -454,6 +567,8 @@ arrow(4.75,2.5,5.5,2.5,"c5",3.5); label(3.2,.3,"charged balloon","c2",b=True,s=1
 
 **Conductors** (metals, salt water) let charge move easily. **Insulators** (rubber, plastic, glass) don't.
 
+Why do only electrons move? Protons are locked inside the nucleus. So something becomes *positive* by losing electrons and never by gaining protons. When you rub a balloon on your hair, electrons move to the balloon. It is now negative, and your hair is equally positive. No charge was made. It was only moved.
+
 ### Circuits
 
 Current needs a complete loop.
@@ -480,7 +595,19 @@ for s in ((5.6,1,9.6,1),(9.6,1,9.6,4.2),(9.6,4.2,5.6,4.2),(5.6,4.2,5.6,1),(5.6,2
 bulb(7.6,4.2); bulb(7.6,2.7); bat(7.6,1); lines(7.6,.15,["Parallel: two paths"],b=True)
 ```
 
+Water in pipes is a helpful picture. Voltage is the pressure from the pump, current is how much water flows past each second, and resistance is a narrow pipe. More pressure means more flow. A narrower pipe means less.
+
+!!! ex "Work out both circuits"
+    A 12 V battery and two 6 Ω bulbs.
+
+    - **Series:** the resistances add: $6+6=12$ Ω. The current is $12\div12=1$ A through both. Each bulb gets 6 V and uses $1\times6=6$ W.
+    - **Parallel:** each bulb is connected straight to the battery, so each gets the full 12 V. The current in each is $12\div6=2$ A, and each uses $2\times12=24$ W. The battery supplies 4 A in all.
+
+    The parallel bulbs are brighter, but they drain the battery faster.
+
 A **short circuit** is a path with almost no resistance, so a dangerous current flows. A **fuse** or circuit breaker stops the current.
+
+Adding bulbs in parallel *lowers* the total resistance. That seems wrong until you think of checkout lines in a store: open a second one and more people get through, even though each line is as slow as before. It's also why plugging too many things into one outlet is dangerous. Each adds a path, the total current rises, and the wire gets hot.
 
 ### Magnetism
 
@@ -494,6 +621,8 @@ mg(3,3.3,6); mg(2.6,1.9,3); mg(6.4,1.9,3); [mg(1.9+2.15*i,.5,1.6) for i in range
 
 Earth acts like a giant magnet, because of moving liquid iron in its outer core.
 
+Why can't you get a single pole by cutting? A magnet isn't a north half glued to a south half. Each tiny region of the iron is a magnet itself, and in a magnet these regions point the same way. Cut anywhere, and each piece still has regions that all point in one direction. Heating or dropping a magnet can weaken it, because that mixes up the directions.
+
 ### They are linked
 
 - A **current** makes a magnetic field. Wrap wire around iron and you have an **electromagnet**. More turns or more current make it stronger, and you can switch it off.
@@ -506,8 +635,15 @@ Earth acts like a giant magnet, because of moving liquid iron in its outer core.
 
 Most power stations, whether coal, nuclear, wind, or hydro, spin a generator.
 
+Notice the word *changing*. A magnet lying still in a coil makes no current, however strong it is. Move it in or out and a current flows, but only while it's moving. So a generator has to keep spinning, and that's why every power station needs something to turn it: steam, falling water, or wind.
+
+A motor and a generator are almost the same machine. Put electricity in and it turns. Turn it and electricity comes out. Electric cars use this to charge the battery when they brake.
+
 !!! trap "Current isn't used up"
     In a series circuit, the current is the same before and after a bulb. What the bulb changes is energy, not charge.
+
+Students often picture the first bulb taking some of the current and leaving less for the second. But charge can't vanish or pile up in the wire, so what flows in must flow out. Think of a bicycle chain: every link passes every gear, and what is delivered is energy. In a simple series circuit, two identical bulbs are equally bright, which shows it.
+
 ---quiz
 Q: A 9 V battery is connected to a 3 Ω resistor. What is the current, in amps?
 N: 3
@@ -564,9 +700,22 @@ for y,v,w,c in ((3.1,"30 mph",1.9,"acc"),(1.1,"60 mph",7.6,"c2")): label(1.9,y+.
 label(6.1,.5,"each block is the same amount of energy",s=13)
 ```
 
+!!! ex "How fast at the bottom?"
+    A 2 kg ball is dropped from 5 m. Use $g=10$ m/s².
+
+    1. At the top: potential energy is $mgh=2\times10\times5=100$ J, and kinetic energy is 0.
+    2. At the bottom: all 100 J have become kinetic energy, so $\frac12(2)v^2=100$.
+    3. $v^2=100$, and $v=10$ m/s.
+
+    Halfway down it has 50 J of each. Mass doesn't matter for the final speed, because $m$ is on both sides and cancels.
+
+Why does speed count twice? At 60 mph you have four times the energy you had at 30, so the brakes need about four times the *distance* to stop you, not two.
+
 **Conservation of energy:** the total stays the same. A real swing slows down because friction and air turn its energy into heat.
 
 A flashlight changes chemical → electrical → light and heat. A plant changes light → chemical. **Efficiency** is useful output ÷ input, and is always less than 100%.
+
+If energy is never lost, why do we say that it's wasted? It's still there, but spread out as heat in the air, where we can't use it. A light bulb that turns 100 J of electricity into 10 J of light and 90 J of heat is 10% efficient. An LED giving 40 J of light from the same 100 J is four times as good.
 
 ### Heat and temperature
 
@@ -575,6 +724,11 @@ A flashlight changes chemical → electrical → light and heat. A plant changes
 - A bathtub of warm water has more thermal energy than a cup of boiling water, because it has far more particles, though its temperature is lower.
 
 **Specific heat** is how much energy it takes to warm a substance. Water's is high, so it warms and cools slowly. That's why coasts have milder weather than inland areas.
+
+Compare water and sand on a sunny beach. They get the same sunshine, but the sand burns your feet and the sea is cool. Water needs about five times as much energy for each degree. At night, the sand gives up its little store quickly and turns cold, while the sea hardly changes.
+
+!!! ex "Mixing hot and cold"
+    Mix 100 g of water at 80°C with 100 g at 20°C. The hot water loses as much as the cold water gains. With equal amounts, they meet in the middle at 50°C. With 300 g of cold water instead, the final temperature is $\frac{100(80)+300(20)}{400}=35$°C. You can't just average 80 and 20, because there is more of the cold.
 
 ### Three ways heat moves
 
@@ -591,10 +745,17 @@ for a in (1,-1): curve([(5.3+.15*a,1.95),(5.3+.15*a,3.2),(5.3+.8*a,3.35),(5.3+1.
 arrow(7.2,3.95,9,3.95,"bad",3); label(9.4,3.9,"conduction","bad",a="start",b=True); label(9.4,3.4,"along the handle",a="start",s=12); label(5.3,4.5,"convection","c2",b=True); [arrow(3.3,y,2.3,y+(y-1.4)*.4,"c3",2.5) for y in (.9,1.4,1.9)]; label(2,1.6,"radiation","c3",a="end",b=True); label(2,1.1,"felt at a distance",a="end",s=12)
 ```
 
+One campfire shows all three. Your face is warm because of **radiation**. Smoke and sparks go up because of **convection**. The poker gets hot at your end because of **conduction**.
+
+Why does warm air rise? Warming makes it expand, so each liter has less mass, and the cooler, denser air around it sinks and pushes it up. It's the *fluid* that rises and not "heat". Heat itself goes in every direction. Solids can't have convection, because their particles can't flow.
+
 **Insulators** such as wool and foam slow the movement of heat, mostly by trapping air.
 
 !!! trap "Cold doesn't flow"
     A coat doesn't make heat. It slows the loss of yours. And metal feels colder than wood at the same temperature because it carries heat away from your hand faster.
+
+This is why a blanket keeps ice cream cold as well as it keeps you warm. It slows heat in both directions. Ask students to wrap one ice cube in wool and leave another bare. Many expect the wool to melt it, since "wool is warm", but the wrapped one lasts longer.
+
 ---quiz
 Q: A car's speed doubles from 30 to 60 mph. What happens to its kinetic energy?
 * It doubles
@@ -646,6 +807,13 @@ $$\text{speed}=\text{frequency}\times\text{wavelength}$$
 
 **Frequency** (hertz) is waves per second. If the speed stays the same, a higher frequency means a shorter wavelength.
 
+!!! ex "Using the equation"
+    Sound travels at about 340 m/s in air. What is the wavelength of a 170 Hz note? $340\div170=2$ meters. An octave higher, at 340 Hz, it's 1 meter.
+
+    If 170 waves pass each second and each is 2 m long, then $170\times2=340$ m of wave goes by each second, and that *is* the speed. The formula only says what the words mean.
+
+Once a wave has left its source, its frequency doesn't change. When light goes from air into water it slows down, so its *wavelength* gets shorter.
+
 | | Transverse | Longitudinal |
 |---|---|---|
 | Vibrates | across the direction of travel | along the direction of travel |
@@ -665,6 +833,10 @@ A vibration that travels through matter. It can't cross a vacuum. It is fastest 
 - **Pitch** comes from frequency. **Loudness** comes from amplitude.
 - **Doppler effect:** a siren sounds higher as it comes toward you, because the waves are pushed together, and lower as it moves away.
 
+Why is sound faster in solids, if solids are heavier? What counts is how strongly each particle is tied to the next. In steel, the bonds act like stiff springs, so a push passes along at once. In air, a particle has to fly across a gap before it hits another. People used to put an ear to the rail to hear a train, because the sound in the steel arrives about 15 times sooner.
+
+Explosions in space films should be silent. With nothing to vibrate, no sound can travel.
+
 ### Light and the electromagnetic spectrum
 
 Light needs no matter and travels at 300,000 km per second in space. From longest wavelength to shortest:
@@ -682,6 +854,10 @@ for i,(t,c) in enumerate((("radio","muted"),("micro","muted"),("infrared","bad")
 arrow(1,.6,11.4,.6,"ink",2.5); label(1.2,.95,"long waves, low energy",a="start",s=12); label(11.2,.95,"short waves, high energy",a="end",s=12)
 ```
 
+A mnemonic for the order is *Roman Men Invented Very Unusual X-ray Guns*. All of these are the same kind of wave and travel at the same speed in space. They differ only in wavelength, in the same way that high and low notes are all sound.
+
+Don't think that microwaves are dangerous because they "contain radiation". Visible light is radiation too. What matters is the energy in each bit of it. From ultraviolet on, one bit has enough to damage a molecule in your cells. Microwaves only make molecules move, which heats them.
+
 ### What waves do
 
 - **Reflection:** bounce. The angle in equals the angle out.
@@ -696,10 +872,18 @@ seg(.5,1.3,5.5,1.3,w=5); seg(3,1.3,3,4.5,"muted",True); arrow(1,4,2.95,1.4,"c2",
 rect(6.5,1.3-.2,5,1.5,"acc",solid=False,rx=0); seg(6.5,2.6,11.5,2.6,"acc",w=3); seg(9,1.1,9,4.5,"muted",True); arrow(7.1,4.5,8.95,2.65,"c2",3.5); arrow(9,2.6,9.94,1.15,"c2",3.5); label(7,1.4,"water","acc",b=True,s=13); label(7,2.9,"air",b=True,s=13); label(9,.7,"refraction",b=True,s=16)
 ```
 
+Why does a change of speed bend light? Picture a shopping cart rolling at an angle from a smooth floor onto carpet. One front wheel reaches the carpet first and slows down while the other is still going fast, so the cart turns. Go straight in, and both wheels slow together, so it doesn't turn. Light does the same. Blue slows a little more than red, and that's how a raindrop spreads white light into a rainbow.
+
+!!! ex "Color under colored light"
+    What color is a red shirt in pure green light? The shirt reflects only red, and there's no red in the light. The green is absorbed. Nothing comes back, so it looks **black**. Color isn't simply in the object. It depends on which light arrives and which part is sent back.
+
 **Digital** signals send information as separate values (0 and 1). They resist noise better than **analog** signals, because small distortions can be corrected.
 
 !!! trap "What travels in a wave"
     A cork on a pond bobs up and down as waves pass, and hardly moves forward. The energy travels, not the water.
+
+A stadium wave shows the same thing. Each person only stands up and sits down, and yet the wave runs all the way around the stadium. Nobody changed seats. Ask students to follow one person and then to follow the wave.
+
 ---quiz
 Q: A wave has a frequency of 5 Hz and a wavelength of 3 m. What is its speed, in m/s?
 N: 15

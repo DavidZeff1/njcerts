@@ -9,17 +9,40 @@ view(-1,5,-.6,5,360)
 axes(1); fn(lambda x:x+1); pt(2,3,hollow=True); pt(2,1,"f(2) = 1",c="c2",dx=38,dy=16)
 ```
 
+Think of walking toward a door. The limit is where your steps are leading. Whether the door is there, locked, or moved doesn't change where you were heading. A table shows the same thing for $\frac{x^2-9}{x-3}$ near 3:
+
+| $x$ | 2.9 | 2.99 | 3 | 3.01 | 3.1 |
+|---|---|---|---|---|---|
+| value | 5.9 | 5.99 | none | 6.01 | 6.1 |
+
+From both sides the values close in on 6, so the limit is 6, even though the function has no value at 3.
+
 ### Finding limits
 
 1. **Substitute.** If you get a number, you're done.
 2. **If you get $\frac00$,** the expression can be simplified. Factor and cancel, or multiply by a conjugate. $\frac{x^2-9}{x-3}=x+3$ for $x\ne3$, so the limit at 3 is 6.
 3. **If you get a nonzero number over 0,** there's a vertical asymptote. Check the sign on each side.
 
+!!! ex "Using a conjugate"
+    $\lim_{x\to0}\dfrac{\sqrt{x+4}-2}{x}$ gives $\frac00$, and there is nothing to factor.
+
+    1. Multiply top and bottom by $\sqrt{x+4}+2$.
+    2. The top becomes $(x+4)-4=x$.
+    3. Cancel the $x$: $\dfrac{1}{\sqrt{x+4}+2}$.
+    4. Now substitute 0: $\frac{1}{2+2}=\frac14$.
+
+Why are you allowed to cancel when the factor is 0 at that point? Because a limit looks at $x$ *near* 3 and never at 3 itself. Near 3, $x-3$ is tiny but not zero, and dividing by it is legal.
+
 As $x\to\infty$ in a fraction of polynomials, only the leading terms matter. $\lim_{x\to\infty}\frac{3x^2+x}{5x^2-1}=\frac35$. One special limit is worth memorizing: $\lim_{x\to0}\frac{\sin x}{x}=1$ in radians.
+
+To see why only the leading terms matter, divide everything by $x^2$: $\frac{3+1/x}{5-1/x^2}$. When $x$ is enormous, $\frac1x$ and $\frac1{x^2}$ are almost 0, and $\frac35$ is left. If the bottom has the higher degree the limit is 0, and if the top does, the values grow without bound.
 
 ### One-sided limits
 
 $x\to2^-$ means from the left and $x\to2^+$ from the right. The limit exists only if both sides agree.
+
+!!! ex "A piecewise limit"
+    Let $f(x)=x+1$ for $x<2$ and $f(x)=x^2-2$ for $x\ge2$. From the left the values head to $2+1=3$. From the right they head to $4-2=2$. The two sides disagree, so $\lim_{x\to2}f(x)$ doesn't exist, even though $f(2)=2$.
 
 ### Continuity
 
@@ -46,8 +69,16 @@ view(-.5,4,-3,6,420,260)
 axes(1,nums=False); curve([(1,-2),(1.5,-1.9),(2.1,.3),(2.6,2.2),(3,5)],"acc",3.5); pt(1,-2,c="ink"); pt(3,5,c="ink"); pt(2.03,0,c="c2"); label(1.15,-2.6,"f(1) = −2",b=True,a="start"); label(2.85,5,"f(3) = 5",b=True,a="end"); label(2.2,-.8,"a zero is in here","c2",b=True,a="start")
 ```
 
+!!! ex "Choose k to make it continuous"
+    Let $f(x)=kx+1$ for $x<3$ and $f(x)=x^2-2$ for $x\ge3$. The pieces must meet at 3. The right piece gives $9-2=7$, and the left gives $3k+1$. So $3k+1=7$ and $k=2$.
+
+The Intermediate Value Theorem needs the word *continuous*. $\frac1x$ is $-1$ at $x=-1$ and $1$ at $x=1$, yet it is never 0. It jumps over zero at the break.
+
 !!! trap "0/0 is not an answer"
     $\frac00$ doesn't mean 0, 1, or "does not exist". It means that you have more work to do.
+
+Here is why it has no fixed value. $\frac{5x}{x}$, $\frac{x^2}{x}$, and $\frac{x}{x^3}$ all give $\frac00$ at $x=0$. Simplified, they are 5, $x$, and $\frac1{x^2}$, so their limits are 5, 0, and infinite. The form $\frac00$ tells you only that the top and bottom are racing to zero, and you have to find out which is faster.
+
 ---quiz
 Q: What is $\displaystyle\lim_{x\to4}\frac{x^2-16}{x-4}$?
 N: 8
@@ -103,7 +134,16 @@ axes(1,nums=False); fn(lambda x:x*x,w=3)
 for a,t in ((-2,"−4"),(-1,"−2"),(0,"0"),(1,"2"),(2,"4")): d=.62/sqrt(1+a*a*1.5); seg(a-d,a*a-2*a*d,a+d,a*a+2*a*d,"c2",w=4); pt(a,a*a,c="ink"); label(a+(.35 if a>0 else -.35 if a<0 else .3),a*a-.25 if a else .4,t,"c2",b=True,s=16,a="start" if a>=0 else "end")
 ```
 
+Why not just put in $h=0$ at the start? You would be finding a slope from a single point, $\frac00$, and one point doesn't fix a line. So you keep two points, simplify until the $h$ on the bottom is gone, and only then let $h$ shrink to 0.
+
+Two everyday pictures of the result:
+
+- **Speedometer.** Distance over time for a whole trip is an average. The speedometer shows the speed at this instant, which is the average over a tiny moment.
+- **Zooming in.** Zoom in far enough on a smooth curve and it looks straight. The derivative is the slope of that straight piece.
+
 If $s(t)$ is position, $s'(t)$ is velocity and $s''(t)$ is acceleration.
+
+Units help you read a derivative. If $C(x)$ is the cost in dollars of making $x$ chairs, $C'(50)=12$ means that when you are making 50 chairs, one more costs about \$12. The units are always output units per input unit.
 
 ### Rules
 
@@ -120,8 +160,18 @@ If $s(t)$ is position, $s'(t)$ is velocity and $s''(t)$ is acceleration.
 
 The product, quotient, and chain rules are given on the test. Practice recognizing when to use each. Rewrite roots and fractions as powers first: $\sqrt x=x^{1/2}$ and $\frac{1}{x^2}=x^{-2}$.
 
+Where does the power rule come from? For $x^3$, expand $(x+h)^3=x^3+3x^2h+3xh^2+h^3$. Subtract $x^3$ and divide by $h$: $3x^2+3xh+h^2$. Every term but the first still has an $h$, so as $h\to0$ only $3x^2$ is left. In $x^n$ there are $n$ factors, and each one takes a turn at being the one that changes. That's the $n$ in front.
+
+!!! ex "Product and quotient"
+    - $x^2\sin x$: first' × second + first × second' $=2x\sin x+x^2\cos x$.
+    - $\dfrac{x}{x^2+1}$: $\dfrac{1(x^2+1)-x(2x)}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}$.
+
+    In the quotient rule the order on top matters, because it is a subtraction. Start with the derivative of the *top*.
+
 !!! ex "Chain rule"
     $y=(3x^2+1)^5$. The outside is $(\ )^5$ and the inside is $3x^2+1$. Differentiate the outside and leave the inside alone, then multiply by the derivative of the inside: $5(3x^2+1)^4\cdot6x=30x(3x^2+1)^4$.
+
+The chain rule multiplies rates, like gears. If $y$ changes 3 times as fast as $u$, and $u$ changes 2 times as fast as $x$, then $y$ changes $3\times2=6$ times as fast as $x$. Forgetting the inside derivative leaves out one of the gears. Use the chain rule whenever something more than a plain $x$ is inside: $\sin(5x)$ gives $5\cos(5x)$, and $e^{x^2}$ gives $2xe^{x^2}$.
 
 ### When there is no derivative
 
@@ -138,6 +188,9 @@ curve([(9.4,1.7),(10,2.1),(10.5,2.2)],"c3",3.5); curve([(10.5,3.1),(11,3.2),(11.
 
 !!! trap "A product's derivative isn't the product of derivatives"
     For $x\cdot x^2=x^3$, the derivative is $3x^2$. Multiplying the separate derivatives gives $1\cdot2x=2x$, which is wrong.
+
+A rectangle shows what is missing. Let the sides be $f$ and $g$, and let both grow a little. The new area is a strip along one side, $f'$ times $g$, *and* a strip along the other, $f$ times $g'$. Both strips count, which is why the product rule has two terms. For $x\cdot x^2$: $1\cdot x^2+x\cdot2x=3x^2$ ✓.
+
 ---quiz
 Q: What is the slope of the tangent to $y=x^3-5x+2$ at $x=2$?
 N: 7
@@ -193,8 +246,23 @@ view(0,12,0,4.4,500)
 for i,(p,t,u,c) in enumerate((([(.5,1.7),(1.5,2),(2.5,3.9)],"f′ + , f″ +","rising faster","acc"),([(3.5,1.7),(4.5,3.5),(5.5,3.9)],"f′ + , f″ −","rising slower","c5"),([(6.5,3.9),(7.5,3.6),(8.5,1.7)],"f′ − , f″ −","falling faster","c2"),([(9.5,3.9),(10.5,2),(11.5,1.7)],"f′ − , f″ +","falling slower","c3"))): curve(p,c,4.5,head=True); label(1.5+3*i,1,t,c,b=True); label(1.5+3*i,.45,u,s=13)
 ```
 
+Why do peaks have slope zero? To the left of a peak you are climbing, so the slope is positive. To the right you are going down, so it is negative. A smooth slope can't get from positive to negative without passing through 0. At the top, for an instant, the ground is level.
+
+There are two ways to decide what kind of point you have:
+
+- **First derivative test:** check the sign of $f'$ on both sides. It always works.
+- **Second derivative test:** put the critical point into $f''$. If it is positive, the curve is a cup there, so you have a minimum. If negative, a cap, so a maximum. If it is 0, the test tells you nothing and you go back to the first one.
+
 !!! ex "Full analysis"
     $f(x)=x^3-3x^2-9x+5$. $f'(x)=3(x-3)(x+1)$, so the critical points are $-1$ and 3. Test values: $f'(-2)>0$, $f'(0)<0$, $f'(4)>0$. So there is a local maximum at $-1$ and a local minimum at 3. $f''(x)=6x-6$ changes sign at $x=1$, the inflection point.
+
+Concavity is about how the slope changes, not whether the graph goes up. A graph can rise while bending down, like a ball slowing as it nears the top of its flight. Here is the whole example in one table:
+
+| | $x<-1$ | $-1<x<1$ | $1<x<3$ | $x>3$ |
+|---|---|---|---|---|
+| $f'$ | + | − | − | + |
+| $f''$ | − | − | + | + |
+| shape | rising, cap | falling, cap | falling, cup | rising, cup |
 
 ### Graphs of f and f′ together
 
@@ -209,6 +277,15 @@ pt(-1,2); pt(1,-2); pt(-1,0,c="c2"); pt(1,0,c="c2")
 ### Greatest and least on an interval
 
 On a closed interval, compare the values at the critical points **and the endpoints**. The largest is the maximum.
+
+!!! ex "On a closed interval"
+    Find the greatest and least values of $f(x)=x^3-3x$ on $[0,3]$.
+
+    1. $f'(x)=3x^2-3=0$ at $x=\pm1$. Only 1 is in the interval.
+    2. Values: $f(0)=0$, $f(1)=-2$, $f(3)=18$.
+    3. The least value is $-2$ and the greatest is 18, at an endpoint.
+
+    The endpoints matter because a graph can be at its highest simply because you stopped there, with no peak at all.
 
 ### Optimization
 
@@ -226,7 +303,14 @@ for X,w,l in ((.5,15,90),(5.3,30,60),(9,45,30)): k=.045; c="c2" if w==30 else "a
 seg(.3,0,11.8,0)
 ```
 
+Look at what step 2 did. The area depended on two things, $w$ and $l$, and a derivative handles one variable at a time. The fence ties them together: every extra meter of width uses 2 meters that could have been length. Substituting builds that trade-off into the formula.
+
+Before you finish, check that the answer is possible ($0<w<60$ here) and that you've answered the question asked: the width, the dimensions, or the area.
+
 **Tangent line:** $y-f(a)=f'(a)(x-a)$. **L'Hôpital's rule:** if a limit gives $\frac00$ or $\frac\infty\infty$, you can differentiate the top and bottom separately and try again.
+
+!!! ex "Using a tangent line to estimate"
+    Estimate $\sqrt{26}$. Take $f(x)=\sqrt x$ at 25, where the value is easy. $f'(x)=\frac{1}{2\sqrt x}$, so $f'(25)=\frac1{10}$. The tangent line gives $5+\frac1{10}(26-25)=5.1$. The true value is about 5.099. Close to the point, the curve and its tangent are almost the same.
 
 !!! trap "f′ = 0 isn't enough"
     $f(x)=x^3$ has $f'(0)=0$, but 0 is neither a maximum nor a minimum. The derivative is positive on both sides.
@@ -277,6 +361,15 @@ for i in range(4): poly([(i*.5,0),(i*.5+.5,0),(i*.5+.5,(i*.5)**2+1),(i*.5,(i*.5)
 fn(lambda x:x*x+1)
 ```
 
+!!! ex "Adding rectangles by hand"
+    Estimate the area under $y=x^2+1$ from 0 to 2 with four rectangles, using left ends.
+
+    1. Each width is $\frac{2-0}{4}=0.5$.
+    2. The heights at 0, 0.5, 1, and 1.5 are 1, 1.25, 2, and 3.25.
+    3. Area: $0.5(1+1.25+2+3.25)=3.75$.
+
+    The exact answer is $\frac{14}{3}\approx4.67$. Using right ends gives 5.75, which is too big. On a rising curve, left ends fall short and right ends overshoot. Averaging the two (the trapezoid rule) gives 4.75, which is much closer.
+
 ### The Fundamental Theorem
 
 If $F'=f$, then
@@ -291,6 +384,11 @@ g=lambda x:1.5*sin(x)
 poly([(pi*i/40,g(pi*i/40)) for i in range(41)],"acc"); poly([(pi+2.4*i/40,g(pi+2.4*i/40)) for i in range(41)]+[(pi+2.4,0)],"c2"); axes(1,nums=False,xl="time",yl="velocity"); fn(g,0,pi+2.4,"ink",w=3); label(pi/2,.65,"+","acc",b=True,s=26); label(4.5,-.65,"−","c2",b=True,s=26); label(3.35,1.5,"forward","acc",b=True,a="start"); label(3,-1.2,"backward","c2",b=True,a="end")
 ```
 
+Why should undoing a derivative give an area? Let $A(x)$ be the area under $f$ from $a$ up to $x$. Move $x$ a tiny bit to the right. The area grows by a thin strip whose height is $f(x)$. So the *rate* at which the area grows is $f(x)$, which says $A'=f$. To find the area, look for a function whose derivative is $f$.
+
+!!! ex "Exact value"
+    $\int_0^2(x^2+1)\,dx=\left[\frac{x^3}{3}+x\right]_0^2=\left(\frac83+2\right)-0=\frac{14}{3}$. Put in the top limit, put in the bottom limit, and subtract.
+
 ### Antiderivatives
 
 $$\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\ (n\ne-1)\qquad\int\frac1x\,dx=\ln|x|+C\qquad\int e^x\,dx=e^x+C$$
@@ -298,7 +396,14 @@ $$\int\cos x\,dx=\sin x+C\qquad\int\sin x\,dx=-\cos x+C$$
 
 The $+C$ is there because functions that differ by a constant have the same derivative. If you are given a point, use it to find $C$.
 
+The power rule for integrals runs the derivative rule backwards. To differentiate, multiply by the power and then lower it. To integrate, raise the power and then divide by it. You can check every answer by differentiating it.
+
+!!! ex "Finding C"
+    $f'(x)=6x^2-4$ and $f(1)=5$. Then $f(x)=2x^3-4x+C$. Use the point: $2-4+C=5$, so $C=7$. Without the point you would have a whole family of curves, all the same shape and shifted up or down. The point picks out one.
+
 **Substitution** is the chain rule in reverse. In $\int 2x(x^2+1)^4\,dx$, let $u=x^2+1$, so $du=2x\,dx$. The integral becomes $\int u^4\,du=\frac{(x^2+1)^5}{5}+C$.
+
+How do you know when to substitute? Look for a function *and its derivative* together. In the example, $x^2+1$ is inside and its derivative, $2x$, is waiting outside. If only a number is missing, you can supply it: $\int x(x^2+1)^4\,dx$ has $x\,dx=\frac12du$, so the answer gets a $\frac12$ in front. If you change the limits to $u$-values, you don't need to go back to $x$.
 
 ### Area
 
@@ -315,6 +420,16 @@ axes(1,nums=False); fn(lambda x:x*x,w=3.5); fn(lambda x:x+2,c="c2",w=3.5); pt(-1
 
 !!! trap "Displacement or distance?"
     $\int v\,dt$ gives displacement, where backwards cancels forwards. For total distance, split where $v=0$ and add the sizes.
+
+!!! ex "Both on one trip"
+    A robot's velocity is $v=t-2$ meters per second from $t=0$ to $t=5$. It moves backwards until $t=2$, then forwards.
+
+    - Displacement: $\int_0^5(t-2)\,dt=\left[\frac{t^2}2-2t\right]_0^5=2.5$ m.
+    - Backwards: a triangle with area $\frac12(2)(2)=2$. Forwards: $\frac12(3)(3)=4.5$.
+    - Distance: $2+4.5=6.5$ m, and displacement: $4.5-2=2.5$ m ✓.
+
+    Displacement tells you where you ended up. Distance tells you how worn your shoes are.
+
 ---quiz
 Q: What is $\displaystyle\int_1^3(3x^2-2)\,dx$?
 N: 22

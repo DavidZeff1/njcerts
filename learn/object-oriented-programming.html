@@ -83,6 +83,42 @@ Account b ← new Account( 50 )
 a.deposit( 25 )</code></pre>
 <figure class="fig"><svg viewBox="-6 -6 472 233" style="max-width:472px" role="img" aria-label="One plan, many objects. Each one keeps its own balance."><rect x="9.2" y="27.6" width="179.4" height="161.0" rx="6" class="solid-acc" stroke-width="0"/><text x="98.9" y="53.5" text-anchor="middle" class="t-on" font-size="15" font-weight="600">class Account</text><line x1="23.0" y1="66.7" x2="174.8" y2="66.7" class="f-on" stroke-width="1.5"/><text x="98.9" y="101.8" text-anchor="middle" class="t-on" font-size="14">balance</text><text x="98.9" y="120.0" text-anchor="middle" class="t-on" font-size="14"></text><text x="98.9" y="138.2" text-anchor="middle" class="t-on" font-size="14">deposit( )</text><text x="98.9" y="156.4" text-anchor="middle" class="t-on" font-size="14">getBalance( )</text><text x="98.9" y="211.9" text-anchor="middle" class="t-muted" font-size="14">the plan</text><path d="M190.9 108.1C199.0 107.7 223.5 113.5 239.2 105.8C254.9 98.1 277.5 69.4 285.2 62.1" class="f-c5 none" stroke-width="3"/><polygon points="285.2 62.1 275.7 65.1 281.7 71.5" class="fill-c5"/><rect x="289.8" y="27.6" width="156.4" height="69.0" rx="12" class="solid-c5" stroke-width="0"/><text x="317.4" y="70.5" text-anchor="middle" class="t-on" font-size="24" font-weight="600">a</text><text x="386.4" y="57.6" text-anchor="middle" class="t-on" font-size="15" font-weight="600">balance</text><text x="386.4" y="77.1" text-anchor="middle" class="t-on" font-size="15" font-weight="600">125</text><path d="M190.9 108.1C199.0 110.8 223.5 116.5 239.2 124.2C254.9 131.9 277.5 149.1 285.2 154.1" class="f-c2 none" stroke-width="3"/><polygon points="285.2 154.1 280.0 145.5 275.3 152.8" class="fill-c2"/><rect x="289.8" y="119.6" width="156.4" height="69.0" rx="12" class="solid-c2" stroke-width="0"/><text x="317.4" y="162.5" text-anchor="middle" class="t-on" font-size="24" font-weight="600">b</text><text x="386.4" y="149.6" text-anchor="middle" class="t-on" font-size="15" font-weight="600">balance</text><text x="386.4" y="169.1" text-anchor="middle" class="t-on" font-size="15" font-weight="600">50</text><text x="230.0" y="76.2" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">new</text><text x="368.0" y="211.9" text-anchor="middle" class="t-muted" font-size="14">the objects</text></svg><figcaption>One plan, many objects. Each one keeps its own balance.</figcaption></figure>
 <p><code>a</code> now holds 125 and <code>b</code> still holds 50. Each object, or <strong>instance</strong>, has its own copy of the <strong>attributes</strong>. <strong>Methods</strong> are its procedures. The <strong>constructor</strong> runs when you write <code>new</code>.</p>
+<p>A class is a cookie cutter and the objects are the cookies. The cutter isn't something you can eat, and bending one cookie doesn't change the others. In code, <code>class Account</code> on its own holds no money. Each <code>new</code> makes a real account with a balance of its own.</p>
+<div class="admonition ex">
+<p class="admonition-title">Trace the objects</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>a's balance</th>
+<th>b's balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a ← new Account( 100 )</code></td>
+<td>100</td>
+<td></td>
+</tr>
+<tr>
+<td><code>b ← new Account( 50 )</code></td>
+<td>100</td>
+<td>50</td>
+</tr>
+<tr>
+<td><code>a.deposit( 25 )</code></td>
+<td>125</td>
+<td>50</td>
+</tr>
+<tr>
+<td><code>b.deposit( -10 )</code></td>
+<td>125</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last line changes nothing, because <code>deposit</code> accepts only positive amounts. In <code>a.deposit( 25 )</code>, the object before the dot is the one that the method works on.</p>
+</div>
 <h3>Four ideas</h3>
 <ul>
 <li><strong>Encapsulation:</strong> keep data <code>private</code> and allow changes only through public methods. Nobody can set <code>balance</code> to a negative number by mistake, because <code>deposit</code> checks. You can also change the inside later without breaking other code.</li>
@@ -90,10 +126,21 @@ a.deposit( 25 )</code></pre>
 <li><strong>Polymorphism:</strong> the same call does the right thing for each type. If <code>Circle</code> and <code>Square</code> each define <code>area()</code>, then <code>shape.area()</code> runs the version that fits the object.</li>
 <li><strong>Abstraction:</strong> users of a class need to know only what it does.</li>
 </ul>
+<p>Why go to the trouble of <code>private</code>? If <code>balance</code> were public, any line in a large program could set it. When it came out wrong, you'd have to check every line. With <code>private</code>, only the methods in the class can have done it, so there are only a few places to look.</p>
+<p>Polymorphism saves you from long chains of <code>if</code>. Without it you'd write, "if it's a circle do this, else if it's a square do that", and you'd edit that chain every time you added a shape. With it, <code>shape.area()</code> never changes. You add a <code>Triangle</code> class with its own <code>area()</code>, and the old code already works with it.</p>
 <p>When a subclass writes its own version of an inherited method, it <strong>overrides</strong> it. Two methods in the same class with the same name but different parameters are <strong>overloaded</strong>.</p>
 <figure class="fig"><svg viewBox="-6 -6 512 195" style="max-width:512px" role="img" aria-label="balance is locked inside. The only way in is through deposit, and deposit checks."><rect x="216.7" y="20.8" width="262.5" height="141.7" rx="24" class="tint f-acc" stroke-width="1.5"/><rect x="358.3" y="58.3" width="95.8" height="66.7" rx="4" class="solid-ink" stroke-width="0"/><text x="406.2" y="96.9" text-anchor="middle" class="t-on" font-size="15" font-weight="600">balance</text><polyline points="427.1 58.3 427.0 56.7 426.8 55.1 426.5 53.5 426.1 51.9 425.5 50.4 424.8 48.9 424.0 47.4 423.1 46.1 422.1 44.8 421.0 43.6 419.8 42.5 418.5 41.5 417.1 40.6 415.7 39.8 414.2 39.1 412.7 38.5 411.1 38.1 409.5 37.8 407.9 37.6 406.2 37.5 404.6 37.6 403.0 37.8 401.4 38.1 399.8 38.5 398.3 39.1 396.8 39.8 395.4 40.6 394.0 41.5 392.7 42.5 391.5 43.6 390.4 44.8 389.4 46.1 388.5 47.4 387.7 48.9 387.0 50.4 386.4 51.9 386.0 53.5 385.7 55.1 385.5 56.7 385.4 58.3" class="f-ink none" stroke-width="5"/><rect x="195.8" y="50.0" width="87.5" height="41.7" rx="4" class="solid-c5" stroke-width="0"/><text x="239.6" y="75.7" text-anchor="middle" class="t-on" font-size="14" font-weight="600">deposit</text><line x1="287.5" y1="75.0" x2="343.8" y2="82.5" class="f-c5" stroke-width="3"/><polygon points="350.0 83.3 342.5 78.4 341.4 86.1" class="fill-c5"/><line x1="112.5" y1="62.5" x2="181.2" y2="66.3" class="f-c5" stroke-width="3"/><polygon points="187.5 66.7 179.6 62.3 179.2 70.1" class="fill-c5"/><text x="12.5" y="65.7" text-anchor="start" class="t-c5" font-size="15" font-weight="600">deposit(25)</text><line x1="137.5" y1="133.3" x2="202.0" y2="133.3" class="f-bad" stroke-width="3"/><polygon points="208.3 133.3 200.2 129.4 200.2 137.2" class="fill-bad"/><line x1="209.7" y1="126.3" x2="223.7" y2="140.3" class="f-bad" stroke-width="4"/><line x1="209.7" y1="140.3" x2="223.7" y2="126.3" class="f-bad" stroke-width="4"/><text x="12.5" y="138.6" text-anchor="start" class="t-bad" font-size="15" font-weight="600">balance ← −500</text></svg><figcaption>balance is locked inside. The only way in is through deposit, and deposit checks.</figcaption></figure>
+<div class="admonition ex">
+<p class="admonition-title">Override or overload?</p>
+<ul>
+<li><code>Animal</code> has <code>speak()</code>, and <code>Dog</code> writes its own <code>speak()</code>. Same name, same parameters, in a <em>subclass</em>: <strong>override</strong>.</li>
+<li><code>Printer</code> has <code>print( int )</code> and <code>print( String )</code>. Same name, different parameters, in the <em>same</em> class: <strong>overload</strong>.</li>
+</ul>
+<p>For an override, the object's real type decides which version runs. If <code>Animal x ← new Dog()</code>, then <code>x.speak()</code> barks, because the object is a Dog whatever the variable's type says.</p>
+</div>
 <h3>Is a, or has a?</h3>
 <p>A car <strong>is a</strong> vehicle, so use inheritance. A car <strong>has an</strong> engine, so make the engine an attribute (<strong>composition</strong>). If "is a" sounds wrong when you say it aloud, don't use inheritance.</p>
+<p>Direction matters with inheritance. Every savings account is an account, but not every account is a savings account. So a <code>Savings</code> object can be used wherever an <code>Account</code> is expected, and not the other way around. The subclass gets what its parent has. The parent gets nothing from its children.</p>
 <div class="admonition trap">
 <p class="admonition-title">Two names, one object</p>
 <p><code>Account c ← a</code> doesn't copy the account. Both names refer to the same object, so <code>c.deposit( 10 )</code> changes what <code>a</code> shows.</p>

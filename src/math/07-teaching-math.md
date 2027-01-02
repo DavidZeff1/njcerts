@@ -31,6 +31,11 @@ for X,a,b,r in ((.8,"43","27","24"),(6.8,"61","38","37")):
     lines(X+3.05,2.3,[f"{max(a[1],b[1])} − {min(a[1],b[1])} = {r[1]}","upside down"],"c2",a="start",b=True,s=13); label(X+1.8,1,"correct: "+str(int(a)-int(b)),"c5",b=True,s=15)
 ```
 
+Why state the rule in general terms? "The student got 24 instead of 16" describes an answer. "The student takes the smaller digit from the larger in each column" describes *thinking*, and it predicts what will happen next: $52-38$ will come out as 26. If your description can't predict the next answer, it isn't finished.
+
+!!! ex "When two rules fit"
+    A student writes $\frac23+\frac23=\frac46$. This fits "add the tops, add the bottoms". It also fits "two of the same fraction means double both numbers". One sample can't separate the two. Now give $\frac15+\frac23$. The first rule predicts $\frac38$, and the second says nothing, since the fractions are different. If the student writes $\frac38$, you know which rule it is. A good next question is one where the possible rules give different answers.
+
 ### Common misconceptions by topic
 
 | Topic | What students do | Why it seems right to them |
@@ -54,6 +59,17 @@ bar(3.8,2,1,"acc","1/2"); bar(2.9,3,1,"c5","1/3"); bar(1.7,5,2,"bad","student: 2
 label(5.9,.3,"half",b=True,s=13)
 ```
 
+Most misconceptions are **old rules stretched too far**. "Longer number means bigger number" was true for whole numbers, and the student hasn't yet noticed that it stops working after the decimal point. So repeating the correct rule seldom helps, because the old one still makes sense to them. Show a case where the old rule gives a result they can *see* is impossible. For $\frac12+\frac13=\frac25$, ask them to draw $\frac12$ and $\frac25$. The answer is smaller than the piece they started with.
+
+!!! ex "Choosing the best response"
+    A student says that $3(x+4)=3x+4$. Compare these replies.
+
+    - "Remember to distribute the 3." This restates the rule and doesn't say why.
+    - "Try $x=1$ on both sides." The student gets 15 and 7, and sees that the two aren't equal.
+    - "Draw 3 rows with $x$ and 4 in each." The student sees three 4s.
+
+    The last two let the student find the error and give them a reason. On the test, favor responses that build on the student's own work and make the idea visible.
+
 ### Right answer, wrong thinking
 
 Some questions show a correct answer that came from bad reasoning. Reducing $\frac{16}{64}$ by crossing out the 6s gives $\frac14$, which is correct by luck. Try the method on $\frac{13}{39}$ to expose it. A good follow-up problem is one where the student's method gives a **different** result from the correct method.
@@ -67,6 +83,13 @@ view(24,58,-1.2,2.5,490,170)
 seg(25,0,57,0); [(seg(v,-.12,v,.12),label(v,-.5,v,"muted",s=12)) for v in (28,30,40,50)]; [(seg(v,-.12,v,.12),label(v,-.5,v,"muted",s=12)) for v in (52,54)]
 seg(28,.6,52,.6,"acc",w=6); label(40,1,"52 − 28 = 24","acc",b=True); seg(30,1.5,54,1.5,"c2",w=6); label(42,1.95,"54 − 30 = 24","c2",b=True)
 ```
+
+!!! ex "Is this method valid?"
+    To multiply $18\times5$, a student halves 18 and doubles 5: $9\times10=90$. Does it always work? In algebra, $\frac a2\cdot2b=ab$, so yes, for every pair of numbers. It is most *useful* when one number is even.
+
+    To square 25, a student multiplies $2\times3=6$ and attaches 25, giving 625. Numbers ending in 5 can be written $10n+5$, and $(10n+5)^2=100n^2+100n+25=100\,n(n+1)+25$. So it works for every whole number that ends in 5, but not for others.
+
+    "It worked for these examples" is never enough. Either the algebra shows why, or a counterexample shows that it fails.
 
 !!! trap "Tempting options that are true but not the answer"
     Wrong options are often true statements about math that don't describe this student. Before choosing, check that your option predicts exactly what the student wrote.
@@ -125,9 +148,13 @@ Ask two questions about each option:
 !!! ex "Checking who understands exponents"
     To see whether a student knows that $a^b$ isn't $a\times b$, $2^2$ is a poor choice, because both give 4. $3^2$ separates them (9 and 6). In the same way, don't teach mean and median with 2, 4, 6, where they're equal.
 
+The point of an example is to make a wrong idea *fail*. Before choosing, list the mistakes you expect, work the problem each wrong way, and check that the answers differ. For comparing decimals, 0.4 and 0.7 is poor: a student who ignores the decimal point still gets it right, since $4<7$. 0.35 and 0.7 is better, because that student will say 0.35.
+
 ### Sequencing
 
 Go from simple to hard by adding **one** difficulty at a time. For linear equations: $x+5=12$, then $3x=12$, then $3x+5=12$, then $3x+5=x+12$, then $3(x+5)=x+12$. Questions ask you to order problems or to find the one that doesn't belong in a set.
+
+Why only one new difficulty at a time? If a student misses $3(x+5)=x+12$, you don't know whether the trouble was the parentheses, the $x$ on both sides, or plain arithmetic. With steps, the first problem they miss shows you what is new to them. To order problems, write the skill each one adds, and check that no step adds two.
 
 ### Matching a model to an idea
 
@@ -140,6 +167,10 @@ Go from simple to hard by adding **one** difficulty at a time. For linear equati
 | Balance scale | keeping an equation balanced | negative coefficients |
 | Double number line, tape diagram | ratios and percents | |
 | Graphing tool | seeing how changing $a$ in $ax^2$ affects the shape | proving a result |
+
+A model is useful when what you *do* with it matches what the math does. With two-color counters, a yellow is $+1$ and a red is $-1$, and a pair of them cancels. To show $2-(-3)$, you need to take away 3 reds, but you have only 2 yellows. So add three zero pairs, which changes nothing, and now you can take away the 3 reds. Five yellows are left. The student sees *why* subtracting a negative adds: removing reds leaves the extra yellows behind.
+
+If a model needs a special rule to handle your case, it's the wrong one. Showing $-2\times-3$ as the area of a rectangle requires a side of length $-2$, which has no meaning in a drawing.
 
 ### Kinds of division
 
@@ -162,6 +193,15 @@ for i in range(4): rect(2.5*i,2.3,2.42,1.1,"acc" if i<3 else "soft",rx=4,line="a
 rect(0,.9,4.92,1,"c2"); label(2.45,1.4,"1 scoop",c="on",b=True,s=15); rect(5,.9,2.42,1,"c2"); label(6.2,1.4,"½ scoop",c="on",b=True,s=15); rect(7.5,.9,2.42,1,"bg",rx=4,line="c2"); label(8.7,1.4,"not filled",c="muted",s=13); label(5,.35,"1½ scoops",b=True,s=15)
 ```
 
+!!! ex "Writing a story for a fraction division"
+    Write a story for $2\frac12\div\frac14$.
+
+    1. Choose the grouping question: how many quarters fit in $2\frac12$?
+    2. Give both numbers the same unit: $2\frac12$ pounds of nuts, in bags of $\frac14$ pound.
+    3. Ask for the number of groups: how many bags can you fill? Ten.
+
+    "You share $2\frac12$ pounds equally among 4 people" is $2\frac12\div4$. Students mix up *dividing into quarters* with *dividing by a quarter*. One gives an answer smaller than you started with, and the other gives a larger one.
+
 ### Judging an explanation
 
 A valid explanation says *why*, applies to every case, and doesn't assume its conclusion. Three examples don't prove a general claim, but one counterexample disproves it.
@@ -176,8 +216,20 @@ prs(.7,3,"acc"); disc(2.35,2.05,.2,"c2"); label(3.1,2.3,"+",b=True,s=22); prs(3.
 label(1.5,1.2,"odd",b=True,s=15); label(4.9,1.2,"odd",b=True,s=15); label(9.6,1.2,"all in pairs: even",b=True,s=15)
 ```
 
+Here is a way to grade an explanation on the test:
+
+| Question to ask | A weak answer |
+|---|---|
+| Does it cover every case? | "I tried five numbers" |
+| Does it give a reason? | "because that's the rule" |
+| Does it avoid using the result itself? | "it's even because odd plus odd is even" |
+| Would it make sense to a student at this level? | correct, but uses ideas they haven't met |
+
 !!! trap "Tricks that expire"
     "Multiplying makes bigger", "you can't take a big number from a small one", and "to multiply by 10, add a zero" all fail later: with fractions, negatives, and decimals. Questions like to ask which rule won't hold for new kinds of numbers.
+
+To repair an expiring trick, say what is really happening. "Multiplying by 10 adds a zero" becomes "every digit moves one place to the left, because each place is worth 10 times as much". Then $3.5\times10=35$ makes sense, while "add a zero" would give 3.50, which hasn't changed.
+
 ---quiz
 Q: A teacher wants to check whether students can tell area from perimeter. Which rectangle is the worst choice?
 * 3 by 5

@@ -91,18 +91,91 @@
 </table></div>
 <figure class="fig"><svg viewBox="-6 -6 472 224" style="max-width:472px" role="img" aria-label="Eight switches. Add the place values of the ones that are on. Each group of four is one hex digit."><rect x="4.6" y="64.4" width="47.8" height="59.8" rx="8" class="solid-c4 f-ink" stroke-width="1.5"/><text x="28.5" y="102.0" text-anchor="middle" class="t-on4" font-size="22" font-weight="600">1</text><text x="28.5" y="48.6" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">128</text><rect x="61.6" y="64.4" width="47.8" height="59.8" rx="8" class="solid-soft f-muted" stroke-width="1.5"/><text x="85.6" y="102.0" text-anchor="middle" class="t-muted" font-size="22" font-weight="600">0</text><text x="85.6" y="48.6" text-anchor="middle" class="t-muted" font-size="14">64</text><rect x="118.7" y="64.4" width="47.8" height="59.8" rx="8" class="solid-c4 f-ink" stroke-width="1.5"/><text x="142.6" y="102.0" text-anchor="middle" class="t-on4" font-size="22" font-weight="600">1</text><text x="142.6" y="48.6" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">32</text><rect x="175.7" y="64.4" width="47.8" height="59.8" rx="8" class="solid-c4 f-ink" stroke-width="1.5"/><text x="199.6" y="102.0" text-anchor="middle" class="t-on4" font-size="22" font-weight="600">1</text><text x="199.6" y="48.6" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">16</text><rect x="235.5" y="64.4" width="47.8" height="59.8" rx="8" class="solid-soft f-muted" stroke-width="1.5"/><text x="259.4" y="102.0" text-anchor="middle" class="t-muted" font-size="22" font-weight="600">0</text><text x="259.4" y="48.6" text-anchor="middle" class="t-muted" font-size="14">8</text><rect x="292.6" y="64.4" width="47.8" height="59.8" rx="8" class="solid-c4 f-ink" stroke-width="1.5"/><text x="316.5" y="102.0" text-anchor="middle" class="t-on4" font-size="22" font-weight="600">1</text><text x="316.5" y="48.6" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">4</text><rect x="349.6" y="64.4" width="47.8" height="59.8" rx="8" class="solid-soft f-muted" stroke-width="1.5"/><text x="373.5" y="102.0" text-anchor="middle" class="t-muted" font-size="22" font-weight="600">0</text><text x="373.5" y="48.6" text-anchor="middle" class="t-muted" font-size="14">2</text><rect x="406.6" y="64.4" width="47.8" height="59.8" rx="8" class="solid-c4 f-ink" stroke-width="1.5"/><text x="430.6" y="102.0" text-anchor="middle" class="t-on4" font-size="22" font-weight="600">1</text><text x="430.6" y="48.6" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">1</text><line x1="6.9" y1="142.6" x2="223.1" y2="142.6" class="f-acc" stroke-width="3"/><text x="115.0" y="168.5" text-anchor="middle" class="t-acc" font-size="15" font-weight="600">8 + 2 + 1 = 11 = B</text><line x1="236.9" y1="142.6" x2="453.1" y2="142.6" class="f-c3" stroke-width="3"/><text x="345.0" y="168.5" text-anchor="middle" class="t-c3" font-size="15" font-weight="600">4 + 1 = 5</text><text x="230.0" y="203.0" text-anchor="middle" class="t-ink" font-size="15" font-weight="600">B5 in hex, 181 in decimal</text></svg><figcaption>Eight switches. Add the place values of the ones that are on. Each group of four is one hex digit.</figcaption></figure>
 <p>\(10110101_2=128+32+16+4+1=181\).</p>
+<p>Why do the places double? With one digit in decimal you can count ten things, 0 to 9. Then you run out of symbols, so you start a new place worth 10. In binary you run out after 0 and 1, so the next place is worth 2. Then <code>11</code> is full at 3, and the next place is worth 4. Each new place is worth one more than everything the smaller places can hold together.</p>
+<div class="admonition ex">
+<p class="admonition-title">Reading a binary number</p>
+<p>\(11010_2\): write the place values under the digits, starting from the <em>right</em>: 16, 8, 4, 2, 1. Keep the ones above a 1: \(16+8+2=26\). A common mistake is to start at 2 on the right. The rightmost place is always worth 1, in every base.</p>
+</div>
 <h3>Decimal to binary</h3>
 <p>Take out the largest power of 2 that fits, and repeat. \(77=64+8+4+1\), so 1001101. Or divide by 2 repeatedly and read the remainders from <strong>last to first</strong>.</p>
 <figure class="fig"><svg viewBox="-6 -6 512 182" style="max-width:512px" role="img" aria-label="77 is filled by the largest power that fits, then the next: 64 + 8 + 4 + 1"><rect x="0.0" y="29.6" width="400.0" height="44.3" rx="1" class="solid-acc f-bg" stroke-width="1.5"/><text x="200.0" y="57.0" text-anchor="middle" class="t-on" font-size="15" font-weight="600">64</text><rect x="400.0" y="29.6" width="50.0" height="44.3" rx="1" class="solid-c2 f-bg" stroke-width="1.5"/><text x="425.0" y="57.0" text-anchor="middle" class="t-on" font-size="15" font-weight="600">8</text><rect x="450.0" y="29.6" width="25.0" height="44.3" rx="1" class="solid-c5 f-bg" stroke-width="1.5"/><text x="462.5" y="57.0" text-anchor="middle" class="t-on" font-size="15" font-weight="600">4</text><rect x="475.0" y="29.6" width="6.2" height="44.3" rx="1" class="solid-c3 f-bg" stroke-width="1.5"/><text x="486.2" y="20.0" text-anchor="middle" class="t-c3" font-size="15" font-weight="600">1</text><text x="62.5" y="111.7" text-anchor="middle" class="t-muted" font-size="13">64</text><text x="62.5" y="151.8" text-anchor="middle" class="t-acc" font-size="22" font-weight="600">1</text><text x="118.8" y="111.7" text-anchor="middle" class="t-muted" font-size="13">32</text><text x="118.8" y="151.8" text-anchor="middle" class="t-muted" font-size="22" font-weight="600">0</text><text x="175.0" y="111.7" text-anchor="middle" class="t-muted" font-size="13">16</text><text x="175.0" y="151.8" text-anchor="middle" class="t-muted" font-size="22" font-weight="600">0</text><text x="231.2" y="111.7" text-anchor="middle" class="t-muted" font-size="13">8</text><text x="231.2" y="151.8" text-anchor="middle" class="t-acc" font-size="22" font-weight="600">1</text><text x="287.5" y="111.7" text-anchor="middle" class="t-muted" font-size="13">4</text><text x="287.5" y="151.8" text-anchor="middle" class="t-acc" font-size="22" font-weight="600">1</text><text x="343.8" y="111.7" text-anchor="middle" class="t-muted" font-size="13">2</text><text x="343.8" y="151.8" text-anchor="middle" class="t-muted" font-size="22" font-weight="600">0</text><text x="400.0" y="111.7" text-anchor="middle" class="t-muted" font-size="13">1</text><text x="400.0" y="151.8" text-anchor="middle" class="t-acc" font-size="22" font-weight="600">1</text></svg><figcaption>77 is filled by the largest power that fits, then the next: 64 + 8 + 4 + 1</figcaption></figure>
+<div class="admonition ex">
+<p class="admonition-title">Dividing by 2</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>77 ÷ 2</th>
+<th>38</th>
+<th>remainder 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>38 ÷ 2</td>
+<td>19</td>
+<td>remainder 0</td>
+</tr>
+<tr>
+<td>19 ÷ 2</td>
+<td>9</td>
+<td>remainder 1</td>
+</tr>
+<tr>
+<td>9 ÷ 2</td>
+<td>4</td>
+<td>remainder 1</td>
+</tr>
+<tr>
+<td>4 ÷ 2</td>
+<td>2</td>
+<td>remainder 0</td>
+</tr>
+<tr>
+<td>2 ÷ 2</td>
+<td>1</td>
+<td>remainder 0</td>
+</tr>
+<tr>
+<td>1 ÷ 2</td>
+<td>0</td>
+<td>remainder 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the remainders upward: <code>1001101</code>.</p>
+</div>
+<p>Why upward? The first division asks, "Is there one left over after pairing everything?" That's the ones place, the <em>last</em> digit. The next asks the same about the pairs, which is the twos place. So you find the digits from right to left.</p>
 <h3>Hexadecimal</h3>
 <p>Base 16 uses 0–9 and then A = 10 to F = 15. Since \(16=2^4\), each hex digit is exactly four bits.</p>
 <p><code>1011 0101</code> → B and 5 → <code>B5</code>. Check: \(11\times16+5=181\).</p>
 <p>To go from hex to binary, write four bits for every digit and keep the leading zeros: <code>3A</code> is <code>0011 1010</code>. People use hex because it's short and converts at sight. You see it in colors (<code>#FF8800</code>), memory addresses, and MAC addresses.</p>
+<div class="admonition ex">
+<p class="admonition-title">Both directions with hex</p>
+<ul>
+<li><code>2F</code> to decimal: \(2\times16+15=47\).</li>
+<li>200 to hex: \(200\div16=12\) remainder 8. Twelve is C, so <code>C8</code>.</li>
+<li><code>11110</code> to hex: group in fours <strong>from the right</strong>, and add zeros on the left: <code>0001 1110</code> → <code>1E</code>.</li>
+</ul>
+<p>If you group from the left, you get <code>1111 0</code>, and the last group has the wrong place values.</p>
+</div>
 <h3>Ranges</h3>
 <p>\(n\) bits give \(2^n\) patterns. For whole numbers that is 0 to \(2^n-1\), so 8 bits go from 0 to 255. Adding one more bit <strong>doubles</strong> the number of values. If a result needs more bits than there are, you get <strong>overflow</strong>: in 8 bits, \(255+1\) wraps around to 0.</p>
 <figure class="fig"><svg viewBox="-6 -6 452 276" style="max-width:452px" role="img" aria-label="With 8 bits the numbers sit on a wheel. One step past 255 lands on 0."><ellipse cx="220.0" cy="132.0" rx="92.4" ry="92.4" class="f-muted none" stroke-width="2"/><circle cx="220.0" cy="39.6" r="4.4" class="solid-ink"/><text x="231.0" y="25.8" text-anchor="middle" class="t-c2" font-size="17" font-weight="600">0</text><circle cx="285.3" cy="66.7" r="4.4" class="solid-ink"/><text x="301.5" y="57.6" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">32</text><circle cx="312.4" cy="132.0" r="4.4" class="solid-ink"/><text x="335.3" y="136.9" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">64</text><circle cx="285.3" cy="197.3" r="4.4" class="solid-ink"/><text x="301.5" y="216.2" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">96</text><circle cx="220.0" cy="224.4" r="4.4" class="solid-ink"/><text x="220.0" y="249.1" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">128</text><circle cx="154.7" cy="197.3" r="4.4" class="solid-ink"/><text x="138.5" y="216.2" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">160</text><circle cx="127.6" cy="132.0" r="4.4" class="solid-ink"/><text x="104.7" y="136.9" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">192</text><circle cx="154.7" cy="66.7" r="4.4" class="solid-ink"/><text x="138.5" y="57.6" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">224</text><circle cx="200.6" cy="41.8" r="5.7" class="solid-c2"/><text x="182.6" y="25.8" text-anchor="middle" class="t-c2" font-size="17" font-weight="600">255</text><path d="M201.5 52.8C202.4 55.7 204.3 67.5 206.8 70.4C209.3 73.3 214.3 73.7 216.5 70.4C218.7 67.1 219.4 53.9 220.0 50.6" class="f-c2 none" stroke-width="3"/><polygon points="220.0 50.6 214.1 58.7 222.7 60.2" class="fill-c2"/><text x="220.0" y="111.5" text-anchor="middle" class="t-c2" font-size="17" font-weight="600">255 + 1 = 0</text><text x="220.0" y="134.7" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">overflow</text></svg><figcaption>With 8 bits the numbers sit on a wheel. One step past 255 lands on 0.</figcaption></figure>
+<p>Why does one more bit double the count? Take every pattern you already have. Put a 0 in front of each one, and then put a 1 in front of each one. That's two full sets.</p>
+<p>To find how many bits you need, go up the powers of 2 until you have enough. For 50 states, \(2^5=32\) is too few and \(2^6=64\) is enough, so 6 bits. Remember that the largest number is one <em>less</em> than the count, because 0 takes one of the patterns.</p>
 <h3>Adding in binary</h3>
 <p>\(1+1=10_2\), so write 0 and carry 1. For \(0110+0111\): \(6+7=13=1101_2\).</p>
+<div class="admonition ex">
+<p class="admonition-title">Carrying, column by column</p>
+<p>Add \(0110+0111\) from the right.</p>
+<ol>
+<li>\(0+1=1\). Write 1.</li>
+<li>\(1+1=10\). Write 0, carry 1.</li>
+<li>\(1+1+1=11\). Write 1, carry 1.</li>
+<li>\(0+0+1=1\). Write 1.</li>
+</ol>
+<p>Result: <code>1101</code>. It's the same as decimal addition, except that you carry at 2 and not at 10.</p>
+</div>
 <div class="admonition trap">
 <p class="admonition-title">Handy checks</p>
 <p>A binary number that ends in 1 is odd. Adding a 0 to the right doubles the number. <code>10</code> is ten only in decimal: in binary it's 2, and in hex it's 16.</p>

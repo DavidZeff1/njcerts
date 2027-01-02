@@ -10,6 +10,14 @@ axes(1,nums=False); fn(lambda x:x*x-6*x+5,w=3); pt(0,5,c="c2"); pt(1,0,c="c5"); 
 label(1,5.6,"x² − 6x + 5: starts at 5","c2",a="start",b=True); label(3,1,"(x − 1)(x − 5)","c5",b=True); label(3,.4,"zeros 1 and 5","c5",s=13); lines(4.55,-3.6,["(x − 3)² − 4","lowest (3, −4)"],"c3",a="start",b=True,s=13)
 ```
 
+Why do the forms show different things? Each makes one substitution easy.
+
+- In $x^2-6x+5$, putting in $x=0$ wipes out everything but the 5.
+- In $(x-1)(x-5)$, the value is 0 exactly when one of the factors is 0, so you can see 1 and 5.
+- In $(x-3)^2-4$, the square can't be negative. Its smallest value is 0, at $x=3$, and then the whole expression is $-4$.
+
+When a question asks for the form that "reveals" a feature, ask which number you could read off without doing any work.
+
 ### Factoring, in order
 
 1. **Take out the common factor.** $6x^3-24x = 6x(x^2-4)$
@@ -18,6 +26,17 @@ label(1,5.6,"x² − 6x + 5: starts at 5","c2",a="start",b=True); label(3,1,"(x 
     - Three terms: for $x^2+bx+c$, find two numbers that multiply to $c$ and add to $b$.
     - Four terms: group in pairs.
 3. **Check each factor** to see if it breaks down again. $6x(x^2-4)=6x(x-2)(x+2)$
+
+!!! ex "Finding the two numbers"
+    Factor $x^2-2x-24$. You need two numbers that multiply to $-24$ and add to $-2$.
+
+    1. The product is negative, so one number is positive and one is negative.
+    2. The sum is negative, so the larger one is the negative one.
+    3. Try the pairs of 24: $1,24$; $2,12$; $3,8$; $4,6$. Only 4 and 6 differ by 2.
+    4. So the numbers are 4 and $-6$: $(x+4)(x-6)$.
+    5. Multiply back to check: $x^2-6x+4x-24=x^2-2x-24$ ✓.
+
+    "Multiply to $c$, add to $b$" comes straight from multiplying out: $(x+p)(x+q)=x^2+(p+q)x+pq$.
 
 For $ax^2+bx+c$ with $a\ne1$, find two numbers that multiply to $ac$ and add to $b$, then split the middle term. For $6x^2+11x-10$: $ac=-60$, and 15 and $-4$ add to 11.
 
@@ -28,6 +47,8 @@ view(0,10,0,4.7)
 for x,y,w,h,t,c in ((2.4,2,3.4,1.7,"6x²","acc"),(5.8,2,2.4,1.7,"15x","c5"),(2.4,.7,3.4,1.3,"−4x","c5"),(5.8,.7,2.4,1.3,"−10","c2")): rect(x,y,w,h,c,solid=False,rx=0); label(x+w/2,y+h/2,t,b=True,s=18)
 label(4.1,4.1,"2x",b=True,s=17); label(7,4.1,"+ 5",b=True,s=17); label(1.9,2.85,"3x",b=True,s=17); label(1.9,1.35,"− 2",b=True,s=17); label(5.3,.25,"15 and −4 multiply to −60 and add to 11",s=13)
 ```
+
+In the split, $15x$ and $-4x$ were chosen so that both pairs share a factor. $6x^2+15x$ gives $3x(2x+5)$ and $-4x-10$ gives $-2(2x+5)$. Now $2x+5$ is common to both, so it can be taken out like any other factor. If the two parentheses don't match, check the sign you took out of the second pair.
 
 ### Why area models help
 
@@ -40,12 +61,17 @@ label(2.5,4,"x²"); label(6.5,4,"3x"); label(2.5,1,"2x"); label(6.5,1,"6")
 label(-.5,4,"x"); label(-.5,1,"2"); label(2.5,6.35,"x"); label(6.5,6.35,"3")
 ```
 
+The model also shows why $(x+3)^2$ isn't $x^2+9$. A square with side $x+3$ has an $x$ by $x$ corner and a 3 by 3 corner, but there are also two strips, each $3x$. Leaving them out leaves holes in the square. So $(x+3)^2=x^2+6x+9$.
+
 ### Solving a formula for a letter
 
 Use the same steps you would with numbers. To solve $A=P+Prt$ for $P$, the letter appears twice, so factor it out first: $A=P(1+rt)$, which gives $P=\frac{A}{1+rt}$.
 
 !!! trap "What you can and can't cancel"
     You can cancel factors, not terms. $\frac{x^2-9}{x-3}=\frac{(x-3)(x+3)}{x-3}=x+3$ is fine. $\frac{x+6}{x}$ is not 6, because $x$ is a term of the numerator, not a factor of it.
+
+Why does canceling work for factors only? Canceling means dividing the top and bottom by the same number. Dividing $(x-3)(x+3)$ by $x-3$ removes one factor and leaves the other. But dividing $x+6$ by $x$ has to divide *both* terms, which gives $1+\frac6x$. A number shows it at once: with $x=2$, $\frac{2+6}{2}=4$, not 6.
+
 ---quiz
 Q: Which is the complete factorization of $2x^3-50x$?
 * $2x(x^2-25)$
@@ -91,6 +117,21 @@ sum: Do the same thing to both sides, and flip the inequality sign when you mult
 
 Two equations are equivalent when they have the same solutions. Adding the same amount to both sides, or multiplying both sides by the same nonzero number, keeps them equivalent. That is all "moving a term across" means.
 
+!!! ex "With the reason for each step"
+    Solve $5(x-2)+4=2x+9$.
+
+    | Step | Why it's allowed |
+    |---|---|
+    | $5x-10+4=2x+9$ | distributive property |
+    | $5x-6=2x+9$ | combine like terms |
+    | $3x-6=9$ | subtract $2x$ from both sides |
+    | $3x=15$ | add 6 to both sides |
+    | $x=5$ | divide both sides by 3 |
+
+    Check in the *original* equation: $5(3)+4=19$ and $2(5)+9=19$ ✓. Checking a later line would miss a mistake made before it.
+
+Think of a balance scale. The two sides weigh the same. Whatever you do to one side, you must do to the other, or it tips. "Undo" the operations in reverse order, like taking off shoes before socks: the last thing done to $x$ is the first thing you undo.
+
 Solving a linear equation ends in one of three ways:
 
 | You reach | Solutions | Example |
@@ -99,9 +140,22 @@ Solving a linear equation ends in one of three ways:
 | a false statement, $0=5$ | none | $2x+3=2x+8$ |
 | a true statement, $0=0$ | every number | $2(x+3)=2x+6$ |
 
+The last two rows aren't failures. When the $x$'s disappear, look at what's left. If it's false, no value of $x$ could ever make the sides equal. $2x+3$ and $2x+8$ are always 5 apart. If it's true, the two sides were the same expression all along.
+
 ### Turning words into equations
 
 Name the unknown, then translate one phrase at a time. "Five less than twice a number" is $2n-5$, not $5-2n$: "less than" reverses the order.
+
+| Words | Symbols | Note |
+|---|---|---|
+| 7 more than $n$ | $n+7$ | |
+| 7 less than $n$ | $n-7$ | the order flips |
+| 7 is less than $n$ | $7<n$ | "is" makes it a comparison |
+| three times the sum of $n$ and 4 | $3(n+4)$ | "the sum" needs parentheses |
+| at least 20 | $\ge20$ | 20 or more |
+| at most 20 | $\le20$ | 20 or less |
+
+To check a translation, put in a number. Five less than twice 10 should be 15. $2(10)-5=15$ ✓, but $5-2(10)=-15$.
 
 !!! ex "Mixture"
     How many liters of 20% acid must be added to 6 liters of 50% acid to make 30% acid? Track the pure acid. $0.20x+0.50(6)=0.30(x+6)$, so $3-1.8=0.10x$ and $x=12$ liters. This makes sense: the target is closer to 20%, so you need more of the 20% solution.
@@ -126,6 +180,8 @@ curve([(2,.2),(1.4,.75),(0,.95),(-1.4,.75),(-2,.25)],"acc",2.5,head=True); curve
 label(4.1,2.35,"2 < 5",b=True,s=16); label(-4.1,2.35,"−2 > −5",b=True,s=16)
 ```
 
+You can always avoid the flip. In $7-2x<15$, add $2x$ to both sides instead: $7<15+2x$, so $-8<2x$ and $-4<x$. That is the same answer, and no negative was divided. Adding and subtracting never flip the sign, because they slide both numbers the same way along the line.
+
 ### Absolute value is distance
 
 $|x-3|$ is the distance between $x$ and 3. That makes the two cases easy:
@@ -148,6 +204,9 @@ view(-5,11,-1.1,1.9,480,160)
 nl(0,-4,10); seg(-4.3,0,-2,0,"c2",w=6); seg(8,0,10.3,0,"c2",w=6); pt(-2,0,c="c2",hollow=True); pt(8,0,c="c2",hollow=True); disc(3,0,.16,"ink")
 arrow(3,.75,-1.9,.75,"acc"); arrow(3,.75,7.9,.75,"acc"); label(.5,1.25,"5 away","acc",b=True); label(5.5,1.25,"5 away","acc",b=True)
 ```
+
+Why must it be alone first? The definition is about what's *inside* the bars: if $|\text{stuff}|=5$, then the stuff is 5 or $-5$. In $2|x+1|-4=6$, the stuff isn't equal to $6$ or $-6$, because other things have been done to it. Here $x+1=5$ or $x+1=-5$, so $x=4$ or $x=-6$.
+
 ---quiz
 Q: For what value of $k$ does $4x+k=2(2x-3)$ have infinitely many solutions?
 N: -6
@@ -202,6 +261,14 @@ poly([(0,1),(2,1),(2,2)],"c2"); poly([(2,2),(6,2),(6,4)],"c3")
 label(1,.65,"2",c="c2"); label(2.3,1.45,"1",c="c2"); label(4,1.65,"4",c="c3"); label(6.35,3,"2",c="c3")
 ```
 
+Three things to say about any slope:
+
+- **Its sign:** positive goes up to the right, and negative goes down.
+- **Its size:** a slope of 3 is steeper than $\frac13$, and $-3$ is exactly as steep as 3.
+- **Its units:** units of $y$ *per* unit of $x$. In a word problem, "per", "each", and "every" usually mark the slope.
+
+It doesn't matter which point you call first, as long as you use the same order on top and bottom. From $(1,5)$ and $(4,11)$: $\frac{11-5}{4-1}=2$ and $\frac{5-11}{1-4}=\frac{-6}{-3}=2$. Mixing the orders gives $-2$.
+
 ### Three forms
 
 | Form | Use it when |
@@ -211,6 +278,18 @@ label(1,.65,"2",c="c2"); label(2.3,1.45,"1",c="c2"); label(4,1.65,"4",c="c3"); l
 | $Ax+By=C$ | two things add to a total, or you want both intercepts |
 
 From standard form the slope is $-\frac AB$. To find an intercept, set the other variable to 0.
+
+!!! ex "A line through two points"
+    Find the line through $(2,7)$ and $(6,-1)$.
+
+    1. Slope: $\dfrac{-1-7}{6-2}=\dfrac{-8}{4}=-2$.
+    2. Use either point: $y-7=-2(x-2)$.
+    3. Simplify: $y=-2x+11$.
+    4. Check with the *other* point: $-2(6)+11=-1$ ✓.
+
+    Point-slope form is the slope formula in disguise. Take $m=\frac{y-y_1}{x-x_1}$ and multiply both sides by $x-x_1$.
+
+Where does $-\frac AB$ come from? Solve $Ax+By=C$ for $y$: $By=-Ax+C$, so $y=-\frac ABx+\frac CB$. The number in front of $x$ is the slope.
 
 ### Special slopes
 
@@ -225,11 +304,18 @@ fr(4.3,"slope undefined"); seg(6,1.3,6,3.8,"c2",w=4); label(6.3,2.55,"run 0",a="
 fr(8.5,"2/3 and −3/2"); O=(10.2,2.3); seg(O[0]-1.35,O[1]-.9,O[0]+1.35,O[1]+.9,"acc",w=4); seg(O[0]-.8,O[1]+1.2,O[0]+.8,O[1]-1.2,"c2",w=4); sq(O,(O[0]+3,O[1]+2),(O[0]-2,O[1]+3),n=13)
 ```
 
+**Why flip and change the sign?** Picture a slope triangle with run 3 and rise 2. Turn it a quarter turn. The side that went across now goes up, and the side that went up now goes across, in the opposite direction. So run and rise trade places and one of them changes sign: $\frac23$ becomes $-\frac32$.
+
+**Why is a vertical line undefined and not 0?** Slope asks how much you rise for each step across. A flat line rises 0 for each step, which is a fine answer. A vertical line never takes a step across, so the question has no answer.
+
 !!! ex "Perpendicular through a point"
     Find the line through $(4,1)$ perpendicular to $2x-3y=6$. That line has slope $\frac23$, so use $-\frac32$: $y-1=-\frac32(x-4)$, or $y=-\frac32x+7$.
 
 !!! trap "Reading slope from a graph"
     Check the scale on each axis before counting squares. If each square is 1 across and 10 up, a line that rises one square per square has slope 10. Questions use unequal scales for this reason.
+
+The cure is to read two points off the axes, with their labels, and use the formula. Counting squares measures the picture. The formula measures the numbers.
+
 ---quiz
 Q: What is the slope of the line through $(-2,7)$ and $(4,-5)$?
 N: -2
@@ -287,6 +373,18 @@ for i,(t,u) in enumerate((("one solution","x = 4"),("no solution","0 = 7"),("inf
     if i==2: seg(X+.4,1.7,X+3.1,3.5,"c2",w=3)
 ```
 
+You can often tell which case you have before solving. Write both in the form $y=mx+b$. Different slopes must cross once. Equal slopes never cross, unless the intercepts are equal too, and then it's one line written twice. For example, $2x+4y=10$ and $x+2y=5$ look different, but the first is just double the second.
+
+!!! ex "Substitution, step by step"
+    $y=2x-1$ and $3x+2y=19$.
+
+    1. The first equation says that $y$ and $2x-1$ are the same number. So replace $y$ in the second: $3x+2(2x-1)=19$.
+    2. Now there is only one unknown: $7x-2=19$, so $x=3$.
+    3. Go back for $y$: $y=2(3)-1=5$.
+    4. Check in the equation you haven't just used: $3(3)+2(5)=19$ ✓.
+
+    Keep the parentheses in step 1. Without them the 2 multiplies only the $2x$, and not the $-1$.
+
 ### Substitution or elimination
 
 Use **substitution** when a variable is already alone, such as $y=2x-1$. Use **elimination** when both equations look like $Ax+By=C$. Multiply so that one variable has opposite coefficients, then add.
@@ -294,8 +392,12 @@ Use **substitution** when a variable is already alone, such as $y=2x-1$. Use **e
 !!! ex "Elimination"
     $3x+2y=16$ and $5x-4y=12$. Double the first equation: $6x+4y=32$. Add: $11x=44$, so $x=4$ and $y=2$. Adding works because you are adding equal amounts to both sides.
 
+Why does elimination aim for opposites? Each equation has two unknowns, and you can't solve for two at once. Adding $4y$ and $-4y$ makes $y$ vanish, which leaves one unknown. If the coefficients don't match, as in $3y$ and $4y$, multiply one equation by 4 and the other by 3 to get $12y$ in both, then subtract.
+
 !!! ex "Tickets"
     A show sold 200 tickets for \$1,900. Adults paid \$12 and students paid \$5. One equation counts tickets, $a+s=200$, and the other counts dollars, $12a+5s=1900$. Substituting $s=200-a$ gives $7a=900$, and $a\approx128.6$. That isn't a whole number, so the figures in the problem can't be right. Checking whether an answer makes sense is part of modeling.
+
+Most word problems with two unknowns follow this shape: one equation counts *things*, and the other counts their *value* (money, weight, points). Writing a small table with a row for each kind of thing and columns for number, value each, and total value keeps them apart.
 
 ### A line and a parabola
 
@@ -316,6 +418,10 @@ axes(1)
 poly([(-3,-1.5),(10/3,5/3),(-1,6),(-3,6)],"acc")
 fn(lambda x:-x+5); fn(lambda x:.5*x,c="c2",d=True)
 ```
+
+Why does one test point settle a whole side? The line is where the two sides of the inequality are equal. To go from "less than" to "greater than" you have to pass through "equal", so the answer can change only when you cross the line. Everywhere on one side gives the same answer. If the line passes through $(0,0)$, choose a different test point, such as $(1,0)$.
+
+A **corner** of the overlap is where two boundary lines meet, so you find it by solving those two equations. Problems about the greatest profit or lowest cost always have their answer at a corner, because moving along an edge keeps raising the value or keeps lowering it until the edge ends.
 
 !!! trap "Finish the question"
     You solve for $x$, but the question asks for $x+y$, or for the number of students rather than adults. The value of $x$ is usually one of the wrong options.
@@ -363,11 +469,26 @@ axes(1); fn(lambda x:x*x-4*x+3); seg(2,-2,2,5,"c2",True,1.5)
 pt(1,0); pt(3,0); pt(2,-1,"(2, −1)",dy=36,dx=26); pt(0,3,"(0, 3)",dx=30,dy=6)
 ```
 
+Why is the axis at $-\frac{b}{2a}$? A parabola is symmetric, so the axis sits halfway between any two points at the same height. In $y=ax^2+bx+c$, the height is $c$ when $x=0$. It is $c$ again when $ax^2+bx=0$, that is, at $x=-\frac ba$. Halfway between 0 and $-\frac ba$ is $-\frac{b}{2a}$.
+
+The size of $a$ sets the width. At one step from the vertex the graph has moved $a$, and at two steps $4a$. So a large $a$ makes a narrow parabola and a small $a$ a wide one.
+
 ### Which method to use
 
 1. **Square roots** if there's no $x$ term: $3(x-2)^2=48$ gives $x-2=\pm4$.
 2. **Factoring** if it factors quickly: $x^2-4x+3=(x-1)(x-3)=0$. This works because a product is 0 only when one of the factors is 0.
 3. **The formula** for everything else: $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$.
+
+!!! ex "One equation, three ways"
+    Solve $x^2-6x+5=0$.
+
+    - **Factoring:** $(x-1)(x-5)=0$, so $x=1$ or 5.
+    - **Completing the square:** $x^2-6x=-5$. Add 9 to both sides: $(x-3)^2=4$. So $x-3=\pm2$, and $x=5$ or 1.
+    - **Formula:** $x=\dfrac{6\pm\sqrt{36-20}}{2}=\dfrac{6\pm4}{2}$, which is 5 or 1.
+
+    All three agree, so choose the quickest. Factoring is fast when the numbers are friendly. If you haven't found the pair in about 20 seconds, use the formula.
+
+Don't forget the $\pm$ when you take a square root. $x^2=16$ asks which numbers have a square of 16, and there are two of them.
 
 **Completing the square** turns $x^2+bx$ into a square by adding $\left(\frac b2\right)^2$. For $x^2-6x+2$: half of $-6$ is $-3$, its square is 9, so it equals $(x-3)^2-9+2=(x-3)^2-7$. Now you can read the vertex, $(3,-7)$. The quadratic formula is this process done once with letters.
 
@@ -398,6 +519,8 @@ for i,(k,t,u,c) in enumerate(((-.9,"positive","2 real solutions","acc"),(0,"zero
 
 For $ax^2+bx+c=0$ the solutions add to $-\frac ba$ and multiply to $\frac ca$. That's a fast way to check your work.
 
+You can see why by multiplying out $a(x-r)(x-s)=ax^2-a(r+s)x+ars$. Matching this with $ax^2+bx+c$ gives $b=-a(r+s)$ and $c=ars$. For $2x^2-7x+3=0$, the solutions should add to $\frac72$ and multiply to $\frac32$. They are 3 and $\frac12$ ✓.
+
 !!! ex "Projectile"
     A ball's height is $h=-16t^2+64t+80$ feet. The highest point is at $t=-\frac{64}{2(-16)}=2$ seconds, where $h=144$ feet. It lands when $h=0$: $-16(t^2-4t-5)=0$ gives $t=5$ or $t=-1$. Reject $-1$, because time starts at 0.
 
@@ -408,6 +531,9 @@ axes(1,40,xl="seconds",yl="feet"); fn(lambda t:-16*t*t+64*t+80,0,5,w=3.5); fn(la
 
 !!! trap "Set it equal to zero first"
     $(x-2)(x+3)=6$ does *not* mean $x-2=6$ or $x+3=6$. Expand to $x^2+x-12=0$, then factor. Also don't divide $x^2=5x$ by $x$, because that throws away the solution $x=0$.
+
+Why does this only work with 0? Zero is special. If two numbers multiply to 0, one of them has to be 0. But if two numbers multiply to 6, they could be 2 and 3, or 12 and $\frac12$, or endless others. Knowing the product is 6 tells you nothing about either factor alone. Here the real solutions are $x=3$ and $x=-4$, and $(3-2)(3+3)=6$ ✓.
+
 ---quiz
 Q: What are the solutions of $x^2=5x$?
 * $x=5$ only
@@ -452,6 +578,8 @@ If $f(c)=0$, then $(x-c)$ is a factor, and the graph meets the $x$-axis at $c$. 
 
 It is a special case of the **Remainder Theorem**: when you divide $f(x)$ by $x-c$, the remainder is $f(c)$. So you can find the remainder of $x^3-4x+1$ divided by $x-2$ without dividing: $f(2)=8-8+1=1$.
 
+Here is why the Remainder Theorem is true. Dividing 17 by 5 gives $17=5\cdot3+2$. Dividing a polynomial by $x-c$ works the same way: $f(x)=(x-c)\cdot q(x)+r$. Now put in $x=c$. The first part becomes 0 times something, and all that's left is $f(c)=r$. If that remainder is 0, then $f(x)=(x-c)\cdot q(x)$, so $x-c$ is a factor. That is the Factor Theorem.
+
 ### End behavior
 
 Far from zero the leading term outgrows everything else, so look only at its degree and sign.
@@ -468,6 +596,10 @@ for i,(t,u,g,c) in enumerate((("even, +","up, up",lambda x:x**4-1.6*x*x,"acc"),(
     for s in (-1,1): y=g(1.41*s); q=1 if y>0 else -1; arrow(X+1.21*s,2.7+g(1.367*s),X+1.28*s,2.7+y+.15*q,c,3.5)
 ```
 
+Numbers show how completely the leading term wins. In $f(x)=x^3-100x$, at $x=5$ the second term is larger: $125-500=-375$. At $x=100$, it is $1{,}000{,}000-10{,}000$, and the second term hardly matters. At $x=1000$ it is a hundredth of a percent.
+
+You don't need the table if you remember two shapes. Even degrees behave like $x^2$ and odd degrees like $x^3$. Then a negative leading coefficient flips the picture over.
+
 ### Multiplicity
 
 If a factor appears twice, as in $(x-1)^2$, the graph **touches** the axis at 1 and turns back, because a square doesn't change sign. If it appears an odd number of times, the graph **crosses**.
@@ -476,6 +608,10 @@ If a factor appears twice, as in $(x-1)^2$, the graph **touches** the axis at 1 
 view(-3.6,3.6,-2.2,3,400,230)
 axes(1); fn(lambda x:.4*(x+2)*(x-1)**2); pt(-2,0,"crosses",dx=-32); pt(1,0,"touches",dy=34)
 ```
+
+Look at the signs near the zero. In $0.4(x+2)(x-1)^2$, just left of 1 and just right of 1 the square is positive both times, so $f$ stays on the same side of the axis. Near $-2$, the factor $x+2$ goes from negative to positive, so $f$ changes sign and the graph must cross.
+
+**From graph to equation.** Read each zero, decide whether the graph crosses or touches, and write a factor for each. Then use one more point to find the number in front. If a graph crosses at $-2$, touches at 1, and passes through $(0,0.8)$, then $a(0+2)(0-1)^2=0.8$, so $a=0.4$.
 
 ### Finding all the zeros
 
@@ -492,8 +628,21 @@ axes(1,2,nums=False); fn(lambda x:x**3-2*x*x-5*x+6,w=3.5)
 for x,t,c,dx,a in ((-2,"x + 2","c2",-.25,"end"),(1,"x − 1","c5",.3,"start"),(3,"x − 3","c3",.3,"start")): pt(x,0,c=c); label(x+dx,1,t,c,a=a,b=True,s=15) if x!=3 else label(x+.3,-1.2,t,c,a="start",b=True,s=15)
 ```
 
+How do you do the division? **Synthetic division** uses only the coefficients. For $x^3-2x^2-5x+6$ divided by $x-1$:
+
+| | $x^3$ | $x^2$ | $x$ | constant |
+|---|---|---|---|---|
+| coefficients | 1 | $-2$ | $-5$ | 6 |
+| add 1 × the previous result | | 1 | $-1$ | $-6$ |
+| result | 1 | $-1$ | $-6$ | **0** |
+
+Bring down the 1. Multiply it by 1 and add to $-2$, which gives $-1$. Multiply that by 1 and add to $-5$, which gives $-6$. Multiply that by 1 and add to 6, which gives 0, the remainder. The results $1,-1,-6$ are the coefficients of $x^2-x-6$. If a power is missing, write 0 for it.
+
 !!! trap "Signs"
     A zero at $x=-2$ gives the factor $(x+2)$, not $(x-2)$. And dividing by $x+2$ means evaluating at $-2$.
+
+The reason is that a factor has to be 0 at its zero. At $x=-2$, $x+2=0$ but $x-2=-4$. To check any factor, put the zero in and see that you get 0.
+
 ---quiz
 Q: What is the remainder when $2x^3-3x^2+5$ is divided by $x+1$?
 N: 0
@@ -538,6 +687,12 @@ $$\frac{x^2-x-6}{x^2-9}=\frac{(x-3)(x+2)}{(x-3)(x+3)}=\frac{x+2}{x+3},\qquad x\n
 
 To add, get a common denominator, as with ordinary fractions: $\frac{2}{x}+\frac{3}{x+1}=\frac{2(x+1)+3x}{x(x+1)}=\frac{5x+2}{x(x+1)}$.
 
+Why does the restriction survive? $\frac{x+2}{x+3}$ is perfectly happy at $x=3$, where it equals $\frac56$. But the original has $\frac{0}{0}$ there, which has no value. The two expressions agree everywhere *except* at 3, so they are equal only if you say "$x\ne3$". Forgetting this is like saying two people have the same address when one of them doesn't have a house.
+
+!!! ex "Subtracting: watch the second numerator"
+    $$\frac{5}{x-1}-\frac{x+3}{x(x-1)}=\frac{5x-(x+3)}{x(x-1)}=\frac{4x-3}{x(x-1)}$$
+    The minus sign applies to the whole of $x+3$. Writing $5x-x+3$ is the most common error in this kind of problem.
+
 ### Graphs
 
 - A factor that cancels makes a **hole**.
@@ -550,6 +705,14 @@ axes(1,nums=False); fn(lambda x:(x+2)/(x+3),-8,-3.02); fn(lambda x:(x+2)/(x+3),-
 seg(-3,-4,-3,6,"c2",True,1.5); seg(-8,1,4,1,"c2",True,1.5); label(-3.7,-3.4,"x = −3",c="c2",a="end"); label(3,1.5,"y = 1",c="c2")
 ```
 
+Each feature has a reason.
+
+- **Hole:** near a canceled factor the value settles down, but at that exact point there is $\frac00$, so one point is missing.
+- **Vertical asymptote:** the bottom gets close to 0 while the top doesn't. Dividing by a tiny number gives a huge one: $\frac{5}{0.001}=5000$.
+- **Horizontal asymptote:** far out, only the leading terms matter. In $\frac{3x^2+1}{2x^2-x}$ the value gets close to $\frac{3x^2}{2x^2}=\frac32$.
+
+A graph can never cross a vertical asymptote, because there is no value there. It *can* cross a horizontal one, which only describes what happens far away.
+
 ### Solving equations
 
 Multiply both sides by the common denominator. For $\frac{x}{x-2}=\frac{2}{x-2}+3$, multiplying by $x-2$ gives $x=2+3x-6$, so $x=2$. But $x=2$ makes the original denominators zero. The equation has **no solution**, and 2 is called **extraneous**.
@@ -561,6 +724,15 @@ view(-8,13,-6,6.5,480,290)
 axes(2,2,nums=False); fn(lambda x:sqrt(x+7),-7,13,w=3.5); fn(lambda x:-sqrt(x+7),-7,13,"muted",True); fn(lambda x:x-5,c="c2",w=3); pt(9,4,c="c5"); pt(2,-3,c="bad",hollow=True)
 label(8.6,5.4,"x = 9 works","c5",b=True,a="end"); label(1.3,-5.1,"x = 2 is extraneous","bad",b=True,a="start"); label(-3.4,2.9,"√(x + 7)","acc",b=True); label(5.3,-1.2,"x − 5","c2",b=True,a="start")
 ```
+
+!!! ex "A shared-work problem"
+    Ana paints a room in 6 hours and Ben in 3. How long do they take together?
+
+    1. In one hour Ana paints $\frac16$ of the room and Ben paints $\frac13$.
+    2. Together, in one hour, they paint $\frac1t$ of it: $\frac16+\frac13=\frac1t$.
+    3. Multiply by $6t$: $t+2t=6$, so $t=2$ hours.
+
+    Adding the times (9 hours) or averaging them (4.5) can't be right, because Ben alone needs only 3. Rates add, and times don't.
 
 ### Why extra answers appear
 
@@ -577,6 +749,9 @@ def row(y,t,z,s):
 row(3.9,"x − 1",1,"−−+"); row(3,"x + 2",-2,"−++"); seg(-6.4,2.5,5,2.5,"muted",w=1); row(2,"quotient",0,"+−+")
 seg(-2,.3,-2,4.3,"muted",True,1.5); seg(1,.3,1,4.3,"muted",True,1.5); nl(0,-4,4); seg(-4.5,0,-2,0,"c5",w=6); seg(1,0,4.5,0,"c5",w=6); pt(-2,0,c="c5",hollow=True); pt(1,0,c="c5",hollow=True)
 ```
+
+The sign problem has a simple cause. Multiplying an inequality by a negative number flips it. But $x+2$ is negative for some values of $x$ and positive for others, so you would have to flip for some and not for others. A sign chart avoids this. The fraction can only change sign where its top or bottom is 0, so one test value settles each interval.
+
 ---quiz
 Q: What is the solution set of $\sqrt{2x+3}=x$?
 * $\{-1,3\}$

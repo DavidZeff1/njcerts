@@ -27,6 +27,17 @@ for X,Y,t,u,L in ((0,4,"Corresponding","same corner: equal",((0,0,th,"acc"),(1,0
 
 The converses are also true: if corresponding angles are equal, the lines must be parallel. That's how you *prove* lines are parallel.
 
+Why only two sizes? Slide one parallel line along the crossing line until it lands on the other. Parallel lines tilt the same way, so the corners fit exactly on top of each other. That shows corresponding angles are equal. At each crossing, angles next to each other make a straight line and add to 180°. Everything else follows from those two facts.
+
+!!! ex "With algebra"
+    Two parallel lines are cut by a third. Same-side interior angles measure $(3x+10)^\circ$ and $(2x+20)^\circ$.
+
+    1. Same-side interior angles add to 180°: $3x+10+2x+20=180$.
+    2. $5x=150$, so $x=30$.
+    3. The angles are 100° and 80°, which do add to 180° ✓.
+
+    If you had set them equal you would have got $x=10$, with both angles 40°. To check which relationship applies, look at the picture: one angle is clearly wide and the other narrow, so they can't be equal.
+
 ### Angle sums
 
 A triangle's angles add to 180°. Draw a line through the top vertex parallel to the base, and alternate interior angles bring all three angles together on a straight line.
@@ -37,6 +48,8 @@ A,B,C=(1,.6),(9,.6),(3.8,4); seg(.3,4,9.7,4,"muted",True); poly([A,B,C],"ink",Fa
 ang(A,B,C,.95,"acc","a",.6); ang(B,A,C,1.15,"c2","b",.65); ang(C,A,B,.9,"c5","c",.6)
 ang(C,(.3,4),A,.95,"acc","a",.6); ang(C,(9.7,4),B,1.15,"c2","b",.65); par((.3,4),(9.7,4),1,at=.85); par(A,B,1); label(5,4.6,"a + b + c = 180°",b=True,s=16)
 ```
+
+A result that saves time: an **exterior angle of a triangle** equals the sum of the two inside angles it doesn't touch. If those are 50° and 60°, the third inside angle is 70°, and the outside angle next to it is $180-70=110=50+60$.
 
 An $n$-sided polygon splits into $n-2$ triangles from one vertex, so its interior angles add to
 
@@ -52,8 +65,13 @@ for i,n in enumerate((4,5,6)):
 
 The **exterior** angles, one at each corner, always add to **360°**, because walking once around the shape turns you through one full circle. For a regular polygon that is the quick route: each exterior angle is $\frac{360}{n}$, and the interior angle is 180° minus that.
 
+To see why the exterior angles make one full turn, imagine walking around a park with $n$ corners. At each corner you turn by the exterior angle. When you are back at the start, facing the way you began, you have turned exactly once around. It doesn't matter how many corners there were. The interior sum does depend on $n$, because each new side adds another triangle.
+
 !!! ex "How many sides?"
     A regular polygon has interior angles of 156°. The exterior angle is 24°, and $360\div24=15$ sides.
+
+!!! ex "A missing angle"
+    Four angles of a pentagon are 100°, 120°, 95°, and 110°. The five add to $(5-2)\cdot180=540^\circ$. The four given add to 425°, so the last is 115°. Be careful to subtract from 540 and not from 360, which is the sum for a *quadrilateral's* inside angles.
 
 ### Tessellation
 
@@ -72,6 +90,9 @@ wedge(7.5,2.9,1.25,72,108,"bad",tint=False); label(7.5,4.55,"36° gap",c="bad",b
 
 !!! trap "Not drawn to scale"
     Use only what is stated or marked. Two lines that look parallel may not be.
+
+Diagrams are often drawn slightly wrong on purpose. What you *may* assume is that lines drawn straight are straight and that points are in the order shown. What you may *not* assume is equal lengths, right angles, or parallel lines, unless there is a mark or a sentence that says so.
+
 ---quiz
 Q: Each interior angle of a regular polygon is $150^\circ$. How many sides does it have?
 N: 12
@@ -117,6 +138,10 @@ ang(C,A,B,.75,"c2"); ang(A,B,C,.9,"acc"); ang(B,A,C,1.4,"c5"); seg(*A,*B,"c2",w=
 label(4.2,-.45,"longest",c="c2",b=True); label(6.1,2.2,"middle",c="acc",b=True,a="start"); label(.9,2.1,"shortest",c="c5",b=True,a="end"); label(2.5,4.05,"largest angle",c="c2",b=True)
 ```
 
+Why must two sides beat the third? The straight line is the shortest way between two points. Going from $A$ to $B$ by way of $C$ can't be shorter than going directly. With sticks of 3, 4, and 10, lay the 10 flat and attach the others to its ends. Together they reach only 7, so they can't meet.
+
+To find the range for a third side quickly, subtract and add: with 5 and 9 it is between $9-5$ and $9+5$, and never equal to either one.
+
 ### Pythagorean theorem
 
 $a^2+b^2=c^2$, where $c$ is the hypotenuse, opposite the right angle. One proof fits in a picture. Put four copies of the triangle in a square of side $a+b$ and the empty middle is a square of side $c$.
@@ -126,6 +151,13 @@ view(-.7,7.4,-.6,7.4,300)
 for t in ([(0,0),(3,0),(0,4)],[(3,0),(7,0),(7,3)],[(7,3),(7,7),(4,7)],[(4,7),(0,7),(0,4)]): poly(t,"c2")
 poly([(3,0),(7,3),(4,7),(0,4)],"acc"); label(3.5,3.5,"c²",b=True,s=18); label(1.5,-.35,"a"); label(5,-.35,"b"); label(-.35,2,"b"); label(-.35,5.5,"a")
 ```
+
+Here is the algebra of that picture. The big square has area $(a+b)^2=a^2+2ab+b^2$. It's also four triangles plus the middle: $4\cdot\frac12ab+c^2=2ab+c^2$. Both count the same area, so $a^2+2ab+b^2=2ab+c^2$. Take $2ab$ from each side and the theorem is left.
+
+!!! ex "Which square goes where?"
+    - *Legs 6 and 9.* $c=\sqrt{36+81}=\sqrt{117}=3\sqrt{13}\approx10.8$.
+    - *Hypotenuse 10, leg 6.* $b=\sqrt{100-36}=8$. You subtract here because the longest side is already known.
+    - *Sides 7, 10, 13: what kind of triangle?* $49+100=149$ and $13^2=169$. The long side is longer than a right angle would make it, so that angle is obtuse.
 
 It works both ways. If $a^2+b^2=c^2$, there's a right angle. If $a^2+b^2>c^2$ the triangle is acute, and if it is less, obtuse.
 
@@ -157,6 +189,11 @@ label(6.45,.4,"x",b=True,s=16); label(6,2.9,"2x",b=True,s=16); label(7.95,2,"x�
 | 30-60-90 | $x,\ x\sqrt3,\ 2x$ | half of an equilateral triangle |
 
 In a 30-60-90, $x$ is opposite the 30° angle, and the hypotenuse is twice that side.
+
+!!! ex "Getting the side you need"
+    In a 30-60-90 triangle the side opposite 60° is 12. That side is $x\sqrt3$, so $x=\frac{12}{\sqrt3}=\frac{12\sqrt3}{3}=4\sqrt3$. The hypotenuse is $2x=8\sqrt3$. Always find $x$, the shortest side, first. The other two come from it.
+
+Where does $\sqrt3$ come from? Start with an equilateral triangle with sides $2x$ and cut it in half. The half has hypotenuse $2x$ and short leg $x$, so the other leg is $\sqrt{(2x)^2-x^2}=\sqrt{3x^2}=x\sqrt3$.
 
 ### Special segments
 
@@ -193,6 +230,8 @@ view(0,10,0,4.6)
 A,B,C=(1,.7),(9,.7),(3.4,4.2); M,N=((A[0]+C[0])/2,2.45),((B[0]+C[0])/2,2.45); poly([A,B,C],"acc"); seg(*M,*N,"c2",w=4)
 tick(A,M); tick(M,C); tick(B,N,2); tick(N,C,2); par(M,N,1,"c2",.25); par(A,B,1,at=.25); label(4.3,2.1,"5",c="c2",b=True,s=17); label(5,.3,"10",b=True,s=17)
 ```
+
+Each center has a reason to be where it is. A point on an angle bisector is equally far from the two sides, so where all three bisectors meet is equally far from all three sides. That makes it the center of a circle that fits inside. A point on a perpendicular bisector is equally far from the two *corners*, so that meeting point is the center of a circle through all three corners. The centroid is the balance point: a cardboard triangle will sit level on a pencil placed there.
 
 !!! trap "Which side is the hypotenuse?"
     If a right triangle has sides 5 and 13, the third isn't automatically $\sqrt{25+169}$. If 13 is the hypotenuse, the third side is 12.
@@ -276,9 +315,21 @@ for i,(t,u,V,c) in enumerate((("Parallelogram","bisect",((.1,0),(1.9,0),(2.6,1.6
     label(X+1.35,1.25,t,b=True); label(X+1.35,.8,u,c="c2",b=True,s=13)
 ```
 
+Why do a parallelogram's diagonals cut each other in half? Look at two of the triangles they make, on opposite sides. The parallel sides give equal alternate interior angles, and the opposite sides are equal. So the triangles match by ASA, and the two halves of each diagonal match too.
+
+Add a right angle and the two diagonals become hypotenuses of identical triangles, so they're equal. That's how builders check a door frame: they measure both diagonals. If they are equal (and opposite sides are equal), the corners are square.
+
+!!! ex "Using a property"
+    The diagonals of a rhombus are 10 and 24. Find the side. The diagonals cut each other in half at right angles, so each quarter is a right triangle with legs 5 and 12. The side is the hypotenuse, 13.
+
 The diagonals tell you a lot. If they bisect each other it's a parallelogram. If they are also equal it's a rectangle, and if they are also perpendicular it's a rhombus.
 
 In an **isosceles trapezoid** the legs are equal, base angles are equal, and the diagonals are equal. A **kite** has two pairs of equal *neighboring* sides and perpendicular diagonals.
+
+!!! ex "Angles in a parallelogram"
+    One angle is $(2x+10)^\circ$ and a *neighboring* one is $(3x-5)^\circ$. Neighbors are same-side interior angles between parallel lines, so they add to 180°: $5x+5=180$ and $x=35$. The angles are 80° and 100°. Opposite angles would have been set equal instead.
+
+A trapezoid's **midsegment** joins the midpoints of the legs. Its length is the average of the two bases, so with bases 8 and 14 it is 11.
 
 ### Proving a quadrilateral is a parallelogram
 
@@ -295,9 +346,13 @@ for i,t in enumerate(("both pairs parallel","both pairs equal","opposite angles 
     if i==4: seg(*A,*B,"c2",w=4); seg(*D,*C,"c2",w=4); par(A,B,1,at=.35); par(D,C,1,at=.35); tick(A,B,at=.65); tick(D,C,at=.65)
 ```
 
+Why isn't one pair of parallel sides plus the *other* pair equal enough? An isosceles trapezoid has exactly that, and it isn't a parallelogram. The parallel pair and the equal pair must be the *same* pair. Looking for a shape that passes the test but isn't what you want is how you check any proposed rule.
+
 ### Definitions
 
 A good definition has exactly what is needed to pin the shape down. "A rectangle is a parallelogram with one right angle" is enough, because the other three right angles follow. "A rectangle has two long sides and two short sides" is wrong, because it leaves out squares.
+
+Think of the family as nested boxes. Everything true of *all* parallelograms is true of rectangles, because rectangles are parallelograms. It doesn't go back the other way. So "every square is a rhombus" is true, "every rhombus is a square" is false, and "some rhombuses are squares" is true. For *always, sometimes, never* questions, try to draw one example that fits and one that doesn't. If you can draw both, the answer is "sometimes".
 
 !!! trap "Trapezoids"
     Some books define a trapezoid as having *exactly* one pair of parallel sides, and others say *at least* one. Under "at least one", every parallelogram is a trapezoid. If a question depends on this, it will give the definition.
@@ -371,9 +426,23 @@ poly([(1,1),(4,1),(4,3)]); poly([(-1,1),(-4,1),(-4,3)],"c2"); poly([(-1,-1),(-4,
 label(3.1,1.6,"A",b=True); label(-3.1,1.6,"B",b=True); label(-3.1,-1.6,"C",b=True)
 ```
 
+!!! ex "Find the image"
+    Triangle with corners $(1,2)$, $(4,2)$, $(4,6)$, rotated 90° counterclockwise about the origin. The rule $(x,y)\to(-y,x)$ gives $(-2,1)$, $(-2,4)$, $(-6,4)$. Check a length: the side from $(1,2)$ to $(4,2)$ was 3 across, and now it's 3 up. The length stayed the same and the direction turned.
+
+!!! ex "Turning about a point that isn't the origin"
+    Rotate $(5,3)$ by 180° about $(2,1)$.
+
+    1. Measure from the center: $(5-2,\,3-1)=(3,2)$.
+    2. Turn: $(-3,-2)$.
+    3. Add the center back: $(-1,-1)$.
+
+    The rules in the table assume the center is the origin. Shift so that it is, use the rule, and shift back.
+
 The first three kinds are **rigid motions**. Two figures are *congruent* exactly when a sequence of rigid motions takes one to the other. They are *similar* when you also need a dilation. Those are the definitions modern courses use.
 
 Reflections reverse orientation: if $A,B,C$ run clockwise, their images run counterclockwise. Translations and rotations don't. So two reflections together make a rotation (if the mirror lines cross) or a translation (if the lines are parallel).
+
+Why define congruence by motions? "Same size and shape" is only a feeling until you say how to check it. Rigid motions give the test: if you can slide, turn, and flip one figure exactly onto the other, they match. This covers curved figures as well, where there are no sides and angles to compare.
 
 ### Order can matter
 
@@ -387,6 +456,8 @@ pt(2,1,c="ink"); label(2.25,1.1,"start (2, 1)",a="start",b=True); pt(2,-1,c="acc
 pt(-1,2,c="c2",hollow=True); label(-1.2,2.3,"turn",c="c2",a="end",b=True); pt(-1,-2,c="c2"); label(-1.2,-2.4,"turn, then flip",c="c2",a="end",b=True)
 ```
 
+When does order *not* matter? Two translations can be done in either order, and so can two rotations about the same center. Mixing kinds usually matters, so follow the steps in the order given and write down the point after each one.
+
 ### Symmetry
 
 A figure has **line symmetry** if a reflection leaves it looking the same, and **rotational symmetry** if a turn of less than 360° does. A regular $n$-gon has $n$ lines of symmetry and turns onto itself every $\frac{360}{n}$ degrees. A parallelogram that isn't a rectangle or rhombus has 180° rotational symmetry and *no* lines of symmetry. Students often think the diagonal is one. Folding a paper parallelogram shows that it isn't.
@@ -399,6 +470,9 @@ for i,n in enumerate((3,4,6)):
     lines(X,.35,[f"{n} mirror lines",f"turns every {360//n}°"],b=True,s=13)
 poly([(9.2,1.6),(11,1.6),(11.8,3),(10,3)],"c2"); disc(10.5,2.3,.09,"ink"); curve([(11.05,2.3),(10.85,2.7),(10.4,2.8),(10,2.5)],"ink",2,head=True); lines(10.5,.35,["0 mirror lines","turns every 180°"],b=True,s=13)
 ```
+
+!!! ex "Counting symmetries"
+    A regular hexagon has 6 mirror lines: 3 through opposite corners and 3 through the middles of opposite sides. It fits onto itself every $360\div6=60^\circ$. So a turn of 120° works too, because it's two turns of 60°, but 90° doesn't.
 
 !!! trap "Dilation of area"
     A dilation by $k$ multiplies lengths by $k$, areas by $k^2$, and volumes by $k^3$.
@@ -416,6 +490,9 @@ seg(.3,1.6,1.1,1.6,"acc",w=5); seg(.3,3,1.9,3,"acc",w=5); tick((.3,3),(1.9,3)); 
 poly([(2.9,1.5),(3.9,1.5),(3.9,2.5),(2.9,2.5)],"c5"); [poly([(4.3+i,1.5+j),(5.3+i,1.5+j),(5.3+i,2.5+j),(4.3+i,2.5+j)],"c5") for i in (0,1) for j in (0,1)]; label(4.6,.5,"area × 4",b=True)
 cube(7.1,1.5,.9,1,"acc"); cube(8.9,1.5,1.8,2,"acc"); label(9.4,.5,"volume × 8",b=True)
 ```
+
+Each length is multiplied by $k$, and area multiplies two lengths, so $k$ comes in twice. Volume multiplies three. A photo enlarged from 4 × 6 to 12 × 18 has sides 3 times as long but needs $3^2=9$ times as much paper. Going backwards, if the area became 25 times as large, the scale factor was $\sqrt{25}=5$.
+
 ---quiz
 Q: The point $(3,-5)$ is rotated 90° counterclockwise about the origin. Where does it land?
 *= $(5,3)$
@@ -476,6 +553,10 @@ seg(0,0,8.4,0); seg(0,0,4,3.6,"acc"); seg(4,3.6,2.2,0,"c2"); seg(4,3.6,5.8,0,"c2
 label(1.45,2.1,"same"); label(2.35,1.5,"same",c="c2",s=12); label(5.6,1.7,"same",c="c2",s=12); label(1.35,.4,"same",s=12)
 ```
 
+Why are three parts enough? Try to build the triangle. With SAS, lay down one side, open the angle, and measure off the second side. Both ends of the third side are now fixed, and there's only one way to join them. With AAA you never measure a length, so you could build it on a phone or on a football field.
+
+Name matching corners in the same order. $\triangle ABC\cong\triangle DEF$ says that $A$ matches $D$, $B$ matches $E$, and $C$ matches $F$. So $BC$ must match $EF$, and you can read it from the letters without looking at the picture.
+
 Once triangles are congruent, all their remaining parts match too. Proofs shorten this to **CPCTC**: corresponding parts of congruent triangles are congruent.
 
 ### Similarity
@@ -493,6 +574,8 @@ k=5.65/22*4; seg(10.9,1.55,10.9,2.05,"acc",w=6); disc(10.9,2.3,.2,"acc"); seg(10
 ang((1.2,1),(6.85,1),(6.85,4.9),1,"c4"); ang((10.9-k,1),(10.9,1),(10.9,2.55),.4,"c4")
 ```
 
+Why is AA enough? If two angles match, the third must match as well, since all three add to 180°. Equal angles fix the shape, and only the size is left free.
+
 Look for similar triangles when a line inside a triangle is **parallel to a side**. That line divides the other two sides in the same ratio. Be careful: for the similar triangles, compare the small side with the *whole* side, not with the leftover piece.
 
 ```fig Small side over whole side: 4/10 = 6/15. Don't compare 4 with the leftover 6.
@@ -502,9 +585,22 @@ poly([A,B,C],"acc"); poly([D,E,C],"c2"); par(D,E,1); par(A,B,1); label(2.6,3.75,
 ang(A,B,C,.6,"c5"); ang(D,E,C,.45,"c5")
 ```
 
+!!! ex "Small side over whole side"
+    In triangle $ABC$, $D$ is on $AB$ with $AD=4$ and $DB=6$. $DE$ is parallel to $BC$, and $BC=15$. Find $DE$.
+
+    1. $DE\parallel BC$ gives equal corresponding angles, so $\triangle ADE\sim\triangle ABC$ by AA.
+    2. The whole side is $AB=4+6=10$.
+    3. $\dfrac{DE}{15}=\dfrac{4}{10}$, so $DE=6$.
+
+    Using $\frac46$ gives $DE=10$. That compares a side of the small triangle with a leftover piece that isn't a side of any triangle here.
+
+**An altitude to the hypotenuse** cuts a right triangle into two smaller ones, and all three are similar. If it splits the hypotenuse into pieces of 4 and 9, its length $h$ satisfies $\frac4h=\frac h9$, so $h=6$.
+
 ### Writing a proof
 
 Every step needs a reason: given, a definition, a theorem already proved, or something visible such as a shared side.
+
+To plan a proof, work backwards. Ask, "What would be enough to show this?" To show that two sides are equal, it's enough to show that they match in congruent triangles. To show that, you need SSS, SAS, ASA, or AAS. Then look at what is given and see which one you can reach. When you write it, turn it around and go forwards.
 
 !!! ex "The base angles of an isosceles triangle are equal"
     Let $AB=AC$, and let $AD$ bisect angle $A$. Then $AB=AC$ (given), $\angle BAD=\angle CAD$ (definition of bisector), and $AD=AD$ (shared). So $\triangle ABD\cong\triangle ACD$ by SAS, and $\angle B=\angle C$ by CPCTC.
@@ -516,7 +612,24 @@ for p,t,dx,dy in ((A,"A",0,.35),(B,"B",-.3,-.1),(C,"C",.3,-.1),(D,"D",0,-.4)): l
 label(7.2,3.1,"S: AC = AB",b=True,a="start",s=13); label(6,4.2,"A: bisected angle",c="c2",b=True,a="start",s=13); label(5.15,1.7,"S: shared",c="c2",b=True,a="start",s=13)
 ```
 
+Reasons you'll use again and again:
+
+- a shared side equals itself (reflexive property)
+- vertical angles are equal
+- a midpoint makes two equal segments
+- a bisector makes two equal angles
+- parallel lines make equal alternate interior angles
+
 **Contrapositive:** "if not Q, then not P" is always equivalent to "if P, then Q". The **converse**, "if Q, then P", is not. "If a shape is a square, it has four right angles" is true, but its converse is false.
+
+| Form | Example | True? |
+|---|---|---|
+| If P, then Q | If it's a square, it has four right angles. | yes |
+| Converse: if Q, then P | If it has four right angles, it's a square. | no, a 2 × 5 rectangle |
+| Inverse: if not P, then not Q | If it isn't a square, it doesn't have four right angles. | no, the same rectangle |
+| Contrapositive: if not Q, then not P | If it doesn't have four right angles, it isn't a square. | yes |
+
+To **disprove** a statement you need one counterexample: something that fits the "if" and breaks the "then".
 
 !!! trap "Circular reasoning"
     You can't use what you are trying to prove. A student who says "the base angles are equal because the triangle is isosceles, and isosceles triangles have equal base angles" has proved nothing.
@@ -577,6 +690,19 @@ label(4.5,.25,"Hypotenuses: "+", ".join(f"{w/cos(radians(35)):.1f}" for w in (2.
 
 $$\sin\theta=\frac{\text{opposite}}{\text{hypotenuse}}\qquad\cos\theta=\frac{\text{adjacent}}{\text{hypotenuse}}\qquad\tan\theta=\frac{\text{opposite}}{\text{adjacent}}$$
 
+!!! ex "Choosing the ratio"
+    A 12-foot ladder leans against a wall at 70° to the ground. How high does it reach?
+
+    1. Stand at the 70° angle. The ladder is the hypotenuse. The height is opposite you.
+    2. Opposite and hypotenuse means sine: $\sin70^\circ=\frac h{12}$.
+    3. $h=12\sin70^\circ\approx11.3$ feet.
+
+    The answer should be a little less than 12, because a leg is always shorter than the hypotenuse ✓.
+
+When the unknown is on the bottom, two steps are needed. If $\cos40^\circ=\frac{9}{c}$, then $c\cos40^\circ=9$ and $c=\frac{9}{\cos40^\circ}\approx11.7$.
+
+When the unknown is the *angle*, run the function backwards. If the opposite side is 5 and the adjacent is 8, then $\theta=\tan^{-1}\frac58\approx32^\circ$. The $^{-1}$ means "the angle whose tangent is", and not one over the tangent.
+
 The two acute angles add to 90°, and what is opposite one is adjacent to the other. So $\sin\theta=\cos(90^\circ-\theta)$. If $\sin(2x)^\circ=\cos(x+15)^\circ$ with acute angles, then $2x+x+15=90$ and $x=25$.
 
 !!! ex "Angle of elevation"
@@ -590,6 +716,8 @@ rect(7.6,.7,1.6,3.5,"acc",rx=2); [rect(7.85+.6*i,1.1+.75*j,.35,.45,"c4",rx=1) fo
 seg(0,.7,10,.7,"ink"); seg(1,.7,7.6,4.2,"c2",w=3); seg(1.5,4.2,7.6,4.2,"muted",True); wedge(1,.7,1.5,0,27.9,"c5"); wedge(7.6,4.2,1.5,180,207.9,"c5"); disc(1,.7,.14,"ink"); disc(7.6,4.2,.14,"ink")
 label(2.7,1.1,"elevation",c="c5",b=True,a="start"); label(5.9,3.85,"depression",c="c5",b=True,a="end"); label(2.9,2.85,"line of sight",c="c2",b=True)
 ```
+
+Why do sine and cosine trade places? In the same triangle, the side across from one acute angle is the side next to the other. So one angle's sine is the same fraction as the other's cosine. The "co" in cosine stands for the *complementary* angle.
 
 ### Triangles without a right angle
 
@@ -606,6 +734,14 @@ V=[(.5,1.3),(5.2,1.3),(1.9,4.2)]; poly(V,"muted"); ang(V[0],V[1],V[2],.8,"c2","A
 V=[(6.9,1.3),(11.6,1.3),(8.3,4.2)]; poly(V,"muted"); ang(V[0],V[1],V[2],.8,"c2","C",1.45,16); seg(*V[0],*V[1],"c2",w=5); seg(*V[0],*V[2],"c2",w=5); label(9.3,1.6,"a",c="c2",b=True,s=17); label(7.25,2.9,"b",c="c2",b=True,s=17); label(10.6,3,"c = ?",b=True,s=15); lines(9.25,.5,["Law of Cosines:","two sides and the angle between them"],b=True,s=13)
 ```
 
+!!! ex "One of each"
+    - *Two sides and the angle between: $a=7$, $b=10$, $C=60^\circ$.* $c^2=49+100-2(7)(10)(0.5)=79$, so $c\approx8.9$.
+    - *An angle and its opposite side: $A=40^\circ$, $a=8$, $B=75^\circ$.* $\dfrac{\sin75^\circ}{b}=\dfrac{\sin40^\circ}{8}$, so $b=\dfrac{8\sin75^\circ}{\sin40^\circ}\approx12.0$.
+
+    To choose, look for a complete pair: an angle and the side across from it, both known. With a pair, use sines. Without one, use cosines.
+
+Why does the Law of Sines hold? Drop a height $h$ from the third corner. From one side $h=b\sin A$, and from the other $h=a\sin B$. They are the same height, so $b\sin A=a\sin B$, and dividing both by $ab$ gives the law.
+
 The Law of Cosines is the Pythagorean theorem with a correction. When $C=90^\circ$, $\cos C=0$ and the correction vanishes. If $C$ is obtuse, $\cos C$ is negative, so $c$ comes out longer.
 
 **Area** from two sides and the included angle: $\frac12ab\sin C$. This one isn't always listed, so memorize it. It is $\frac12$ base × height, with $b\sin C$ as the height.
@@ -618,6 +754,10 @@ label(4,-.45,"a"); label(1.1,2.3,"b"); label(3.3,1.6,"b sin C",c="c2",a="start")
 
 !!! trap "The ambiguous case"
     With SSA the Law of Sines can give two triangles, because $\sin\theta=\sin(180^\circ-\theta)$. If the known angle is acute and the side opposite it is shorter than the other known side, check whether the obtuse version also fits.
+
+!!! ex "Finding both triangles"
+    $A=30^\circ$, $a=6$, $b=10$. Then $\sin B=\frac{10\sin30^\circ}{6}\approx0.833$, and the calculator gives $B\approx56^\circ$. The other angle with that sine is $180-56=124^\circ$. Check that each leaves room for a third angle: $30+56=86$ and $30+124=154$, both under 180. So there are two triangles.
+
 ---quiz
 Q: A right triangle has legs 9 and 40. What is the sine of its smallest angle?
 * $\frac{9}{40}$
@@ -682,6 +822,15 @@ for i,(a,t,c) in enumerate(((90,"1/4","acc"),(120,"1/3","c5"),(45,"1/8","c3"))):
     X=2+4*i; circ(X,2.7,1.45,"muted"); wedge(X,2.7,1.45,0,a,c); ell(X,2.7,1.45,1.45,"c2",0,a,w=6); label(X+.72*cos(radians(a/2)),2.7+.72*sin(radians(a/2)),f"{a}°",b=True,s=14); lines(X,.5,[f"{a}/360 = {t}",t+" of 2πr and of πr²"],b=True,s=13)
 ```
 
+Why is $\pi$ in both formulas? $\pi$ is *defined* as circumference divided by diameter, and it's the same for every circle because all circles are similar. So $C=\pi d=2\pi r$ is the definition rearranged. The area then follows from the wedge picture.
+
+!!! ex "A slice"
+    A 14-inch pizza is cut into slices of 45°. The radius is 7, and the slice is $\frac{45}{360}=\frac18$ of the circle.
+
+    - Crust: $\frac18\cdot2\pi(7)=\frac{7\pi}{4}\approx5.5$ inches.
+    - Area: $\frac18\cdot49\pi\approx19.2$ square inches.
+    - Perimeter of the slice: the crust *plus two radii*, about $5.5+14=19.5$ inches.
+
 ### Angles
 
 ```fig The inscribed angle is half the central angle on the same arc
@@ -710,6 +859,14 @@ O=R(5); O=(O[0]+.55,O[1]); a,b=q(O,50,1.1),q(O,165,1.1); k=(a[1]-O[1])/(a[1]-b[1
 - Opposite angles of a quadrilateral inscribed in a circle add to 180°.
 - Two chords crossing inside: the angle is *half the sum* of the two arcs. Two secants meeting outside: *half the difference*.
 
+Here is why an inscribed angle is half the central angle, in the simplest case. Let one side of the angle be a diameter $AB$, with center $O$ and the other end at $C$. Since $OA$ and $OC$ are both radii, triangle $OAC$ is isosceles, with two equal angles of size $x$. The central angle $BOC$ is an exterior angle of that triangle, so it is $x+x=2x$. The inscribed angle is $x$, half of it. Other cases split into two of these.
+
+!!! ex "Chords and secants"
+    - Two chords cross inside. The arcs they cut are 80° and 50°. The angle is $\frac{80+50}{2}=65^\circ$.
+    - Two secants meet outside. The far arc is 110° and the near arc is 40°. The angle is $\frac{110-40}{2}=35^\circ$.
+
+    To remember which is which: move the crossing point outward from the center and the angle gets narrower. Inside uses the sum (larger) and outside uses the difference (smaller).
+
 ### Lengths
 
 - A **tangent** is perpendicular to the radius at the point where it touches. This makes a right triangle.
@@ -732,11 +889,21 @@ O=R(4); O=(O[0]+.6,O[1]); P0=(O[0]-2.3,O[1]); A=q(O,t,.95); seg(*P0,*A,"c2",w=3)
 O=R(5); u=1.3/13; A,B=(O[0]-12*u,O[1]-5*u),(O[0]+12*u,O[1]-5*u); seg(*A,*B,"c2",w=3); seg(*O,*B,"acc",w=3); seg(*O,O[0],A[1],"c5",w=3); sq((O[0],A[1]),O,B,n=8); label(O[0]-.22,O[1]-.25,"5",c="c5",b=True); label(O[0]+.6,O[1]-.78,"12",c="c2",b=True); label(O[0]+.72,O[1]+.02,"13",c="acc",b=True)
 ```
 
+!!! ex "Tangent and secant lengths"
+    - *Tangent and radius.* A point is 17 from the center of a circle of radius 8. The tangent from it makes a right triangle with the radius, and 17 is the hypotenuse: $\sqrt{17^2-8^2}=15$.
+    - *Crossing chords.* One is cut into 4 and 9, and the other into 6 and $x$. $4\cdot9=6x$, so $x=6$.
+    - *Tangent and secant.* The outside part of the secant is 4 and the inside part is 12. $t^2=4\cdot(4+12)=64$, so $t=8$. Use the *whole* secant, 16, and not the inside part.
+
+The products are equal because of similar triangles. Join the ends of two crossing chords and you get two triangles with equal angles, since those angles sit on the same arcs. Equal ratios cross-multiply into equal products.
+
 !!! ex "Distance from the center to a chord"
     In a circle of radius 13, a chord is 24 long. The perpendicular from the center cuts it into two 12s, so the distance is $\sqrt{13^2-12^2}=5$.
 
 !!! trap "Diameter given, radius needed"
     A pizza listed as 16 inches has radius 8 and area $64\pi$. Using 16 in $\pi r^2$ gives four times too much.
+
+It is four times because the radius is squared. Doubling $r$ gives $(2r)^2=4r^2$. The same idea shows why one 16-inch pizza (area $64\pi$) is more food than two 10-inch ones ($2\times25\pi=50\pi$).
+
 ---quiz
 Q: In a circle of radius 6, what is the area of a sector with a 120° central angle?
 * $4\pi$
@@ -791,6 +958,15 @@ axes(1,nums=False); seg(0,1,4,3,"c2",w=5); seg(4,3,10,6,"acc",w=5); [pt(2*i,1+i,
 label(.35,.6,"A (0, 1)",b=True,a="start"); label(9.9,5.3,"B (10, 6)",b=True); label(4.2,2.5,"(4, 3)",c="c5",b=True,a="start"); label(1.6,2.6,"2 parts",c="c2",b=True); label(6.4,5,"3 parts",c="acc",b=True)
 ```
 
+!!! ex "Distance, midpoint, and a split"
+    Let $A=(1,2)$ and $B=(11,7)$.
+
+    - Distance: across 10, up 5, so $\sqrt{100+25}=\sqrt{125}=5\sqrt5$.
+    - Midpoint: $\left(\frac{1+11}2,\frac{2+7}2\right)=(6,4.5)$.
+    - The point that splits $AB$ in the ratio $2:3$: go $\frac25$ of the way. $x=1+\frac25(10)=5$ and $y=2+\frac25(5)=4$, so $(5,4)$.
+
+    Why $\frac25$ and not $\frac23$? A ratio of $2:3$ means 2 parts and then 3 parts, which is 5 parts in all. You want the point after the first 2 of the 5.
+
 ### Equation of a circle
 
 Every point on the circle is $r$ from the center $(h,k)$. Square the distance formula:
@@ -804,6 +980,17 @@ view(-3.5,9.5,-8,4.5,340)
 axes(2); circ(3,-2,5); pt(3,-2,"(3, −2)",dx=-10,dy=30); seg(3,-2,7,1,"c2"); label(5.4,-1.2,"5",c="c2")
 ```
 
+Here is the completing of the square, one step at a time:
+
+1. Group: $(x^2-6x)+(y^2+4y)=12$.
+2. Half of $-6$ is $-3$, and its square is 9. Half of 4 is 2, and its square is 4.
+3. Add both to *both sides*: $(x^2-6x+9)+(y^2+4y+4)=12+9+4$.
+4. Write as squares: $(x-3)^2+(y+2)^2=25$.
+
+If the right side came out negative, there would be no circle at all, since squares can't add to a negative number.
+
+**Is a point inside?** Put it into the left side and compare with $r^2$. For $(5,1)$: $4+9=13<25$, so it's inside.
+
 ### Parabola from focus and directrix
 
 A parabola is the set of points equally far from a point (the focus) and a line (the directrix). With vertex $(0,0)$ and focus $(0,p)$, the equation is $y=\frac{1}{4p}x^2$ and the directrix is $y=-p$.
@@ -815,6 +1002,8 @@ for x,c in ((-4,"c5"),(3,"c3")): seg(0,1,x,x*x/4,c,True,2.5); seg(x,x*x/4,x,-1,c
 pt(0,1,c="ink"); label(.25,.72,"focus",b=True,a="start"); label(1.6,-1.4,"directrix y = −1",c="c2",b=True)
 ```
 
+You can build the equation from the definition. Take a point $(x,y)$ on the parabola with focus $(0,1)$ and directrix $y=-1$. Its distance to the line is $y+1$, and to the focus $\sqrt{x^2+(y-1)^2}$. Set them equal and square: $x^2+y^2-2y+1=y^2+2y+1$. Nearly everything cancels, leaving $x^2=4y$, or $y=\frac14x^2$. The general rule gives the same thing with $p=1$.
+
 ### Proving things
 
 To show a quadrilateral is a rectangle, compute four slopes: opposite pairs equal, and neighbors multiplying to $-1$. To show it's a rhombus, compute four lengths. In a general proof, place one corner at the origin and one side on the $x$-axis, and use letters: a parallelogram can be $(0,0),(a,0),(a+b,c),(b,c)$.
@@ -824,6 +1013,11 @@ view(-1,7,-.5,5.8,400)
 axes(1,nums=False); V=[(1,1),(5,3),(4,5),(0,3)]; poly(V,"acc"); [sq(V[k],V[k-1],V[(k+1)%4]) for k in range(4)]; [pt(*v,c="ink") for v in V]
 label(3.3,1.6,"slope 1/2",c="c2",b=True,a="start"); label(1.6,4.45,"slope 1/2",c="c2",b=True); label(4.8,4.2,"slope −2",c="c5",b=True,a="start"); label(1.05,2.15,"slope −2",c="c5",b=True,a="start")
 ```
+
+Each claim needs the right tool. Slopes show parallel or perpendicular. Distances show equal. Midpoints show that segments bisect each other: if both diagonals have the same midpoint, the shape is a parallelogram.
+
+!!! ex "A general proof"
+    Show that the diagonals of any parallelogram bisect each other. Use corners $(0,0),(a,0),(a+b,c),(b,c)$. One diagonal joins $(0,0)$ and $(a+b,c)$, with midpoint $\left(\frac{a+b}2,\frac c2\right)$. The other joins $(a,0)$ and $(b,c)$, with midpoint $\left(\frac{a+b}2,\frac c2\right)$. They're the same point. Because $a$, $b$, and $c$ could be any numbers, this proves it for *every* parallelogram.
 
 **Area of a polygon on a grid:** draw a box around it and subtract the corner triangles.
 
@@ -835,6 +1029,9 @@ label(3.3,2.8,"9",c="c5",b=True,s=22); label(4.9,1.35,"2.5",b=True); label(5.1,4
 
 !!! trap "Signs in the circle equation"
     $(x+4)^2+(y-1)^2=9$ has center $(-4,1)$ and radius **3**, not 9.
+
+The center is the point that makes both squares 0, because that point is at distance 0 from itself. So ask what makes $x+4$ zero: $-4$. And the right side is $r^2$, so take the square root to get the radius.
+
 ---quiz
 Q: What is the distance between $(-3,4)$ and $(5,-2)$?
 N: 10
@@ -891,7 +1088,18 @@ poly([(.3,.8),(3.3,.8),(2.4,2.4),(1,2.4)],"acc"); poly([(3.3,.8),(4.7,.8),(5.4,2
 | Rhombus or kite | $\frac12d_1d_2$ |
 | Regular polygon | $\frac12\times\text{apothem}\times\text{perimeter}$ |
 
+!!! ex "A composite figure"
+    A window is a rectangle 4 ft wide and 5 ft tall with a half circle on top.
+
+    1. The half circle sits on the 4 ft side, so its *diameter* is 4 and its radius is 2.
+    2. Area: $4\cdot5+\frac12\pi(2)^2=20+2\pi\approx26.3$ square feet.
+    3. Perimeter: the bottom, two sides, and the curve: $4+5+5+\frac12\cdot2\pi(2)=14+2\pi\approx20.3$ feet.
+
+    The line between the two parts isn't on the outside, so it doesn't count in the perimeter. For area you add the pieces, but for perimeter you walk around the edge.
+
 The height is always perpendicular to the base, not along the slanted side.
+
+Why must the height be perpendicular? Area counts unit squares, and squares stand straight up. Push a rectangle over into a slanted parallelogram and its sides keep their lengths while the space inside shrinks. Flattened completely, it has no area at all, though the sides are as long as ever.
 
 ### Solids
 
@@ -911,6 +1119,15 @@ circ(10,2.2,1.2,"c3",True); ell(10,2.2,1.2,.33,"c3",180,360); ell(10,2.2,1.2,.33
 | Pyramid, cone | $\frac13Bh$ | three pyramids fill the matching prism |
 | Sphere | $\frac43\pi r^3$ | |
 
+!!! ex "Cone, sphere, and cylinder"
+    Take a radius of 3 and a height of 6, so a sphere of radius 3 fits exactly inside the cylinder.
+
+    - Cone: $\frac13\pi(9)(6)=18\pi$.
+    - Sphere: $\frac43\pi(27)=36\pi$.
+    - Cylinder: $\pi(9)(6)=54\pi$.
+
+    They are in the ratio $1:2:3$. The sphere takes up two-thirds of the cylinder around it, and the cone one-third.
+
 A cylinder's surface area is two circles plus a rectangle: unroll the side and its width is the circumference. $2\pi r^2+2\pi rh$. A sphere's is $4\pi r^2$.
 
 ```fig Unrolling a cylinder: two circles and a rectangle. The yellow line is the circumference both times.
@@ -927,6 +1144,11 @@ view(0,10,0,4.7)
 ell(4.5,1,2.1,.5,"acc",180,360); ell(4.5,1,2.1,.5,"acc",0,180,d=True); poly([(4.5,1),(6.6,1),(4.5,4.2)],"c4"); seg(2.4,1,4.5,4.2,"acc"); seg(4.5,1,4.5,4.2,"c2",w=4); seg(4.5,1,6.6,1,"c5",w=4); seg(6.6,1,4.5,4.2,"c3",w=4); sq((4.5,1),(6.6,1),(4.5,4))
 label(4.2,2.5,"h",c="c2",b=True,s=18); label(5.6,.22,"r",c="c5",b=True,s=18); label(5.95,2.8,"l",c="c3",b=True,s=18); lines(8.1,2.9,["r² + h² = l²","volume uses h","side area uses l"],b=True,s=14)
 ```
+
+Surface area is the area of the wrapping, so imagine unfolding the solid and adding the flat pieces. For a box 2 by 3 by 5 there are three pairs of faces: $2(6)+2(10)+2(15)=62$. Read carefully for missing faces. An open tank has no top, and a painted room usually leaves out the floor.
+
+!!! ex "Slant height first"
+    A cone has radius 5 and height 12. The slant height is $\sqrt{25+144}=13$. Volume: $\frac13\pi(25)(12)=100\pi$. Side area: $\pi(5)(13)=65\pi$. With the base included, the surface area is $65\pi+25\pi=90\pi$.
 
 ### Slices and spins
 
@@ -956,6 +1178,9 @@ seg(.3,.88,9.7,.88,"ink"); [seg(4.6,y,5.2,y,"ink") for y in (.9,3.56)]; seg(4.9,
 
 !!! trap "Perimeter and area don't move together"
     Rectangles 1 × 9 and 5 × 5 both have perimeter 20, but their areas are 9 and 25. The misconception that a larger perimeter means a larger area is common in teaching questions. For a fixed perimeter, the square has the greatest area.
+
+Here is why they can move apart. Perimeter depends on the edge, and area on the space inside. Long thin shapes are nearly all edge. Keep 20 units of fence and stretch the rectangle toward $0\times10$: the perimeter stays at 20 while the area falls to nothing. To help a student who holds this belief, have them build several rectangles from one loop of string and count the squares in each.
+
 ---quiz
 Q: A trapezoid has bases of 8 and 14 and a height of 5. What is its area?
 N: 55

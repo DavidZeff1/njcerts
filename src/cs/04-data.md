@@ -11,9 +11,18 @@ for k,(t,c) in enumerate((("as a number","acc"),("as text","c2"),("as a gray","c
 label(10.6,3.6,"65","acc",b=True,s=24); label(10.6,2.2,"A","c2",b=True,s=24); raw('<rect x="%.1f" y="%.1f" width="42" height="30" fill="#414141"/>'%(10.6*500/12-21,(4.4-.8)*500/12-15))
 ```
 
+Why only two states? A circuit can easily tell "voltage" from "no voltage", even when there's some electrical noise. Telling ten levels apart would go wrong far more often. So everything gets turned into patterns of 0 and 1. The patterns have no meaning until people *agree* on one. Text, image, and sound formats are those agreements.
+
 ### Text
 
 **ASCII** uses 7 bits for 128 characters, enough for English. `A` is 65, `B` is 66, and `a` is 97, so uppercase letters sort before lowercase. **Unicode** covers the world's writing systems and emoji. UTF-8 is the usual way to store it, with 1 to 4 bytes for each character.
+
+!!! ex "Letters are numbers"
+    Since the letters are in order, you can calculate with them. `A` is 65, so the letter that is 4 after it is $65+4=69$, which is `E`. Uppercase and lowercase are always 32 apart: `a` is $65+32=97$.
+
+    The character `'7'` is stored as 55, not 7. To get the number, subtract the code for `'0'`, which is 48: $55-48=7$. This is why typed digits have to be converted before you do arithmetic.
+
+If you open a file with the wrong agreement, you see strange symbols. The bits are unharmed. They're just being read with the wrong table.
 
 ### Images
 
@@ -33,6 +42,15 @@ q(.5,2.3,.11,10); arrow(1.8,2.85,2.5,2.85,"ink"); q(2.7,1.3,.32,10); label(3.2,.
 disc(7.05,2.85,.55,"c2"); arrow(7.8,2.85,8.5,2.85,"ink"); disc(10.3,2.9,1.6,"c2"); label(9.3,.6,"vector: circle, radius 5","c2",b=True)
 ```
 
+!!! ex "How big is the picture?"
+    An image is 800 by 600 pixels with 24-bit color.
+
+    1. Pixels: $800\times600=480{,}000$.
+    2. Bits: $480{,}000\times24=11{,}520{,}000$.
+    3. Bytes: divide by 8 to get $1{,}440{,}000$, or about 1.44 MB.
+
+    Doubling *both* the width and the height makes the file 4 times as big, because it has 4 times as many pixels. Going from 8 to 9 bits per pixel doubles the number of possible colors but adds only one-eighth to the size.
+
 ### Sound
 
 Sound is a smooth, **analog** wave. To make it **digital**, measure its height many times a second.
@@ -49,6 +67,13 @@ for i in range(1,20):
 - Size in bits = sample rate × bit depth × channels × seconds.
 
 Something is always lost between samples. That is the difference between analog and digital.
+
+!!! ex "How big is the sound?"
+    One minute of CD audio: 44,100 samples per second, 16 bits each, 2 channels, 60 seconds.
+
+    $44{,}100\times16\times2\times60=84{,}672{,}000$ bits. Divide by 8 to get about 10.6 million bytes, or 10.6 MB.
+
+Why does a higher sample rate sound better? With few samples, a fast wiggle can go up and down *between* two measurements, and nothing records it. High notes are fast wiggles, so they're lost first. To catch a tone, you need more than two samples for each of its cycles. People hear up to about 20,000 cycles a second, and that's why CDs take a little over 40,000 samples.
 
 ### Compression
 
@@ -67,6 +92,10 @@ def px(y,s): [raw('<rect x="%.1f" y="%.1f" width="22.9" height="29" fill="%s" st
 px(3,"WWWWWWBBB"); arrow(5.5,3.35,6.5,3.35,"ink",2.5); cells(6.8,3,"6W3B",.65,.7,"c5",s=17); label(9.8,3.35,"9 becomes 4","c5",a="start",b=True,s=13)
 px(1.1,"WBWBBWBWB"); arrow(5.5,1.45,6.5,1.45,"ink",2.5); label(6.8,1.45,"1W1B1W2B1W1B1W1B","bad",a="start",b=True,s=15); label(6.8,.75,"9 becomes 16","bad",a="start",b=True,s=13)
 ```
+
+How can lossless compression lose nothing and still be smaller? It removes *repetition*, not information. "Six W's" says the same as "WWWWWW". If there's no repetition, there's nothing to gain.
+
+Lossy compression uses a different fact: people don't notice everything. MP3 drops quiet sounds hidden under loud ones. JPEG smooths tiny color changes. That works for eyes and ears. It would be a disaster for a bank record or a program, where a single changed character matters.
 
 !!! trap "Bits and bytes"
     Network speeds are in **bits** (Mbps) and file sizes in **bytes** (MB). A 40 MB file at 20 Mbps takes $40\times8\div20=16$ seconds, not 2.
@@ -121,6 +150,13 @@ view(0,26,-.3,4.6,500,150)
 for i in range(26): l=chr(65+i); m=chr(65+(i+3)%26); h=l in "CAT"; rect(i+.05,2.6,.9,1.3,"acc" if h else "muted",solid=h,rx=2); label(i+.5,3.25,l,"on" if h else "ink",b=h,s=13); rect(i+.05,.4,.9,1.3,"c2" if h else "muted",solid=h,rx=2); label(i+.5,1.05,m,"on" if h else "ink",b=h,s=13); (arrow(i+.5,2.5,i+.5,1.8,"ink",2) if h else None)
 ```
 
+!!! ex "Encode and decode"
+    Encrypt `YES` with a shift of 3. Y is letter 25. $25+3=28$, which is past 26, so go around: $28-26=2$, which is B. E → H and S → V, so the result is `BHV`.
+
+    To decrypt, shift *back* by 3. If you don't know the shift, try them all. Only one of the 25 will give words.
+
+Why does it matter that the method is public? A method used by millions can't stay secret for long. A key can be changed in a second. So put all of the secrecy in the key, and let experts around the world look for weaknesses in the method.
+
 ### Symmetric and asymmetric
 
 | | Symmetric | Asymmetric (public key) |
@@ -138,11 +174,25 @@ box(0,.8,2.6,1.1,"Ana's message","c3",s=12); arrow(2.6,1.35,4.4,1.35,"ink"); lab
 box(4.4,.8,2.8,1.1,"X9#q!7…","muted",s=13); arrow(7.2,1.35,9.2,1.35,"ink"); label(8.2,2.35,"Ben's private key",c="c2",s=11); box(9.2,.8,2.7,1.1,"Ben reads it","c3",s=12)
 ```
 
+Here is a picture for public keys. Ben hands out open padlocks to anyone who asks, and keeps the only key. Ana puts her letter in a box and snaps one of his padlocks shut. Now nobody can open it, not even Ana. Only Ben can. The padlock is his public key. It can *lock* but it can't *unlock*, so it doesn't matter who has one.
+
+With symmetric encryption, the same key does both. It's quick, but if Ana has never met Ben, how does she get the key to him without somebody copying it on the way? That is the problem that public keys solve.
+
 **HTTPS** uses both. Public key encryption agrees on a shared key, and then the faster symmetric encryption protects the data. A **digital certificate**, signed by a trusted authority, shows that the public key really belongs to that website.
+
+!!! ex "What HTTPS does when you open a page"
+    1. The site sends its certificate, which contains its public key.
+    2. Your browser checks that a trusted authority signed it.
+    3. Together they use public key methods to agree on a fresh shared key.
+    4. Everything after that is encrypted with the shared key, which is fast.
+
+    Without step 2, an impostor could send *their own* public key and read everything. The encryption would work perfectly, with the wrong person.
 
 ### Digital signatures
 
 Go the other way. You sign with your **private** key, and anyone can check it with your public key. That proves who sent it and that it hasn't been changed.
+
+Why does a signature prove anything? Only Ana's private key can make a mark that Ana's public key accepts. So if the check passes, Ana's key made it. And since the signature is worked out from the message itself, changing one letter makes the check fail. That gives you authentication, integrity, and non-repudiation. It does *not* hide the message. For that, encrypt it as well.
 
 ### Hashing isn't encryption
 
@@ -153,6 +203,10 @@ view(0,12,0,4.8,500)
 label(1.3,3.6,"hello",b=True,s=16); box(4,3.1,2.6,1,"encrypt","acc"); arrow(2.2,3.75,3.9,3.75,"acc",2.5); arrow(6.7,3.75,8.3,3.75,"acc",2.5); arrow(8.3,3.4,6.7,3.4,"c5",2.5); arrow(3.9,3.4,2.2,3.4,"c5",2.5); label(8.5,3.6,"x9$Kq",a="start",b=True,s=16); label(5.3,2.7,"back again with the key","c5",b=True,s=13)
 label(1.3,1.3,"hello",b=True,s=16); box(4,.8,2.6,1,"hash","c2"); arrow(2.2,1.45,3.9,1.45,"c2",2.5); arrow(6.7,1.45,8.3,1.45,"c2",2.5); label(8.5,1.3,"2cf24dba…",a="start",b=True,s=16); arrow(8.3,1.05,7.3,1.05,"bad",2.5); no(7.05,1.05); label(5.3,.35,"no way back","bad",b=True,s=13)
 ```
+
+Why store hashes? If thieves copy the list, they get codes and not passwords. They can still guess: hash *password123* and look for a match. To slow this down, sites add a different random piece of text, a **salt**, to each password before hashing. Then two people with the same password have different hashes, and the thief has to attack each one separately.
+
+If a site can email you your old password, it isn't hashing them.
 
 ### Key length
 
@@ -210,6 +264,17 @@ for r,V in enumerate((("","Price","Tax","7%"),("Pen","2.00","=B2*$F$1",""),("Boo
 label(11.45,3.55,"fixed","c2",b=True)
 ```
 
+To predict a copied formula, ask how far it moved. From C2 to D5 is one column right and three rows down. So `B2` becomes `C5`. The `$` freezes whatever comes right after it:
+
+| Reference | Copied from C2 to D5 |
+|---|---|
+| `B2` | `C5` |
+| `$B$2` | `$B$2` |
+| `$B2` | `$B5` (column frozen) |
+| `B$2` | `C$2` (row frozen) |
+
+Why do references shift at all? "Price times quantity" in row 2 should use row 2, and in row 3 it should use row 3. A relative reference really means "the cell just to my left".
+
 | Function | Gives |
 |---|---|
 | `SUM(A1:A10)` | the total |
@@ -218,6 +283,13 @@ label(11.45,3.55,"fixed","c2",b=True)
 | `IF(B2>=60,"Pass","Fail")` | one of two results |
 
 **Sort** changes the order. **Filter** hides rows that don't match, without deleting them. A **pivot table** summarizes by category. Changing one input to see what happens is **what-if analysis**.
+
+!!! ex "Build up an IF"
+    Give "High" for 90 or more, "Pass" for 60 to 89, and "Fail" below that:
+
+    `=IF(B2>=90,"High",IF(B2>=60,"Pass","Fail"))`
+
+    Read it as a question: is B2 at least 90? If so, "High". If not, ask the second question. Testing 60 first would give "Pass" to a 95, just as in an `if … else if` chain.
 
 ### Databases
 
@@ -245,6 +317,22 @@ ORDER BY name
 
 Storing a teacher's phone number once in a Teachers table, and not on every class record, avoids **redundancy** and conflicting copies.
 
+!!! ex "What does the query return?"
+    | name | grade |
+    |---|---|
+    | Dana | 95 |
+    | Ben | 88 |
+    | Ana | 90 |
+
+    1. `FROM students`: start with the table.
+    2. `WHERE grade >= 90`: keep Dana and Ana. This chooses *rows*.
+    3. `SELECT name, grade`: keep these *columns*.
+    4. `ORDER BY name`: Ana, then Dana.
+
+    The table itself doesn't change. A query only shows you a view of it.
+
+Why is storing a fact twice a problem? If a teacher's number is on 30 class records and it changes, you have to change all 30. Miss one, and the database gives two answers to the same question, with no way to tell which is right.
+
 ### Collecting and cleaning
 
 Data comes from surveys, sensors, web pages, transactions, and public sets. Before you use it:
@@ -264,11 +352,21 @@ tb(.2,(("NJ","34",None),("New Jersey","41","c4"),("N.J.","212","bad"),("NJ","34"
 arrow(5.1,2.5,6.9,2.5,"ink",3); label(2.5,4.75,"raw",b=True,s=15); label(9.5,4.75,"clean",b=True,s=15); label(9.5,.95,"97 is unusual but possible: keep it","c2",b=True,s=12); label(2.5,.35,"yellow: same place, or a repeat","muted",s=12)
 ```
 
+!!! ex "Missing values change the answer"
+    Five scores: 80, 90, blank, 70, blank.
+
+    - Leave the blanks out: $\frac{80+90+70}{3}=80$.
+    - Treat them as 0: $\frac{240}{5}=48$.
+
+    The same data give very different results. Neither is always right. If blank means "absent", leave it out. If it means "didn't hand anything in", 0 might be fair. So *write down* what you did.
+
 ### Big data
 
 Sets too large for ordinary tools need many computers working in parallel. Size doesn't remove bias. A million replies from one website still describe only the people who use it.
 
 **Aggregating** combines records into summaries. It shows patterns and protects individuals, but hides detail. **Metadata** (who made a file, and when) helps you search and organize.
+
+Aggregates can mislead when the groups differ in size. A school's average may rise although every grade level's average fell, if more students are now in the stronger grades. When a summary surprises you, look at the groups behind it.
 
 !!! trap "Correlation in big data"
     With enough variables, some will match by pure chance. Finding a pattern is the start of an investigation, not proof of a cause.
@@ -331,6 +429,9 @@ def run(b):
 curve(run(.5)[::4],"c2",3.5); curve(run(.25)[::4],"acc",3.5); seg(0,0,10.2,0); seg(0,0,0,4.8); label(3,4.4,"usual contacts","c2",a="start",b=True); label(6.3,1.9,"half the contacts","acc",a="start",b=True); label(5,-.45,"days",s=13); label(.2,4.75,"number ill",a="start",s=13)
 ```
 
+!!! ex "What would you change, and what would you hold still?"
+    A town wants to know whether a longer green light would shorten a line of cars. In the simulation, keep the number of cars, their speed, and the time of day the same. Change only the green light: 30, 40, and 50 seconds. If the line gets shorter, the light is the reason, because nothing else changed. On the real street you could never hold everything else still.
+
 ### What it can't do
 
 The results follow from the assumptions. If a traffic model assumes that nobody ever has an accident, it can't tell you about delays from accidents. A simulation can also have bugs, and it can look more certain than it is.
@@ -345,8 +446,24 @@ box(3.2,.2,3.8,1.1,"Compare with real data","c4",s=14)
 curve([(8.5,2.65),(8.4,1.2),(7.05,.75)],"ink",2.5,head=True); curve([(1.6,2.2),(1.8,1.1),(3.15,.75)],"ink",2.5,head=True); arrow(5.1,1.35,5.1,2.65,"c2",3); label(5.3,2,"adjust",c="c2",b=True,a="start",s=13)
 ```
 
+Every model rests on choices that somebody made, so look for them. A good question to ask of any result is, "What did they assume, and what would happen if that were wrong?" If a small change in one assumption turns the answer around, don't rely on it. If the answer stays about the same, you can trust it more.
+
+Results can look more exact than they are. A program may print 14.3827 days, but if the inputs were rough guesses, "about two weeks" is the honest answer.
+
 !!! ex "Modeling an epidemic"
     Include: number of contacts per day, chance of infection per contact, and days until recovery. Leave out: names and eye color. Maybe include: age, travel, vaccination. Each addition makes the model more realistic, but slower, and it needs more data.
+
+!!! ex "One step of a model by hand"
+    Start with 1,000 people, of whom 10 are ill. Each ill person infects 2 others a week, and recovers after that week.
+
+    | Week | Ill | Total ever ill |
+    |---|---|---|
+    | 0 | 10 | 10 |
+    | 1 | 20 | 30 |
+    | 2 | 40 | 70 |
+    | 3 | 80 | 150 |
+
+    If the model went on like this, by week 7 it would have more people ill than live in the town. The assumption "each infects 2 others" fails when few healthy people are left to infect. A better model makes the number depend on how many are still healthy. Seeing *where* a model breaks tells you what to add.
 
 ### Random or fixed
 
@@ -359,12 +476,17 @@ fn(lambda x:4.2-.14*(x-.5)**2,.5,5.1,"acc",w=6); fn(lambda x:4.2-.14*(x-.5)**2,.
 for c,V in (("acc",(1,2,1.5,3,2.4,2.8,1.8,2.2)),("c2",(1,1.2,2.4,2,3.2,3.4,2.9,3.5)),("c5",(1,1.6,.9,1.4,1.1,2,1.3,1.5)),("c3",(1,1.4,2,2.6,1.8,1.6,2.5,1.9))): curve([(6.8+.64*i,.95+v*.85) for i,v in enumerate(V)],c,2.5)
 ```
 
+When should you use chance? When you can't predict each event but you do know how often it happens. You don't know when the next customer will come, but you know that about 20 come each hour. One run might have a quiet hour by luck. After 1,000 runs, you can say that the line is longer than five people about one time in ten, and that's the sort of answer a manager can use.
+
 ### Too simple, or too complex
 
 Leaving out something important gives wrong results. Including everything makes the model slow and hard to understand. The question to ask is whether a detail would change the answer to *your* question.
 
 !!! trap "A simulation isn't an experiment"
     It shows what would happen *if the assumptions are true*. It can't discover a cause that nobody put into it.
+
+Say that a simulation of a new bridge shows no problem. That means no problem *of the kinds that were modeled*. If nobody included wind, the bridge could still shake in a storm. So simulations narrow down the choices, and real tests confirm them.
+
 ---quiz
 Q: Which is the best reason to use a simulation to train airline pilots?
 * Simulations are always more accurate than real flights

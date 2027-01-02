@@ -22,6 +22,17 @@ fn(lambda x:1+.55*(x-3)**2,.7,5.3,"acc",w=3.5); seg(4.3,.5,4.3,4,"muted",True); 
 curve([(10.9,3.8),(9.4,3.2),(8.2,2.4),(9.4,1.6),(10.9,1)],"c2",3.5); seg(9.9,.5,9.9,4,"muted",True); disc(9.9,3.44,.14,"bad"); disc(9.9,1.37,.14,"bad"); label(9,.25,"not a function: two hits","bad",b=True)
 ```
 
+Three ways to read the same fact: $f(3)=7$ means "input 3, output 7", and it means "the point $(3,7)$ is on the graph", and it means "$x=3$ solves $f(x)=7$". Questions jump between these. If you're given a graph and asked for $f(3)$, go to 3 on the $x$-axis and read the height. If you're asked to solve $f(x)=3$, go to 3 on the *$y$-axis* and read across to find every $x$ that reaches that height.
+
+!!! ex "Substituting a whole expression"
+    For $f(x)=x^2-x$, find $f(x+2)$.
+
+    1. Write the rule with empty parentheses in place of $x$: $f(\ )=(\ )^2-(\ )$.
+    2. Put $x+2$ in every one: $(x+2)^2-(x+2)$.
+    3. Expand: $x^2+4x+4-x-2=x^2+3x+2$.
+
+    The parentheses matter in the last part. Without them you would subtract $x$ and then *add* 2.
+
 ### Finding a domain
 
 Start with all real numbers and remove whatever breaks:
@@ -30,6 +41,11 @@ Start with all real numbers and remove whatever breaks:
 - a negative under an even root: $\sqrt{2x-6}$ needs $x\ge3$
 - a logarithm of zero or a negative: $\ln(5-x)$ needs $x<5$
 - anything the situation rules out: you can't sell $-3$ or 2.5 tickets
+
+Why does each of these break? Dividing by 0 has no answer, because no number times 0 gives 5. No real number squares to a negative. And no power of a positive base is ever 0 or negative, so the log of such a number doesn't exist.
+
+!!! ex "Two conditions at once"
+    Find the domain of $\dfrac{\sqrt{x+1}}{x-3}$. The root needs $x+1\ge0$, so $x\ge-1$. The denominator needs $x\ne3$. Both must hold, so the domain is $x\ge-1$ with 3 removed, written $[-1,3)\cup(3,\infty)$. A square bracket includes the end and a round one leaves it out.
 
 ### Finding a range
 
@@ -43,6 +59,8 @@ pt(-2,3); pt(4,1,hollow=True); pt(2,-1)
 
 An open circle means the point is left out. In the graph above, 4 is not in the domain. The value $y=1$ is still in the range, because the curve reaches it somewhere else.
 
+For the domain, imagine the graph squashed flat onto the $x$-axis: the shadow is the domain. Squash it sideways onto the $y$-axis and the shadow is the range. To find a range from a formula, build it up in steps. For $y=-2(x+1)^2+5$: the square is at least 0, so $-2$ times it is at most 0, so adding 5 gives at most 5. The range is $y\le5$.
+
 ### Piecewise functions
 
 Different rules apply on different intervals. Decide which interval the input is in, then use only that rule. Absolute value is one: $|x|$ is $-x$ when $x<0$ and $x$ when $x\ge0$.
@@ -51,6 +69,13 @@ Different rules apply on different intervals. Decide which interval the input is
 view(-4,4,-.8,4,420)
 axes(1,nums=False); fn(lambda x:-x,-4,0,"c2",w=4); fn(lambda x:x,0,4,"acc",w=4); pt(0,0,c="ink"); label(-2.1,3.1,"−x","c2",b=True,s=18); label(2.1,3.1,"x","acc",b=True,s=18); label(-2,-.45,"x < 0","c2",b=True); label(2,-.45,"x ≥ 0","acc",b=True)
 ```
+
+!!! ex "A phone plan"
+    A plan costs \$20 for up to 5 GB, and \$8 for each GB above that.
+    $$C(g)=\begin{cases}20 & 0\le g\le5\\ 20+8(g-5) & g>5\end{cases}$$
+    For 7 GB, $7>5$, so use the second rule: $20+8(2)=\$36$. The $g-5$ is there because only the extra gigabytes cost more. A common mistake is $20+8(7)=76$, which charges for the first five again.
+
+    To see whether the two pieces join, put 5 into both. Each gives 20, so there's no jump.
 
 !!! trap "Function of what?"
     "Is $y$ a function of $x$?" and "is $x$ a function of $y$?" are different questions. For $y=x^2$, each $x$ gives one $y$, so $y$ is a function of $x$. But $y=4$ comes from both 2 and $-2$, so $x$ is not a function of $y$.
@@ -102,6 +127,10 @@ pt(-2,0,"zero",dx=-26); pt(1,0,"zero",dx=18); pt(4,0,"zero",dx=-20); pt(-.732,2.
 
 Here the function increases until about $x=-0.7$, decreases until about $x=2.7$, and then increases. It is **positive** between $-2$ and 1 and after 4. Increasing and positive are different ideas: at $x=3.5$ the graph is rising but still below the axis.
 
+Keep two questions apart. "Is it positive?" asks *where* the graph is, above or below the axis. "Is it increasing?" asks *where it's going*. A bank balance can be below zero and rising, or high and falling.
+
+**Maximum** has two meanings as well. A **local** maximum is higher than the points near it, like the top of a small hill. The **absolute** maximum is the highest point of all. A graph that rises forever can have a local maximum but no absolute one.
+
 ### Average rate of change
 
 This is the slope of the line between two points on the graph:
@@ -116,6 +145,14 @@ axes(1,5); fn(lambda x:x*x,0,5.2,w=3); seg(1,1,3,9,"c2",w=3.5); seg(3,9,5,25,"c5
 seg(1,1,3,1,"c2",True); seg(3,1,3,9,"c2",True); seg(3,9,5,9,"c5",True); seg(5,9,5,25,"c5",True); label(3.15,5,"rise 8: slope 4","c2",a="start",b=True); label(5.1,16,"rise 16:","c5",a="start",b=True); label(5.1,13.8,"slope 8","c5",a="start",b=True)
 ```
 
+!!! ex "What the number means"
+    A tank holds 500 liters at minute 0, 380 at minute 4, and 300 at minute 8.
+
+    - From 0 to 4: $\frac{380-500}{4-0}=-30$ liters per minute.
+    - From 4 to 8: $\frac{300-380}{8-4}=-20$ liters per minute.
+
+    The negative sign means that the tank is draining. The second rate is closer to zero, so it is draining more slowly. That is what you'd expect: as the level falls there's less pressure pushing the water out.
+
 ### Symmetry
 
 - **Even:** $f(-x)=f(x)$, a mirror image in the $y$-axis. Example: $x^2$, $\cos x$.
@@ -129,6 +166,13 @@ fn(lambda x:2.6+.5*(x-3)**2-.6,1,5,"acc",w=3.5); disc(1.6,2.98,.14,"c2"); disc(4
 fn(lambda x:2.6+.35*(x-9)**3,7.25,10.75,"c5",w=3.5); disc(10.4,2.6+.35*2.744,.14,"c2"); disc(7.6,2.6-.35*2.744,.14,"c2"); seg(7.6,1.64,10.4,3.56,"c2",True); disc(9,2.6,.1,"ink"); label(9,.4,"odd: x³, sin x",b=True,s=15)
 ```
 
+!!! ex "Testing with algebra"
+    - $f(x)=x^4-3x^2$: $f(-x)=(-x)^4-3(-x)^2=x^4-3x^2$. Nothing changed, so it is even.
+    - $g(x)=x^3-x$: $g(-x)=-x^3+x=-(x^3-x)$. Every sign flipped, so it is odd.
+    - $h(x)=x^2+x$: $h(-x)=x^2-x$. Some signs changed and some didn't, so it is neither.
+
+    For polynomials there's a shortcut that explains the names. If every power is even, the function is even. If every power is odd, it is odd. A constant such as 5 counts as an even power, $5x^0$.
+
 ### Graphs that tell a story
 
 On a distance–time graph, steepness is speed, a flat part means stopped, and a downward slope means coming back. Students often read the graph as a picture of the road, and think a rising line means going uphill. That misconception is a favorite for teaching questions.
@@ -140,8 +184,13 @@ for a,b,c in (((0,0),(3,2),"acc"),((3,2),(4,4),"c2"),((4,4),(7,4),"muted"),((7,4
 label(1.9,.6,"slow","acc",b=True,a="start"); label(3.75,2.9,"fast","c2",b=True,a="start"); label(5.5,4.35,"stopped",b=True); label(8.75,2.5,"coming back","c5",b=True,a="start",s=13)
 ```
 
+To read such a graph, go along it from left to right and, for each piece, ask two things: is the distance going up, down, or staying level, and how steep is it? Then say what the person is doing. If a question shows a **speed**–time graph instead, a flat piece means steady speed, and the distance covered is the area under the graph.
+
 !!! trap "Which axis?"
     "What is the maximum?" asks for a $y$-value. "Where is the maximum?" asks for an $x$-value.
+
+For a graph with its highest point at $(3,10)$, the maximum *is* 10, and it *occurs at* $x=3$. In a word problem the same split decides which number to give: "How high does the ball go?" wants the output, and "When is it highest?" wants the input.
+
 ---quiz
 Q: What is the average rate of change of $f(x)=x^3-2x$ from $x=1$ to $x=3$?
 N: 11
@@ -206,6 +255,17 @@ for i,(t,u,h,c) in enumerate(T[:5]):
     label(X-a,B,t,c,b=True,s=14); label(X+a,B,u,s=12)
 ```
 
+A number outside the function works on the finished height, so it does just what it says: $+k$ raises every point by $k$. A number inside has to be *undone*. Think of a show that always starts when your clock reads 8:00. If your clock is set 3 hours behind, the show starts at 11:00 real time. Subtracting 3 from the time made everything happen 3 *later*.
+
+!!! ex "Following one point"
+    The point $(4,6)$ is on $y=f(x)$. Which point is on $y=-2f(x-1)+3$?
+
+    1. Inside: $f$ must still receive 4, so $x-1=4$ and $x=5$.
+    2. Outside, in the order of operations: $6\to-2(6)=-12\to-12+3=-9$.
+    3. The new point is $(5,-9)$.
+
+    Tracking a point like this answers most transformation questions, even when you can't remember the rules. Do the multiplying before the adding, as in any calculation.
+
 ### Composition
 
 $(f\circ g)(x)=f(g(x))$ means do $g$ first, then $f$. Order matters. If $f(x)=x^2$ and $g(x)=x+1$, then $f(g(x))=(x+1)^2$ but $g(f(x))=x^2+1$.
@@ -219,6 +279,12 @@ for y,a,b,m,e,ca,cb in ((2.4,"g: add 1","f: square","4","16","acc","c2"),(.5,"f:
 label(6,3.75,"f(g(3)) = 16",b=True); label(6,1.85,"g(f(3)) = 10",b=True)
 ```
 
+!!! ex "Composition from a table or a graph"
+    Suppose $g(2)=5$ and $f(5)=-1$. Then $f(g(2))=f(5)=-1$. Work from the inside out: the output of $g$ becomes the input of $f$. You never need the formulas.
+
+!!! ex "A domain that isn't obvious"
+    Let $f(x)=\sqrt x$ and $g(x)=x-4$. Then $f(g(x))=\sqrt{x-4}$ needs $x\ge4$. In the other order, $g(f(x))=\sqrt x-4$ needs only $x\ge0$.
+
 ### Inverses
 
 An inverse undoes the function: $f^{-1}(f(x))=x$. To find one, write $y=f(x)$, swap $x$ and $y$, and solve for $y$. For $f(x)=\frac{2x-1}{3}$: $x=\frac{2y-1}{3}$ gives $y=\frac{3x+1}{2}$.
@@ -231,11 +297,18 @@ axes(1); seg(-.5,-.5,4.8,4.8,"muted",True); fn(lambda x:x*x,0,2.2,w=3.5); fn(lam
 label(1.85,4.4,"(2, 4)","acc",b=True,a="end"); label(4.1,1.6,"(4, 2)","c2",b=True); label(1,3,"x², x ≥ 0","acc",b=True); label(3.2,1.25,"√x","c2",b=True,s=16)
 ```
 
+Why swap $x$ and $y$? If $f$ turns 2 into 7, its inverse must turn 7 back into 2. So each point $(2,7)$ becomes $(7,2)$, and swapping the letters does that to every point at once.
+
+It also helps to think of undoing the steps in reverse. $f(x)=\frac{2x-1}{3}$ doubles, subtracts 1, then divides by 3. Its inverse multiplies by 3, adds 1, then halves: $\frac{3x+1}{2}$ ✓. To check any inverse, put one into the other. You should get $x$ back.
+
 !!! trap "Notation"
     $f^{-1}(x)$ is the inverse function, not $\frac{1}{f(x)}$. If $f(x)=2x$, then $f^{-1}(x)=\frac x2$, while $\frac1{f(x)}=\frac{1}{2x}$.
 
 !!! trap "Factor before reading a shift"
     $f(2x-6)$ is $f(2(x-3))$, so the shift is 3 to the right, not 6.
+
+Check it with a point. $f$ gets 0 when $2x-6=0$, which is at $x=3$. So what used to happen at 0 now happens at 3. The 2 also shrinks the graph, and factoring separates the two effects so that you can read each one.
+
 ---quiz
 Q: The graph of $y=f(x)$ passes through $(4,-2)$. Which point must be on $y=f(x+1)+5$?
 * $(5,3)$
@@ -296,6 +369,19 @@ bars(.6,0,[5,8,11,14],1,.25,.1,"acc",("0","1","2","3")); bars(6.6,0,[5,10,20,40]
 label(3,3.4,"linear: + 3","acc",b=True,s=16); label(8.1,3.4,"exponential: × 2","c2",b=True,s=16)
 ```
 
+Why does the quadratic row have steady *second* differences? For $x^2$, the steps from one square to the next are 1, 3, 5, 7, because each larger square adds an L-shaped border that is 2 longer than the last. The steps change, but they change by a fixed amount.
+
+!!! ex "Which model fits?"
+    | $x$ | 0 | 1 | 2 | 3 |
+    |---|---|---|---|---|
+    | $y$ | 200 | 180 | 162 | 145.8 |
+
+    1. Differences: $-20,-18,-16.2$. They aren't equal, so it isn't linear.
+    2. Ratios: $\frac{180}{200}=0.9$, $\frac{162}{180}=0.9$, $\frac{145.8}{162}=0.9$. They are equal, so it is exponential.
+    3. The model is $y=200(0.9)^x$, a loss of 10% at each step.
+
+    Try differences first, then ratios. This works only when the $x$-values are evenly spaced.
+
 Any growing exponential eventually passes any polynomial, no matter how small it starts, because its increases keep growing in proportion to its size.
 
 ### Exponential models
@@ -303,6 +389,8 @@ Any growing exponential eventually passes any polynomial, no matter how small it
 $$y=a\cdot b^t$$
 
 $a$ is the starting amount and $b$ is the multiplier per step. For growth at rate $r$, $b=1+r$. For decay, $b=1-r$. So $y=800(0.93)^t$ starts at 800 and loses 7% each step, not 93%.
+
+Where does $1+r$ come from? If a town grows by 3%, next year it has all of its people *plus* 3% more: $P+0.03P=1.03P$. The 1 keeps what you had, and the 0.03 adds the growth. A year later you multiply by 1.03 again, so after $t$ years you have multiplied $t$ times.
 
 - **Compound interest:** $A=P\left(1+\frac rn\right)^{nt}$ for $n$ times a year, or $A=Pe^{rt}$ if it is continuous.
 - **Half-life:** $A=A_0\left(\frac12\right)^{t/h}$. After $t$ years you have been through $\frac th$ half-lives.
@@ -314,11 +402,22 @@ label(2.7,92,"percent left after each half-life",b=True)
 for k in range(5): v=100*.5**k; (seg(k,0,k,v,"c2",True) if k else None); pt(k,v,c="c2"); label(k+.08,v+7,f"{v:g}%",a="start",b=True); label(k if k else .1,-7,k,"muted",s=12)
 ```
 
+!!! ex "How often interest is added"
+    \$1,000 at 6% a year for one year:
+
+    - Added once: $1000(1.06)=\$1060.00$.
+    - Added monthly: each month you earn $\frac{6\%}{12}=0.5\%$, twelve times: $1000(1.005)^{12}\approx\$1061.68$.
+
+    Monthly is a little better, because January's interest earns interest from February on. In the formula, $\frac rn$ is the rate for one period and $nt$ is the number of periods.
+
 !!! ex "Build a model from two points"
     A culture has 300 cells at hour 0 and 2400 at hour 3. Exponential: $300b^3=2400$, so $b^3=8$ and $b=2$. The model is $y=300\cdot2^t$. Linear: the slope is 700 per hour, so $y=300+700t$. At hour 5 they predict 9600 and 3800. The choice of model matters most when you go beyond your data.
 
 !!! trap "Doubling every 3 hours"
     That is $y=a\cdot2^{t/3}$, not $a\cdot2^{3t}$. Check by putting in $t=3$: you should get exactly $2a$.
+
+Ask what the exponent counts. It should count *how many doublings* have happened. After 3 hours that's 1, and after 6 hours it's 2, so divide the time by 3. The same thinking gives $\frac th$ for half-life.
+
 ---quiz
 Q: The table shows $x$: 0, 1, 2, 3 and $y$: 4, 6, 9, 13.5. Which type of function fits?
 * Linear
@@ -370,12 +469,21 @@ $$a_n=a_1\,r^{\,n-1}$$
 
 The $n-1$ is there because the first term has had no steps yet. Forgetting it gives an answer that is one step too far.
 
+!!! ex "Finding the rule from two terms"
+    In an arithmetic sequence, $a_3=11$ and $a_8=31$. From term 3 to term 8 there are 5 steps, and the value rises by 20, so $d=4$. Go back 2 steps from term 3: $a_1=11-2(4)=3$. The rule is $a_n=3+4(n-1)=4n-1$. Check: $a_8=32-1=31$ ✓.
+
+    For a geometric sequence, count steps the same way but use ratios. If $a_2=6$ and $a_5=48$, then $r^3=\frac{48}{6}=8$, so $r=2$ and $a_1=3$.
+
+An arithmetic sequence is a linear function whose inputs are 1, 2, 3, …, and $d$ is its slope. A geometric sequence is an exponential function in the same way.
+
 ### Two ways to define a sequence
 
 - **Explicit:** jumps straight to term $n$. $a_n=5+3(n-1)$.
 - **Recursive:** gives the start and how to get the next one. $a_1=5,\ a_n=a_{n-1}+3$.
 
 A recursive rule without a starting value isn't complete.
+
+Each form has its use. To find the 200th term, the explicit rule takes one step, and the recursive one takes 199. But the recursive rule describes how things really change: "each month I add \$50 to what I had". Spreadsheets and savings plans work recursively.
 
 ### Adding the terms
 
@@ -408,6 +516,14 @@ for k in range(6):
 poly([(4.3,1),(7.6,1),(7.6,4.3),(4.3,4.3)],"ink",False); lines(8,2.9,["1 + 1/2 = 1.5","+ 1/4 = 1.75","+ 1/8 = 1.875","+ 1/16 = 1.9375"],a="start",b=True,s=14,gap=1.6); label(4.3,.5,"all of it fits in an area of 2",b=True)
 ```
 
+Where does the geometric formula come from? Write the sum, then multiply it by $r$, and subtract:
+$$S=a+ar+ar^2+\cdots+ar^{n-1}$$
+$$rS=\phantom{a+{}}ar+ar^2+\cdots+ar^{n-1}+ar^n$$
+Nearly everything cancels, leaving $S-rS=a-ar^n$. So $S(1-r)=a(1-r^n)$. If $|r|<1$, then $r^n$ shrinks toward 0 as $n$ grows, and what remains is $\frac{a}{1-r}$.
+
+!!! ex "Using it"
+    Find $3+6+12+\cdots$ for 8 terms. Here $a_1=3$ and $r=2$: $S_8=\dfrac{3(1-2^8)}{1-2}=\dfrac{3(-255)}{-1}=765$.
+
 !!! ex "Growing patterns"
     A row of 1 square takes 4 toothpicks, 2 squares take 7, and 3 take 10. Each new square shares a side, so it adds 3. The rule is $4+3(n-1)=3n+1$. Another student might see $n$ squares with 4 sides, less the $n-1$ shared ones: $4n-(n-1)$. Both are correct, and showing they're equal is a good use of algebra.
 
@@ -422,6 +538,9 @@ for x0,n in ((.4,1),(3,2),(7.2,3)):
 
 !!! trap "Counting terms"
     From 12 to 50 in steps of 2 there are $\frac{50-12}{2}+1=20$ terms, not 19. Count the steps, then add 1 for the starting term.
+
+This is the "fence post" problem. A fence with 10 gaps has 11 posts, because there is a post at both ends. Subtracting the ends counts the gaps, and the terms are the posts. With a short list you can see it: 12, 14, 16 has $\frac{16-12}{2}=2$ steps but 3 terms.
+
 ---quiz
 Q: What is the 20th term of 7, 11, 15, 19, …?
 N: 83
@@ -469,6 +588,17 @@ arrow(4.2,2,5.1,2,"ink",2.5); arrow(5.1,2,4.2,2,"ink",2.5); label(2.2,.9,"2 to w
 
 $\log$ with no base means base 10, and $\ln$ means base $e\approx2.718$. You can only take the log of a positive number, because a positive base raised to any power is positive.
 
+Read $\log_2 8$ as a question: "2 to what power is 8?" Every log can be read this way.
+
+| Log | The question | Answer |
+|---|---|---|
+| $\log_5 125$ | 5 to what power is 125? | 3 |
+| $\log_3\frac19$ | 3 to what power is $\frac19$? | $-2$ |
+| $\log_7 1$ | 7 to what power is 1? | 0 |
+| $\log_9 3$ | 9 to what power is 3? | $\frac12$ |
+
+When the answer isn't a whole number, trap it between two that are. $\log_2 20$ is between 4 and 5, because $2^4=16$ and $2^5=32$.
+
 ### The rules are the exponent rules
 
 | Log rule | Comes from |
@@ -476,6 +606,14 @@ $\log$ with no base means base 10, and $\ln$ means base $e\approx2.718$. You can
 | $\log_b(MN)=\log_b M+\log_b N$ | $b^m b^n=b^{m+n}$ |
 | $\log_b\frac MN=\log_b M-\log_b N$ | $\frac{b^m}{b^n}=b^{m-n}$ |
 | $\log_b M^p=p\log_b M$ | $(b^m)^p=b^{mp}$ |
+
+See the first rule with numbers. $\log_2(8\cdot4)$ asks how many 2s multiply to make 32. There are three 2s in 8 and two more in 4, so there are five: $3+2=5$. Logs count factors, and when you multiply numbers their factors pile up.
+
+!!! ex "Expanding and combining"
+    - Expand: $\log\dfrac{x^3}{y}=\log x^3-\log y=3\log x-\log y$.
+    - Combine: $2\log x+\log5=\log x^2+\log5=\log(5x^2)$.
+
+    When combining, move the numbers in front up as powers *first*. The product rule works only when nothing is in front of the logs.
 
 Logs turn multiplying into adding. To use a calculator for another base, change it: $\log_5 40=\dfrac{\ln40}{\ln5}\approx2.29$. That is reasonable, since $5^2=25$ and $5^3=125$.
 
@@ -496,10 +634,18 @@ seg(0,1.1,2,1.1,"acc",w=9); seg(2,1.1,5,1.1,"c5",w=9); label(1,1.55,"log₂4 = 2
 
 **Variable in the exponent:** isolate the power, then take logs. For $3\cdot2^{x}=60$: $2^x=20$, so $x=\frac{\ln20}{\ln2}\approx4.32$. If both sides can be written with the same base, compare the exponents: $4^{x}=8$ is $2^{2x}=2^3$, so $x=\frac32$.
 
+Why do logs free the exponent? The power rule brings it down to the ground, where ordinary algebra can reach it. From $2^x=20$, take $\ln$ of both sides: $x\ln2=\ln20$. Now $\ln2$ is only a number, so divide by it.
+
+!!! ex "How long to double?"
+    Money grows at 5% a year. When has it doubled? $P(1.05)^t=2P$, so $1.05^t=2$. Then $t=\frac{\ln2}{\ln1.05}\approx14.2$ years. The starting amount cancels, so doubling takes the same time for \$10 as for \$10,000.
+
 **Variable inside a log:** combine into one log, then rewrite as a power. For $\log_2 x+\log_2(x-2)=3$: $x(x-2)=8$, so $x^2-2x-8=0$ and $x=4$ or $-2$. Reject $-2$, because $\log_2(-2)$ doesn't exist.
 
 !!! trap "There is no rule for a sum inside"
     $\log(M+N)$ is not $\log M+\log N$, and $\frac{\log M}{\log N}$ is not $\log M-\log N$.
+
+Test it with numbers: $\log10+\log10=1+1=2$, but $\log(10+10)=\log20\approx1.3$. The sum rule turns a *product* inside into a sum outside. Students swap the two because "log of" looks like something that can be distributed. But $\log$ is a function and not a number being multiplied, so there's nothing to distribute.
+
 ---quiz
 Q: What is $\log_3\frac1{81}$?
 N: -4
@@ -558,7 +704,23 @@ view(-3,4.6,-2.3,2.4,440)
 circ(0,0,2,"muted"); wedge(0,0,2,0,57.3,"acc"); ell(0,0,2,2,"c2",0,57.3,w=7); seg(0,0,2,0,"c5",w=5); label(1,-.3,"radius","c5",b=True); label(2.2,1.1,"arc = radius","c2",a="start",b=True); label(.62,.33,"1 rad",b=True,s=13); label(0,-1.3,"about 6.28 of these",b=True,s=13); label(0,-1.65,"fill the circle (2π)",b=True,s=13)
 ```
 
+Why bother with radians? A degree is an arbitrary choice: someone long ago cut the circle into 360 parts. A radian comes from the circle itself. Lay the radius along the edge, and the angle you have turned through is 1 radian, about 57.3°. Since the whole edge is $2\pi$ radii long, a full turn is $2\pi$ radians. That's also why arc length is just $r\theta$: $\theta$ already counts how many radii long the arc is.
+
+!!! ex "Converting and using"
+    - $150^\circ\cdot\frac{\pi}{180}=\frac{5\pi}{6}$. Another way: 30° is $\frac\pi6$, and 150° is five of them.
+    - An arc of $\frac{5\pi}{6}$ on a circle of radius 12 cm is $12\cdot\frac{5\pi}{6}=10\pi\approx31.4$ cm long.
+
 You need only three pairs. The values $\frac12,\frac{\sqrt2}{2},\frac{\sqrt3}{2}$ go up in size. As the angle grows from 30° to 60°, sine goes up through them and cosine goes down.
+
+Those values come from two triangles you already know. With hypotenuse 1, a 30-60-90 triangle has legs $\frac12$ and $\frac{\sqrt3}{2}$, and a 45-45-90 triangle has two legs of $\frac{\sqrt2}{2}$. The point at angle $\theta$ is the corner of such a triangle, so its coordinates are the legs.
+
+| | $0$ | $\frac\pi6$ (30°) | $\frac\pi4$ (45°) | $\frac\pi3$ (60°) | $\frac\pi2$ (90°) |
+|---|---|---|---|---|---|
+| $\sin$ | 0 | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ | 1 |
+| $\cos$ | 1 | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | 0 |
+| $\tan$ | 0 | $\frac{\sqrt3}3$ | 1 | $\sqrt3$ | undefined |
+
+The cosine row is the sine row backwards. To remember the sines, write $\frac{\sqrt0}2,\frac{\sqrt1}2,\frac{\sqrt2}2,\frac{\sqrt3}2,\frac{\sqrt4}2$.
 
 ### Other quadrants
 
@@ -578,14 +740,28 @@ for x,y,q,s,c in ((1,1,"I","+","+"),(-1,1,"II","+","−"),(-1,-1,"III","−","�
     label(x*.95,y*1.45 if y>0 else -.5,q,b=True,s=16); label(x*.95,y*1.45-.45 if y>0 else -.95,"sin "+s,"c5" if s=="+" else "bad",b=True); label(x*.95,y*1.45-.85 if y>0 else -1.35,"cos "+c,"c5" if c=="+" else "bad",b=True)
 ```
 
+The reference angle works because the circle is symmetric. The point at 150° is the mirror image of the point at 30° across the $y$-axis. It has the same height, so the sine is the same, and the opposite left–right position, so the cosine changes sign. Nothing about the sizes needs to be learned again.
+
 ### Identities that come straight from the circle
 
 - $\sin^2\theta+\cos^2\theta=1$, because $(\cos\theta,\sin\theta)$ is 1 from the origin (Pythagoras).
 - $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$, the slope of the radius.
 - $\cos(-\theta)=\cos\theta$ and $\sin(-\theta)=-\sin\theta$, by reflecting across the $x$-axis.
 
+!!! ex "One value gives the others"
+    If $\sin\theta=\frac35$ and $\theta$ is in quadrant II, find $\cos\theta$ and $\tan\theta$.
+
+    1. $\cos^2\theta=1-\frac{9}{25}=\frac{16}{25}$, so $\cos\theta=\pm\frac45$.
+    2. In quadrant II, $x$ is negative, so $\cos\theta=-\frac45$.
+    3. $\tan\theta=\frac{3/5}{-4/5}=-\frac34$.
+
+    The identity gives the size but not the sign. The quadrant gives the sign.
+
 !!! trap "Calculator mode"
     $\sin(30)$ in radian mode is about $-0.99$. If the angle contains $\pi$, use radians. If it has a degree sign, use degrees.
+
+A quick estimate catches this. 30° is a small angle above the axis, so its sine must be positive and less than 1. Getting $-0.99$ tells you that the calculator took 30 *radians*, which is nearly five full turns.
+
 ---quiz
 Q: What is $\sin\dfrac{7\pi}{6}$?
 N: -1/2
@@ -638,6 +814,15 @@ axes(1); fn(lambda x:2*sin(pi*x/3)+3); seg(-1,3,13,3,"c2",True,1.5)
 arrow(1.5,3,1.5,5,"c2"); label(2.1,3.9,"2",c="c2"); arrow(1.5,5.5,7.5,5.5,"c3"); label(4.5,5.8,"6",c="c3")
 ```
 
+Why is the period $\frac{2\pi}{B}$? Sine finishes a cycle when its *inside* has gone through $2\pi$. In $\sin(3x)$, the inside grows three times as fast as $x$, so it gets there in a third of the time. Setting $Bx=2\pi$ gives $x=\frac{2\pi}{B}$. A large $B$ means fast and squeezed, and a small $B$ means slow and stretched.
+
+To read an equation from a graph, take the four parts in this order:
+
+1. Highest and lowest value → average them for the midline $D$.
+2. Top minus midline → the amplitude.
+3. Distance from one peak to the next → the period, then $B=\frac{2\pi}{\text{period}}$.
+4. Where the cycle starts → sine or cosine, and any shift.
+
 !!! ex "Build a model from a description"
     A Ferris wheel is 40 m across, its lowest point is 2 m up, and it turns once every 60 seconds. You start at the bottom. The highest point is 42, so the midline is $\frac{42+2}{2}=22$, and the amplitude is 20. The period is 60, so $B=\frac{2\pi}{60}=\frac{\pi}{30}$. Cosine starts at its *top*, so flip it to start at the bottom: $h=-20\cos\left(\frac{\pi t}{30}\right)+22$. Check $t=0$: $-20+22=2$ ✓.
 
@@ -651,11 +836,30 @@ for y,t in ((2,"2 m"),(22,"22 m"),(42,"42 m")): seg(-20,y,68,y,"muted",True,1); 
 label(3,-3,"0 s",s=12); label(33,-3,"30 s",s=12); label(63,-3,"60 s",s=12)
 ```
 
+**Sine or cosine?** They are the same wave, started at different moments. Choose the one that needs no shift.
+
+| At $t=0$ the quantity is | Use |
+|---|---|
+| at its highest | $A\cos$ |
+| at its lowest | $-A\cos$ |
+| in the middle and rising | $A\sin$ |
+| in the middle and falling | $-A\sin$ |
+
 Tangent has period $\pi$, not $2\pi$, with vertical asymptotes where $\cos x=0$.
 
 ### Solving trig equations
 
 To solve $2\sin x-1=0$ on $[0,2\pi)$: $\sin x=\frac12$. The reference angle is $\frac\pi6$, and sine is positive in quadrants I and II, so $x=\frac\pi6$ or $\frac{5\pi}6$. A calculator's $\sin^{-1}$ gives only the first. For all solutions, add $2\pi n$.
+
+Here are the steps, which work for every equation of this type:
+
+1. Get the trig function alone: $\sin x=\frac12$.
+2. Find the reference angle, using the positive value: $\frac\pi6$.
+3. Use the sign to choose the two quadrants: positive sine, so I and II.
+4. Place the reference angle in each: $\frac\pi6$ and $\pi-\frac\pi6$.
+5. Add full turns if all solutions are wanted.
+
+In quadrant III you would use $\pi+\frac\pi6$, and in quadrant IV, $2\pi-\frac\pi6$.
 
 If you see a squared function, treat it as a quadratic. $2\cos^2x-\cos x-1=0$ factors as $(2\cos x+1)(\cos x-1)=0$. If sine and cosine are mixed, use $\sin^2x=1-\cos^2x$ to get only one of them.
 
@@ -671,8 +875,13 @@ They have limited ranges so that they are functions: $\sin^{-1}$ gives $[-\frac\
 
 Other identities worth knowing: $\sin2\theta=2\sin\theta\cos\theta$, and $\cos2\theta=\cos^2\theta-\sin^2\theta$.
 
+Why does $\sin^{-1}$ need a limit? Infinitely many angles have a sine of $\frac12$, and a function may give only one output. So everyone agreed on the piece from $-\frac\pi2$ to $\frac\pi2$, where sine takes each value exactly once. That means $\sin^{-1}(\sin\frac{5\pi}6)=\frac\pi6$, not $\frac{5\pi}6$, because $\frac{5\pi}6$ is outside the piece.
+
 !!! trap "Adjust the interval when the angle is multiplied"
     $\sin2x=1$ on $[0,2\pi)$ has two solutions, not one. $2x$ runs up to $4\pi$, so $2x=\frac\pi2$ or $\frac{5\pi}2$, and $x=\frac\pi4$ or $\frac{5\pi}4$.
+
+The graph shows why. $\sin2x$ fits two full waves into the space where $\sin x$ has one, so it reaches the top twice. Solve for the inside first, listing every value in the *longer* interval, and divide at the very end.
+
 ---quiz
 Q: What is the period of $y=3\cos(4x)-1$?
 * $4$

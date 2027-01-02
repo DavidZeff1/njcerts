@@ -19,6 +19,17 @@ label(5,3.55,"the value is inside, the type is on the jar, the name is below",c=
 
 A **constant** is a value that is given a name and never changes, such as `TAX_RATE`. Names like that are easier to read than `0.06625`, and you change the value in one place.
 
+What does `x ← x + 1` mean? As algebra it makes no sense, because no number equals itself plus one. But `←` is an instruction and not a statement of fact. It says, "Work out the right side using the old value, then store the result under the name on the left." If `x` was 5, the right side is 6, and now `x` is 6.
+
+!!! ex "Trace the assignments"
+    ```
+    int a ← 4
+    int b ← a + 2
+    a ← 10
+    print b
+    ```
+    It prints 6. When `b` was set, `a` was 4. Changing `a` later doesn't go back and change `b`. A variable stores a *value*, and doesn't remember where it came from. This differs from a spreadsheet, where a formula updates by itself.
+
 ### Integer division and remainder
 
 In most languages, dividing two ints drops the decimal part. ETS says in the question when `/` does that. `17 % 5` is 2, the remainder. Remainders have many uses:
@@ -32,6 +43,13 @@ view(0,12,0,3.4,500)
 for g in range(3): rect(.4+2.9*g,1.3,2.7,1.2,"acc",solid=False); [disc(.75+2.9*g+.5*i,1.9,.18,"acc") for i in range(5)]
 [disc(9.5+.55*i,1.9,.18,"c2") for i in range(2)]; label(4.6,.7,"17 / 5 gives 3 full groups","acc",b=True); label(9.8,.7,"17 % 5 is 2","c2",b=True); label(9.8,2.85,"left over","c2",b=True)
 ```
+
+!!! ex "Using both together"
+    Turn 200 minutes into hours and minutes: `200 / 60` with integer division is 3, and `200 % 60` is 20. So 3 hours and 20 minutes. The quotient counts the full groups, and the remainder is what's left over.
+
+    To take a number apart digit by digit, use 10. For 572: `572 % 10` is 2 (the last digit), and `572 / 10` is 57 (the rest).
+
+A trap to watch for: with ints, `1 / 2 * 10` is 0, because `1 / 2` becomes 0 first. But `10 * 1 / 2` is 5. Work from left to right and cut off the decimal *at each step*.
 
 ### Order of operations
 
@@ -53,13 +71,28 @@ for k in range(7): a=radians(90-k*360/7); disc(1.9*cos(a),1.9*sin(a),.33,"c2" if
 curve([(1.25*cos(radians(90-t)),1.25*sin(radians(90-t))) for t in range(0,500,25)],"c2",2.5,head=True); lines(2.9,1.1,["day 10:","one full lap,","then 3 more"],a="start",b=True,s=14)
 ```
 
+!!! ex "One step at a time"
+    Evaluate `7 + 3 * 2 > 10 and not ( 5 == 4 )`.
+
+    1. Parentheses: `5 == 4` is false.
+    2. `not false` is true.
+    3. `3 * 2` is 6, and `7 + 6` is 13.
+    4. `13 > 10` is true.
+    5. `true and true` is **true**.
+
+    The order makes sense when you see what each level needs. Arithmetic makes numbers, comparisons turn numbers into true or false, and logic combines those.
+
 ### Joining text and numbers
 
 `"5" + "3"` is `"53"`, not 8. Input typed by a user is usually text, so you must convert it before doing arithmetic. Changing a value's type is called **casting**. Casting 3.9 to an int gives 3, because it cuts and doesn't round.
 
+Why does `+` do two jobs? It looks at the types. Between two numbers it adds, and if either side is text, most languages join. Going from left to right, `1 + 2 + "3"` is `"33"`: first $1+2=3$, then 3 joined to `"3"`. But `"1" + 2 + 3` is `"123"`, because the first step already made text.
+
 ### Decimals aren't exact
 
 One tenth can't be stored exactly in binary, just as $\frac13$ can't be in decimal. So `0.1 + 0.2 == 0.3` is false in many languages. Check whether two decimals are *close*: `abs(a - b) < 0.0001`. For money, store whole cents.
+
+Add 0.1 ten times and the result may be 0.9999999999999999. Each stored value is off by a tiny amount, and the errors pile up. So a loop that runs `while ( x ≠ 1.0 )` may step right over 1 and never stop. Count with whole numbers, and use decimals for measuring.
 
 !!! trap "= and =="
     One assigns and the other compares. ETS avoids the confusion by using `←` to assign, but questions about real code may not.
@@ -117,6 +150,16 @@ arrow(1.5,2.25,1.5,1.85,"c5",3); label(1.75,2.07,"no",c="c5",b=True,a="start") ;
 
 If you test `≥ 80` first, a 95 gets a B, because the first true branch wins and the others are skipped. If you replace `else if` with separate `if` statements, *every* test runs, and a later one can overwrite the result.
 
+!!! ex "else if, or separate ifs?"
+    Using the code above, a score of 95:
+
+    - **With `else if`:** `95 ≥ 90` is true, so the grade is A. The rest is skipped.
+    - **With separate `if`s:** the grade becomes A. Then `95 ≥ 80` is tested, which is also true, and the grade becomes B.
+
+    Use `else if` when exactly one of the choices should happen. Use separate `if`s when several could apply at once, such as toppings on a pizza.
+
+Why go from the highest down? By the time the program reaches `score ≥ 80`, it already knows that the score is under 90, because the first test failed. So that line really means "from 80 to 89".
+
 ### Truth tables
 
 | A | B | A and B | A or B | not A |
@@ -139,6 +182,11 @@ for i,(t,c) in enumerate((("A and B","acc"),("A or B","c5"),("A xor B","c2"))):
     circ(a,y,r,"ink"); circ(b,y,r,"ink"); label(X-1.1,y,"A","on" if i else "ink",b=True,s=16); label(X+1.1,y,"B","on" if i else "ink",b=True,s=16); label(X,.6,t,c,b=True,s=16)
 ```
 
+In everyday speech, "soup or salad" usually means one and not both. In programming, `or` includes both. If a rule says "under 12 or over 65 gets a discount", someone who met both would still get it.
+
+!!! ex "Evaluate a longer condition"
+    With `a = true`, `b = false`, `c = false`, find `a or b and c`. `and` goes first: `b and c` is false. Then `a or false` is **true**. If you go from left to right, you get `(a or b) and c`, which is false. The order changes the answer, so add parentheses when you write your own.
+
 ### De Morgan's laws
 
 - `not (A and B)` is the same as `(not A) or (not B)`
@@ -148,6 +196,19 @@ Say it in words. "It isn't true that I have both cash and a card" means that I'm
 
 !!! ex "Simplify a loop condition"
     `not ( age < 18 or member == false )` becomes `age ≥ 18 and member == true`.
+
+Why must `and` turn into `or`? To pass an `and`, you have to satisfy *every* part. So to fail it, missing just *one* is enough, and "at least one is missing" is an `or`. Going the other way, to fail an `or` you have to miss *all* of its parts, and that's an `and`.
+
+Here is the proof by table for the first law:
+
+| A | B | not (A and B) | (not A) or (not B) |
+|---|---|---|---|
+| T | T | F | F |
+| T | F | T | T |
+| F | T | T | T |
+| F | F | T | T |
+
+The last two columns match in every row, so the two expressions always agree.
 
 ### Short-circuiting
 
@@ -159,8 +220,13 @@ for y,a,b,t in ((3.3,1,13,"x ≥ 1"),(2.2,-3,10,"x ≤ 10")): label(-3.6,y,t,a="
 label(-3.6,1.1,"and",a="end",c="c5",b=True,s=16); seg(1,1.1,10,1.1,"c5",w=9); label(-3.6,0,"or",a="end",c="bad",b=True,s=16); seg(-3,0,13,0,"bad",w=9); [label(v,-.95,v,b=True,s=13) for v in (1,10)]; seg(1,-.6,1,3.7,"muted",True,1.5); seg(10,-.6,10,3.7,"muted",True,1.5)
 ```
 
+It works for `or` too. In `A or B`, if A is true, the whole is already true, so B is skipped. That matters if B does something besides giving a value. If B is a procedure that also adds 1 to a counter, the counter won't change when B is skipped.
+
 !!! trap "Ranges"
     "Between 1 and 10" is `x ≥ 1 and x ≤ 10`. With `or`, every number passes. Writing `1 ≤ x ≤ 10` doesn't work in most languages.
+
+Test the wrong version with 50. Is `50 ≥ 1`? Yes, so `x ≥ 1 or x ≤ 10` is already true. Now test -5. It fails the first part but passes the second. No number can fail both. For numbers *outside* the range you do want `or`: `x < 1 or x > 10`, since no number could be both.
+
 ---quiz
 Q: Which expression is equivalent to `not ( x > 3 and y ≤ 7 )`?
 * `x < 3 and y ≥ 7`
@@ -216,6 +282,10 @@ sum: To find what a loop does, make a table with a column for each variable and 
 
 Note the difference in the last row. `while` continues **as long as** the condition is true. `until` continues **until** it's true.
 
+How do you choose? If you can finish the sentence "do this ___ times" before the loop starts, use `for`. If you can only say "keep going as long as ___", use `while`. If the first try must always happen, as when asking for a password, test at the end.
+
+To change `until` into `while`, put `not` in front: `repeat … until ( x > 5 )` goes on as long as `x ≤ 5`.
+
 ### Trace it
 
 ```
@@ -246,6 +316,28 @@ pt(2,8,c="c5"); label(2.1,8,"both 8: stop",a="start",c="c5",b=True); label(2.75,
 
 It prints 16. The body always finishes before the condition is tested again.
 
+Why make a table? Your memory has room for only a few changing values, and the question is designed to have one more than that. Give each variable a column, write a new row after each pass, and never skip a row because it "looks obvious". Order inside the body matters as well: if line 2 uses a value that line 1 has just changed, use the *new* one.
+
+!!! ex "Trace a loop with an if inside"
+    ```
+    int total ← 0
+    for ( int i ← 1; i ≤ 5; i ← i + 1 )
+        if ( i % 2 == 1 )
+            total ← total + i
+        end if
+    end for
+    ```
+
+    | i | odd? | total |
+    |---|---|---|
+    | 1 | yes | 1 |
+    | 2 | no | 1 |
+    | 3 | yes | 4 |
+    | 4 | no | 4 |
+    | 5 | yes | 9 |
+
+    When a question asks "what does it do?", trace it first and then say it in words: it adds the odd numbers from 1 to 5.
+
 ### Count the passes
 
 `for ( int i ← 0; i < n; i ← i + 1 )` runs $n$ times. With `i ≤ n` it runs $n+1$ times. This is the **off-by-one error**, the most common loop bug. Test the first and last values.
@@ -254,6 +346,8 @@ It prints 16. The body always finishes before the condition is tested again.
 view(0,12,0,3.4,500)
 for y,t,n,u in ((2.1,"i < 5",5,"5 passes"),(.6,"i ≤ 5",6,"6 passes")): label(1.9,y+.4,t,a="end",b=True,s=17); cells(2.3,y,range(n),1,.85,"acc",hi=(5,),hc="bad",s=17); label(8.8,y+.4,u,"acc" if n==5 else "bad",a="start",b=True,s=16)
 ```
+
+In general, `for i from a to b`, with both ends included, runs $b-a+1$ times. The $+1$ is for the starting value, which also counts. From 3 to 7 is 3, 4, 5, 6, 7: five passes and not four.
 
 For nested loops, the inner loop runs completely for each pass of the outer one. If the outer runs 4 times and the inner 3, the body runs 12 times. If the inner limit depends on the outer variable, add: 1 + 2 + 3 + 4.
 
@@ -266,12 +360,27 @@ for i in range(4):
 label(2.5,4.3,"inner: 3 every time",b=True); label(9,4.3,"inner: up to i",b=True); label(2.5,.9,"4 × 3 = 12","acc",b=True,s=16); label(9,.9,"1 + 2 + 3 + 4 = 10","c2",b=True,s=16)
 ```
 
+A clock is a nested loop. The minute hand goes through all 60 minutes for *each* hour, and then starts again. So the inner variable goes back to its first value every time the outer one moves on.
+
+!!! ex "Print a triangle"
+    ```
+    for ( int r ← 1; r ≤ 3; r ← r + 1 )
+        for ( int c ← 1; c ≤ r; c ← c + 1 )
+            print "*"          // same line
+        end for
+        print newline
+    end for
+    ```
+    Row 1 has 1 star, row 2 has 2, row 3 has 3: $1+2+3=6$ in all. The inner limit is `r`, so the rows grow.
+
 ### Common patterns
 
 - **Accumulate:** start at 0 (for a sum) or 1 (for a product), and update inside.
 - **Count:** add 1 when a condition is met.
 - **Find:** use a flag, or stop early with `return`.
 - **Sentinel:** read until a special value appears, such as -1.
+
+Where you put the starting value matters. If `total ← 0` is *inside* the loop, the total is wiped out on every pass, and only the last item is left at the end. If you start a product at 0, it stays 0, because 0 times anything is 0.
 
 !!! trap "Infinite loops"
     Something in the body must move the condition toward false. If nothing changes `a` or `b`, `while ( a < b )` never ends. Also check for skipping over the target: `while ( x ≠ 10 )` with `x` going 1, 3, 5, 7, 9, 11 never stops.
@@ -358,6 +467,18 @@ for y,t,c in ((3,"return","acc"),(.6,"print","c2")):
 label(7.1,3.65,"7.5",b=True,s=17); arrow(7.6,3.65,8.6,3.65,"ink"); rect(8.7,3.15,2.9,1,"muted",solid=False); label(10.15,3.65,"x ← 7.5","acc",b=True,s=15); screen(6.8,.6,1.9,1.35,"c2","7.5",15); lines(10.2,1.3,["nothing left","to store"],"muted",b=True,s=13)
 ```
 
+!!! ex "Follow a call"
+    `print average( 6, 9 )`
+
+    1. The program stops at this line and jumps to `average`.
+    2. 6 is copied into `a`, and 9 into `b`.
+    3. $(6+9)/2.0=7.5$ is returned.
+    4. The call is *replaced* by 7.5, so the line becomes `print 7.5`.
+
+    Thinking of the call as being replaced by its value makes nested calls easy. In `subtract( subtract( 9, 4 ), 2 )`, the inside one becomes 5 first, and then `subtract( 5, 2 )` gives 3.
+
+    The `2.0` is deliberate. With `/ 2`, two ints would give 7.
+
 ### Scope
 
 A **local** variable exists only inside the procedure (or block) where it's declared. A **global** one can be used everywhere. Avoid globals when you can, because any part of the program could change one, and that makes bugs hard to find. If a local and a global share a name, the local one is used inside.
@@ -368,6 +489,21 @@ rect(.3,.3,11.4,4.3,"muted",solid=False); label(.6,4.2,"the whole program",a="st
 for X,t,l,c in ((.8,"makeBill","local: total","acc"),(6.4,"makeTip","local: tip","c2")): rect(X,.7,4.8,2.3,c,solid=False); label(X+.3,2.6,t,a="start",b=True,s=15); chip(X+2.4,1.3,l,c,14,2.6)
 arrow(9,3.05,9.4,3.75,"c5",2.5); arrow(4.5,3.05,8,3.95,"c5",2.5); arrow(6.3,1.3,4.6,1.3,"bad",2.5); no(6,1.3)
 ```
+
+Why hide variables on purpose? Think of two offices that each have a drawer labeled "forms". Each can use its own without knowing about the other. If there were one shared drawer, anyone could empty it, and you'd have to ask everyone to find out who did. Local variables let you understand a procedure by reading *only that procedure*.
+
+!!! ex "Same name, two variables"
+    ```
+    int count ← 10
+    void test ( )
+        int count ← 3
+        count ← count + 1
+        print count
+    end test
+    test( )
+    print count
+    ```
+    It prints 4 and then 10. The `int` inside makes a *new* local variable. Without that `int`, the line would change the global one, and it would print 4 and 4.
 
 ### Pass by value or by reference
 
@@ -396,9 +532,15 @@ label(9,1.2,"list",b=True,s=18); arrow(8.5,1.2,4.45,1.2,"c2",3); label(6.5,.7,"s
 
 In languages such as Java, `x` is still 5, but `a[0]` is now 99. The array variable holds a reference, so the procedure works on the same array.
 
+Two pictures make this clear. By value is handing someone a *photocopy* of your page: they can scribble on it, and yours stays clean. By reference is giving them the *address* of a shared document: whatever they write, you see.
+
+What if the procedure says `list ← { 7, 8, 9 }`? In Java, that points the procedure's own name at a different array. The original array isn't touched. Changing what is *inside* the array shows outside. Changing *which* array the name refers to doesn't.
+
 ### Good procedures
 
 One job each, with a name that says what it does. Use parameters instead of fixed numbers, so that you can reuse it. **Modularity** makes code easier to test, share, and replace.
+
+Signs that a procedure should be split: you need the word "and" to describe it, it doesn't fit on one screen, or you've copied part of it somewhere else. Signs that something should be a parameter: you have two procedures that differ only in one number or one word.
 
 !!! trap "Ignoring the returned value"
     `sort( list )` may change the list itself, or it may return a new sorted list and leave yours alone. If it returns one, you must write `list ← sort( list )`. Read the description in the question.
@@ -459,10 +601,14 @@ for i,v in enumerate((14,3,27,8,19)): box(.5+1.8*i,.9,1.8,1.1,v); label(1.4+1.8*
 
 Reading `list[5]` here is an **out-of-bounds** error. An array usually has a fixed size and one type. A **list** (such as Java's ArrayList or Python's list) can grow.
 
+Why start at 0? The index says how many steps to go from the beginning. The first item is zero steps away. The computer finds item $i$ with one calculation: start address + $i$ × item size. That is also why reading any item takes the same time, whether it's item 3 or item 3 million. So in an array of length $n$, the last index is $n-1$.
+
 | Operation | Array or list | Linked list |
 |---|---|---|
 | read item $i$ | immediate | walk from the start |
 | insert at the front | shift everything | change one link |
+
+To insert at the front of an array of 1,000 items, all 1,000 have to move over one place first. A linked list is like a treasure hunt, in which each clue tells you where the next one is. Adding a clue at the start is easy, but to find clue 500 you have to follow the first 499.
 
 ### Two-dimensional arrays
 
@@ -480,6 +626,18 @@ for c in range(3): label(3.95+1.5*c,3.1,c,"c5",b=True,s=17)
 label(1.9,1.15,"row →","acc",a="end",b=True); label(8.1,3.1,"← column","c5",a="start",b=True)
 ```
 
+!!! ex "Add up each row"
+    ```
+    for ( int r ← 0; r < 2; r ← r + 1 )
+        int sum ← 0
+        for ( int c ← 0; c < 3; c ← c + 1 )
+            sum ← sum + m[r][c]
+        end for
+        print sum
+    end for
+    ```
+    It prints 6 and 15. `sum ← 0` is inside the outer loop, because each row needs a fresh start. Put it above both loops and you would print 6 and then 21, a running total. To add *columns*, swap the loops: columns on the outside, rows on the inside.
+
 ### Common array tasks
 
 - **Sum, count, maximum:** one pass.
@@ -492,9 +650,23 @@ cells(1.5,2.3,"ABCDE",1.4,1,"acc",hi=(2,),hc="muted",s=19); cells(1.5,.3,"EDCBA"
 curve([(2.2,3.4),(5,4.25),(7.8,3.4)],"c2",2.5,head=True); curve([(7.8,3.4),(5,4.25),(2.2,3.4)],"c2",2.5,head=True); curve([(3.6,3.4),(5,3.8),(6.4,3.4)],"c3",2.5,head=True); curve([(6.4,3.4),(5,3.8),(3.6,3.4)],"c3",2.5,head=True); label(9,1.8,"2 swaps",b=True,s=15); arrow(5,2.15,5,1.45,"ink",2.5)
 ```
 
+!!! ex "Why the direction of a shift matters"
+    Shift `{ A, B, C, D }` right, going from left to right, with `a[i] ← a[i - 1]`.
+
+    - i = 1: `A A C D`. The B is gone.
+    - i = 2: `A A A D`. You copied the *new* A and not the old B.
+    - i = 3: `A A A A`.
+
+    Now go from right to left: `A B C C`, `A B B C`, `A A B C` ✓. Each item is moved *before* its place is overwritten.
+
 ### Strings
 
 A string acts like an array of characters. In `"praxis"`, index 0 is `p` and the length is 6. A **substring** call usually includes the start index and leaves out the end index, but read the question's definition. In many languages strings are **immutable**: a method gives you a new string and doesn't change the old one.
+
+!!! ex "Substrings"
+    With `s = "praxis"`, and an end index that isn't included, `substring(1, 4)` takes indexes 1, 2, and 3: `"rax"`. The length is $4-1=3$. That's why languages leave the end out: the length is simply end minus start.
+
+    Immutable means that `s.toUpperCase()` on a line by itself does nothing you can see. It makes a new string and nobody keeps it. Write `s ← s.toUpperCase()`.
 
 !!! trap "Removing while looping"
     If you remove item 2 while going forward, item 3 moves into its place and you skip it. Loop from the end to the start.
@@ -574,6 +746,20 @@ for i,t in enumerate("CBA"): box(6.2+1.4*i,1.6,1.3,.9,t)
 label(8.2,1.1,"queue",s=13); arrow(10.4,2.05,11.6,2.05,"c2"); label(10.9,2.6,"dequeue A",c="c2",s=13)
 ```
 
+!!! ex "Checking brackets with a stack"
+    Is `( [ ] )` balanced? Push every opening bracket. At every closing one, pop and see whether they match.
+
+    | Read | Action | Stack |
+    |---|---|---|
+    | ( | push | ( |
+    | [ | push | ( [ |
+    | ] | pop [, which matches | ( |
+    | ) | pop (, which matches | empty |
+
+    An empty stack at the end means balanced. For `( [ ) ]`, the `)` would pop `[`, and that isn't a match. A stack is right here because the bracket opened *last* must be closed *first*.
+
+To trace a question, draw the structure after every step. Write `pop` results down as they come out, because they are often what gets printed.
+
 ### Dictionary (map)
 
 It stores **key → value** pairs, and each key is unique. Looking up `phone["Dana"]` goes almost straight to the answer however many entries there are, because a **hash function** turns the key into a location. Storing a value under a key that already exists **replaces** the old value.
@@ -595,7 +781,13 @@ for k,(t,s,n) in enumerate((("Dana",3,"555-0142"),("Omar",0,"555-0117"),("Lee",1
 rect(3.8,1.6,2.2,1.5,"c4",solid=False); label(4.9,2.35,"hash",b=True,s=16); rect(8.2,3.5-2.1,3.4,.85,"muted",solid=False,rx=0); [label(7.85,3.92-1.05*s,s,"muted",b=True,s=13) for s in range(4)]
 ```
 
+Here is the counting code on the text *to be or not to be*. The first *to* isn't there, so it's set to 1. The same goes for *be*, *or*, and *not*. The second *to* is there, so it becomes 2, and so does the second *be*. Without the check, the first `counts[word] + 1` would try to read a value that doesn't exist.
+
+What if the hash function sends two keys to the same slot? That's called a **collision**. The dictionary keeps both there and checks the keys to tell them apart. A good hash function spreads the keys out so that this stays rare, and looking up stays fast.
+
 A **set** is like a dictionary with only keys. Use it for "have I seen this?" and removing duplicates.
+
+Keys must be unique, but values needn't be. Two people can share a phone number. Two entries can't share the same key, because then a lookup wouldn't know which one to return. So use something that can't repeat as the key: an ID number and not a name.
 
 ### Choosing
 
@@ -607,6 +799,8 @@ A **set** is like a dictionary with only keys. Use it for "have I seen this?" an
 | keep things in positions 0, 1, 2… | array or list |
 | serve the most urgent first | priority queue |
 | show parent-child structure | tree |
+
+To choose, ask what you'll do *most often*. Say that you have a class list. If you usually go through everyone in order, use a list. If you usually look one person up by ID, use a dictionary. Both can store the same data. The difference is in which action is quick.
 
 !!! trap "Stack plus stack"
     If you move everything from one stack to another, the order reverses. Doing it twice restores it. Moving a queue into another queue keeps the order.
@@ -687,12 +881,28 @@ label(5,3.25,"new",b=True); label(8,.3,"the objects",c="muted")
 
 `a` now holds 125 and `b` still holds 50. Each object, or **instance**, has its own copy of the **attributes**. **Methods** are its procedures. The **constructor** runs when you write `new`.
 
+A class is a cookie cutter and the objects are the cookies. The cutter isn't something you can eat, and bending one cookie doesn't change the others. In code, `class Account` on its own holds no money. Each `new` makes a real account with a balance of its own.
+
+!!! ex "Trace the objects"
+    | Line | a's balance | b's balance |
+    |---|---|---|
+    | `a ← new Account( 100 )` | 100 | |
+    | `b ← new Account( 50 )` | 100 | 50 |
+    | `a.deposit( 25 )` | 125 | 50 |
+    | `b.deposit( -10 )` | 125 | 50 |
+
+    The last line changes nothing, because `deposit` accepts only positive amounts. In `a.deposit( 25 )`, the object before the dot is the one that the method works on.
+
 ### Four ideas
 
 - **Encapsulation:** keep data `private` and allow changes only through public methods. Nobody can set `balance` to a negative number by mistake, because `deposit` checks. You can also change the inside later without breaking other code.
 - **Inheritance:** `class Savings extends Account` gets everything in Account and adds more, such as an interest rate. This is an "**is a**" relationship: a savings account is an account.
 - **Polymorphism:** the same call does the right thing for each type. If `Circle` and `Square` each define `area()`, then `shape.area()` runs the version that fits the object.
 - **Abstraction:** users of a class need to know only what it does.
+
+Why go to the trouble of `private`? If `balance` were public, any line in a large program could set it. When it came out wrong, you'd have to check every line. With `private`, only the methods in the class can have done it, so there are only a few places to look.
+
+Polymorphism saves you from long chains of `if`. Without it you'd write, "if it's a circle do this, else if it's a square do that", and you'd edit that chain every time you added a shape. With it, `shape.area()` never changes. You add a `Triangle` class with its own `area()`, and the old code already works with it.
 
 When a subclass writes its own version of an inherited method, it **overrides** it. Two methods in the same class with the same name but different parameters are **overloaded**.
 
@@ -702,9 +912,17 @@ rect(5.2,.5,6.3,3.4,"acc",solid=False,rx=24); rect(8.6,1.4,2.3,1.6,"ink",rx=4); 
 arrow(2.7,2.9,4.5,2.8,"c5",3); label(.3,2.95,"deposit(25)","c5",a="start",b=True,s=15); arrow(3.3,1.2,5,1.2,"bad",3); no(5.2,1.2); label(.3,1.2,"balance ← −500","bad",a="start",b=True,s=15)
 ```
 
+!!! ex "Override or overload?"
+    - `Animal` has `speak()`, and `Dog` writes its own `speak()`. Same name, same parameters, in a *subclass*: **override**.
+    - `Printer` has `print( int )` and `print( String )`. Same name, different parameters, in the *same* class: **overload**.
+
+    For an override, the object's real type decides which version runs. If `Animal x ← new Dog()`, then `x.speak()` barks, because the object is a Dog whatever the variable's type says.
+
 ### Is a, or has a?
 
 A car **is a** vehicle, so use inheritance. A car **has an** engine, so make the engine an attribute (**composition**). If "is a" sounds wrong when you say it aloud, don't use inheritance.
+
+Direction matters with inheritance. Every savings account is an account, but not every account is a savings account. So a `Savings` object can be used wherever an `Account` is expected, and not the other way around. The subclass gets what its parent has. The parent gets nothing from its children.
 
 !!! trap "Two names, one object"
     `Account c ← a` doesn't copy the account. Both names refer to the same object, so `c.deposit( 10 )` changes what `a` shows.
@@ -772,6 +990,16 @@ for y,t,x,c in ((3.3,"syntax",4,"bad"),(2.1,"runtime",7.4,"bad"),(.9,"logic",10,
 no(4.1,3.3); label(4.5,2.8,"won't start",s=12); no(7.5,2.1); label(7.8,1.6,"crashes",s=12); arrow(9.5,.9,10.1,.9,"c5",3); label(10.3,1.1,"2 + 2 = 5","bad",a="start",b=True); label(10.3,.6,"no warning",a="start",s=12)
 ```
 
+!!! ex "Name the error"
+    ```
+    int sum ← 0
+    for ( int i ← 1; i ≤ n; i ← i + 1 )
+        sum ← sum + list[i]
+    end for
+    print sum / n
+    ```
+    The array has items 0 to n - 1. This loop skips item 0 and then reads `list[n]`, which doesn't exist: a **runtime** error. If you change the condition to `i < n`, it no longer crashes, but item 0 is still skipped. Now it's a **logic** error, and worse, because it prints an answer that looks reasonable. If `n` is 0, the last line divides by zero, which is another runtime error.
+
 ### Choosing test cases
 
 If a grade must be from 0 to 100, good tests are:
@@ -789,6 +1017,8 @@ label(-11,1.4,"reject",c="c2",b=True); label(111,1.4,"reject",c="c2",b=True); la
 
 Also try an empty list, a list with one item, repeated values, and items already in order. Most bugs are at the edges. Work out the expected result **before** you run it.
 
+Why are bugs at the edges? In the middle, `<` and `≤` behave in the same way, and so do `n` and `n - 1`. Only at the edge do they give different results. So a test in the middle can't tell a right version from one that's off by one. Testing 75 and then 76 tells you almost nothing new. Testing 100 and then 101 does.
+
 **Unit tests** check one procedure. **Integration tests** check that parts work together. **Regression tests** are old tests that you run again after a change, to be sure nothing broke. In **black-box** testing you look only at inputs and outputs, and in **white-box** testing you use the code to choose cases that reach every branch.
 
 ```fig Black box: compare what goes in with what comes out. White box: pick inputs that reach every branch.
@@ -801,9 +1031,24 @@ rect(7.4,1,3.4,3.1,"ink",solid=False,rx=4); poly([(9.1,3.8),(9.9,3.2),(9.1,2.6),
 
 Make it happen reliably. Then narrow it down: print values, use a **breakpoint** to pause, and step through line by line. Change one thing at a time. Tracing by hand, or explaining the code aloud, finds many logic errors.
 
+Work like a scientist. Make a guess about the cause, think of something that would be true if the guess is right, and check it. To narrow things down quickly, print a value halfway through the program. If it's correct there, the bug is in the second half. If not, it's in the first. Each check removes half of the code, just like binary search.
+
+Why only one change at a time? If you change three things and the bug disappears, you don't know which one repaired it, or whether another has added a new problem.
+
 ### Checking input
 
 **Validation** asks whether the data is acceptable: right type, in range, right format, not empty. **Verification** asks whether it's what the user meant, such as typing a password twice. A date of birth of 03/04/2005 can be valid and still be wrong.
+
+!!! ex "What can a check catch?"
+    | Typed | Check that catches it |
+    |---|---|
+    | age: *twelve* | type check |
+    | age: 212 | range check |
+    | email: `ana.example.com` | format check |
+    | name: (blank) | presence check |
+    | age: 21, when the person is 12 | none of them |
+
+    The last one is valid: right type, in range. Only the person can say that it's wrong, which is why forms ask you to confirm.
 
 ### Documentation and feedback
 
@@ -813,6 +1058,9 @@ In a **code review** other programmers read your code. **User testing** shows yo
 
 !!! trap "It works on my example"
     A test that passes shows only that this input works. If a question asks which test case shows that the code is wrong, look for the input that reaches the faulty branch.
+
+Testing can show that bugs are there, but it can't prove that there are none. To choose the test that exposes an error, work backwards. Find the suspicious line, ask which input would make it behave differently from the right version, and pick that input.
+
 ---quiz
 Q: A procedure should return true when `n` is from 1 to 10, including both. Which set of tests is best?
 * 2, 5, 8
@@ -885,6 +1133,17 @@ curve([(6.75,4.3),(8.1,4),(8.5,3.2)],"ink",2.5,head=True); curve([(8.5,1.85),(8.
 
 Because you can't predict the order, handlers must cope with anything: a double click, or Save pressed before anything is typed.
 
+A recipe is sequential: you follow it from top to bottom. A receptionist is event-driven. They wait, and when the phone rings they do one thing, and when someone walks in they do another. You can write down what to do for each event, but not the order in which they'll come.
+
+!!! ex "Design for a strange order"
+    The Save button's handler above checks for an empty name. What else could happen?
+
+    - The user clicks Save twice quickly, and the record is stored twice. *Turn the button off after the first click.*
+    - The user closes the window without saving. *Ask first, or save a draft.*
+    - The connection drops in the middle of saving. *Keep what was typed and say so.*
+
+    For each event, ask, "What if this comes first, twice, or at a bad moment?"
+
 ### Usability
 
 **Usability** is how easily people can do what they came to do. **User experience (UX)** is the wider feeling of using the product.
@@ -895,6 +1154,10 @@ Because you can't predict the order, handlers must cope with anything: a double 
 - **Error prevention:** gray out buttons that don't apply, and use a date picker instead of a free text box.
 - **Recovery:** offer undo, and write error messages that say how to fix the problem.
 - **Accessibility:** works with a keyboard and a screen reader, and doesn't rely on color alone.
+
+These principles come from how memory works. It's much easier to *recognize* a command in a menu than to *recall* it from nothing. So show the choices. And people aren't careless when they make errors. If many of them press the wrong button, the button is in the wrong place. Blame the design first.
+
+Feedback has a time limit. If nothing changes for more than about a second, people wonder if it worked and click again. A spinner or a progress bar answers the question before they ask it.
 
 !!! ex "Error messages"
     "Error 0x80" tells the user nothing. "The password needs at least 8 characters. Yours has 6." says what's wrong and what to do.
@@ -908,6 +1171,13 @@ for X,ok in ((.4,0),(6.4,1)):
 label(3,.4,"now what?","muted",b=True); label(9,.4,"what's wrong and how to fix it","c5",b=True)
 ```
 
+!!! ex "Match the problem to the principle"
+    - The trash icon deletes in one screen and archives in another: **consistency**.
+    - After you press Pay, nothing appears for ten seconds: **feedback**.
+    - A date box accepts "next Tuesday" and then fails: **error prevention**.
+    - Deleting a folder can't be undone: **recovery**.
+    - Required fields are marked only in red: **accessibility**.
+
 ### User-centered design
 
 Find out who the users are and what they need, sketch a **prototype**, watch real people use it, and improve it. A paper prototype costs almost nothing, so problems are cheap to repair at that stage. The people you test with should be like the real users, not other programmers.
@@ -919,6 +1189,8 @@ for x,y,t,c in K: box(x-1.3,y-.6,2.6,1.2,c=c); lines(x,y,t.split("|"),b=True,s=1
 arrow(3.4,3.7,4.8,3.7,"ink",2.5); arrow(6.2,3,6.2,1.8,"ink",2.5); arrow(4.8,1.1,3.4,1.1,"ink",2.5); arrow(3.3,1.8,4.9,3,"ink",2.5)
 bars(8.6,1,[.25,1,2.6],.8,.35,1,"c2",("paper","app","released"),show=False); label(10.2,4.1,"cost of a fix","c2",b=True)
 ```
+
+Why are programmers poor testers of their own work? They know where everything is, and they use the program in the way it was meant to be used. A new user doesn't have that map. To test well, give a person a task ("Order two tickets for Friday"), ask them to think aloud, and *don't help*. The moment you feel the urge to say "just click there", you've found a problem.
 
 !!! trap "What users say and do"
     Asking "Do you like it?" gets polite answers. Watching someone try to complete a task shows where they get stuck.
@@ -974,6 +1246,10 @@ for k,(t,u,c) in enumerate((("high-level","x ← 97","acc"),("assembly","MOV AL,
 person(1.1,3.5,1.1,"acc"); rect(.25,.6,.9,.7,"c2",rx=2); [seg(.4+.2*i,.45,.4+.2*i,.6,"c2",w=2) for i in range(4)]; [seg(.4+.2*i,1.3,.4+.2*i,1.45,"c2",w=2) for i in range(4)]; label(.7,.95,"CPU","on",b=True,s=12)
 ```
 
+Why not write everything in assembly, if it's so exact? One line of high-level code may stand for ten of assembly, and programmers write about the same number of lines a day in either. Processors also differ: assembly for a phone won't run on a laptop. You accept those costs only when you need control over every byte or every microsecond.
+
+Translation goes only one way easily. The machine code has lost the variable names and comments, which helped people but meant nothing to the processor.
+
 ### Compiled or interpreted
 
 | | Compiler | Interpreter |
@@ -995,11 +1271,21 @@ for i in range(3): x=3.4*i; rect(x,.4,1.35,1.1,"c2"); label(x+.68,.95,"line "+st
 
 Some do both. Java compiles to **bytecode**, which a virtual machine then runs on any system.
 
+!!! ex "When do you find out?"
+    A program has a spelling mistake in line 90, inside an `if` that seldom runs.
+
+    - **Compiled:** the compiler reads everything first and refuses to build. You find out today.
+    - **Interpreted:** the program runs well for weeks, until the day that line is reached. Then it stops.
+
+    That's why testing every branch matters even more in interpreted languages. In exchange, you can change a line and run it at once, with no build step. That makes them pleasant for learning and trying things out.
+
 ### Libraries and APIs
 
 A **library** is code that somebody already wrote and tested. An **API** (application programming interface) says how to use it: the procedure names, parameters, and what they return. You need the API, not the inside. A web API lets your program ask another service for data, such as a weather forecast.
 
 Libraries save time and are usually better tested than what you'd write. The cost is that you depend on someone else for corrections and security, and you must follow the license.
+
+An API is like a restaurant menu. It lists what you can ask for and what you'll get. You don't go into the kitchen, and the kitchen can buy a new oven without changing the menu. As long as the names, parameters, and results stay the same, a library can be rewritten inside and your program won't notice.
 
 ### IDE
 
@@ -1014,6 +1300,8 @@ for x,y,c in ((.9,2,"acc"),(2.2,2,"acc"),(3.9,2,"acc"),(7.2,2,"acc"),(9.6,2,"acc
 label(5,3.7,"Ana: new menu","c2",b=True); label(7,.3,"Ben: fix login","c5",b=True); label(1.3,1.5,"main","acc",b=True); label(7.5,2.5,"merge",b=True,a="start"); label(9.8,2.5,"merge",b=True)
 ```
 
+What problem does version control solve? Without it, teams end up with files called `final`, `final2`, and `final2_really`, and two people overwrite each other's work. With it, every saved point (a **commit**) has an author, a date, and a message. If today's change breaks something, you can go back to yesterday. If two people have changed the same line, it reports a **merge conflict**, and a person decides.
+
 ### Paradigms
 
 - **Procedural (imperative):** steps in order, grouped into procedures. C.
@@ -1021,6 +1309,11 @@ label(5,3.7,"Ana: new menu","c2",b=True); label(7,.3,"Ben: fix login","c5",b=Tru
 - **Functional:** combining functions without changing data. Haskell.
 - **Declarative:** say *what* you want, not how to get it. SQL.
 - **Event-driven:** respond to events.
+
+The same job in two styles shows the difference. Add up the even numbers in a list:
+
+- **Imperative:** set a total to 0, go through the list, and if an item is even, add it. You describe each step.
+- **Declarative (SQL):** `SELECT SUM(n) FROM list WHERE n % 2 = 0`. You describe the result, and the database chooses the steps.
 
 Many languages, such as Python, support several.
 

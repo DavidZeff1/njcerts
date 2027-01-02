@@ -15,6 +15,10 @@ rect(.3,3,9.4,1.5,"c5",rx=10); lines(5,3.75,["Main idea","Wild bees are pollinat
 for x,a,b in ((1.7,"4,000 native","species"),(5,"fly in cool,","wet weather"),(8.3,"more wild species,","more fruit")): box(x-1.5,.3,3,1.2,"","acc"); lines(x,.9,[a,b])
 ```
 
+Topic and main idea are different. The **topic** is a word or two: *wild bees*. The **main idea** is a full sentence that says something *about* the topic: *wild bees do more of the pollinating than people realize*. If an answer could be the title of fifty different articles, it's only a topic.
+
+To find it, note in the margin what each part of the passage *does*: "common view", "but", "example", "example", "so what". Examples exist to support something. The thing they support is the main idea.
+
 Wrong options fail in predictable ways:
 
 - **Too narrow:** true, but only one detail.
@@ -30,9 +34,21 @@ for X,t,c,w,h in ((2,"too narrow","bad",.9,.35),(6,"main idea","c5",1.9,2.3),(10
     (rect(X-w/2,2.45-h/2,w,h,c,solid=False) if w>3 else None); page(X-.85,1.45,1.7,2,"ink",5); (rect(X-w/2,2.45-h/2,w,h,c,solid=False) if w<3 else None); label(X,.45,t,c,b=True,s=15)
 ```
 
+Why does it so often follow *but*? A writer needs a reason to write. "Everyone knows honeybees are important" isn't news. The author mentions it so they can add something to it or correct it, and *but* marks the place where their own point starts. An option that matches the sentence before the *but* gives the view the author is arguing with.
+
 ### Purpose
 
 The **main idea** is *what* the author says. The **primary purpose** is *why*: to inform, persuade, describe, compare, or question. Check the verb in each option first. If the passage is neutral, "argue" and "criticize" are out.
+
+| The passage mostly | Purpose verbs that fit |
+|---|---|
+| gives facts, with no side taken | inform, explain, describe |
+| wants you to believe or do something | argue, persuade, urge |
+| judges a book, plan, or idea | evaluate, critique, praise |
+| sets two things side by side | compare, contrast |
+| tells of an event or experience | recount, narrate |
+
+Every word in the option has to be right. "To argue that honeybees are harmful" has a believable verb but a false object, because the passage never says they're harmful.
 
 ### Supporting details
 
@@ -48,8 +64,19 @@ person(1.6,1.3,2,"acc"); page(5.2,1.1,1.8,2.4,"ink",6); person(10.4,1.3,2,"c2");
 
     The main idea is that wild bees are important pollinators that people overlook. "Honeybees stay in the hive in wet weather" is too narrow. "Bees are essential to life on Earth" is too broad.
 
+Walk through the choice the way you would on the test.
+
+1. Ask what each sentence does. Sentence 1 gives the common view and then turns with *but*. Sentence 2 gives a reason wild bees matter. Sentence 3 gives evidence.
+2. Say the point in your own words *before* looking at the options: "Wild bees matter more than people think."
+3. Compare. "Honeybees stay in the hive in wet weather" is true, but sentence 3 isn't about weather at all, so it can't be the sign that the whole passage holds up.
+
+Having your own version first protects you. Wrong options are written to sound good, and they work best on a reader who hasn't decided yet.
+
 !!! trap "Extreme words"
     *All, never, only, prove, best* are rarely supported. *Some, may, often, suggest* usually are easier to defend.
+
+Why are strong words risky? *Some bees visit orchards* needs one example to be true. *All bees visit orchards* is destroyed by a single exception. The stronger the claim, the more proof it needs, and short passages rarely offer that much. Strong words aren't always wrong, though. If the passage itself says "never", an option that says "never" is fine.
+
 ---quiz
 Q: > For decades, city planners widened roads to relieve traffic. The relief rarely lasted. New lanes made driving more attractive, people who had taken the train began to drive, and within a few years the roads were full again. Planners now call this effect "induced demand," and some cities have begun to spend road money on transit.
 
@@ -147,6 +174,14 @@ curve([(1.5,1.7),(3,2.7),(4.7,2.05)],"c5",3,head=True); label(3,3,"small step",c
 curve([(5,2.1),(6.6,3.9),(8.8,3.25)],"c2",3,True,True); label(6.3,4.15,"leap over missing facts",c="c2",b=True)
 ```
 
+Everyday life is full of these. If a friend walks in with a dripping umbrella, you infer that it's raining. You didn't see the rain, but the facts leave hardly any other explanation. "My friend hates rain" is a guess, because nothing about the umbrella shows it.
+
+| Kind of statement | Example, if the text says "Only two of the nine bakeries stayed open" |
+|---|---|
+| Stated | Two bakeries stayed open. |
+| Inference | Seven bakeries closed. |
+| Guess | People stopped buying bread. |
+
 ### Test an inference
 
 Ask: *Could the passage be true and this option be false?* If yes, reject it.
@@ -162,11 +197,22 @@ box(3.6,3.7,4.8,.9,"Passage true, option false:","c3"); lines(6,3.1,["can you im
 box(.8,.9,4.3,1.1,"reject it","bad","“The museum earns more”"); box(6.9,.9,4.3,1.1,"keep it","c5","“Some prefer the evening”")
 ```
 
+Notice how small the safe step is. "Some people prefer evenings" needs only what the passage says, that more came in the evening. "The museum makes more money" needs an extra fact, that evening visitors pay. When you find yourself adding "well, probably…", you have left the passage.
+
 ### Look for
 
 - **Contrast words** (*although, unlike, until*). "Unlike earlier maps, hers showed the river's true length" implies that earlier maps got it wrong.
 - **Time words.** "She no longer writes by hand" implies that she once did.
 - **What must be assumed** for a sentence to make sense.
+
+!!! ex "Reading what a word takes for granted"
+    > Even the smallest of the new ferries carries twice as many cars as the boat it replaced.
+
+    - *Even the smallest* tells you that there are several new ferries and that the others carry more.
+    - *Twice as many* tells you that the old boat also carried cars.
+    - *Replaced* tells you that the old boat isn't doing that job now.
+
+    Each of these must be true if the sentence is. But "the new ferries are faster" has no support, even though newer boats often are.
 
 ### Applying an idea
 
@@ -178,8 +224,16 @@ for y,a,w,b,c in ((3.1,"","Unlike","earlier maps, hers was right.","earlier maps
     x=.5; (label(x,y,a,a="start",s=16) if a else None); x+=.9 if a else 0; k=len(w)*.24+.4; chip(x+k/2,y,w,"c2",16,k); label(x+k+.2,y,b,a="start",s=16); arrow(x+k/2,y-.4,x+k/2+.9,y-.9,"c2",2.5); label(x+k/2+1.1,y-.95,c,"c2",a="start",b=True,s=15)
 ```
 
+!!! ex "From one topic to another"
+    > Roads that are widened to relieve traffic often fill up again within a few years, because the easier drive attracts new drivers.
+
+    In general terms: *making something easier brings in more use, which cancels the gain.* A matching case is a faster checkout line that draws so many shoppers that the wait is as long as before. Not a match: a bridge that is closed for repairs and causes traffic elsewhere. That one is also about traffic, but nothing was made easier.
+
 !!! trap "The strongest option"
     The most interesting or dramatic option usually goes too far. Choose the dullest one that you can point to evidence for.
+
+This feels wrong at first, because in conversation the most interesting idea wins. Here you're being tested on caution. A dull option such as "at least some visitors came in the evening" may seem too obvious to be the answer. Being obvious from the passage is exactly what makes it right.
+
 ---quiz
 Q: > Unlike his earlier novels, which sold out within weeks, Okafor's last book sat on the shelves for a year before critics began to call it his finest.
 
@@ -281,6 +335,15 @@ for a,t,an in ((162,"furious","end"),(126,"skeptical","end"),(90,"neutral","midd
 seg(0,0,-.9,2.5,"ink",w=5); disc(0,0,.3,"ink")
 ```
 
+!!! ex "The same fact in three tones"
+    - *The council approved the plan after two meetings.* Neutral.
+    - *The council finally approved the long-awaited plan.* Approving.
+    - *The council rushed the plan through in just two meetings.* Critical.
+
+    The event is the same. *Finally* and *rushed* carry the attitude. When you're asked for the tone, underline words like these, and ask what a neutral writer would have written instead. The difference between the two is the tone.
+
+Keep the author's view separate from views the author *reports*. In "Critics call the plan a disaster, yet costs fell by a third", the harsh word belongs to the critics. The author's own evidence points the other way.
+
 ### Words in context
 
 The test chooses common words with several meanings. Cover the word, put in your own, and find the closest option. The most familiar meaning is often the trap.
@@ -293,6 +356,14 @@ view(0,12,0,5,500)
 chip(6,2.5,"checked","acc",18,2.6)
 for x,y,t,u,c,h in ((2.3,4.1,"looked over","checked my work","muted",0),(9.7,4.1,"ticked","checked the box","muted",0),(2.3,.9,"left with staff","checked her coat","muted",0),(9.7,.9,"held back","checked its growth","c5",1)): box(x-1.9,y-.6,3.8,1.2,t,c,u); arrow(6+(1.4 if x>6 else -1.4),2.5+(.4 if y>2.5 else -.4),x+(-.6 if x>6 else .6),y+(-.75 if y>2.5 else .75),"c5" if h else "muted",3.5 if h else 2)
 ```
+
+Here is the method on a harder word. *"She had a **liberal** supply of ink."*
+
+1. Cover the word: *She had a ___ supply of ink.*
+2. Fill it with your own: *large*, *generous*.
+3. Look for the closest option. *Generous* fits. *Open-minded* and *political* are common meanings of *liberal*, but a supply can't be open-minded.
+
+Finally, put your choice back into the sentence and read it. If it sounds odd or changes what the sentence says, try again.
 
 ### Fact or opinion
 
@@ -312,8 +383,15 @@ box(3.7,3.6,4.6,1,"Can it be checked?","acc",s=16); arrow(4.6,3.5,3.1,2.7,"c5",3
 box(.5,.4,5.2,2.2,"","c5"); label(3.1,2.15,"FACT","c5",b=True,s=16); label(3.1,1.5,"It opened in 1931.",s=14); label(3.1,.9,"Most residents like it.",s=14); box(6.3,.4,5.2,2.2,"","c2"); label(8.9,2.15,"OPINION","c2",b=True,s=16); label(8.9,1.5,"It is the most beautiful.",s=14); label(8.9,.9,"It should be repainted.",s=14)
 ```
 
+The third row in the table catches many people. Whether the bridge *is* beautiful can't be checked. Whether most residents *say* so can, by asking them. So look at what the sentence really claims.
+
+Predictions depend on their wording too. "The bridge will be closed on Monday" can be checked when Monday comes, and it's usually treated as factual information. "The new bridge will be a great improvement" depends on what someone calls great, so it's an opinion.
+
 !!! trap "Opinions with numbers"
     "At 400 pages, the book is far too long." The page count is a fact. "Far too long" is an opinion, so the sentence as a whole gives an opinion.
+
+One judging word turns the whole sentence into an opinion, because the sentence is true only if the judgment is. To separate the two, split it: "The book is 400 pages long" (fact) and "400 pages is far too long" (opinion). On the test, hunt for the word that would start an argument.
+
 ---quiz
 Q: > The committee's report runs to 212 pages and manages to avoid a recommendation on every one of them.
 
@@ -401,6 +479,13 @@ for i,w in enumerate((2.4,1.5,.7)): rect(8.35-w/2,2.1-.55*i,w,.42,("acc","c3","c
 | Claim and support | for example, in one study, indeed |
 | General to specific | in particular, one such |
 
+Signal words help, but they can mislead. *First* might begin a list of reasons and not a sequence in time. So ask what the parts *do* for each other. If you could shuffle them without harm, it's a list. If each step depends on the one before, it's a sequence or a chain of causes.
+
+!!! ex "Naming a structure"
+    > For decades, doctors told patients with back pain to stay in bed. In the 1990s, several trials compared bed rest with light activity. The active patients recovered sooner. Most guidelines now advise people to keep moving.
+
+    Label each sentence: old belief, test, result, new advice. So: "A long-held practice is described, evidence against it is presented, and the change that followed is noted." An option that says "two treatments are compared and neither is preferred" gets the first half right and the second half wrong.
+
 "How is the passage organized?" options describe the shape in general terms: "A common belief is presented and then questioned." Match each half of the option to the text. If half of it is wrong, all of it is wrong.
 
 ### The role of a sentence
@@ -419,6 +504,10 @@ view(0,12,0,5,500)
 L=(("The town should plant more trees.","claim","acc"),("Shaded streets were 4 degrees cooler.","evidence","c5"),("Some say that trees cost too much.","objection","bad"),("But the shade cuts cooling bills.","answer","c3"))
 for i,(t,u,c) in enumerate(L): y=3.9-1.15*i; rect(.4,y,7.9,.85,c,solid=False); label(.7,y+.42,t,a="start",s=14,b=True); chip(10.1,y+.42,u,c,14,2.6)
 ```
+
+Ask what would be lost if the sentence were deleted. If a claim would stand there unsupported, the sentence was evidence. If the next sentence would be answering nobody, it was an objection. If a word would be unexplained, it was a definition.
+
+Don't confuse what a sentence *says* with what it *does*. "It says that trees lower temperatures" is content. "It gives evidence for the claim in the first sentence" is function, and that's what these questions want.
 
 ### Choosing a transition
 
@@ -440,6 +529,15 @@ arrow(.8,2.5,2.2,2.5,"acc",5); curve([(4,1.8),(4,2.7),(4.45,3.15),(4.95,2.7),(4.
 ```
 
 *Nevertheless* means "in spite of what I just said". *Granted* admits a point before arguing against it.
+
+!!! ex "Working out the relationship first"
+    *The bakery's bread won three awards. ______, it closed within a year.*
+
+    1. Awards suggest success. Closing is the opposite of what you'd expect.
+    2. So you need a word for contrast: *nevertheless*, *however*, *even so*.
+    3. *Therefore* would claim that the awards caused the closing. *Similarly* would claim that the two facts are alike.
+
+    Read the two sentences with no transition, and ask, "Am I surprised by the second one?" If you are, it's contrast. If you expected it, it's a result. If it's just more of the same, it's addition.
 
 !!! trap "However in the middle"
     "The method is slow. It is, however, accurate." The contrast is with the sentence *before*, even though *however* comes later.
@@ -531,6 +629,15 @@ rect(2.8,2.1,4.4,.35,"c2",rx=0); curve([(2.9,1.9),(5,.9),(7.1,1.9)],"c2",3,True)
 lines(5,3.1,["Unstated assumption:","nothing else changed"],"c2",b=True,s=14)
 ```
 
+!!! ex "Labeling the parts"
+    *The library should stay open on Sundays. Last year 300 people signed a petition asking for it, and the town next to ours has had Sunday hours since 2019.*
+
+    - Conclusion: the library should open on Sundays. Notice that it comes *first*. Position doesn't tell you, and *should* does.
+    - Evidence: the petition, and the neighboring town.
+    - Assumptions: that people who signed would really come, that what works next door works here, and that the cost is acceptable.
+
+    If you aren't sure which statement is the conclusion, put *because* between two of them. "The library should open *because* 300 people signed" makes sense. The reverse doesn't.
+
 To test an assumption, **negate** it. "Something else caused the rise" destroys the argument, so the author was relying on the opposite.
 
 - To **strengthen**: add evidence, or rule out another explanation.
@@ -543,12 +650,31 @@ view(0,12,0,4.8,500)
 box(.5,2.9,3.7,1.1,"new logo","acc"); box(7.8,1.9,3.7,1.1,"sales rose","c5"); box(.5,.8,3.7,1.1,"competitor closed","c2"); arrow(4.4,3.4,7.6,2.7,"acc",3); arrow(4.4,1.4,7.6,2.2,"c2",3); label(6,3.6,"maybe","acc",b=True,s=15); label(6,1.2,"or this?","c2",b=True,s=15)
 ```
 
+!!! ex "Strengthen or weaken?"
+    *Argument: Students who take music score higher in math, so music lessons improve math skills.*
+
+    | New fact | Effect |
+    |---|---|
+    | Students were assigned to music by lottery. | strengthens, because it rules out that stronger students chose music |
+    | Music students already scored higher before their first lesson. | weakens, because the gap came first |
+    | Most music students play the piano. | no effect |
+    | Music lessons are popular. | no effect |
+
+    The last two are about music, so they feel relevant. But they don't touch the link between the evidence and the conclusion, and that link is the only thing that matters here.
+
 ### Common weak arguments
 
 - **After, therefore because of:** one thing followed another.
 - **Hasty generalization:** a few cases stand for all.
 - **False choice:** only two options are given when there are more.
 - **Attacking the person** and not the argument.
+
+Why are these weak? Each leaves a gap that looks filled.
+
+- *After, therefore because of.* The rooster crows before sunrise, but it doesn't bring up the sun. Order in time is needed for a cause, but it isn't enough.
+- *Hasty generalization.* Two rude drivers don't tell you about a whole city, because you don't know if they're typical.
+- *False choice.* "Either we cut the arts or we go broke" hides every option in between.
+- *Attacking the person.* A dentist with bad teeth can still be right about flossing.
 
 ### Charts and graphs
 
@@ -560,14 +686,27 @@ r1=sqrt(50)*.062; r2=sqrt(1000)*.062; circ(2.6,2.7,r1,"acc",fill=True); wedge(2.
 label(2.6,3.7,"40%","c2",b=True,s=18); label(2.6,1.6,"20 people","c2",b=True,s=15); label(2.6,.35,"small group",b=True,s=13); label(9.9,4.5,"10%","c2",a="start",b=True,s=18); label(9.9,4,"100 people","c2",a="start",b=True,s=15); label(8,.35,"large group",b=True,s=13)
 ```
 
+!!! ex "Reading one carefully"
+    A bar chart titled "Visitors per month, in thousands" has a vertical axis that starts at 40. June is at 50 and July at 60. July's bar looks *twice* as tall, because the first 40 is cut off. The real change is from 50,000 to 60,000, a rise of 20%.
+
+    Three checks would catch this: where does the axis start, what are the units, and does the question ask for a difference (10,000) or a percent change (20%)?
+
 ### Paired passages
 
 Read passage 1 and sum it up in a few words. Do the same with passage 2, then name the relationship: do they disagree, does one give an example of the other, or do they look at different sides? For "How would the author of passage 2 respond?", use only what that author says.
 
 Two authors may agree on the facts and disagree on what to do. Look for the point on which *both* have an opinion.
 
+!!! ex "Naming the relationship"
+    Passage 1: *Zoos save species by breeding animals that are vanishing in the wild.* Passage 2: *Most zoo animals aren't endangered, and money spent on them could protect habitat instead.*
+
+    Both accept that protecting species matters. They disagree about whether zoos are the best way. So "Both authors would agree that endangered species deserve protection" is supported. "Both would agree that zoos should be closed" isn't, because passage 1 defends them, and passage 2 never goes that far.
+
 !!! trap "Only one author said it"
     For "Both authors agree that…", the most common wrong option is something that only one of them says.
+
+Check each author separately. Point to the line in passage 1, and then to the line in passage 2. If you can find only one line, the option is wrong, however true it is for that author.
+
 ---quiz
 Q: > Our town should ban plastic bags. After the next town did, the litter on its beaches fell by a third.
 
@@ -680,6 +819,8 @@ These questions move an idea somewhere else. "Which situation is most similar?" 
 2. Check each option for the same parts in the same relationship.
 3. Ignore options that only share the *subject*.
 
+Why ignore the subject? The question tests whether you understood the *idea*, and a real understanding survives a change of topic. If you know what "biting the hand that feeds you" means, you can use it about a company, a pet, or a politician. The test writers know that readers are drawn to familiar words, so a wrong option often shares the passage's topic.
+
 !!! ex "Same structure, different subject"
     > Offering a reward for each rat's tail led people to breed rats.
 
@@ -700,9 +841,23 @@ box(3.4,3.7,5.2,1.1,"pay for a sign of progress","c3","→ people make the sign"
 for X,t,u,c,ok in ((.3,"pay per rat tail","people breed rats","acc",1),(4.3,"pay per bug fixed","more bugs written","c5",1),(8.3,"poison the rats","cats die too","bad",0)): box(X,1,3.4,1.3,t,c,u); arrow(6+(X-4.3)*.35,3.6,X+1.7,2.45,c,2.5); (yes if ok else no)(X+1.7,.5)
 ```
 
+It can help to write the structure as a small diagram with blanks: *someone wants ___, so they reward ___, and people respond by ___.* Then fill in the blanks for each option. If one blank can't be filled, the option fails.
+
 ### What would the author say?
 
 Collect the author's stated views and their strength. If the author says a method is "promising", don't choose an option in which they call for it to be required everywhere.
+
+!!! ex "Matching strength"
+    > Early results from school gardens are promising. Children who grow vegetables try more of them, though few studies have lasted longer than a year.
+
+    | Would the author agree? | Why |
+    |---|---|
+    | Longer studies would be useful. | Yes. They point out that the studies were short. |
+    | Gardens may improve what children eat. | Yes. *May* matches *promising*. |
+    | Every school should build a garden now. | No. This is far stronger than *promising*. |
+    | Gardens have no real effect. | No. This goes against the evidence they give. |
+
+    Place the author on a scale from "strongly against" to "strongly for", and choose the option nearest to that spot.
 
 ### Two texts on one subject
 
@@ -713,12 +868,24 @@ view(0,12,0,4.8,500)
 circ(4.75,2.4,2.3,"acc",fill=True); circ(7.25,2.4,2.3,"c2",fill=True); label(3.5,3.5,"Text 1","acc",b=True,s=15); label(8.5,3.5,"Text 2","c2",b=True,s=15); lines(3.6,2.3,["one town","a story"],s=13); lines(8.4,2.3,["the world","a study"],s=13); lines(6,2.4,["rivers are","getting","warmer"],b=True,s=13)
 ```
 
+As you read the second text, keep asking, "Would the first author nod, object, or shrug?" A nod marks agreement. An objection marks the point of disagreement. A shrug means that the first text doesn't discuss it, and that's often the answer to "which is in one passage but not the other?"
+
 ### Judging evidence
 
 Good evidence is **relevant** (it's about this claim), **sufficient** (enough of it), and **representative** (typical cases). A moving personal story can be true and still be weak evidence for a general claim.
 
+!!! ex "Three pieces of evidence"
+    Claim: *The new bus route has made commuting faster.*
+
+    - *Riders say the seats are comfortable.* Not relevant. Comfort isn't speed.
+    - *One rider saves 20 minutes a day.* Relevant, but one person isn't sufficient.
+    - *Timed trips by 400 randomly chosen riders fell by 6 minutes on average.* Relevant, sufficient, and representative.
+
 !!! trap "Right idea, wrong direction"
     Check who does what to whom. "A benefit that hides a cost" isn't the same as "a cost that turns out to be a benefit".
+
+Direction errors are easy to miss because all the right words are there. "Teachers learn from their students" and "students learn from their teachers" share every noun. Draw an arrow for the passage, draw one for the option, and see whether they point the same way.
+
 ---quiz
 Q: > When the zoo widened the viewing window, visitors spent less time at each exhibit. With a clear view at once, they had no reason to wait.
 

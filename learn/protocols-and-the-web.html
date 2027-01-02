@@ -94,15 +94,28 @@
 </tbody>
 </table></div>
 <p>Each layer uses only the one below. You can change from Wi-Fi to a cable and your browser doesn't notice.</p>
+<p>What is a protocol? It's an agreement about how to talk. When you phone someone, you say hello, take turns, and say goodbye. If one of you didn't know the rules, it would fail. Computers from different makers can communicate because they follow the same published rules.</p>
+<p>The layers work like sending a letter. You write it (application). You ask for a receipt (transport). The post office works out the route (internet). A truck drives one stretch of road (link). You don't need to know about the trucks, and the driver doesn't read your letter.</p>
 <h3>Packets</h3>
 <p>A message is cut into <strong>packets</strong>. Each has a source address, a destination address, and a sequence number. Packets may take different routes and arrive out of order.</p>
 <figure class="fig"><svg viewBox="-6 -6 472 233" style="max-width:472px" role="img" aria-label="Packets can take different roads and arrive out of order. TCP puts them back in order."><rect x="0.0" y="73.6" width="78.2" height="73.6" rx="6" class="f-acc tint" stroke-width="1.5"/><text x="39.1" y="114.9" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">Sender</text><rect x="381.8" y="73.6" width="78.2" height="73.6" rx="6" class="f-acc tint" stroke-width="1.5"/><text x="420.9" y="114.9" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">Receiver</text><line x1="78.2" y1="96.6" x2="161.0" y2="36.8" class="f-c2" stroke-width="3"/><line x1="161.0" y1="36.8" x2="303.6" y2="36.8" class="f-c2" stroke-width="3"/><line x1="303.6" y1="36.8" x2="381.8" y2="92.0" class="f-c2" stroke-width="3"/><line x1="78.2" y1="110.4" x2="230.0" y2="110.4" class="f-c3" stroke-width="3"/><line x1="230.0" y1="110.4" x2="381.8" y2="110.4" class="f-c3" stroke-width="3"/><line x1="78.2" y1="124.2" x2="161.0" y2="184.0" class="f-c5" stroke-width="3"/><line x1="161.0" y1="184.0" x2="303.6" y2="184.0" class="f-c5" stroke-width="3"/><line x1="303.6" y1="184.0" x2="381.8" y2="128.8" class="f-c5" stroke-width="3"/><line x1="161.0" y1="36.8" x2="230.0" y2="110.4" class="f-grid" stroke-width="3"/><line x1="161.0" y1="184.0" x2="230.0" y2="110.4" class="f-grid" stroke-width="3"/><line x1="230.0" y1="110.4" x2="303.6" y2="36.8" class="f-grid" stroke-width="3"/><line x1="230.0" y1="110.4" x2="303.6" y2="184.0" class="f-grid" stroke-width="3"/><circle cx="161.0" cy="36.8" r="11.0" class="solid-ink"/><circle cx="230.0" cy="110.4" r="11.0" class="solid-ink"/><circle cx="161.0" cy="184.0" r="11.0" class="solid-ink"/><circle cx="303.6" cy="36.8" r="11.0" class="solid-ink"/><circle cx="303.6" cy="184.0" r="11.0" class="solid-ink"/><rect x="218.5" y="23.0" width="27.6" height="27.6" rx="4" class="solid-c2 f-bg" stroke-width="1.5"/><text x="232.3" y="42.0" text-anchor="middle" class="t-on" font-size="15" font-weight="600">1</text><rect x="151.8" y="96.6" width="27.6" height="27.6" rx="4" class="solid-c3 f-bg" stroke-width="1.5"/><text x="165.6" y="115.7" text-anchor="middle" class="t-on" font-size="15" font-weight="600">2</text><rect x="218.5" y="170.2" width="27.6" height="27.6" rx="4" class="solid-c5 f-bg" stroke-width="1.5"/><text x="232.3" y="189.3" text-anchor="middle" class="t-on" font-size="15" font-weight="600">3</text><text x="230.0" y="13.8" text-anchor="middle" class="t-muted" font-size="13">routers pass each packet along</text></svg><figcaption>Packets can take different roads and arrive out of order. TCP puts them back in order.</figcaption></figure>
+<p>Why cut messages up? There are three reasons. If one packet is damaged, you send only that one again and not the whole film. If a line breaks halfway, the remaining packets can go another way. And many people can share the same line, with their packets mixed together, so one large download doesn't block everybody else.</p>
 <ul>
 <li><strong>IP</strong> gets each packet to the right address, but doesn't promise that it arrives.</li>
 <li><strong>TCP</strong> numbers the packets, asks again for missing ones, and puts them in order. Reliable. Used for web pages, email, and files.</li>
 <li><strong>UDP</strong> just sends. Faster, with no guarantee. Used for live video and games, where a late packet is useless anyway.</li>
 </ul>
 <p><strong>IPv4</strong> addresses have 32 bits (about 4.3 billion), which has run short. <strong>IPv6</strong> has 128.</p>
+<div class="admonition ex">
+<p class="admonition-title">TCP or UDP?</p>
+<p>Ask: <em>would a late piece still be useful?</em></p>
+<ul>
+<li><strong>A bank statement:</strong> every digit matters, and a short wait is fine. TCP.</li>
+<li><strong>A live voice call:</strong> if a syllable arrives two seconds late, it's too late to play it. Better to skip it. UDP.</li>
+<li><strong>An email:</strong> a missing line would be a serious problem. TCP.</li>
+</ul>
+<p>TCP isn't "better". Its checking costs time, and it pays for itself only when nothing may be missing.</p>
+</div>
 <h3>Loading a page</h3>
 <ol>
 <li>You type <code>www.example.org</code>.</li>
@@ -113,6 +126,38 @@
 <li>The browser reads the HTML, requests the images and other files, and draws the page.</li>
 </ol>
 <figure class="fig"><svg viewBox="-6 -6 512 254" style="max-width:512px" role="img" aria-label="First ask DNS where the site is, then ask the site for the page"><rect x="18.8" y="7.8" width="104.2" height="26" rx="6" class="solid-acc"/><text x="70.8" y="25.7" text-anchor="middle" class="t-on" font-size="14" font-weight="600">browser</text><line x1="70.8" y1="37.5" x2="70.8" y2="233.3" class="f-muted" stroke-width="1.5" stroke-dasharray="5 5"/><rect x="197.9" y="7.8" width="104.2" height="26" rx="6" class="solid-c3"/><text x="250.0" y="25.7" text-anchor="middle" class="t-on" font-size="14" font-weight="600">DNS</text><line x1="250.0" y1="37.5" x2="250.0" y2="233.3" class="f-muted" stroke-width="1.5" stroke-dasharray="5 5"/><rect x="377.1" y="7.8" width="104.2" height="26" rx="6" class="solid-c2"/><text x="429.2" y="25.7" text-anchor="middle" class="t-on" font-size="14" font-weight="600">web server</text><line x1="429.2" y1="37.5" x2="429.2" y2="233.3" class="f-muted" stroke-width="1.5" stroke-dasharray="5 5"/><line x1="75.0" y1="66.7" x2="239.5" y2="66.7" class="f-acc" stroke-width="2.5"/><polygon points="245.8 66.7 237.7 62.8 237.7 70.6" class="fill-acc"/><text x="160.4" y="58.7" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">where is example.org?</text><line x1="245.8" y1="100.0" x2="81.3" y2="100.0" class="f-c3" stroke-width="2.5"/><polygon points="75.0 100.0 83.1 103.9 83.1 96.1" class="fill-c3"/><text x="160.4" y="92.0" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">203.0.113.10</text><line x1="75.0" y1="137.5" x2="418.7" y2="137.5" class="f-acc" stroke-width="2.5"/><polygon points="425.0 137.5 416.9 133.6 416.9 141.4" class="fill-acc"/><text x="162.5" y="129.6" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">GET /index.html</text><line x1="425.0" y1="175.0" x2="81.3" y2="175.0" class="f-c2" stroke-width="2.5"/><polygon points="75.0 175.0 83.1 178.9 83.1 171.1" class="fill-c2"/><text x="162.5" y="167.0" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">200 OK, here is the HTML</text><line x1="75.0" y1="212.5" x2="418.7" y2="212.5" class="f-acc" stroke-width="2.5"/><polygon points="425.0 212.5 416.9 208.6 416.9 216.4" class="fill-acc"/><text x="162.5" y="204.5" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">images and styles, please</text></svg><figcaption>First ask DNS where the site is, then ask the site for the page</figcaption></figure>
+<p>This list also helps you find what's broken:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Which step failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Server not found", but typing the IP address works</td>
+<td>step 2, DNS</td>
+</tr>
+<tr>
+<td>a warning about the certificate</td>
+<td>step 3, encryption</td>
+</tr>
+<tr>
+<td>404</td>
+<td>step 5: the server answered, but has no such page</td>
+</tr>
+<tr>
+<td>500</td>
+<td>step 5: the server's own program failed</td>
+</tr>
+<tr>
+<td>the text appears without pictures</td>
+<td>step 6, the other files</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 404 is good news in one way. DNS, the connection, and the server all work. Only the path is wrong.</p>
 <h3>Parts of the Web</h3>
 <ul>
 <li><strong>URL:</strong> <code>https://www.example.org/news/today.html</code> is the protocol, the domain, and the path.</li>
@@ -121,6 +166,16 @@
 <li><strong>JavaScript:</strong> behavior in the browser.</li>
 <li><strong>Server-side</strong> code and a database: accounts, orders, search.</li>
 </ul>
+<div class="admonition ex">
+<p class="admonition-title">Whose job is it?</p>
+<ul>
+<li>A heading is now blue: <strong>CSS</strong>.</li>
+<li>A new paragraph was added: <strong>HTML</strong>.</li>
+<li>A menu opens when you tap it: <strong>JavaScript</strong>.</li>
+<li>The site remembers last week's order: <strong>server</strong> and database.</li>
+</ul>
+<p>Keeping these apart is useful. You can change the whole look of 500 pages by editing one CSS file.</p>
+</div>
 <p>Open standards, set by groups such as the W3C and IETF, are what let anybody build a browser or a site.</p>
 <div class="admonition trap">
 <p class="admonition-title">HTTPS means private, not honest</p>

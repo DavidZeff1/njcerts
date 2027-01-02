@@ -15,6 +15,18 @@ for k,t in enumerate(("up","down","left","right")): rect(.3,3.95-1.05*k,4.4,.85,
 arrow(5,2.6,6.5,2.6,"ink",3); rect(6.9,1.7,4.8,1.8,"acc",solid=False); label(9.3,2.95,"move(direction)",b=True,s=16); label(9.3,2.25,"check wall, go direction",s=13); label(2.5,.3,"four copies to fix",b=True); label(9.3,1.2,"one place to fix","acc",b=True)
 ```
 
+!!! ex "All four on one problem"
+    Task: print report cards for a school.
+
+    1. **Decompose:** read the grades, work out averages, choose comments, print.
+    2. **Find patterns:** math, science, and art averages are all worked out in the same way.
+    3. **Abstract:** write one `average(list)` procedure and use it for every subject.
+    4. **Algorithm:** for each student, for each subject, compute the average, then print the card.
+
+    Notice that step 3 was possible only because of step 2, and step 2 only because step 1 separated the averages from everything else.
+
+Why break a problem up at all? You can hold only a few things in mind at once. A 500-line problem is too big to think about, but ten problems of 50 lines aren't. Small parts can also be tested one by one, so when something fails you know where to look.
+
 ### Abstraction is everywhere
 
 A subway map leaves out streets and true distances because you need only the order of the stops. Calling `sqrt(x)` lets you use a square root without knowing how it's computed. A variable is an abstraction of a memory address. A Student object is an abstraction of a person that keeps the name and grades and leaves out the shoe size.
@@ -36,12 +48,28 @@ for i,(a,b) in enumerate((("Transistors and gates","electrical signals"),("Machi
 
 **Two kinds:** *procedural* abstraction hides how something is done (a procedure). *Data* abstraction hides how something is stored (a list or a class).
 
+To tell the two kinds apart, ask what you no longer need to know. When you call `sort(list)`, you don't know the *steps*, so that's procedural. When you use `student.gpa`, you don't know how the number is *stored*. It might be saved, or worked out fresh each time. That's data abstraction.
+
 ### Why it matters
 
 A change is made in one place. The program is shorter and easier to test. People can work on different parts if they agree on the **interface**: the name, the parameters, and what comes back.
 
+!!! ex "From copies to one procedure"
+    Three lines print `"Hello, Ana!"`, `"Hello, Ben!"`, and `"Hello, Cy!"`. Cover the parts that are the same. What's left is the name, so the name becomes the parameter:
+
+    ```
+    void greet ( String name )
+        print "Hello, " + name + "!"
+    end greet
+    ```
+
+    The rule is: **what changes becomes a parameter, and what stays the same becomes the body.** If the greeting later becomes "Welcome", you edit one line, and you can't forget the other copies.
+
 !!! trap "Abstraction isn't vagueness"
     "Do something with the data" isn't an abstraction. It removes detail that you do need. The right level depends on the purpose: a weather model may ignore each tree but not the mountains.
+
+To judge the level of detail, name the question that the program has to answer. For "what time does the next train leave?" you need stations and times. The color of the train is noise. For "help passengers find the right train", the color suddenly matters.
+
 ---quiz
 Q: A programmer sees three blocks of code that compute the area of three different rectangles and replaces them with one procedure `area( width, height )`. Which best describes the change?
 * Decomposition
@@ -95,6 +123,11 @@ label(5,.3,"B5 in hex, 181 in decimal",b=True,s=15)
 
 $10110101_2=128+32+16+4+1=181$.
 
+Why do the places double? With one digit in decimal you can count ten things, 0 to 9. Then you run out of symbols, so you start a new place worth 10. In binary you run out after 0 and 1, so the next place is worth 2. Then `11` is full at 3, and the next place is worth 4. Each new place is worth one more than everything the smaller places can hold together.
+
+!!! ex "Reading a binary number"
+    $11010_2$: write the place values under the digits, starting from the *right*: 16, 8, 4, 2, 1. Keep the ones above a 1: $16+8+2=26$. A common mistake is to start at 2 on the right. The rightmost place is always worth 1, in every base.
+
 ### Decimal to binary
 
 Take out the largest power of 2 that fits, and repeat. $77=64+8+4+1$, so 1001101. Or divide by 2 repeatedly and read the remainders from **last to first**.
@@ -106,6 +139,20 @@ for v,c in ((64,"acc"),(8,"c2"),(4,"c5"),(1,"c3")): rect(x,1,v,1.2,c,rx=1,line="
 for i,(p,b) in enumerate(((64,1),(32,0),(16,0),(8,1),(4,1),(2,0),(1,1))): X=10+9*i; label(X,.1,p,"muted",s=13); label(X,-.9,b,"acc" if b else "muted",b=True,s=22)
 ```
 
+!!! ex "Dividing by 2"
+    | 77 ÷ 2 | 38 | remainder 1 |
+    |---|---|---|
+    | 38 ÷ 2 | 19 | remainder 0 |
+    | 19 ÷ 2 | 9 | remainder 1 |
+    | 9 ÷ 2 | 4 | remainder 1 |
+    | 4 ÷ 2 | 2 | remainder 0 |
+    | 2 ÷ 2 | 1 | remainder 0 |
+    | 1 ÷ 2 | 0 | remainder 1 |
+
+    Read the remainders upward: `1001101`.
+
+Why upward? The first division asks, "Is there one left over after pairing everything?" That's the ones place, the *last* digit. The next asks the same about the pairs, which is the twos place. So you find the digits from right to left.
+
 ### Hexadecimal
 
 Base 16 uses 0–9 and then A = 10 to F = 15. Since $16=2^4$, each hex digit is exactly four bits.
@@ -113,6 +160,13 @@ Base 16 uses 0–9 and then A = 10 to F = 15. Since $16=2^4$, each hex digit is 
 `1011 0101` → B and 5 → `B5`. Check: $11\times16+5=181$.
 
 To go from hex to binary, write four bits for every digit and keep the leading zeros: `3A` is `0011 1010`. People use hex because it's short and converts at sight. You see it in colors (`#FF8800`), memory addresses, and MAC addresses.
+
+!!! ex "Both directions with hex"
+    - `2F` to decimal: $2\times16+15=47$.
+    - 200 to hex: $200\div16=12$ remainder 8. Twelve is C, so `C8`.
+    - `11110` to hex: group in fours **from the right**, and add zeros on the left: `0001 1110` → `1E`.
+
+    If you group from the left, you get `1111 0`, and the last group has the wrong place values.
 
 ### Ranges
 
@@ -125,9 +179,23 @@ for v,t in ((0,"0"),(32,"32"),(64,"64"),(96,"96"),(128,"128"),(160,"160"),(192,"
 disc(-.44,2.05,.13,"c2"); label(-.85,2.55,"255","c2",b=True,s=17); curve([(-.42,1.8),(-.3,1.4),(-.08,1.4),(0,1.85)],"c2",3,head=True); label(0,.6,"255 + 1 = 0","c2",b=True,s=17); label(0,.05,"overflow",b=True)
 ```
 
+Why does one more bit double the count? Take every pattern you already have. Put a 0 in front of each one, and then put a 1 in front of each one. That's two full sets.
+
+To find how many bits you need, go up the powers of 2 until you have enough. For 50 states, $2^5=32$ is too few and $2^6=64$ is enough, so 6 bits. Remember that the largest number is one *less* than the count, because 0 takes one of the patterns.
+
 ### Adding in binary
 
 $1+1=10_2$, so write 0 and carry 1. For $0110+0111$: $6+7=13=1101_2$.
+
+!!! ex "Carrying, column by column"
+    Add $0110+0111$ from the right.
+
+    1. $0+1=1$. Write 1.
+    2. $1+1=10$. Write 0, carry 1.
+    3. $1+1+1=11$. Write 1, carry 1.
+    4. $0+0+1=1$. Write 1.
+
+    Result: `1101`. It's the same as decimal addition, except that you carry at 2 and not at 10.
 
 !!! trap "Handy checks"
     A binary number that ends in 1 is odd. Adding a 0 to the right doubles the number. `10` is ten only in decimal: in binary it's 2, and in hex it's 16.
@@ -175,6 +243,13 @@ sum: Learn how ETS writes code before test day, so you spend your time on the lo
 
 An **algorithm** is a finite, ordered set of clear steps that solves a problem. It must stop, and each step must have only one meaning. "Add some salt" isn't a step a computer can follow.
 
+!!! ex "Is it an algorithm?"
+    - "Keep guessing numbers until you feel happy." No. *Feel happy* isn't something a computer can check.
+    - "Start at 1 and keep adding 2 until you reach 10." No. It goes 1, 3, 5, 7, 9, 11 and never lands on 10, so it never stops.
+    - "Look at each card once, and keep the highest so far." Yes. Each step is clear, and it stops after the last card.
+
+Every algorithm is built from just three pieces: **sequence** (one step after another), **selection** (an `if`), and **iteration** (a loop). When you read unfamiliar code, name which of these each part is before worrying about the details.
+
 ### ETS pseudocode
 
 | Meaning | How ETS writes it |
@@ -204,6 +279,20 @@ end findMax
 
 `max` starts as the first item, not 0. If it started at 0, a list of negative numbers would give the wrong answer. Questions often test this.
 
+!!! ex "Trace it with a table"
+    Run `findMax` on `{ -4, -9, -2, -7 }` with `n` = 4.
+
+    | i | list[i] | list[i] > max? | max |
+    |---|---|---|---|
+    | start | | | -4 |
+    | 1 | -9 | no | -4 |
+    | 2 | -2 | yes | -2 |
+    | 3 | -7 | no | -2 |
+
+    It returns -2. If `max` had started at 0, no item would ever beat it, and the answer would be 0, which isn't even in the list. Starting with a real item avoids this.
+
+    The loop starts at 1 because item 0 is already in `max`.
+
 ### Flowcharts
 
 | Shape | Means |
@@ -229,9 +318,14 @@ ell(1.5,1.7,1.2,.65,"c5",fill=True); label(1.5,1.7,"start, end",b=True); rect(3.
 for x,t in ((1.5,"oval"),(4.6,"process"),(7.6,"decision"),(10.6,"input, output")): label(x,.3,t,"muted",b=True,s=13)
 ```
 
+To turn a flowchart into code, look at the diamonds. If the arrows from a diamond go forward and later meet, it's an `if`. If one of them goes back to a point above the diamond, it's a loop, and the diamond holds the loop's condition.
+
 ### Same result or not?
 
 Questions often show two versions and ask whether they're equivalent. Try ordinary values, then edge cases: 0, a negative, equal values, an empty list, and the first and last items.
+
+!!! ex "Find the input that separates them"
+    Version A prints "big" if `x > 10`. Version B prints "big" if `x ≥ 10`. Try 5 and both are silent. Try 20 and both print. They look the same until you try exactly 10: only B prints. Most near-identical pairs differ only *at the edge*, so test there first.
 
 !!! trap "Swapping two variables"
     `a ← b` then `b ← a` leaves both with the old value of b. You need a third variable: `temp ← a`, `a ← b`, `b ← temp`.
@@ -243,6 +337,9 @@ for k,(A,B,T,u) in enumerate((("acc","c2",None,"start"),(None,"c2","acc","temp �
     X=1.5+3*k; glass(X-.65,2.6,A,"a"); glass(X+.65,2.6,B,"b"); glass(X,.9,T,"temp"); label(X,4.6,u,b=True,s=15)
     if k: arrow(*((X-.55,2.2,X-.3,1.95),(X+.2,3.1,X-.2,3.1),(X+.3,1.95,X+.55,2.2))[k-1],"ink")
 ```
+
+Trace it with a = 3 and b = 8. After `a ← b`, both are 8, and the 3 is gone. Nothing in the program remembers it. An assignment doesn't trade values. It *overwrites* one. That's why you must save the value you are about to lose first.
+
 ---quiz
 Q: After this code runs, what are the values of `x` and `y`?
 
@@ -327,9 +424,28 @@ for i in range(8):
 label(2.37,.6,"n × n = 64 steps","c2",b=True,s=15); label(8.75,1.6,"n + n = 16 steps","acc",b=True,s=15); label(8.75,3.6,"n = 8 items","muted",s=13)
 ```
 
+Why drop constants and smaller terms? Take $3n^2+50n$ steps. At $n=10$ that's $300+500$, and the $50n$ matters more. At $n=10{,}000$ it's 300 million plus half a million, and the $50n$ hardly shows. Constants also depend on the computer: a faster one cuts every count by the same factor. Big-O describes the *shape* of the growth, which no new computer changes.
+
+!!! ex "Count the steps"
+    ```
+    for ( int i ← 0; i < n; i ← i + 1 )
+        for ( int j ← 0; j < n; j ← j + 1 )
+            print i * j
+        end for
+    end for
+    for ( int k ← 0; k < n; k ← k + 1 )
+        print k
+    end for
+    ```
+    The nested pair prints $n\times n$ times and the last loop $n$ times. The total is $n^2+n$, which is $O(n^2)$. One loop *inside* another multiplies, and one *after* another adds.
+
+Look at the limits as well as the nesting. A loop inside a loop that always runs exactly 10 times gives $10n$, which is still $O(n)$.
+
 ### Reasonable and unreasonable time
 
 ETS calls polynomial growth ($n$, $n^2$, $n^3$) **reasonable** and exponential or factorial growth **unreasonable**. With 60 items, $2^{60}$ is about a billion billion. Faster hardware barely helps: a computer twice as fast lets a $2^n$ algorithm handle one more item in the same time.
+
+Folding a piece of paper gives a feel for doubling. Ten folds make about a thousand layers, twenty make a million, and thirty make a billion. An algorithm that tries every subset doubles its work with each new item in exactly this way. Someone who doubles the speed of the computer gains only one fold.
 
 ### Heuristics
 
@@ -347,12 +463,18 @@ P=min(([0]+p for p in perm(list(range(1,7)))),key=lambda o:sum(D(N[o[i]],N[o[i-1
 a=tour(.1,g,"c2"); b=tour(6.5,P,"c5"); label(2.8,.6,f"nearest city first: {a:.1f}","c2",b=True,s=15); label(9.2,.6,f"shortest possible: {b:.1f}","c5",b=True,s=15)
 ```
 
+When is a heuristic the right choice? Ask two questions. Would the exact answer take too long? Is a good answer good enough? A delivery company is happy with a route that's 5% longer than the best if it gets one in a second. A program that checks whether a bridge will hold shouldn't guess.
+
 ### Undecidable problems
 
 Some problems can't be solved by *any* algorithm for every input. The well-known one is the **halting problem**: no program can look at any other program and input and always say correctly whether it will stop. This isn't about speed. It has been proved impossible.
 
 - **Decidable:** an algorithm gives a correct yes or no for every input.
 - **Undecidable:** no such algorithm exists, though it may be possible to answer for *some* inputs.
+
+Why is it impossible? Suppose someone hands you a perfect checker, `halts(program)`. Write a new program that asks the checker about *itself* and then does the opposite: if the checker says "it stops", loop forever, and if it says "it loops", stop. Whatever the checker says about this program is wrong. So a perfect checker can't exist.
+
+Be careful about what this does *not* say. For many particular programs it's easy to tell whether they stop. What can't exist is one method that is right about all of them.
 
 ### Space
 
@@ -438,6 +560,17 @@ end binarySearch
 
 If you wrote `low ← mid` instead of `mid + 1`, the search could get stuck on the same two items forever.
 
+Why does binary search need sorted data? When you see that the middle is 23 and you want 41, you throw away everything to the left *without looking at it*. That's safe only if you know that everything to the left is smaller, and sorting is what guarantees that.
+
+Three details are easy to get wrong:
+
+- `low ≤ high`, not `low < high`. When the two are equal there is still one item to check.
+- `mid + 1` and `mid - 1`. You've already looked at the middle, so leave it out.
+- When `low` passes `high`, nothing is left, so the item isn't there and the procedure returns -1.
+
+!!! ex "When the item isn't there"
+    Look for 40 in the same list. Middle 5 is 23, go right. Middle 8 is 56, go left. Middle 6 is 38, go right, so low = 7. Middle 7 is 41, too big, so high = 6. Now low is greater than high. Stop: not found, after four looks. You never had to check the other seven items.
+
 ### How many looks?
 
 Halving 1000 repeatedly gives 500, 250, 125, 62, 31, 15, 7, 3, 1. So 10 looks are enough at worst. In general it's the smallest $k$ with $2^k>n$. Doubling the list costs one more look. A million items need only 20.
@@ -449,11 +582,21 @@ for k,(n,b,w) in enumerate((("10","4",.55),("1,000","10",3.4),("1 million","20",
 solid([(9,.45),(9.2,.45),(9.4,1.05),(9.2,1.05)],"bg"); label(6.5,.15,"orange = linear (bars not to scale)","muted",s=12)
 ```
 
+You have seen this before: it's how you guess a number from 1 to 1000 when told "higher" or "lower". Each question cuts the possibilities in half. Ten yes-or-no answers can separate $2^{10}=1024$ things, which covers 1000 but wouldn't cover 1100. That's also why doubling the list costs only *one* more look. The first look removes the half you added.
+
 ### Which to use
 
 - Unsorted and searched once: linear. Sorting first costs more than the search saves.
 - Sorted, or searched many times: binary, after sorting once.
 - Very short lists: it doesn't matter.
+
+!!! ex "Is sorting worth it?"
+    A list has 1,000 unsorted names. Sorting takes about 10,000 steps.
+
+    - **One search:** linear needs at most 1,000 steps. Sorting first needs 10,000 + 10. Use linear.
+    - **500 searches:** linear needs up to 500,000 steps. Sorting once and then 500 binary searches needs $10{,}000+500\times10=15{,}000$. Sort first.
+
+    The cost of sorting is paid once and shared by every search after it.
 
 !!! trap "Unsorted data"
     Binary search on an unsorted list doesn't crash. It just may miss an item that is there, which is worse because nobody notices.
@@ -510,6 +653,8 @@ for k,(L,n) in enumerate((((7,3,9,1,5),0),((1,3,9,7,5),1),((1,3,9,7,5),2),((1,3,
     label(1.45+3*k,.15,"start" if k==0 else "pass "+str(k),b=True,s=13)
 ```
 
+Look at the second arrow: nothing changed, because 3 was already the smallest of what was left. Selection sort doesn't notice that the work is done. It still has to look through the whole unsorted part to be sure. That's why it takes the same time on a sorted list as on a shuffled one.
+
 After $k$ passes, the first $k$ items are the smallest ones, in their final places.
 
 ### Insertion sort
@@ -520,6 +665,8 @@ Take the next item and slide it back into place among those already done, as whe
 
 After $k$ passes, the first $k+1$ items are in order *among themselves* but may not be final. It's very fast on a list that's nearly sorted.
 
+Follow the 1. It's compared with 9, then 7, then 3, and each of them moves one place to the right to make room. On a list that's nearly sorted, each item stops after one comparison, so the whole job takes about $n$ steps. On a list in reverse order, each item travels all the way to the front, which is the worst case.
+
 ### Bubble sort
 
 Compare neighbors and swap them if they're out of order, again and again.
@@ -527,6 +674,8 @@ Compare neighbors and swap them if they're out of order, again and again.
 `7 3 9 1 5` → `3 7 1 5 9` → `3 1 5 7 9` → `1 3 5 7 9`
 
 After $k$ passes, the **last** $k$ items are the largest, in their final places.
+
+Why does the largest end up last after one pass? Once the largest item is reached, it wins every comparison that follows, so it's carried along to the end. The second pass does the same for the second largest. Small items, on the other hand, move left only one place per pass, which is what makes bubble sort slow.
 
 ### Merge sort
 
@@ -542,6 +691,18 @@ for a,b,c,d in ((5,5.65,3.6,5.25),(7,5.65,8.3,5.25),(3,4.45,2.4,4.05),(3.6,4.45,
 label(11.9,4.85,"split",a="end",b=True); label(11.9,2.45,"merge","acc",a="end",b=True); label(6,.4,"1 and 5 also split and merge in between","muted",s=12)
 ```
 
+!!! ex "Merging two sorted halves"
+    Merge `3 7 9` and `1 5`. Compare only the *front* items each time.
+
+    1. 3 or 1? Take 1. Left: `3 7 9` and `5`.
+    2. 3 or 5? Take 3.
+    3. 7 or 5? Take 5. The second list is empty.
+    4. Take the rest: 7, 9.
+
+    Result: `1 3 5 7 9`. This is fast because each half is already in order, so the smallest item left must be at one of the two fronts.
+
+Why $n\log n$? Halving $n$ items down to single ones takes about $\log_2n$ levels, and merging at each level touches all $n$ items.
+
 ### Quicksort
 
 Choose a pivot, put smaller items before it and larger ones after, then do the same to each side.
@@ -553,6 +714,8 @@ Choose a pivot, put smaller items before it and larger ones after, then do the s
 | Bubble | $n^2$ | $n^2$ | about $n$ if already sorted and it stops early |
 | Merge | $n\log n$ | $n\log n$ | needs extra memory |
 | Quick | $n\log n$ | $n^2$ | bad pivots cause the worst case |
+
+Quicksort is at its best when the pivot lands near the middle, so that each side has about half the items. If the pivot is always the smallest, one side is empty and the other has everything else, and it turns into a slow selection sort. Taking the first item as the pivot of an already sorted list does exactly that.
 
 For 1000 items, $n^2$ is a million and $n\log_2n$ is about 10,000.
 
@@ -614,6 +777,10 @@ int factorial ( int n )
 end factorial
 ```
 
+Think of standing in a long line and wanting to know your position. You ask the person in front, "What's your number?" They don't know either, so they ask the next person. The one at the front says, "I'm 1", and the answers come back: 2, 3, 4. The front person is the base case. Everyone else does a small piece of work, adding 1, and trusts the answer from ahead.
+
+To write one, don't try to follow every call in your head. Ask, "If someone gave me the answer for the slightly smaller problem, how would I finish?" For a factorial: given $(n-1)!$, multiply by $n$.
+
 ### Tracing
 
 Write each call on its own line and leave it waiting. When you hit the base case, fill in the answers from the bottom up.
@@ -639,6 +806,26 @@ curve([(9.6,.6),(9.75,2.6),(9.2,5)],"c5",2.5,head=True); label(9.2,5.35,"answers
 
 Each waiting call uses memory on the **call stack**. If the base case is missing or never reached, calls pile up until the memory is gone: a **stack overflow**. `factorial(-1)` does that here, since subtracting 1 moves away from 0.
 
+!!! ex "Trace one you haven't seen"
+    ```
+    int mystery ( int n )
+        if ( n < 10 )
+            return n
+        end if
+        return ( n % 10 ) + mystery( n / 10 )     // integer division
+    end mystery
+    ```
+
+    ```
+    mystery(472) = 2 + mystery(47)
+    mystery(47)  = 7 + mystery(4)
+    mystery(4)   = 4      // base case
+    ```
+
+    Now go back up: $7+4=11$, and $2+11=13$. It adds the digits.
+
+    `n % 10` is the last digit, and `n / 10` is the number without it. Each call has one digit fewer, so it must reach the base case.
+
 ### Before or after the call
 
 ```
@@ -658,9 +845,19 @@ def fold(x,y,w,h,c,t): rect(x,y+h-.1,w*.35,.3,c,rx=3); rect(x,y,w,h,c,solid=Fals
 fold(.4,.3,11.2,4,"acc","school"); page(.8,.7,.8,1.1,"muted"); page(1.9,.7,.8,1.1,"muted"); fold(3.1,.6,8.1,2.9,"c2","math"); page(3.5,.9,.8,1.1,"muted"); fold(4.8,.85,6,1.95,"c5","unit 1"); page(5.3,1.1,.75,1,"muted"); page(6.4,1.1,.75,1,"muted"); lines(9,1.6,["only files here:","base case"],"c5",b=True,s=13)
 ```
 
+Why does the order change? In `show`, the line `print n` is waiting under the recursive call. `show(3)` can't print until `show(2)` is completely finished, and that can't print until `show(1)` is. So the smallest prints first. When the print comes before the call, each one prints at once and *then* hands over to the smaller call.
+
 ### Recursion or a loop?
 
 Anything you can do with recursion you can do with a loop, and the reverse. Recursion is clearer for things that contain smaller copies of themselves: folders inside folders, trees, and merge sort. A loop usually uses less memory.
+
+Checking a recursive procedure takes three questions:
+
+1. Is there a base case?
+2. Does every call get closer to it?
+3. Is the smaller answer used correctly?
+
+`factorial(n)` with `if (n == 1)` as the base case passes for 4 but fails for 0: it goes to -1, -2, and never stops. Always try the smallest input allowed.
 
 !!! trap "Calls that branch"
     `fib(n) ← fib(n-1) + fib(n-2)` recomputes the same values many times. `fib(5)` makes 15 calls in total. The number of calls grows exponentially, while a loop needs about $n$ steps.
@@ -674,6 +871,9 @@ def T(n,x,y,w):
     disc(x,y,.33,C[n]); label(x,y,n,"on",b=True,s=14)
 T(5,6.2,4.7,2.9); lines(8.2,.55,["3 worked out 2 times","2 worked out 3 times"],"ink",a="start",b=True,s=13,gap=1.6)
 ```
+
+Compare the two kinds. `factorial(5)` makes one call at each level, 6 calls in all. `fib` makes two calls at each level, so the tree spreads out. `fib(3)` is worked out twice inside `fib(5)`, and `fib(30)` makes over two million calls. The repair is to *save* each answer the first time and look it up after that, which is called **memoization**.
+
 ---quiz
 Q: What does `mystery( 4 )` return?
 
@@ -747,6 +947,14 @@ for k,(s,V,c) in enumerate(((42,(6,1,4,4,2),"acc"),(42,(6,1,4,4,2),"acc"),(7,(3,
 label(11.3,2.75,"=",b=True,s=22)
 ```
 
+Here is a tiny generator: multiply by 5, add 3, and keep the remainder after dividing by 16. Start from the seed 7:
+
+$7\to(7\cdot5+3)\bmod16=6\to(33)\bmod16=1\to8\to11\to10\to\dots$
+
+The numbers look mixed up, but there's nothing random about them. Start from 7 again and you'll get the same list. Real generators use far bigger numbers, so the pattern takes an enormous time to repeat.
+
+Programs often take the clock time as the seed, so that a game is different every time you play. That's fine for a game. For a password, an attacker who knows roughly when you made it can try every second of that day, which is only 86,400 possibilities.
+
 ### Getting the range you want
 
 If `random()` gives a decimal from 0 up to but not including 1, then this gives a whole number from `low` to `high`:
@@ -762,6 +970,18 @@ view(0,12,-.5,4.6,500)
 bars(.3,0,[1,2,3,4,5,6,5,4,3,2,1],.4,.08,.55,"acc",[str(k) for k in range(2,13)],show=False,hi=(5,)); bars(6.5,0,[3.27]*11,.4,.08,.55,"c5",[str(k) for k in range(2,13)],show=False)
 label(2.9,4.2,"randInt(1, 6) + randInt(1, 6)",b=True,s=13); label(9.1,4.2,"randInt(2, 12)",b=True,s=13); label(2.9,3.6,"6 of 36 ways","c2",b=True,s=12)
 ```
+
+!!! ex "Build the formula in steps"
+    You want a whole number from 5 to 12.
+
+    1. How many values? $12-5+1=8$.
+    2. `random() * 8` gives a decimal from 0 up to, but not including, 8.
+    3. `floor` cuts it to a whole number from 0 to 7.
+    4. Add 5: from 5 to 12 ✓.
+
+    Check the ends. The smallest `random()` is 0, which gives 5. The largest is just under 1, which gives $7+5=12$. Without the $+1$ you would never get 12.
+
+Why does a total of 7 come up most? There are six pairs that make 7, from 1+6 to 6+1, and only one pair that makes 2. Each pair is equally likely, but the totals aren't.
 
 ### What it's used for
 
@@ -784,8 +1004,18 @@ for i in range(200):
 lines(7.5,3.6,[f"{n[0]} of 200 points","are in the circle"],b=True,s=15); lines(7.5,2.1,[f"4 × {n[0]}/200 = {4*n[0]/200:.2f}","π = 3.14…"],"muted",s=15)
 ```
 
+!!! ex "Estimating π"
+    You throw 1,000 random points, and 790 land in the circle. The fraction is 0.79, and that should be close to $\frac\pi4$. So $\pi\approx4(0.79)=3.16$.
+
+    Why $\frac\pi4$? If the radius is 1, the circle's area is $\pi$ and the square around it is $2\times2=4$. Points spread evenly, so the share that lands in the circle is the share of the area.
+
+    To make the error about half as large, you need about four times as many points.
+
 !!! trap "One run proves little"
     The program's output changes from run to run. To test code that uses random numbers, fix the seed, or check the range and the average over many runs.
+
+What can you check when the output keeps changing? For a die, run it 6,000 times. Every result must be from 1 to 6, each should appear about 1,000 times, and both 1 *and* 6 must appear. If 6 never does, the $+1$ is missing. A single roll of 4 would have told you nothing.
+
 ---quiz
 Q: `random()` returns a decimal $r$ with $0\le r<1$. Which expression gives a random whole number from 5 to 12, including both?
 * `floor( random() * 12 ) + 5`

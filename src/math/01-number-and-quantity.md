@@ -12,6 +12,10 @@ box(.8,.6,3.2,2,"","acc"); label(1.1,2.2,"Whole numbers",a="start",b=True); labe
 box(7,0,3,5.2,"","c2"); label(8.5,4.8,"Irrational",b=True); label(8.5,2.8,"√2,  π,  e"); label(8.5,1.9,"0.1010010001…",s=13)
 ```
 
+Why must a fraction's decimal stop or repeat? Think about long division. When you divide by 11, the remainder at each step can only be 0, 1, 2, … up to 10. If you ever get 0, the decimal stops. If you don't, you have only ten other remainders to use, so sooner or later one comes back. From that point every step repeats, because you are doing the same division again. An irrational number never falls into such a loop, which proves it can't have come from a fraction.
+
+Be careful with the word "pattern". $0.1010010001\ldots$ has a pattern, but no block of digits repeats, so it's irrational. A square root is rational only when the number inside is the square of a rational number: $\sqrt{49}=7$ and $\sqrt{0.25}=0.5$ are rational, and $\sqrt{50}$ is not.
+
 To turn a repeating decimal into a fraction, line up two copies and subtract the repeating part away. For $x = 0.\overline{27}$: $100x = 27.\overline{27}$, so $99x = 27$ and $x = \frac{27}{99} = \frac{3}{11}$. You multiply by 100 because the block that repeats has two digits.
 
 ```fig The endless tails match, so subtracting wipes them out
@@ -21,6 +25,17 @@ for y,l,w,t in ((3.1,"100x =","27.","272727…"),(2,"− x =","0.","272727…"))
     label(3.4,y,l,a="end",b=True,s=18); label(4.9,y,w,a="end",b=True,s=18); label(5.2,y,t,"c2",a="start",b=True,s=18)
 seg(1.6,1.35,9.2,1.35); label(3.4,.8,"99x =",a="end",b=True,s=18); label(4.9,.8,"27",a="end",b=True,s=18); label(5.3,.8,"so x = 27/99 = 3/11","acc",a="start",b=True,s=15)
 ```
+
+!!! ex "When only part of the decimal repeats"
+    Turn $0.1\overline{6}$ into a fraction. The goal is two numbers with *identical* tails.
+
+    1. Let $x=0.1666\ldots$
+    2. Move the point past the part that doesn't repeat: $10x=1.666\ldots$
+    3. Move it one full repeating block further: $100x=16.666\ldots$
+    4. Subtract. The tails match, so they vanish: $90x=15$.
+    5. So $x=\frac{15}{90}=\frac16$.
+
+    Subtracting $x$ itself in step 4 would leave a decimal behind, because its tail doesn't line up with the others.
 
 ### What happens when you combine them
 
@@ -49,8 +64,24 @@ for j in range(3): dots(3.4,1.7-.5*j,4,"acc"); dots(5.3,1.7-.5*j,2,"c2"); dots(7
 label(6.5,1.2,"=",b=True,s=18); label(9.25,1.2,"+",b=True,s=18); label(4.6,.15,"3 × (4 + 2)",b=True,s=13); label(7.85,.15,"3 × 4",b=True,s=13); label(10.1,.15,"3 × 2",b=True,s=13)
 ```
 
+### How to tell which property was used
+Compare the two sides and ask what moved.
+
+| From | To | What changed | Property |
+|---|---|---|---|
+| $(4+9)+6$ | $(9+4)+6$ | the order of two numbers | commutative |
+| $(9+4)+6$ | $9+(4+6)$ | only the parentheses | associative |
+| $7\cdot103$ | $7\cdot100+7\cdot3$ | a multiplication was shared out | distributive |
+| $5+0$ | $5$ | added nothing | identity |
+| $5+(-5)$ | $0$ | added the opposite | inverse |
+
+Mental math uses these without naming them. For $25\times17\times4$, you swap the order (commutative), then group $25\times4=100$ first (associative), and get 1700.
+
 !!! trap "Order of operations"
     Multiplication and division have equal rank and go left to right, and so do addition and subtraction. $24 \div 6 \times 2$ is $4 \times 2 = 8$, not $24 \div 12 = 2$. Also, $-3^2 = -9$ because the exponent applies only to the 3, while $(-3)^2 = 9$.
+
+Why do people get $24\div6\times2$ wrong? The word PEMDAS lists M before D, which looks like a ranking. It isn't one. Division is multiplication by a reciprocal, so $24\div6\times2$ means $24\cdot\frac16\cdot2$, and neither operation can outrank the other. The same goes for subtraction, which is adding the opposite.
+
 ---quiz
 Q: Which of these numbers is irrational?
 * $\sqrt{49}$
@@ -117,9 +148,34 @@ for i in range(1,5): seg(0,i,8,i,"muted",w=1)
 
 **Dividing** asks how many of one fit in the other. $\frac34\div\frac18$ asks how many eighths are in three quarters, which is 6. "Invert and multiply" works because dividing by $\frac18$ is the same as counting 8 pieces for every whole.
 
+Here is the division rule in slow motion, for $\frac34\div\frac25$:
+
+1. Ask how many $\frac25$s fit in 1 whole. One whole is $\frac55$, and $\frac55$ holds $\frac52$ groups of $\frac25$. So the answer for 1 is $\frac52$.
+2. You don't have 1 whole, you have $\frac34$ of one. So you get $\frac34$ as many groups: $\frac34\times\frac52=\frac{15}{8}$.
+
+That is all "flip and multiply" means. The flipped fraction is the number of groups in one whole. You can also see it with a common denominator: $\frac{15}{20}\div\frac{8}{20}$ asks how many 8s are in 15, which is $\frac{15}{8}$.
+
+### Fast conversions
+| Fraction | Decimal | Percent |
+|---|---|---|
+| $\frac12$ | 0.5 | 50% |
+| $\frac14,\ \frac34$ | 0.25, 0.75 | 25%, 75% |
+| $\frac15$ | 0.2 | 20% |
+| $\frac18$ | 0.125 | 12.5% |
+| $\frac13,\ \frac23$ | $0.\overline3,\ 0.\overline6$ | $33\frac13\%,\ 66\frac23\%$ |
+
+You can build others from these. $\frac38$ is three eighths, so it is $3\times12.5\%=37.5\%$. To go from decimal to percent, multiply by 100, because a percent counts hundredths. So $0.07=7\%$ and $1.4=140\%$.
+
 ### Percent problems
 
 Every basic percent problem is **part = percent × whole**. Find the whole first: it's the amount after the word "of". The other two quantities follow.
+
+!!! ex "One relationship, three questions"
+    - *What is 35% of 80?* The part is missing: $0.35\times80=28$.
+    - *28 is what percent of 80?* The percent is missing: $28\div80=0.35=35\%$.
+    - *28 is 35% of what number?* The whole is missing: $28\div0.35=80$.
+
+    Before calculating, decide whether the answer should be bigger or smaller than what you were given. In the third question 28 is only a third or so of the whole, so the answer must be well above 28. That check catches multiplying where you should divide.
 
 For percent change, divide by where you started: $\dfrac{\text{new}-\text{old}}{\text{old}}$. It is faster to use a multiplier. A 20% increase multiplies by 1.20, and a 20% decrease multiplies by 0.80.
 
@@ -134,6 +190,10 @@ seg(.5,0,9.5,0); seg(.5,3.5,9.5,3.5,"muted",True,1.5); arrow(2.7,3.7,4.1,4.15,"i
 
 !!! ex "Working backwards"
     A shirt costs \$34 after a 15% discount. The original is *not* \$34 plus 15%. The \$34 is 85% of the original, so the original is $34\div0.85=\$40$.
+
+Why not just add the 15% back? Because the 15% was taken from the *original* price. Adding 15% of \$34 uses a smaller whole, and $34\times1.15=39.10$ falls short of \$40. Percents hide their wholes, so always ask "percent of what?"
+
+**Percent and percentage points** are different. If a tax rate goes from 4% to 5%, it rose by 1 percentage *point*, but by 25 *percent*, because 1 is a quarter of 4.
 
 !!! trap "Comparing decimals"
     Students often think 0.45 is bigger than 0.6 because 45 is bigger than 6. They are reading the decimal part as a whole number. Writing both to the same place, 0.45 and 0.60, fixes it. This misconception shows up in teaching questions.
@@ -197,6 +257,16 @@ label(6.6,8.4,"y = 1.5x",c="acc"); label(4.2,12,"y = 1.5x + 4",c="c2")
 
 The dashed line has the same rate but starts at \$4. Doubling the hours doesn't double the cost, so it isn't proportional.
 
+Why does a proportional graph have to pass through the origin? Because nothing should cost nothing: 0 cups of rice need 0 cups of water. In $y=kx$, putting in $x=0$ always gives 0. If a fixed charge is added, $y=kx+b$, the relationship is still linear, but doubling $x$ no longer doubles $y$. That doubling test is the quickest check of all.
+
+!!! ex "Is the table proportional?"
+    Hours 2, 3, 5 and pay \$30, \$45, \$75. Divide each pay by its hours: 15, 15, 15. The ratio is constant, so it is proportional and the unit rate is \$15 an hour.
+
+    Now try 2, 3, 5 with \$34, \$49, \$79. The ratios are 17, about 16.3, and 15.8, so it isn't proportional. Each extra hour still adds \$15, which means there is a fixed \$4 on top.
+
+### Why cross-multiplying works
+For $\frac{3}{8}=\frac{x}{20}$, multiply both sides by 8 and by 20. On the left the 8 cancels and leaves $3\cdot20$. On the right the 20 cancels and leaves $8x$. So $60=8x$ and $x=7.5$. Cross-multiplying is those two steps done at once. It works only when the equation is one fraction equal to one fraction.
+
 ### Part to part, or part to whole
 
 If the ratio of red to blue is $3:5$, then red is $\frac35$ of *blue* and $\frac38$ of the *total*. Most mistakes in ratio problems come from mixing these up. Add the parts first when the problem gives you a total.
@@ -210,6 +280,11 @@ cells(1,1.8,[4]*3,1,.9,"acc"); cells(4,1.8,[4]*5,1,.9,"c2")
 label(2.5,3,"boys: 3 × 4 = 12","acc",b=True); label(6.5,3,"girls: 5 × 4 = 20","c2",b=True)
 seg(1,1.4,9,1.4,"ink"); seg(1,1.25,1,1.55); seg(9,1.25,9,1.55); label(5,.95,"32 students ÷ 8 boxes = 4 per box",b=True); label(5,.35,"boys are 3/5 of the girls, but 3/8 of the class","muted",s=13)
 ```
+
+!!! ex "When you know the difference, not the total"
+    Red and blue beads are in the ratio $3:5$, and there are 14 more blue than red. Each box in the picture holds the same number. Blue has $5-3=2$ extra boxes, and those 2 boxes hold 14 beads. So each box is 7, giving 21 red and 35 blue.
+
+    The only question that changes is *how many boxes does my number cover?* A total covers all 8 boxes. A difference covers 2.
 
 ### Two kinds of proportion
 
@@ -229,6 +304,9 @@ for X,p,d,c in ((1.1,4,6,"acc"),(6.3,3,8,"c2")):
 
 !!! trap "Averaging speeds"
     You drive 60 miles at 60 mph and return at 30 mph. The average is not 45. The trip is 120 miles and takes $1+2=3$ hours, so the average speed is 40 mph. Always divide total distance by total time.
+
+Why isn't it 45? A plain average counts both speeds equally, but you didn't spend equal time at them. You spent 2 hours at 30 mph and only 1 hour at 60 mph, so the slower speed counts double: $\frac{30+30+60}{3}=40$. The average would be 45 only if you had driven for equal *times*.
+
 ---quiz
 Q: The ratio of cats to dogs at a shelter is $4:7$. There are 55 animals in total. How many are dogs?
 N: 35
@@ -268,6 +346,10 @@ sum: Treat units like factors that cancel, and don't claim more precision than y
 
 To convert a unit, multiply by a fraction equal to 1. Since 1 mile = 5280 feet, $\frac{5280\text{ ft}}{1\text{ mi}}$ equals 1 and doesn't change the quantity. Put the unit you want to remove on the opposite side so that it cancels.
 
+The method works because you never change the amount, only its name. Multiplying by 1 does nothing to a quantity, and $\frac{5280\text{ ft}}{1\text{ mi}}$ is a way of writing 1, since the top and bottom are the same length.
+
+Two fractions come from every conversion fact: $\frac{5280\text{ ft}}{1\text{ mi}}$ and $\frac{1\text{ mi}}{5280\text{ ft}}$. To choose, look at where the unwanted unit sits now. If miles are on top, pick the one with miles on the bottom.
+
 !!! ex "Miles per hour to feet per second"
     $$\frac{45\text{ mi}}{1\text{ h}}\times\frac{5280\text{ ft}}{1\text{ mi}}\times\frac{1\text{ h}}{3600\text{ s}}=66\text{ ft/s}$$
     Miles cancel, hours cancel, and feet over seconds are left. If the leftover units aren't what you wanted, one of the fractions is upside down.
@@ -282,6 +364,15 @@ poly([(0,0),(3,0),(3,3),(0,3)],"acc")
 for i in (1,2): seg(i,0,i,3,"acc",w=1); seg(0,i,3,i,"acc",w=1)
 label(3.5,1.5,"3 ft"); label(1.5,-.3,"3 ft")
 ```
+
+!!! ex "Carpet for a room"
+    A room is 12 ft by 15 ft. Carpet costs \$30 per square yard.
+
+    1. Area in square feet: $12\times15=180$.
+    2. One square yard is 9 square feet, so divide: $180\div9=20$ square yards.
+    3. Cost: $20\times30=\$600$.
+
+    Check another way by converting first: 4 yd by 5 yd is 20 square yards. Dividing 180 by 3 gives 60 square yards and a price three times too high. That mistake converts only one of the two directions.
 
 ### Metric prefixes
 
@@ -298,6 +389,13 @@ curve([(3.6,4.1),(6.4,4.2),(9.6,2.2)],"c2",3,head=True); label(8.2,4.4,"number �
 
 Each step is a factor of 10. Going to a smaller unit makes the number bigger: 3.2 km is 3200 m. A milliliter of water is 1 cubic centimeter and has a mass of about 1 gram.
 
+Prefixes can also be chained. To change 2.5 kilometers into centimeters, go down one step at a time: 2.5 km is 2500 m, and each meter is 100 cm, so it is 250,000 cm. Or count places on the staircase: from kilo to centi is 5 steps, so move the decimal point 5 places.
+
+### Rates with two units
+In a rate such as 8 grams per cubic centimeter, both units can be converted, one at a time. To get kilograms per cubic meter:
+$$\frac{8\text{ g}}{1\text{ cm}^3}\times\frac{1\text{ kg}}{1000\text{ g}}\times\frac{1{,}000{,}000\text{ cm}^3}{1\text{ m}^3}=8000\text{ kg/m}^3$$
+The million appears because a cubic meter is $100\times100\times100$ cubic centimeters.
+
 ### Precision
 
 A length recorded as 12.4 cm means it was measured to the nearest tenth, so the true value is between 12.35 and 12.45. If you use it to compute an area and your calculator shows 153.76, reporting all those digits claims more than you know. Round to match the least precise measurement.
@@ -309,8 +407,13 @@ for i in range(5): v=12.3+.05*i; seg(v,-.12,v,.12); label(v,-.42,f"{v:.2f}" if i
 label(12.4,.9,"true length is somewhere here",b=True); disc(12.4,0,.0028,"c2")
 ```
 
+Why does rounding matter so much after multiplying? If a side is really anywhere from 12.35 to 12.45 cm, the area of the square is anywhere from about 152.5 to 155.0 cm². The digits after the decimal point in 153.76 are not wrong arithmetic, but they are meaningless, because even the 3 in 153 is uncertain.
+
 !!! trap "Check the size of the answer"
     Before you calculate, decide whether the number should go up or down. Many wrong options come from multiplying where you should divide, and they are off by a factor of the conversion squared.
+
+**Bigger unit, smaller number.** It takes fewer big steps than small steps to cross a room. So going from feet to yards the number must shrink, and going from hours to minutes it must grow. Say that sentence before you touch the numbers.
+
 ---quiz
 Q: A car travels at 90 km/h. What is this in meters per second?
 N: 25
@@ -367,6 +470,10 @@ tree(((0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(3,7),(3,8),(4,9),(4,10)),((3,5,360,0)
 tree(((0,1),(0,2),(1,3),(1,4),(2,5),(2,6),(4,7),(4,8),(6,9),(6,10)),((9,5,360,0),(7.7,3.7,20,0),(10.3,3.7,18,0),(7,2.4,5,1),(8.3,2.4,4,0),(9.7,2.4,2,1),(10.9,2.4,9,0),(7.85,1,2,1),(8.75,1,2,1),(10.45,1,3,1),(11.35,1,3,1)))
 ```
 
+To find the list, divide by the smallest prime that works and keep going: $360\to180\to90\to45$ uses three 2s, $45\to15\to5$ uses two 3s, and 5 is prime. To decide whether a number is prime, you only need to test primes up to its square root. For 97, test 2, 3, 5, and 7. None divide it, and $11^2=121$ is already past 97, so 97 is prime. If 97 had a factor larger than its square root, the matching factor would be smaller than it, and you would have found it already.
+
+This also explains why 1 isn't called prime. If it were, $6=2\cdot3=1\cdot2\cdot3=1\cdot1\cdot2\cdot3$ and no number would have just one list.
+
 ### GCF and LCM from the prime lists
 
 Take $84=2^2\cdot3\cdot7$ and $90=2\cdot3^2\cdot5$.
@@ -381,6 +488,8 @@ label(1.7,4.65,"84",c="acc",b=True,s=18); label(8.3,4.65,"90",c="c2",b=True,s=18
 for x,y,v,c in ((2.5,3.2,2,"acc"),(2.5,2,7,"acc"),(5,3.2,2,"c5"),(5,2,3,"c5"),(7.5,3.2,3,"c2"),(7.5,2,5,"c2")): disc(x,y,.42,c); label(x,y,v,c="on",b=True,s=17)
 label(2,-.1,"GCF = 2 · 3 = 6",c="c5",b=True,s=13); label(6.9,-.1,"LCM = 2 · 7 · 2 · 3 · 3 · 5 = 1260",b=True,s=13)
 ```
+
+Why smaller powers for one and larger for the other? The GCF must divide *both* numbers. 84 has only one 3, so a GCF with two 3s couldn't divide it. The LCM must be a multiple of both. 90 needs two 3s, so an LCM with only one 3 would fail. Each number sets a limit, and you take the stricter one.
 
 A quick check is that GCF × LCM equals the product of the two numbers: $6\times1260=7560=84\times90$.
 
@@ -400,6 +509,8 @@ for y,n,c,t in ((2.3,24,"acc","bus A"),(.9,36,"c2","bus B")):
 seg(72,-.0,72,3.1,"c5",True,2.5); label(72,-.25,"72",c="c5",b=True,s=15); label(0,-.25,"0",s=13)
 ```
 
+For large numbers there is a faster way to the GCF, the **Euclidean algorithm**. Divide, and replace the larger number with the remainder. For 84 and 90: $90-84=6$, and 6 divides 84 exactly, so the GCF is 6. It works because anything that divides both 84 and 90 must also divide their difference.
+
 ### Divisibility tests
 
 | By | Test |
@@ -412,12 +523,22 @@ seg(72,-.0,72,3.1,"c5",True,2.5); label(72,-.25,"72",c="c5",b=True,s=15); label(
 
 The digit-sum test works because $10, 100, 1000,\ldots$ each leave remainder 1 when divided by 9. So $472 = 4(99+1)+7(9+1)+2$, and what's left after removing multiples of 9 is $4+7+2$.
 
+!!! ex "Find the missing digit"
+    What digit makes $47\square2$ divisible by 9? The digits add to $13+\square$, and the next multiple of 9 is 18. So the digit is 5. For divisibility by 3 the sum only has to reach 15, 18, or 21, so 2, 5, and 8 all work.
+
+The last-digit tests have a similar reason. Every number is some tens plus a last digit. Tens are always divisible by 2, 5, and 10, so only the last digit can spoil it. For 4 you need two digits, because 10 isn't a multiple of 4 but 100 is.
+
 !!! trap "Combining tests"
     Passing the tests for 2 and 3 guarantees divisibility by 6, because 2 and 3 share no factors. Passing the tests for 2 and 4 does not guarantee 8: 12 passes both.
 
 ### Counting factors and using remainders
 
 To count factors, add 1 to each exponent and multiply. $360=2^3\cdot3^2\cdot5^1$ has $4\cdot3\cdot2=24$ factors. For patterns that repeat, use the remainder. Powers of 7 end in 7, 9, 3, 1, repeating every 4, so $7^{50}$ ends in the same digit as $7^2$, since $50\div4$ leaves remainder 2. That digit is 9.
+
+Why add 1 to each exponent? Build a factor of 360 by choosing how many 2s to use (0, 1, 2, or 3), how many 3s (0, 1, or 2), and how many 5s (0 or 1). That is $4\cdot3\cdot2$ sets of choices, and each set makes a different factor. The "+1" is the choice of using none.
+
+It follows that only **perfect squares** have an odd number of factors. Factors come in pairs such as $4\times9$, and the only way to have one left over is a factor paired with itself, as in $6\times6=36$.
+
 ---quiz
 Q: What is the least common multiple of 18 and 24?
 N: 72
@@ -481,15 +602,35 @@ for i,(p,v) in enumerate((("2³","8"),("2²","4"),("2¹","2"),("2⁰","1"),("2�
     if i<5: curve([(1+2*i,2.3),(1.9+2*i,2.75),(2.8+2*i,2.35)],"ink",2,head=True); label(1.9+2*i,3.1,"÷ 2",b=True,s=13)
 ```
 
+Two of these rules surprise people, so look at where they come from.
+
+- **Why is $a^0=1$ and not 0?** Go down the powers of 2: 8, 4, 2. Each step divides by 2, so the next step after 2 is 1. Zero factors of 2 doesn't mean "nothing", it means nothing has multiplied the 1 you start from.
+- **Why is $a^{1/2}$ a square root?** The rules should keep working for fractions. Then $a^{1/2}\cdot a^{1/2}=a^{1}$. The number that gives $a$ when multiplied by itself is $\sqrt a$, so there's no other choice.
+
 So $a^{m/n}$ means take the $n$th root and raise it to the $m$th power. Do the root first to keep the numbers small: $27^{2/3}=(\sqrt[3]{27})^2=3^2=9$.
 
 A negative exponent makes a **reciprocal**, not a negative number: $4^{-2}=\frac1{16}$, and $16^{-3/4}=\frac{1}{(\sqrt[4]{16})^3}=\frac18$.
+
+!!! ex "Several rules at once"
+    Simplify $\dfrac{(2x^3)^2\,x^{-1}}{8x^2}$.
+
+    1. Square everything in the parentheses, including the 2: $4x^6$.
+    2. Add exponents on top: $4x^6\cdot x^{-1}=4x^5$.
+    3. Divide the numbers and subtract the exponents: $\dfrac{4x^5}{8x^2}=\dfrac{x^3}{2}$.
+
+    The usual slip is in step 1, writing $2x^6$. The exponent outside applies to every factor inside, because $(2x^3)^2$ means $2x^3\cdot2x^3$.
 
 ### Simplifying radicals
 
 Pull out perfect squares: $\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2$. You can add radicals only when the part inside matches: $\sqrt{12}+\sqrt{27}=2\sqrt3+3\sqrt3=5\sqrt3$.
 
 To clear a root from a denominator like $\frac{6}{3-\sqrt5}$, multiply top and bottom by the conjugate $3+\sqrt5$. The product $(3-\sqrt5)(3+\sqrt5)=9-5=4$ has no root left.
+
+Here is that last one in full:
+$$\frac{6}{3-\sqrt5}\cdot\frac{3+\sqrt5}{3+\sqrt5}=\frac{6(3+\sqrt5)}{4}=\frac{9+3\sqrt5}{2}$$
+The conjugate works because $(a-b)(a+b)=a^2-b^2$ has no middle term. The two products containing a single $\sqrt5$ are opposites, so they cancel, and the one that is left has $\sqrt5$ squared.
+
+To find the largest perfect square quickly, factor into primes and pull out pairs: $\sqrt{72}=\sqrt{2\cdot2\cdot2\cdot3\cdot3}=2\cdot3\sqrt2$. Each pair leaves the root as one number.
 
 !!! trap "Roots don't split over addition"
     $\sqrt{9+16}=\sqrt{25}=5$, but $\sqrt9+\sqrt{16}=7$. In the same way $(a+b)^2\ne a^2+b^2$. Roots and powers split over multiplication, never over addition.
@@ -507,6 +648,12 @@ label(2,-.4,"√16 = 4","c2",b=True,s=16); label(4.25,1.5,"√9 = 3","c2",b=True
 Write a number from 1 up to (but not including) 10, times a power of 10. Multiply the front numbers and add the exponents, then fix the front if it leaves that range: $(4\times10^5)(6\times10^{-2})=24\times10^3=2.4\times10^4$.
 
 To add, the powers must match first, for the same reason fractions need a common denominator.
+
+!!! ex "Adding with different powers"
+    $3\times10^5+4\times10^4$. You can't add the 3 and the 4, because one counts hundred-thousands and the other counts ten-thousands. Rewrite the smaller one: $4\times10^4=0.4\times10^5$. Now both count the same thing, and the sum is $3.4\times10^5$. Check: $300{,}000+40{,}000=340{,}000$ ✓.
+
+To compare two numbers in scientific notation, look at the power of 10 first. $2\times10^7$ is bigger than $9\times10^6$, because one more power of 10 outweighs any front number below 10.
+
 ---quiz
 Q: What is the value of $64^{-2/3}$?
 N: 1/16
@@ -552,6 +699,8 @@ sum: Add one new number whose square is −1, keep the usual algebra rules, and 
 
 No real number squares to $-1$. So define $i$ with $i^2=-1$. A **complex number** has the form $a+bi$, where $a$ is the real part and $b$ is the imaginary part. Every real number is also complex, with $b=0$.
 
+It may feel like cheating to invent a number. But every new kind of number began this way. Negative numbers were invented so that $3-5$ had an answer, and fractions so that $3\div5$ had one. Each time, the old rules were kept and one new fact was added. Here the new fact is $i^2=-1$, and everything else about complex numbers follows from ordinary algebra.
+
 Treat $i$ like a variable, and replace $i^2$ with $-1$ whenever it appears.
 
 - **Add:** $(3+2i)+(1-5i)=4-3i$
@@ -559,6 +708,16 @@ Treat $i$ like a variable, and replace $i^2$ with $-1$ whenever it appears.
 - **Divide:** multiply top and bottom by the **conjugate** (flip the sign of the $i$ part). It works because $(a+bi)(a-bi)=a^2+b^2$ is always real.
 
 $$\frac{2+i}{3-i}=\frac{(2+i)(3+i)}{(3-i)(3+i)}=\frac{6+2i+3i+i^2}{10}=\frac{5+5i}{10}=\frac12+\frac12i$$
+
+!!! ex "Multiplying, one step at a time"
+    $(3+2i)(1-5i)$
+
+    1. Multiply each part by each part, as with any two binomials: $3\cdot1$, $3\cdot(-5i)$, $2i\cdot1$, $2i\cdot(-5i)$.
+    2. That gives $3-15i+2i-10i^2$.
+    3. Replace $i^2$: $-10i^2=-10(-1)=+10$. Most mistakes happen here, because two negatives meet.
+    4. Collect the real parts and the $i$ parts: $13-13i$.
+
+Why does dividing need the conjugate? An answer should look like $a+bi$, but $\frac{2+i}{3-i}$ has $i$ on the bottom. Multiplying the bottom by $3+i$ gives $9-i^2=10$, a plain number, and then you can divide each part by 10. Multiplying by $3-i$ again wouldn't help, because $(3-i)^2=8-6i$ still contains $i$.
 
 ### Powers of $i$
 
@@ -572,6 +731,8 @@ for k,(x,y,t,u) in enumerate(((1.6,0,"1","i⁴"),(0,1.6,"i","i¹"),(-1.6,0,"−1
     disc(x,y,.3,"ink"); label(x,y,t,"on",b=True,s=15); label(x*1.45+(.25 if x==0 else 0),y*1.38,u,b=True,s=16)
 chip(0,0,"× i","ink",14)
 ```
+
+The cycle comes from multiplying by $i$ again and again: $i\cdot i=-1$, then $-1\cdot i=-i$, then $-i\cdot i=-i^2=1$, and you're back at the start. Every four steps multiply by 1, which changes nothing, so you can throw away all the complete fours and keep the remainder. If the remainder is 0, as in $i^{40}$, the answer is 1.
 
 ### On the plane
 
@@ -593,6 +754,15 @@ label(3.1,2.35,"3 + 2i","acc",b=True,s=16); label(-2,3.4,"−2 + 3i","c2",b=True
 ### Where they appear
 
 When a quadratic's discriminant $b^2-4ac$ is negative, the parabola misses the $x$-axis and the two solutions are complex. If the coefficients are real, they are always conjugates of each other. So if $2+3i$ is a solution, $2-3i$ must be too.
+
+!!! ex "A quadratic with complex solutions"
+    Solve $x^2-4x+13=0$.
+
+    1. Discriminant: $(-4)^2-4(1)(13)=16-52=-36$. It is negative, so there are no real solutions.
+    2. Formula: $x=\dfrac{4\pm\sqrt{-36}}{2}=\dfrac{4\pm6i}{2}=2\pm3i$.
+    3. Check with the sum and product: the solutions add to 4 and multiply to $4+9=13$ ✓.
+
+    You can see why they come in pairs. The formula gives the same real part each time, with $\pm$ in front of the $i$ part.
 
 !!! trap "Split negative roots first"
     $\sqrt{-4}\cdot\sqrt{-9}$ is $2i\cdot3i=6i^2=-6$. If you multiply inside the roots first you get $\sqrt{36}=6$, which is wrong. The rule $\sqrt a\sqrt b=\sqrt{ab}$ fails when both are negative.

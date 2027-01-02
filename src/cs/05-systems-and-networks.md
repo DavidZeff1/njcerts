@@ -22,6 +22,10 @@ arrow(1,.5,1,4.5,"c2",3); label(1.2,4.3,"faster",c="c2",b=True,a="start")
 arrow(9,4.5,9,.5,"acc",3); label(8.8,4.3,"larger",c="acc",b=True,a="end")
 ```
 
+Think of a cook. The registers are their hands, the cache is the counter, RAM is the fridge, and storage is the supermarket. They work only with what is in their hands. Things used often stay on the counter. A trip to the supermarket takes so long that you do it as seldom as possible and bring back a lot at once.
+
+Why not make all memory as fast as the cache? Fast memory costs far more for each byte and takes more room on the chip. A little fast memory works almost as well, because programs tend to use the same few things again and again.
+
 ### Fetch, decode, execute
 
 1. **Fetch** the next instruction from memory. The **program counter** holds its address.
@@ -37,6 +41,17 @@ for x,y,t,u,c in K: rect(x-2.1,y-.6,4.2,1.3,c,solid=False); label(x,y+.3,t,c,b=T
 curve([(8.2,3.7),(9.3,3.1),(9.5,2.05)],"ink",3,head=True); arrow(7.1,1.2,4.9,1.2,"ink",3); curve([(2.5,2.05),(2.7,3.1),(3.8,3.7)],"ink",3,head=True); label(6,2.3,"counter moves on",b=True,s=13)
 ```
 
+!!! ex "One instruction, step by step"
+    The instruction at address 100 says, "Add the number at address 200 to register A."
+
+    1. **Fetch:** the program counter says 100, so the CPU reads that address. The counter moves on to 101.
+    2. **Decode:** the control unit sees that it's an addition, and that one number is at 200.
+    3. **Execute:** the number is read, the ALU adds it, and the result goes into register A.
+
+    A jump, such as the end of a loop, works by putting a different address into the program counter.
+
+The CPU can't tell an instruction from data by looking, because both are just bits in memory. It treats whatever the program counter points to as an instruction.
+
 ### What slows a computer down
 
 If you have too many programs open, RAM fills up and the system uses storage as **virtual memory**. That is far slower, so more RAM helps. A faster CPU wouldn't.
@@ -47,6 +62,17 @@ rect(.5,1,5.2,2.5,"acc",solid=False); label(3.1,3.9,"RAM (fast)","acc",b=True,s=
 for k,(t,c) in enumerate((("browser","acc"),("game","c2"),("music","c5"),("video","c3"))): x,y=.7+2.5*(k%2),2.3-1.15*(k//2); rect(x,y,2.3,1,c); label(x+1.15,y+.5,t,"on",b=True)
 rect(7.5,2.3,2.3,1,"bad"); label(8.65,2.8,"editor","on",b=True); curve([(5.9,2.6),(6.5,3),(7.3,2.8)],"bad",3,head=True); label(9.35,1.6,"virtual memory","bad",b=True); label(6,.4,"more RAM fixes this, and a faster CPU doesn't",b=True)
 ```
+
+!!! ex "What should you upgrade?"
+    | Symptom | Likely limit |
+    |---|---|
+    | slow only when many programs are open | RAM |
+    | slow to start up and to open large files | storage (a hard drive in place of an SSD) |
+    | slow on long calculations, with nothing else open | CPU |
+    | web pages are slow, and everything else is fine | network |
+    | "Cannot save: disk full" | storage space |
+
+    Replacing a part that isn't the limit changes nothing. Find what the computer is *waiting for*.
 
 ### The operating system
 
@@ -59,6 +85,10 @@ It sits between programs and hardware, and:
 - handles users, passwords, and permissions
 - provides the interface, either graphical (**GUI**) or typed commands (**CLI**)
 
+How can one core run ten programs at once? It doesn't, really. The operating system gives each one a few thousandths of a second and then moves to the next. It switches so quickly that they all seem to run together.
+
+Why keep each program in its own memory? So that a mistake in your game can't overwrite your essay, and so that a harmful program can't simply read your passwords. Drivers solve a different problem: programs say "print this page", and the driver turns that into what your particular printer understands.
+
 ### Types of computing systems
 
 - **Embedded system:** a computer inside another product with one job, such as a microwave or anti-lock brakes. Small, cheap, and reliable.
@@ -69,6 +99,9 @@ It sits between programs and hardware, and:
 
 !!! trap "Memory and storage"
     In these questions "memory" usually means RAM. Buying a larger drive gives you room for more files, not for more open programs.
+
+An easy test is to ask what happens when the power goes off. What was in memory is gone, and what was in storage is still there. That's why you lose unsaved work in a power cut: it was only in RAM. Saving copies it to storage.
+
 ---quiz
 Q: What is the correct order of the steps a CPU repeats?
 * Decode, fetch, execute
@@ -125,6 +158,13 @@ sum: A network moves data in small packets. How well it works depends on bandwid
 - **Access point:** connects wireless devices to the wired network.
 - **Modem:** connects a home to the internet provider's line.
 
+!!! ex "Follow a message across the building and out"
+    Your laptop prints to a printer in the same office. The laptop talks to the **access point** over Wi-Fi, which passes it to the **switch**, which sends it to the printer. It never leaves the building, so no router had to choose a route.
+
+    Now you open a website. The same first steps, but the switch passes it to the **router**, which sends it out through the **modem** to the provider. From there, other routers pass it on.
+
+There are two addresses because there are two jobs. A **MAC address** identifies the *device*, like a person's name. An **IP address** says *where* it is on the network, like a street address. When you take your laptop to a café, the MAC address stays the same, and the IP address changes.
+
 ### Wired or wireless
 
 | | Wired | Wireless |
@@ -134,6 +174,10 @@ sum: A network moves data in small packets. How well it works depends on bandwid
 | Flexibility | fixed | move freely, easy to add devices |
 
 **Fiber** uses light: very fast over long distances. **Bluetooth** is short range and low power. **NFC** works within a few centimeters, for tap-to-pay. **Cellular** covers wide areas.
+
+To choose, ask what moves and what must not fail. A desktop computer that never moves and carries large files should have a cable. Phones and tablets need wireless. Many buildings use both: cables between the floors, and Wi-Fi in the rooms.
+
+Wireless signals also share the air. If thirty people in a room are on one access point, they take turns. A switch gives each cable its own path.
 
 ### Performance
 
@@ -148,6 +192,14 @@ view(0,12,0,4.8,500)
 rect(.5,2.9,11,1.5,"acc",solid=False); [disc(.9+.75*i+(.3 if j%2 else 0),3.15+.33*j,.11,"acc") for i in range(14) for j in range(4)]; label(6,2.5,"satellite: high bandwidth, long trip","acc",b=True)
 rect(.5,1.1,4,.55,"c2",solid=False); [disc(.9+.75*i,1.37,.11,"c2") for i in range(5)]; label(4.8,1.37,"short cable: less at once, quick to arrive","c2",a="start",b=True,s=13); label(6,.4,"download: want wide. video call: want short.",b=True)
 ```
+
+!!! ex "Bandwidth or latency?"
+    Picture a truck full of hard drives crossing the country. It carries a huge amount, so its *bandwidth* is enormous. But the first byte arrives after three days, so its *latency* is terrible.
+
+    - **Online game:** each message is tiny, but it has to arrive at once. Latency matters.
+    - **Downloading a film:** nobody minds a half-second delay at the start. Bandwidth matters.
+    - **Streaming a film:** it can store some ahead, so bandwidth matters most.
+    - **Video call:** both, but a delay hurts more, because people start talking over each other.
 
 ### Layout
 
@@ -166,6 +218,8 @@ for i in range(5):
 for a in m: disc(*a,.32,"acc")
 label(6.55,4.25,"✗",c="c2",b=True,s=20)
 ```
+
+Why don't we use a full mesh everywhere? Count the cables. Joining every pair of 5 devices takes $\frac{5\cdot4}{2}=10$ cables, and for 50 devices it takes $\frac{50\cdot49}{2}=1225$. A star needs only one for each device. So small networks are usually stars, and the internet is a *partial* mesh, with several paths between important points.
 
 **Client–server:** clients ask a central server, which is easier to manage and secure, but one failure affects everyone. **Peer-to-peer:** devices share directly with one another. No central cost, but harder to control.
 
@@ -227,6 +281,10 @@ The **internet** is the network of networks. The **World Wide Web** is one servi
 
 Each layer uses only the one below. You can change from Wi-Fi to a cable and your browser doesn't notice.
 
+What is a protocol? It's an agreement about how to talk. When you phone someone, you say hello, take turns, and say goodbye. If one of you didn't know the rules, it would fail. Computers from different makers can communicate because they follow the same published rules.
+
+The layers work like sending a letter. You write it (application). You ask for a receipt (transport). The post office works out the route (internet). A truck drives one stretch of road (link). You don't need to know about the trucks, and the driver doesn't read your letter.
+
 ### Packets
 
 A message is cut into **packets**. Each has a source address, a destination address, and a sequence number. Packets may take different routes and arrive out of order.
@@ -241,11 +299,22 @@ for x,y,t,c in ((5.05,4,"1","c2"),(3.6,2.4,"2","c3"),(5.05,.8,"3","c5")): rect(x
 label(5,4.6,"routers pass each packet along",c="muted",s=13)
 ```
 
+Why cut messages up? There are three reasons. If one packet is damaged, you send only that one again and not the whole film. If a line breaks halfway, the remaining packets can go another way. And many people can share the same line, with their packets mixed together, so one large download doesn't block everybody else.
+
 - **IP** gets each packet to the right address, but doesn't promise that it arrives.
 - **TCP** numbers the packets, asks again for missing ones, and puts them in order. Reliable. Used for web pages, email, and files.
 - **UDP** just sends. Faster, with no guarantee. Used for live video and games, where a late packet is useless anyway.
 
 **IPv4** addresses have 32 bits (about 4.3 billion), which has run short. **IPv6** has 128.
+
+!!! ex "TCP or UDP?"
+    Ask: *would a late piece still be useful?*
+
+    - **A bank statement:** every digit matters, and a short wait is fine. TCP.
+    - **A live voice call:** if a syllable arrives two seconds late, it's too late to play it. Better to skip it. UDP.
+    - **An email:** a missing line would be a serious problem. TCP.
+
+    TCP isn't "better". Its checking costs time, and it pays for itself only when nothing may be missing.
 
 ### Loading a page
 
@@ -262,6 +331,18 @@ for x,t,c in ((1.7,"browser","acc"),(6,"DNS","c3"),(10.3,"web server","c2")): ch
 for y,a,b,t,c in ((4.2,1.7,6,"where is example.org?","acc"),(3.4,6,1.7,"203.0.113.10","c3"),(2.5,1.7,10.3,"GET /index.html","acc"),(1.6,10.3,1.7,"200 OK, here is the HTML","c2"),(.7,1.7,10.3,"images and styles, please","acc")): arrow(a+(.1 if b>a else -.1),y,b-(.1 if b>a else -.1),y,c,2.5); label((a+b)/2 if abs(a-b)<5 else 3.9,y+.3,t,b=True,s=13)
 ```
 
+This list also helps you find what's broken:
+
+| What you see | Which step failed |
+|---|---|
+| "Server not found", but typing the IP address works | step 2, DNS |
+| a warning about the certificate | step 3, encryption |
+| 404 | step 5: the server answered, but has no such page |
+| 500 | step 5: the server's own program failed |
+| the text appears without pictures | step 6, the other files |
+
+A 404 is good news in one way. DNS, the connection, and the server all work. Only the path is wrong.
+
 ### Parts of the Web
 
 - **URL:** `https://www.example.org/news/today.html` is the protocol, the domain, and the path.
@@ -269,6 +350,14 @@ for y,a,b,t,c in ((4.2,1.7,6,"where is example.org?","acc"),(3.4,6,1.7,"203.0.11
 - **CSS:** the appearance.
 - **JavaScript:** behavior in the browser.
 - **Server-side** code and a database: accounts, orders, search.
+
+!!! ex "Whose job is it?"
+    - A heading is now blue: **CSS**.
+    - A new paragraph was added: **HTML**.
+    - A menu opens when you tap it: **JavaScript**.
+    - The site remembers last week's order: **server** and database.
+
+    Keeping these apart is useful. You can change the whole look of 500 pages by editing one CSS file.
 
 Open standards, set by groups such as the W3C and IETF, are what let anybody build a browser or a site.
 
@@ -341,6 +430,15 @@ solid([(0,3.9),(5,5.3),(10,3.9)],"acc"); label(5,4.35,"Security",c="on",b=True,s
 for i,(t,a,b) in enumerate((("Confidentiality","Who can","see it?"),("Integrity","Is it","unchanged?"),("Availability","Is it there","when needed?"),("Authentication","Is it","really you?"),("Non-repudiation","Can you","deny it?"))): x=.08+2*i; rect(x,.4,1.84,3.1,("c5","c2","c3","c5","c2")[i],False,0); label(x+.92,2.9,t,b=True,s=12); lines(x+.92,1.7,[a,b],s=13)
 ```
 
+!!! ex "Match the event to the pillar"
+    - A nurse sees the records of a patient they don't treat: **confidentiality**.
+    - A virus changes numbers in a spreadsheet: **integrity**.
+    - The registration site crashes on the first day: **availability**.
+    - Someone signs in with your stolen password: **authentication**.
+    - A customer claims that they never placed an order, and there's no record: **non-repudiation**.
+
+    One event can hit more than one. Ransomware blocks your files (availability) and may also copy them (confidentiality). Choose the pillar that the question's *main* detail points to.
+
 ### Threats
 
 - **Phishing:** a fake message that tricks you into giving information or clicking. **Social engineering** is the general name for attacks that work on people.
@@ -357,6 +455,11 @@ for k in range(5): screen(.5,.3+.95*k,.95,.75,"bad"); arrow(1.7,.7+.95*k,7.4,1.9
 rect(7.7,1.1,2,3,"muted",solid=False); [(seg(7.9,1.6+.6*i,9.5,1.6+.6*i,"muted"),disc(9.3,1.35+.6*i,.07,"bad")) for i in range(5)]; label(8.7,.6,"server",b=True); person(11.2,1.7,1.6,"acc"); arrow(10.9,2.6,10.1,2.6,"acc",2.5); no(10.05,3.3); label(11.2,1.2,"visitor","acc",b=True)
 ```
 
+Why does phishing work so well? It attacks the person, who can be rushed or frightened, and not the lock. The message says that your account will be closed *today*, so you act before you think. Signs to look for: pressure to hurry, a request for a password or a code, a sender's address that is slightly wrong, and a link whose real address doesn't match its text. The safe habit is never to use the link. Type the site's address yourself.
+
+!!! ex "Virus, worm, or Trojan?"
+    Ask how it gets around. *Someone opened an infected document*: a virus, which needs a person to run it. *Every computer in the office got it overnight, and nobody clicked anything*: a worm. *A free game also stole passwords*: a Trojan, which was invited in because it looked useful.
+
 ### Defenses
 
 | Digital | Physical |
@@ -367,6 +470,10 @@ rect(7.7,1.1,2,3,"muted",solid=False); [(seg(7.9,1.6+.6*i,9.5,1.6+.6*i,"muted"),
 | antivirus software | shredding documents |
 | least privilege: only the access you need | screens that can't be read from the side |
 | backups, including one kept offline | |
+
+No single defense is enough, so good security has layers. If a phishing email gets past the filter, a careful person may notice it. If they don't, a second factor stops the thief. If that fails too, least privilege limits what the stolen account can reach, and a backup puts back what was damaged.
+
+Why update quickly? An update that closes a hole also tells every attacker where the hole was. Computers that haven't been updated become easy targets.
 
 **Multi-factor authentication** combines different *kinds* of proof: something you **know** (password), something you **have** (phone), or something you **are** (fingerprint). A password plus a security question is two of the same kind.
 
@@ -380,10 +487,17 @@ for r in (.3,.6,.9): ell(10,2.5,r*.75,r*1.05,"c5",-40,220,w=3)
 seg(10,2.1,10,2.6,"c5",w=3)
 ```
 
+Here is the arithmetic. With 26 letters, 8 characters give $26^8$, about 209 billion, possibilities. Add digits and uppercase, and 8 characters give $62^8$, about 218 trillion. But 12 *lowercase* letters give $26^{12}$, about 95 thousand trillion, which is over 400 times more. Length wins because every extra character multiplies the total. Several random words in a row are both long and easy to remember.
+
+Two things undo all of this: using the same password on many sites, since one leak opens them all, and choosing a common phrase, since attackers try those first.
+
 **Backups** are the best answer to ransomware, because you can restore without paying. They have to be separate, or they get encrypted too.
 
 !!! trap "Security and convenience pull apart"
     Forcing a new password every week leads people to write them down. A good answer usually balances protection against how people really behave.
+
+Security that gets in people's way creates its own holes. Lock a door that staff need fifty times a day, and somebody will prop it open. So ask of each measure, "What will people do to get around this?" One long password with a second factor is usually safer than a complicated one that changes every month.
+
 ---quiz
 Q: A hospital's system is flooded with fake traffic, and doctors can't open patient records. Which pillar is affected?
 * Confidentiality
@@ -435,6 +549,14 @@ sum: The cloud rents you someone else's computers. You gain flexibility and give
 | Who controls the data | you | your organization | shared with the provider |
 | Working together | hard | good on site | good from anywhere |
 
+!!! ex "Which one fits?"
+    - *A clinic in an area with an unreliable connection needs patient records all day.* Local or a network server: work can't stop when the connection does.
+    - *A new company doesn't know whether it will have 100 users or 100,000.* Cloud: start small, and add more as needed.
+    - *Students in five towns write a report together.* Cloud: everyone sees the same copy.
+    - *A film editor works with enormous files.* Local: sending them back and forth would take hours.
+
+    Underline the detail that rules something out. Here it's *unreliable*, *doesn't know*, *five towns*, and *enormous*.
+
 ### Kinds of cloud service
 
 - **Software (SaaS):** use a finished app in a browser, such as Google Docs.
@@ -449,6 +571,11 @@ for i,(t,n) in enumerate((("Local",0),("IaaS",2),("PaaS",3),("SaaS",4))):
 rect(.4,.15,.4,.4,"c4"); label(.95,.35,"you manage it",a="start",s=13); rect(4.4,.15,.4,.4,"acc"); label(4.95,.35,"the provider manages it",a="start",s=13)
 lines(10.05,2.6,["Your","passwords","and sharing","settings are","always yours"],"muted",s=12)
 ```
+
+Think of ways to have pizza. **Infrastructure** is renting a kitchen: you bring the ingredients and cook. **Platform** is a kitchen with the dough ready: you add your toppings. **Software** is having it delivered. The more the provider does, the less work you have and the less you can change.
+
+!!! ex "Sort them"
+    A school uses web email: SaaS. A student uploads Python code to a service that runs it: PaaS. A company rents 20 virtual machines and installs its own operating system: IaaS.
 
 **Scalability** is the main reason that companies use the cloud. A ticket site can add servers for one hour and then let them go. If they owned the machines, most would sit idle.
 
@@ -466,6 +593,8 @@ label(1.6,3.4,"idle","muted",b=True,s=16); label(4.5,3.4,"idle","muted",b=True,s
 
 You need a connection. The provider can raise prices, change terms, or have an outage. Moving away can be hard (**vendor lock-in**). Laws may limit where personal data can be stored. The provider protects its data centers, but **you** are responsible for strong passwords and correct sharing settings. Many "cloud leaks" are folders that the owner accidentally made public.
 
+Cost needs care too. Renting is cheaper when your needs go up and down, or when you're just starting. If you need the same amount all day, every day, for years, owning can cost less, in the same way that renting a car every day for five years costs more than buying one.
+
 ### Edge computing
 
 Some work must happen near the device. A self-driving car can't wait for a distant server before braking. **Edge** processing cuts latency and the amount of data sent, and the cloud is used later for storage and analysis.
@@ -479,8 +608,26 @@ view(0,12,0,4.8,500)
 for k,(t,p,n) in enumerate((("1 processor",80,100),("4 processors",20,40),("16 processors",5,25),("no limit",0,20))): y=3.9-1.1*k; label(3,y+.35,t,a="end",b=True); rect(3.3,y,1.5,.7,"c2",rx=0); rect(4.8,y,p*.075,.7,"acc",rx=0); label(4.95+p*.075,y+.35,f"{n} s",a="start",b=True,s=15)
 ```
 
+!!! ex "How much can more processors help?"
+    A job takes 100 seconds. 20 seconds must be done in order, and 80 can be split.
+
+    | Processors | Time | Speedup |
+    |---|---|---|
+    | 1 | $20+80=100$ | 1 |
+    | 2 | $20+40=60$ | 1.67 |
+    | 4 | $20+20=40$ | 2.5 |
+    | 8 | $20+10=30$ | 3.33 |
+    | very many | close to 20 | close to 5 |
+
+    Doubling from 4 to 8 processors saved only 10 seconds. Nine people can't make one cake bake nine times faster: the oven time can't be split.
+
+**Parallel** usually means several processors in one computer. **Distributed** means several computers connected by a network, so the time for sending messages counts as well.
+
 !!! trap "The cloud isn't automatically a backup"
     Syncing copies your *deletions* too. A backup keeps earlier versions that you can go back to.
+
+Ask what would happen if you deleted a file by mistake on Monday and noticed on Friday. With syncing alone, every device has faithfully deleted it. With a real backup, you can open last Sunday's copy.
+
 ---quiz
 Q: A small business expects 50 times its usual website traffic for one weekend. Why is the cloud a good choice?
 * It works without the internet

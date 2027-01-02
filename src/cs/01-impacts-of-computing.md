@@ -16,6 +16,11 @@ Questions in this area describe a situation and ask for a likely benefit, harm, 
 
 An effect nobody planned is an **unintended consequence**. It can be good: GPS was built for the military. It can be bad: "recommended for you" feeds can push people toward more extreme content.
 
+Why does one technology do both? A computer makes an action *cheaper and faster* without judging whether the action is good. Sending a message to a million people costs about the same whether it is a flood warning or a rumor. So when a question asks for an effect, ask two things: what has become easier, and who will use that?
+
+!!! ex "Finding an unintended consequence"
+    A city adds an app for reporting potholes. Repairs speed up, as planned. But most reports come from neighborhoods where people have newer phones and more free time, so those streets get fixed first. Nobody intended that. It came from *who was able to take part*. A fix is to add reports from phone calls and from city trucks that drive every street.
+
 ### The digital divide
 
 This is the gap between people who have useful access to computing and people who don't. It isn't only about owning a device.
@@ -35,6 +40,8 @@ curve([(.75,2.75),(3.4,3.85),(8,3.9),(10.9,2.65)],"acc",2.5,True,True); rect(10.
 - **Design:** the site doesn't work with a screen reader, or is in only one language
 - **Representation:** few people like you in the field, so your needs are missed
 
+Having access on paper isn't the same as being able to use it. A student with a phone and a small data plan can read a page, but try writing a five-page essay that way. So ask what the person needs to *do*, and then check each hurdle in turn: is there a connection, can they afford it, do they know how, and does the design work for them?
+
 !!! ex "What solves which barrier?"
     A school moves homework online. Some students have only a phone, and others have no internet at home. Lending laptops helps the first group but not the second. Letting work be downloaded at school and done offline helps both. Read what the barrier is before you choose the fix.
 
@@ -53,6 +60,8 @@ for X,ok in ((.4,0),(6.4,1)):
 label(3,.5,"seen without color: who paid?","bad",b=True); label(9,.5,"clear without color","c5",b=True)
 ```
 
+Why does universal design help people it wasn't planned for? A disability and a *situation* can create the same need. Someone who can't hear and someone on a noisy train both need captions. Someone with one arm and a parent holding a baby both need one-handed controls. Building the option in from the start also costs far less than adding it later.
+
 ### Bias in computing
 
 A program that learns from past data repeats the patterns in that data. If a company mostly hired men, a model trained on its hiring records may score women lower, even when "gender" is removed, because other details stand in for it. The best remedies are to use data that represents everyone, test the results for each group, and keep people responsible for the decision.
@@ -62,6 +71,10 @@ view(0,12,0,5.4,500)
 box(4.3,4,3.4,1.1,"past hiring data","acc",sub="mostly men"); box(8.3,2.1,3.3,1.1,"trained model","c3",sub="learns the pattern"); box(4.3,.3,3.4,1.1,"who gets hired","c2",sub="mostly men again"); box(.4,2.1,3.3,1.1,"new records","acc",sub="added to the data")
 curve([(7.8,4.5),(9.3,4.2),(9.9,3.3)],"ink",2.5,head=True); curve([(9.9,2),(9.3,1),(7.8,.8)],"ink",2.5,head=True); curve([(4.2,.8),(2.7,1),(2.1,2)],"ink",2.5,head=True); curve([(2.1,3.3),(2.7,4.2),(4.2,4.5)],"ink",2.5,head=True); lines(6,2.65,["test each group,","keep people in charge"],"c5",b=True,s=14)
 ```
+
+Here is how the details "stand in" for something you removed. Suppose the records don't list gender but do list a women's soccer team. A model that finds that past hires seldom played for one will lower that applicant's score. It has no idea what gender is. It has only found a pattern that matches past decisions. A detail like this is called a **proxy**.
+
+That's why "the computer decided, so it's fair" is a weak argument. People chose the data, the goal, and what counts as success. The math in between can be perfect and still carry their choices forward.
 
 ### Computing as a creative and collaborative tool
 
@@ -127,6 +140,14 @@ view(0,12,0,4.8,500)
 cloud(6,4,4.4,1.3,"c4","idea: a to-do app"); arrow(4.6,3.3,3.2,2.75,"ink"); arrow(7.4,3.3,8.8,2.75,"ink"); page(1.9,.7,1.9,2,"acc",5); page(8.2,.7,1.9,2,"c2",5); label(2.85,.3,"Ana's code ©","acc",b=True); label(9.15,.3,"Ben's code ©","c2",b=True); lines(6,1.75,["copying Ana's code","is not allowed"],"bad",b=True,s=13); arrow(4,1.1,8,1.1,"muted"); no(6,1.1)
 ```
 
+Why protect the expression and not the idea? If one person could own "an app that lists tasks", nobody else could ever improve on it. If nobody could protect their own code, there would be less reason to spend a year writing it. The law draws the line between them: take the idea freely, but do your own writing.
+
+!!! ex "Which protection?"
+    - A rival copies 300 lines of your source code. **Copyright**: it's your expression.
+    - A rival sells an app with a name and icon that look like yours. **Trademark**: customers could be misled about who made it.
+    - A rival builds the same feature with entirely new code. Usually **nothing** stops this, unless you hold a patent on the method.
+    - An employee gives your private formula to another company. **Trade secret**.
+
 ### Creative Commons
 
 These licenses let creators share while keeping some control. Learn the four parts and combine them:
@@ -143,6 +164,17 @@ for i,(t,n,c) in enumerate((("All rights\nreserved","ask first","c2"),("BY-NC-ND
 ```
 
 So **CC BY-NC** means that you may use it and change it, with credit, but not commercially. **CC0** gives up all rights, which puts the work as close to the **public domain** as possible.
+
+!!! ex "Reading a license"
+    A photo is marked **CC BY-SA**. May you crop it and use it on a poster that you sell?
+
+    1. Is changing allowed? There's no ND, so yes.
+    2. Is selling allowed? There's no NC, so yes.
+    3. What must you do? Credit the photographer (BY), and release your poster under the same license (SA).
+
+    Read a license as a list of *conditions*. If a letter pair is missing, that restriction isn't there.
+
+SA and ND never appear together. SA tells you how to share your changed version, and ND says there can't be one.
 
 ### Software licenses
 
@@ -167,11 +199,18 @@ for c,t in enumerate(("code is hidden","code is open")):
 for r,u in enumerate(("costs money","costs nothing")): lines(1.1,3.8-2.3*r,u.split(),b=True,s=14)
 ```
 
+Why would anyone choose copyleft? The author worries that a company will take the free code, improve it, and lock the improvements away. Copyleft says that you may build on this only if others may build on yours. A permissive license makes the opposite choice: use it anywhere, even in a closed product, so that as many people as possible will adopt it.
+
 ### Fair use
 
 In the US, limited use without permission can be allowed for purposes such as teaching, criticism, news, and parody. Courts weigh four things: the purpose, the kind of work, how much you used, and the effect on its market. "It's for school" helps but doesn't settle it. Copying a whole textbook for a class isn't fair use.
 
 **DRM** (digital rights management) is technology that limits copying, such as an e-book that opens on only one account.
+
+!!! ex "Weighing the four factors"
+    A teacher shows a two-minute clip from a film to discuss camera angles. Purpose: teaching, and it comments on the clip. Amount: small. Effect on the market: nobody skips buying the film because of two minutes. This looks like fair use.
+
+    A teacher posts the whole film on a public site for the class. The purpose is still teaching, but the amount is everything, and it replaces buying or renting. This doesn't. The purpose was the same both times, which shows why one factor can't decide the answer.
 
 !!! trap "Credit isn't permission"
     Naming the artist avoids **plagiarism**, but it doesn't give you the right to use a copyrighted work. They're separate problems. You can plagiarize something in the public domain, and you can infringe copyright while giving full credit.
@@ -252,9 +291,23 @@ for k,(a,b) in enumerate((("Taken","May 4, 7:52 am"),("Place","40.22° N, 74.76�
 label(9.1,.25,"metadata inside the file",b=True)
 ```
 
+Why does combining matter so much? Each fact cuts down the crowd. Millions of people share your birth year. Far fewer also share your zip code. Add your exact birth date and gender, and often only one person is left. So "we removed the names" doesn't make data anonymous. Ask whether what remains could be matched against another list.
+
+!!! ex "Active or passive?"
+    - You post a photo of your lunch. **Active**: you chose to.
+    - The photo file records where you took it. **Passive**: it was added for you.
+    - A shop's website notes that you looked at the same shoes four times. **Passive**.
+
+    Passive data is easy to forget because nothing on the screen tells you it was recorded.
+
 ### Why companies collect it, and the trade
 
 A map app that knows your location gives you traffic warnings. The same history shows where you live, worship, and see a doctor. Privacy questions usually ask you to weigh the benefit against the risk, not to say that collection is always wrong.
+
+!!! ex "Giving a balanced answer"
+    A school wants ID cards that log when students enter each room. *Benefit:* in an emergency, staff know where everyone is. *Risk:* the log also shows who visits the counselor, and a leak would expose every student's routine. *A middle path:* record only entry to the building, delete logs after a week, and limit who can see them.
+
+    Good answers often look like the last part. They keep most of the benefit and collect less.
 
 ### Local or cloud storage
 
@@ -265,12 +318,18 @@ A map app that knows your location gives you traffic warnings. The same history 
 | Control | you decide who sees it | you trust the provider's rules and security |
 | Target | attacker needs your device | a breach can expose millions at once |
 
+Choose by asking what you're afraid of. If the worst case is losing the files, the cloud's extra copies help. If the worst case is a stranger reading them, keeping them off the internet helps. Many people need both, and use a local copy along with an encrypted one in the cloud.
+
 ### Good and bad practice
 
 - **Ethical:** collect only what you need, ask for clear consent, say what it's for, protect it, and report vulnerabilities to the owner first (**responsible disclosure**).
 - **Unethical:** using someone's account without permission even if the password was easy, selling data without telling people, hiding known flaws, and writing fake reviews.
 
 Laws US teachers should recognize: **COPPA** (data from children under 13 needs a parent's consent), **FERPA** (student education records), **HIPAA** (health records), and the **CFAA** (unauthorized access to computers). In the EU, **GDPR** gives people rights over their data.
+
+Why report a flaw to the owner first? If you publish it straight away, criminals can use it before there is a fix. If you say nothing, the flaw stays open and someone worse may find it. Telling the owner and allowing a reasonable time protects users both ways.
+
+And why is a weak password no excuse? An unlocked door doesn't make a house public. What matters is *permission*, not how hard it was to get in.
 
 !!! trap "Legal, ethical, and possible are different"
     Something can be legal but unethical (burying data-sharing terms on page 40), or possible but illegal (reading a neighbor's unsecured Wi-Fi traffic). Check which word the question uses.

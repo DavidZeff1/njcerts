@@ -2,6 +2,8 @@
 tests: 5442:IV
 sum: Gravity pulls a star in and fusion pushes out. A star's mass decides how it lives and how it ends.
 
+A star is a balance between two opposite pushes. Gravity pulls everything inward, and the heat from fusion pushes outward. As long as there's fuel, they're equal and the star stays the same size. When the fuel runs low, the balance is lost, and everything in a star's later life follows from that.
+
 ### Life of a star
 
 All stars begin in a **nebula**, a cloud of gas and dust that gravity pulls together. When the core is hot enough, **nuclear fusion** starts: hydrogen joins to make helium, which gives off light and heat.
@@ -17,6 +19,8 @@ label(8,4.35,"like the Sun",c="c3",s=12); label(8,.15,"much more massive",c="c2"
 
 Massive stars burn their fuel much faster, so they live **shorter** lives. Elements heavier than iron form mostly in extreme events such as supernovas and colliding neutron stars. The iron in your blood was made in stars.
 
+Why does a star with *more* fuel die sooner? More mass means stronger gravity, which squeezes the core harder and makes it hotter, and fusion runs enormously faster. It's like a truck with a tank ten times as large that burns fuel a thousand times as fast. The Sun will last about 10 billion years in all. A star 20 times as massive lasts only around 10 million.
+
 **Color shows temperature:** blue is hottest, then white, yellow, and red is coolest.
 
 ```fig Like metal in a fire: dull red is the coolest, and blue-white is the hottest
@@ -25,11 +29,20 @@ for x,t,u,c in ((1.5,"red","3,000°C","#d0412b"),(4.5,"yellow","5,500°C","#f2c2
 label(4.5,3.55,"the Sun",b=True,s=12); arrow(1,.25,11,.25,"ink",2.5)
 ```
 
+The colors seem backwards if you think of taps, where red is hot. Think of metal in a fire: it glows red first, then orange, then yellow-white as it gets hotter. Hotter things give off shorter wavelengths, and blue is shorter than red.
+
+How bright a star *looks* depends on two things: how much light it gives off and how far away it is. A faint star nearby can look brighter than a giant far away, just as a flashlight in your hand outshines a distant lighthouse.
+
 ### Distance
 
 A **light-year** is the *distance* light travels in a year, about 9.5 trillion km. When you see a star 100 light-years away, you see it as it was 100 years ago.
 
 moon → planet → solar system → galaxy (the Milky Way, over 100 billion stars) → universe
+
+!!! ex "Looking into the past"
+    Light from the Sun takes about 8 minutes to reach us. If the Sun went out now, you would see it shining for another 8 minutes. A galaxy 2 million light-years away is seen as it was 2 million years ago, before there were modern humans. So telescopes are a kind of time machine: the farther out you look, the further back you see.
+
+    A light-year has "year" in its name, and many people think it's a time. But "the star is 4 light-years old" is as wrong as "I am 3 miles old".
 
 ### The big bang
 
@@ -49,6 +62,10 @@ for y,g,t in ((3.3,1,"before"),(1.3,2,"after")):
     label(2.2+.7*g,y+.5,g,"c2",b=True,s=14); seg(2.5,y-.5,2.2+4.2*g,y-.5,"c3",w=2); label(2.2+2.1*g,y-.85,f"A to D: {3*g}","c3",b=True,s=13)
 label(7.6,3.3,"B moved away by 1, D by 3",a="start",b=True,s=12)
 ```
+
+Imagine raisin bread rising in the oven. Every raisin sees all the others moving away, and the farthest move fastest, because there's more dough stretching in between. No raisin is the center. In the same way, galaxies moving away from us doesn't mean that we're in the middle.
+
+Now run the film backwards. If everything is moving apart, it used to be closer together, and squeezed things are hot. That is where the idea comes from, and the background radiation is the leftover glow it predicts.
 
 !!! trap "The Sun won't explode"
     It doesn't have enough mass for a supernova. In about 5 billion years it will become a red giant and then a white dwarf.
@@ -105,7 +122,14 @@ for x,t in ((1.7,"June"),(10.3,"December")): circ(x,2.3,.9,"acc",True); seg(x-.5
 arrow(5,2.3,2.9,2.3,"c2"); arrow(7,2.3,9.1,2.3,"c2")
 ```
 
+Why does direct light warm more? Shine a flashlight straight down and you get a small, bright circle. Tilt it, and the same light spreads over a larger oval, so each spot gets less. In winter, sunlight arrives at a slant, is spread out, and lasts for fewer hours.
+
+The axis doesn't tip back and forth. It points the same way all year, toward the North Star. What changes is which side of the Sun we're on. In June that direction happens to lean toward the Sun, and in December it leans away. In March and September it leans neither way, and day and night are about equal everywhere.
+
 **It isn't distance.** Earth is actually closest to the Sun in early January. If distance were the cause, both hemispheres would have summer together.
+
+!!! ex "What if the axis weren't tilted?"
+    Every place would have 12 hours of day and 12 of night all year, and there would be no seasons. New Jersey would always have something like its March weather. If the tilt were larger, summers would be hotter and winters colder. Thinking through "what if" like this shows whether you understand the cause or have only learned the sentence.
 
 ### Phases of the Moon
 
@@ -114,6 +138,10 @@ Half of the Moon is always lit. As it goes around Earth in about 29.5 days, we s
 new → waxing crescent → first quarter → waxing gibbous → **full** → waning gibbous → last quarter → waning crescent
 
 *Waxing* means growing. In the Northern Hemisphere the right side is lit while it grows. **Phases aren't caused by Earth's shadow.** That's an eclipse.
+
+To see it for yourself, hold a ball at arm's length in a dark room with one lamp. When the ball is between you and the lamp, its bright side faces away from you: a new moon. Turn halfway around with your back to the lamp, holding the ball above your head, and you see the whole bright side: a full moon. At a quarter turn, you see half of it. The lamp never stopped lighting half of the ball.
+
+It's called a *quarter* because the Moon is a quarter of the way around, although it looks half lit.
 
 We always see the same side because the Moon turns once for each trip around Earth.
 
@@ -132,6 +160,8 @@ for i,t in enumerate(("new","crescent","first\nquarter","gibbous","full","gibbou
 |---|---|---|---|
 | Solar | Moon | new | a narrow path on Earth |
 | Lunar | Earth | full | everyone on the night side |
+
+Use the order of the three bodies. For a **solar** eclipse the Moon blocks the Sun, so it's between us and the Sun, and that's the new moon position. For a **lunar** eclipse Earth's shadow falls on the Moon, so the Moon is on the far side, and that's full moon. The Moon's shadow is small, so few people see a solar eclipse. Earth's shadow is large enough to cover the whole Moon, so half the world can watch.
 
 They don't happen every month because the Moon's orbit is tilted by about 5°.
 
@@ -153,9 +183,15 @@ ell(4,2.7,2.7,1.7,"acc",fill=True); disc(4,2.7,1.45,"c5"); label(4,2.9,"Earth","
 label(.7,4.6,"high","acc",b=True); arrow(.8,4.3,1.6,3.3,"acc",2); label(7.3,4.6,"high","acc",b=True); arrow(7.1,4.3,6.4,3.4,"acc",2); label(4,4.85,"low","c2",b=True); label(4,.55,"low","c2",b=True)
 ```
 
+Why two bulges and not one? The Moon pulls hardest on the water nearest to it, a little less on the solid Earth, and least on the water on the far side. So near water is pulled away from Earth, and Earth is pulled away from the far water. Both sides bulge. Earth turns under them, and each coast passes through both in a day.
+
+The smallest range comes at the quarter moons, when the Sun and Moon pull at right angles (**neap tides**). "Spring" tide has nothing to do with the season. It comes from the idea of springing up.
+
 ### The planets
 
 **Inner:** Mercury, Venus, Earth, Mars. Small and rocky. **Outer:** Jupiter, Saturn, Uranus, Neptune. Huge, mostly gas or ice, with many moons. Venus is the hottest, hotter than Mercury, because its thick carbon dioxide atmosphere traps heat. All of them formed about 4.6 billion years ago from the same spinning disk, which is why they go around in the same direction.
+
+Why are the inner planets rocky and the outer ones huge? Near the young Sun it was too hot for ice, so only rock and metal could stay solid, and there wasn't much of those. Farther out, water and other ices froze as well. There was more solid material, so bigger cores formed, and their gravity could hold on to gas.
 
 !!! trap "Rotation and revolution"
     Rotation is spinning (day and night, 24 hours). Revolution is going around the Sun (a year).
@@ -217,6 +253,20 @@ for i,(t,c) in enumerate((("A","muted"),("B","acc"),("C","c3"))): poly([(0,.2+1.
 poly([(5.6,.2),(6.5,.2),(7.1,3.5),(6.2,3.5)],"c2"); label(6.35,1.85,"D",b=True); poly([(0,3.5),(10,3.5),(10,4.6),(0,4.6)],"ink"); label(1,4.05,"E",b=True)
 ```
 
+Each principle is common sense once you picture it. Papers pile up on a desk, and the oldest is at the bottom. You can't cut a cake before it's baked, so a cut is younger than what it cuts. Mud settles flat in water, so a tilted layer must have been tilted later.
+
+!!! ex "Put the events in order"
+    A cliff shows sandstone at the bottom, then shale, then limestone. A fault cuts through the sandstone and shale but not the limestone.
+
+    1. Sandstone, the lowest, came first.
+    2. Shale came next.
+    3. The fault cuts both, so it's younger than both.
+    4. The limestone isn't cut, so it came after the fault.
+
+    Order: sandstone, shale, fault, limestone. Ask of each crack, "What does it cut, and what covers it?"
+
+Why must an index fossil have lived for only a *short* time? If a species lived for 300 million years, finding it tells you almost nothing about the date. It's the difference between "this photo shows a telephone" and "this photo shows a phone model that was sold for one year".
+
 ### Absolute dating: how old?
 
 Radioactive isotopes decay at a steady rate. The **half-life** is the time for half of the atoms to change.
@@ -231,7 +281,16 @@ for k,(f,t) in enumerate(((1,"start"),(.5,"5,700 yr"),(.25,"11,400 yr"),(.125,"1
 label(6,.35,"orange: original atoms, gray: changed",s=13)
 ```
 
+Be careful: after two half-lives there's a *quarter* left, not zero. Each half-life takes half of what remains. It's like eating half of the cake that's left each day. The pieces get tiny, but there's always some.
+
+!!! ex "From a percent"
+    25% of the isotope is left, and the half-life is 1.3 billion years. $100\to50\to25$ is two steps, so the age is 2.6 billion years. In a closed rock, the other 75% has turned into the daughter element. That's how the original amount is known: add the two together.
+
 **Carbon-14** works only for once-living things up to about 50,000 years old. For rocks, use isotopes with long half-lives, such as uranium-238 (4.5 billion years).
+
+Why does carbon-14 need something that was once alive? Living things keep taking in carbon, from the air or from food, so their share of carbon-14 stays steady. At death the intake stops and the clock starts. A rock never took any in. And after about 50,000 years, nearly nine half-lives, less than 0.3% is left, too little to measure well. A dinosaur bone has none.
+
+Sedimentary rock is hard to date directly, because its grains are older than the rock itself. So scientists date layers of volcanic ash above and below it, and the age must be in between.
 
 ### A very short history
 
@@ -259,6 +318,10 @@ for h,t,c,y in ((5.7,"5:45 am  first life","c5",2.55),(11.5,"11:30 am  oxygen bu
 label(7,5.6,"last 6 seconds: us",a="start",b=True,s=13)
 seg(4.2,2.7,*q(23.99,1.15),"bad",w=3)
 ```
+
+Notice how one event leads to another. Early photosynthesis added oxygen to the air. Oxygen made the ozone layer possible, which blocked ultraviolet light, and then life could move onto land. Mass extinctions work like this too. When the dinosaurs disappeared, mammals had room to spread into the places they left.
+
+To feel the scale, stretch your arms out wide and let that be Earth's history. Animals with shells begin near the wrist of your far hand. One stroke of a nail file on your longest finger would wipe out all of human history.
 
 !!! trap "People and dinosaurs"
     They missed each other by about 66 million years.
@@ -318,6 +381,15 @@ disc(1.8,1.7,1.05,"bg","ink"); [solid([(1.8+x,1.7+y) for x,y in p],c) for p,c in
 label(8.9,4.6,"basalt",a="end",b=True,s=15); label(8.9,4.1,"fast, tiny",a="end",s=13); label(3.1,2.5,"granite","on",a="start",b=True,s=15); label(3.1,2,"slow, large","on",a="start",s=13)
 ```
 
+Why does slow cooling make big crystals? Particles in a melt need time to find their places in a crystal. With thousands of years underground, a few crystals grow large. At the surface, the lava hardens in days, and many tiny ones form at once. Obsidian cools so fast that no crystals form at all, and it's a natural glass.
+
+!!! ex "Identify the rock"
+    - Visible grains of sand and a shell: **sedimentary**. Melting or heavy pressure would have destroyed the shell.
+    - Interlocking crystals of pink, white, and black, with no layers: **igneous**, cooled slowly.
+    - Wavy light and dark bands: **metamorphic**. Pressure lined up the minerals.
+
+    Bands and layers look alike at first. Layers are made of *grains* that could be rubbed off. Bands are made of *crystals*.
+
 ### The rock cycle
 
 melting → cooling → igneous. Weathering, erosion, pressing → sedimentary. Heat and pressure → metamorphic. There's no fixed order: a sedimentary rock can be weathered again and become new sedimentary rock. The energy comes from Earth's inside (melting, uplift) and from the Sun (weather).
@@ -333,6 +405,8 @@ curve([(4.5,4.05),(4.1,3),(2.9,2.15)],"muted",2,True,True); curve([(3.3,1.8),(5,
 
 Limestone becomes marble, shale becomes slate, and sandstone becomes quartzite.
 
+The line between metamorphic and igneous is *melting*. Baking clay makes a brick, and it changes without becoming liquid. If the rock melts completely, it has become magma, and when that hardens, the rock is igneous. The heat comes from being buried deeply or from magma nearby.
+
 ### Minerals
 
 Natural, inorganic, solid, with a definite composition and crystal structure. Coal isn't one, because it comes from plants. Identify minerals by:
@@ -340,6 +414,11 @@ Natural, inorganic, solid, with a definite composition and crystal structure. Co
 - **Hardness** (Mohs scale, 1 talc to 10 diamond). A harder one scratches a softer one.
 - **Streak**, the color of its powder. More reliable than its surface color, which can vary.
 - **Luster**, **cleavage** (breaks along flat planes), and special tests: calcite fizzes in acid, and magnetite is magnetic.
+
+!!! ex "Use hardness as a ruler"
+    A mystery mineral scratches a copper penny (about 3.5) but not glass (about 5.5). So its hardness is between 3.5 and 5.5. Fluorite, at 4, would fit. Quartz, at 7, would have scratched the glass.
+
+    Why not go by color? Quartz can be clear, pink, purple, or brown, depending on tiny impurities. Its hardness is always 7. Fool's gold looks like gold, but it leaves a greenish-black streak, while real gold leaves a yellow one.
 
 ### Breaking and moving
 
@@ -354,10 +433,17 @@ solid([(.3,.4),(.3,4.3),(1.4,4.6),(2.4,4),(3.3,2.7),(7.2,1.7),(8,1),(11.7,.7),(1
 label(2.3,4.65,"weathering breaks it",a="start",b=True,s=14); arrow(4.3,3.35,6.5,2.75,"c2",3); label(5.7,3.45,"erosion carries it","c2",a="start",b=True,s=14); label(9.8,2.2,"deposition drops it","acc",b=True,s=14)
 ```
 
+Water is unusual in that it expands when it freezes, by about 9%. In a crack, that pushes the sides apart. It melts, runs deeper, and freezes again. This works best where the temperature crosses the freezing point again and again, and not where it's always cold.
+
+Breaking a rock also speeds up chemical weathering, because there's more surface for water and acid to reach. Moving water carries what it can. Fast water moves boulders, and slow water only mud. So when a river slows down, it drops gravel first, then sand, and then clay, and sorts them as it goes.
+
 Rivers cut V-shaped valleys and glaciers carve U-shaped ones. **Soil** is weathered rock plus decayed living things (**humus**). Plant roots hold it, so clearing the plants leads to erosion.
 
 !!! trap "Weathering or erosion?"
     Did the material move? If not, it's weathering.
+
+Most scenes have both, one after the other. Ice cracks a boulder (weathering), a stream carries the pieces away (erosion), and they settle in a lake (deposition). In a question, underline the verb: *cracks, dissolves, rusts* or *carries, blows, washes away*.
+
 ---quiz
 Q: A rock has large, interlocking crystals. How did it most likely form?
 * Lava cooled quickly at the surface
@@ -422,6 +508,12 @@ for y,t,x in ((4.6,"crust: thin, solid",6.75),(3.6,"mantle: solid, flows slowly"
 label(8.1,.7,"blue: P waves","acc",a="start",b=True,s=13); label(8.1,.2,"purple: S waves","c3",a="start",b=True,s=13)
 ```
 
+Why is the hottest part solid? Pressure holds particles so tightly that they can't flow, even at the temperature of the Sun's surface. Heat and pressure compete. In the outer core, heat wins. Deeper in, pressure wins.
+
+"Solid, but flows" sounds impossible. Think of a glacier: you can stand on the ice, and yet it moves downhill a few centimeters or meters a day. The mantle is like that, only far slower. Plates move at about the speed your fingernails grow.
+
+The S-wave evidence is good detective work. Nobody has ever been there. But on the far side of Earth from an earthquake, the S waves are missing. Something in the middle stops them, and a liquid would do exactly that.
+
 ### Three kinds of boundary
 
 | Boundary | Motion | Makes | Example |
@@ -440,6 +532,17 @@ solid([(4.1,1.5),(5.6,1.5),(7.1,.7),(6.5,.7),(5.5,1.1),(4.1,1.1)],"acc"); solid(
 solid([(8.3,.9),(11.1,.9),(11.7,1.75),(8.9,1.75)],"acc"); solid([(8.9,1.85),(11.7,1.85),(12,2.7),(9.5,2.7)],"c5"); arrow(9.3,1.3,10.9,1.3,"on",3); arrow(11.3,2.25,9.7,2.25,"on",3); label(10,.3,"earthquakes",s=13)
 ```
 
+!!! ex "Predict what you'd find"
+    An ocean plate meets a continent, and they push together.
+
+    1. The ocean plate is denser, so it sinks.
+    2. Where it bends down there's a deep trench.
+    3. Deeper, water from the sinking plate lowers the melting point of the mantle above, so magma forms.
+    4. The magma rises and builds volcanoes *on the continent*, some distance from the coast.
+    5. The plates stick and slip, so there are strong earthquakes.
+
+    When two continents meet, both are too light to sink. So there is no melting of that kind and few volcanoes, only crust that crumples upward. That's why the Himalayas are high but not volcanic.
+
 When a plate sinks under another it's called **subduction**. The denser one goes down.
 
 **Hot spots** make volcanoes in the *middle* of a plate. As the plate moves over one, a chain forms, such as Hawaii. The oldest island is the farthest from the hot spot.
@@ -450,6 +553,8 @@ rect(.3,1.7,11.4,.8,"muted",solid=False,rx=0); rect(.3,2.5,11.4,.9,"acc",solid=F
 for x,h,t,c in ((2.2,1,"5 million yr","muted"),(4.7,1.25,"3 million","muted"),(7,1.5,"1 million","muted"),(9.4,1.75,"new","bad")): solid([(x-h*.75,2.5),(x+h*.75,2.5),(x+.12,2.5+h),(x-.12,2.5+h)],c); label(x,4.55,t,c if c=="bad" else "ink",b=True,s=13)
 solid([(9.15,.3),(9.65,.3),(9.5,2.5),(9.3,2.5)],"bad"); label(8.9,.8,"hot spot","bad",a="end",b=True); arrow(6.6,2.1,3.8,2.1,"ink",3.5); label(8,2.1,"plate moves",b=True,s=13)
 ```
+
+Picture moving a sheet of paper slowly over a candle. The candle stays where it is, and you get a row of burn marks. The newest is right above the flame. The Hawaiian islands show this: the big island is still erupting, and the islands to the northwest get older and more worn down as you go. The direction of the row tells you which way the plate has been moving.
 
 ### Evidence
 
@@ -468,9 +573,18 @@ solid([(5.8,.3),(6.2,.3),(6.06,2.8),(5.94,2.8)],"bad"); arrow(6.8,3.2,9.5,3.2,"i
 
 Wegener proposed continental drift in 1912, but couldn't explain what moved the continents, so few accepted it. The sea-floor evidence came in the 1960s. It's a good example of how science changes with evidence.
 
+Why are the magnetic stripes so convincing? Earth's magnetic field has flipped many times, and lava records its direction as it hardens. If new rock forms at the ridge and moves out *both* ways, each side should have the same pattern, like a mirror image. That's just what ships found. Ocean floor is also nowhere older than about 200 million years, while parts of the continents are 4 billion. The old floor has been recycled at the trenches.
+
+Wegener was right about the movement and wrong about the cause. Scientists weren't being stubborn. A claim that large needs a way for it to happen, and he didn't have one.
+
 ### Earthquakes
 
 The **focus** is where the rock breaks, and the **epicenter** is the point on the surface above it. Three stations are needed to locate it. **Magnitude** measures the energy (one value), and **intensity** measures the effects (it varies by place). Large undersea earthquakes can cause **tsunamis**.
+
+!!! ex "Why three stations?"
+    P waves are faster than S waves, so the gap between them grows with distance, just as the gap between lightning and thunder does. Each station can work out *how far* away the earthquake was but not in which direction. So you draw a circle around it. Two circles cross at two points. A third picks out which one is right.
+
+Each step in magnitude is 10 times the ground motion and about 32 times the energy. So a magnitude 7 releases about $32\times32\approx1{,}000$ times the energy of a magnitude 5. Yet a 6 under a city can do more damage than an 8 in an empty desert, and that's the difference between magnitude and intensity.
 
 !!! trap "Plates and continents"
     A plate usually carries both land and ocean floor. The coast isn't the edge of the plate: the east coast of the United States is in the middle of one.
@@ -527,6 +641,8 @@ for y,t,c,u in ((3.9,"salt water",'acc',"97"),(2.9,"ice","c3","about 2"),(1.9,"l
 label(5.8,1.1,"nearly all of that 1 is underground",a="start",s=13)
 ```
 
+Small numbers are easier to picture. If all the water on Earth filled a 100-liter tub, about 3 liters would be fresh. Two of those would be ice, and nearly all of the third would be underground. The lakes and rivers we think of as "the water supply" would fit in a couple of spoons. That's why keeping them clean matters so much.
+
 ### The water cycle
 
 **Evaporation** (mostly from oceans) and **transpiration** (from plants) → **condensation** into clouds → **precipitation** → **runoff** to rivers, or **infiltration** into the ground → back to the sea. The Sun supplies the energy, and gravity brings the water down.
@@ -540,6 +656,8 @@ curve([(2,1.15),(2.2,2.5),(3.1,3.8)],"c2",3,True,True); label(2,2.6,"evaporation
 curve([(7.3,2.2),(6,1.3),(4.9,.95)],"on",3,head=True); label(7.4,1.5,"runoff",c="on",b=True,a="start",s=13); arrow(8.7,2.6,8.7,.6,"on",2.5); label(8.9,2.2,"soaks in",c="on",b=True,a="start",s=13)
 ```
 
+Why is rain fresh if most of it comes from the sea? Only the water evaporates, and the salt stays behind. And why do clouds form high up? Rising air expands and cools, and cool air can hold less water vapor, so the extra condenses. It needs something to condense *on*, such as a speck of dust or sea salt. You see the same thing on a cold glass in summer. The water on the outside came from the air and not through the glass.
+
 **Groundwater** fills the spaces in rock and soil. An **aquifer** is rock that holds and passes water. The **water table** is the top of the filled part. Pumping faster than rain refills it lowers the table. Pollution spilled on the ground can end up in it.
 
 ```fig A well works only while it reaches below the water table. Heavy pumping pulls the table down.
@@ -551,6 +669,15 @@ rect(5-.14,2.85,.28,1.35,"bg",line="ink",rx=0); label(5,4.55,"dry","bad",b=True)
 
 A **watershed** is all the land that drains to one river. What happens on a farm upstream affects the water downstream. Paving over soil increases runoff, so **floods** are larger and faster. Flood plains and wetlands soak up water and reduce them.
 
+!!! ex "Follow a raindrop in two places"
+    *In a forest,* leaves break its fall, the soil soaks it up, and it reaches the stream days later through the ground.
+
+    *In a parking lot,* it can't soak in. It runs over the asphalt in minutes, picks up oil, and reaches the stream along with every other drop. The stream rises fast, and less water goes into the ground, so wells get less too.
+
+    One change, paving, causes three problems: more flooding, dirtier streams, and less groundwater.
+
+Good aquifers are made of sand or sandstone, with connected spaces. Clay has spaces as well, but they're so tiny that water hardly moves. Two words describe this: **porosity** is how much space there is, and **permeability** is how easily water gets through.
+
 ### Oceans
 
 - **Surface currents** are driven by wind and turned by Earth's rotation (the **Coriolis effect**). They carry warm water toward the poles. The Gulf Stream gives Britain milder winters than places in Canada at the same latitude.
@@ -558,14 +685,23 @@ A **watershed** is all the land that drains to one river. What happens on a farm
 - **Upwelling** brings cold water with nutrients to the surface, so fishing is good there.
 - **Salinity** averages about 35 grams per kilogram. It's higher where evaporation is strong and lower near rivers.
 
+Two things make water denser: cold and salt. Near the poles there is both. When seawater freezes, the ice leaves most of its salt behind, so the water around it becomes saltier and heavier and sinks. Near the equator the water is warm and light and stays on top. One trip around the world takes about a thousand years.
+
+Fish need the upwelling because of a mismatch. Light is at the top, and nutrients sink to the bottom with everything that dies. Where deep water rises, the two come together, algae grow, and the whole food chain benefits.
+
 Oceans also take in heat and carbon dioxide. More carbon dioxide makes the water more acidic, which harms corals and shellfish.
 
 ### How water shapes land
 
 Rivers cut valleys and build **deltas**. Slightly acidic groundwater dissolves limestone to make **caves** and **sinkholes**. Waves wear away headlands and build beaches.
 
+Why does a river build land where it meets the sea? It slows down suddenly, and slow water can't carry its load. The mud and sand settle, year after year. Dams upstream hold that mud back, so many deltas are now shrinking.
+
 !!! trap "Clouds aren't water vapor"
     Water vapor is invisible. Clouds are tiny drops or ice crystals.
+
+Look closely at a boiling kettle. Just above the spout there's a clear gap, and then white mist. The clear part is the water vapor. The white part is tiny drops that formed as it cooled. Your breath on a cold day shows the same thing.
+
 ---quiz
 Q: Where is most of Earth's fresh water?
 * In rivers
@@ -606,6 +742,8 @@ sum: Weather is what happens today. Climate is what you expect over decades. Une
 
 From the ground up: **troposphere** (weather), **stratosphere** (ozone layer), mesosphere, thermosphere. It is about 78% nitrogen and 21% oxygen.
 
+Air is heavy, and all of it is pressing down on you. The pressure drops as you climb, because there's less air above you. Why is it *colder* on a mountain if you're closer to the Sun? A few kilometers are nothing out of 150 million. The air is warmed mostly from below, by the ground, and rising air expands, which cools it.
+
 ### Air pressure and wind
 
 Warm air rises and leaves **low** pressure. Cool air sinks and makes **high** pressure. Wind blows from high to low.
@@ -622,6 +760,17 @@ for X,t,d in ((.3,"day: breeze from the sea",1),(6.3,"night: breeze from the lan
     L=[(X+1.4,2.2),(X+4,2.2),(X+4,4.1),(X+1.4,4.1)]; L=L if d else [L[1],L[0],L[3],L[2]]
     u=1 if d else -1; arrow(L[0][0]+.3*u,2.2,L[1][0]-.3*u,2.2,"acc",4); arrow(L[1][0],2.5,L[2][0],3.8,"bad",3); arrow(L[2][0]-.3*u,4.1,L[3][0]+.3*u,4.1,"muted",2.5); arrow(L[3][0],3.8,L[0][0],2.5,"acc",3)
 ```
+
+"Warm air rises" is the start of nearly everything here. Warm air is less dense, so it floats up, and there's less air left pressing on the ground: low pressure. Air moves in from the sides to replace it, and that's wind. Earth's rotation turns the moving air, so instead of going straight in, it spirals. In the Northern Hemisphere, it goes counterclockwise around a low.
+
+!!! ex "Sea breeze, step by step"
+    1. The Sun shines equally on land and sea.
+    2. Land has a low specific heat, so it warms faster.
+    3. The air over it warms, rises, and leaves low pressure.
+    4. Cooler air from over the sea moves in.
+    5. At night the land cools faster, so the sea is now the warmer one, and everything runs in reverse.
+
+    Winds are named for where they come *from*. A sea breeze comes from the sea, and a north wind blows toward the south.
 
 ### Fronts
 
@@ -643,9 +792,13 @@ label(9.1,4.2,"Warm front",b=True,s=15)
 for X in (2.2,8.4): arrow(X,.32,X+1.5,.32,"ink",2)
 ```
 
+Why does the kind of front decide the kind of rain? Cold air is dense and pushes in low, like a shovel, and throws the warm air up steeply. Fast rising makes tall clouds and sudden downpours over a narrow strip. Warm air can't push cold air away. It slides up over it on a long, gentle slope, so the clouds are flat and wide, and the rain is light and lasts for hours.
+
 An **air mass** takes on the character of where it formed: *maritime* is wet, *continental* dry, *tropical* warm, *polar* cold.
 
 **Dew point:** the temperature at which the air is full of water and drops begin to form. The closer the temperature is to it, the more likely fog or rain is.
+
+**Relative humidity** compares how much water vapor is in the air with how much there could be at that temperature. Warm air can hold more. So if air cools overnight and no water is added, its relative humidity *rises*. At the dew point it reaches 100%, and drops form on the grass. That's why mornings are often foggy and the fog disappears as the Sun warms the air.
 
 ### Severe weather
 
@@ -668,12 +821,22 @@ cloud(3.1,4,2.2,1.1,"muted"); [seg(x,y,x-.1,y-.3,"acc",w=2.5) for x,y in ((2.3,3
 label(1.4,2.3,"wet side","acc",b=True,s=15); label(10.3,2.5,"rain shadow","c2",b=True,s=15); label(10.3,2,"dry",s=13); label(6,1.3,"mountain","on",b=True,s=14)
 ```
 
+!!! ex "Two cities at the same latitude"
+    San Francisco and Kansas City are at about the same distance from the equator, so they get similar sunlight. Yet San Francisco stays mild all year, and Kansas City has hot summers and cold winters. The difference is the ocean. Water warms and cools slowly, and the wind usually blows from the sea toward San Francisco. Kansas City is far from any ocean.
+
+    When two places differ, go down the list: latitude, altitude, water, currents, mountains. Cross out what's the same, and what is left is your cause.
+
+A rain shadow is two steps. Air forced up the mountain cools, and its water falls as rain. On the far side, the same air, now dry, sinks and warms. So one slope can have a forest and the other a desert.
+
 ### Climate change
 
 Average temperatures have risen by about 1.1°C or more since the late 1800s, along with carbon dioxide from burning fossil fuels. Ice cores show that carbon dioxide is higher now than at any time in at least 800,000 years. Effects include melting ice, rising seas, and more intense heat waves and heavy rain. Scientists have ruled out the Sun as the cause of the recent change: its output hasn't risen, and the upper atmosphere has *cooled* while the lower part warmed.
 
 !!! trap "A cold day doesn't disprove it"
     One cold week is weather. Climate is the average over about 30 years.
+
+Climate is what you expect, and weather is what you get. Your climate tells you what clothes to own, and the weather tells you which to put on today. A rising average still allows cold days. It makes them rarer and makes hot ones more common, just as a die that is slightly loaded toward six still rolls a one now and then.
+
 ---quiz
 Q: Which statement describes climate and not weather?
 * It is raining in Trenton this afternoon

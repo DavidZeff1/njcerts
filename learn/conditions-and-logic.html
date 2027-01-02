@@ -69,6 +69,16 @@ else
 end if</code></pre>
 <figure class="fig"><svg viewBox="-6 -6 472 251" style="max-width:472px" role="img" aria-label="A score of 85 stops at the first gate that says yes"><rect x="18.0" y="3.1" width="102.0" height="26" rx="6" class="solid-ink"/><text x="69.0" y="21.0" text-anchor="middle" class="t-on" font-size="14" font-weight="600">score = 85</text><line x1="69.0" y1="29.9" x2="69.0" y2="48.9" class="f-ink" stroke-width="2"/><polygon points="69.0 55.2 72.9 47.1 65.1 47.1" class="fill-ink"/><polygon points="6.9 96.6 69.0 57.5 131.1 96.6 69.0 135.7" class="solid-c4"/><text x="69.0" y="101.5" text-anchor="middle" class="t-on4" font-size="14" font-weight="600">≥ 90?</text><line x1="131.1" y1="96.6" x2="315.7" y2="96.6" class="f-muted" stroke-width="2"/><polygon points="322.0 96.6 313.9 92.7 313.9 100.5" class="fill-muted"/><text x="225.4" y="87.7" text-anchor="middle" class="t-muted" font-size="14">yes</text><rect x="322.0" y="73.6" width="101.2" height="46.0" rx="6" class="f-muted tint" stroke-width="1.5"/><text x="372.6" y="101.5" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">grade A</text><line x1="69.0" y1="135.7" x2="69.0" y2="147.8" class="f-c5" stroke-width="3"/><polygon points="69.0 154.1 72.9 146.0 65.1 146.0" class="fill-c5"/><text x="80.5" y="148.9" text-anchor="start" class="t-c5" font-size="14" font-weight="600">no</text><polygon points="6.9 193.2 69.0 154.1 131.1 193.2 69.0 232.3" class="solid-c4"/><text x="69.0" y="198.1" text-anchor="middle" class="t-on4" font-size="14" font-weight="600">≥ 80?</text><line x1="131.1" y1="193.2" x2="315.7" y2="193.2" class="f-c5" stroke-width="3"/><polygon points="322.0 193.2 313.9 189.3 313.9 197.1" class="fill-c5"/><text x="225.4" y="184.3" text-anchor="middle" class="t-c5" font-size="14" font-weight="600">yes, so stop here</text><rect x="322.0" y="170.2" width="101.2" height="46.0" rx="4" class="solid-c5" stroke-width="0"/><text x="372.6" y="198.1" text-anchor="middle" class="t-on" font-size="14" font-weight="600">grade B</text></svg><figcaption>A score of 85 stops at the first gate that says yes</figcaption></figure>
 <p>If you test <code>≥ 80</code> first, a 95 gets a B, because the first true branch wins and the others are skipped. If you replace <code>else if</code> with separate <code>if</code> statements, <em>every</em> test runs, and a later one can overwrite the result.</p>
+<div class="admonition ex">
+<p class="admonition-title">else if, or separate ifs?</p>
+<p>Using the code above, a score of 95:</p>
+<ul>
+<li><strong>With <code>else if</code>:</strong> <code>95 ≥ 90</code> is true, so the grade is A. The rest is skipped.</li>
+<li><strong>With separate <code>if</code>s:</strong> the grade becomes A. Then <code>95 ≥ 80</code> is tested, which is also true, and the grade becomes B.</li>
+</ul>
+<p>Use <code>else if</code> when exactly one of the choices should happen. Use separate <code>if</code>s when several could apply at once, such as toppings on a pizza.</p>
+</div>
+<p>Why go from the highest down? By the time the program reaches <code>score ≥ 80</code>, it already knows that the score is under 90, because the first test failed. So that line really means "from 80 to 89".</p>
 <h3>Truth tables</h3>
 <div class="scroll"><table>
 <thead>
@@ -113,6 +123,11 @@ end if</code></pre>
 </table></div>
 <p><code>or</code> is true when both are true. <strong>XOR</strong> (exclusive or) is true when exactly one is.</p>
 <figure class="fig"><svg viewBox="-6 -6 512 187" style="max-width:512px" role="img" aria-label="The shaded part is where the whole condition is true"><polygon points="83.4 106.7 86.5 104.3 89.3 101.8 91.8 99.0 94.2 95.9 96.2 92.7 98.0 89.3 99.4 85.8 100.6 82.2 101.4 78.4 101.9 74.6 102.1 70.8 101.9 67.0 101.4 63.2 100.6 59.5 99.4 55.9 98.0 52.3 96.2 49.0 94.2 45.7 91.8 42.7 89.3 39.9 86.5 37.3 83.4 35.0 83.2 35.0 80.2 37.3 77.4 39.9 74.8 42.7 72.5 45.7 70.4 49.0 68.7 52.3 67.2 55.9 66.1 59.5 65.2 63.2 64.7 67.0 64.6 70.8 64.7 74.6 65.2 78.4 66.1 82.2 67.2 85.8 68.7 89.3 70.4 92.7 72.5 95.9 74.8 99.0 77.4 101.8 80.2 104.3 83.2 106.7" class="solid-acc"/><ellipse cx="58.3" cy="70.8" rx="43.8" ry="43.8" class="f-ink none" stroke-width="2"/><ellipse cx="108.3" cy="70.8" rx="43.8" ry="43.8" class="f-ink none" stroke-width="2"/><text x="37.5" y="76.4" text-anchor="middle" class="t-ink" font-size="16" font-weight="600">A</text><text x="129.2" y="76.4" text-anchor="middle" class="t-ink" font-size="16" font-weight="600">B</text><text x="83.3" y="155.6" text-anchor="middle" class="t-acc" font-size="16" font-weight="600">A and B</text><circle cx="225.0" cy="70.8" r="43.8" class="solid-c5"/><circle cx="275.0" cy="70.8" r="43.8" class="solid-c5"/><ellipse cx="225.0" cy="70.8" rx="43.8" ry="43.8" class="f-ink none" stroke-width="2"/><ellipse cx="275.0" cy="70.8" rx="43.8" ry="43.8" class="f-ink none" stroke-width="2"/><text x="204.2" y="76.4" text-anchor="middle" class="t-on" font-size="16" font-weight="600">A</text><text x="295.8" y="76.4" text-anchor="middle" class="t-on" font-size="16" font-weight="600">B</text><text x="250.0" y="155.6" text-anchor="middle" class="t-c5" font-size="16" font-weight="600">A or B</text><circle cx="391.7" cy="70.8" r="43.8" class="solid-c2"/><circle cx="441.7" cy="70.8" r="43.8" class="solid-c2"/><polygon points="416.8 106.7 419.8 104.3 422.6 101.8 425.2 99.0 427.5 95.9 429.6 92.7 431.3 89.3 432.8 85.8 433.9 82.2 434.8 78.4 435.3 74.6 435.4 70.8 435.3 67.0 434.8 63.2 433.9 59.5 432.8 55.9 431.3 52.3 429.6 49.0 427.5 45.7 425.2 42.7 422.6 39.9 419.8 37.3 416.8 35.0 416.6 35.0 413.5 37.3 410.7 39.9 408.2 42.7 405.8 45.7 403.8 49.0 402.0 52.3 400.6 55.9 399.4 59.5 398.6 63.2 398.1 67.0 397.9 70.8 398.1 74.6 398.6 78.4 399.4 82.2 400.6 85.8 402.0 89.3 403.8 92.7 405.8 95.9 408.2 99.0 410.7 101.8 413.5 104.3 416.6 106.7" class="solid-bg"/><ellipse cx="391.7" cy="70.8" rx="43.8" ry="43.8" class="f-ink none" stroke-width="2"/><ellipse cx="441.7" cy="70.8" rx="43.8" ry="43.8" class="f-ink none" stroke-width="2"/><text x="370.8" y="76.4" text-anchor="middle" class="t-on" font-size="16" font-weight="600">A</text><text x="462.5" y="76.4" text-anchor="middle" class="t-on" font-size="16" font-weight="600">B</text><text x="416.7" y="155.6" text-anchor="middle" class="t-c2" font-size="16" font-weight="600">A xor B</text></svg><figcaption>The shaded part is where the whole condition is true</figcaption></figure>
+<p>In everyday speech, "soup or salad" usually means one and not both. In programming, <code>or</code> includes both. If a rule says "under 12 or over 65 gets a discount", someone who met both would still get it.</p>
+<div class="admonition ex">
+<p class="admonition-title">Evaluate a longer condition</p>
+<p>With <code>a = true</code>, <code>b = false</code>, <code>c = false</code>, find <code>a or b and c</code>. <code>and</code> goes first: <code>b and c</code> is false. Then <code>a or false</code> is <strong>true</strong>. If you go from left to right, you get <code>(a or b) and c</code>, which is false. The order changes the answer, so add parentheses when you write your own.</p>
+</div>
 <h3>De Morgan's laws</h3>
 <ul>
 <li><code>not (A and B)</code> is the same as <code>(not A) or (not B)</code></li>
@@ -123,13 +138,54 @@ end if</code></pre>
 <p class="admonition-title">Simplify a loop condition</p>
 <p><code>not ( age &lt; 18 or member == false )</code> becomes <code>age ≥ 18 and member == true</code>.</p>
 </div>
+<p>Why must <code>and</code> turn into <code>or</code>? To pass an <code>and</code>, you have to satisfy <em>every</em> part. So to fail it, missing just <em>one</em> is enough, and "at least one is missing" is an <code>or</code>. Going the other way, to fail an <code>or</code> you have to miss <em>all</em> of its parts, and that's an <code>and</code>.</p>
+<p>Here is the proof by table for the first law:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>not (A and B)</th>
+<th>(not A) or (not B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two columns match in every row, so the two expressions always agree.</p>
 <h3>Short-circuiting</h3>
 <p>In <code>A and B</code>, if A is false the answer is already false, so many languages skip B. That protects you: <code>if ( n ≠ 0 and total / n &gt; 5 )</code> never divides by zero. In the other order it crashes.</p>
 <figure class="fig"><svg viewBox="-6 -6 512 222" style="max-width:512px" role="img" aria-label="With &quot;and&quot; only the overlap passes. With &quot;or&quot; every number passes at least one test."><text x="75.6" y="38.7" text-anchor="end" class="t-ink" font-size="14" font-weight="600">x ≥ 1</text><line x1="177.8" y1="33.8" x2="444.4" y2="33.8" class="f-acc" stroke-width="6"/><circle cx="177.8" cy="33.8" r="6.2" class="solid-acc"/><text x="75.6" y="79.9" text-anchor="end" class="t-ink" font-size="14" font-weight="600">x ≤ 10</text><line x1="88.9" y1="75.0" x2="377.8" y2="75.0" class="f-acc" stroke-width="6"/><circle cx="377.8" cy="75.0" r="6.2" class="solid-acc"/><text x="75.6" y="121.8" text-anchor="end" class="t-c5" font-size="16" font-weight="600">and</text><line x1="177.8" y1="116.2" x2="377.8" y2="116.2" class="f-c5" stroke-width="9"/><text x="75.6" y="163.1" text-anchor="end" class="t-bad" font-size="16" font-weight="600">or</text><line x1="88.9" y1="157.5" x2="444.4" y2="157.5" class="f-bad" stroke-width="9"/><text x="177.8" y="197.7" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">1</text><text x="377.8" y="197.7" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">10</text><line x1="177.8" y1="180.0" x2="177.8" y2="18.8" class="f-muted" stroke-width="1.5" stroke-dasharray="5 5"/><line x1="377.8" y1="180.0" x2="377.8" y2="18.8" class="f-muted" stroke-width="1.5" stroke-dasharray="5 5"/></svg><figcaption>With &quot;and&quot; only the overlap passes. With &quot;or&quot; every number passes at least one test.</figcaption></figure>
+<p>It works for <code>or</code> too. In <code>A or B</code>, if A is true, the whole is already true, so B is skipped. That matters if B does something besides giving a value. If B is a procedure that also adds 1 to a counter, the counter won't change when B is skipped.</p>
 <div class="admonition trap">
 <p class="admonition-title">Ranges</p>
 <p>"Between 1 and 10" is <code>x ≥ 1 and x ≤ 10</code>. With <code>or</code>, every number passes. Writing <code>1 ≤ x ≤ 10</code> doesn't work in most languages.</p>
-</div></article><section class="quiz" aria-labelledby="qh"><h2 id="qh">Check yourself</h2><div id="quiz"></div></section><nav class="pn" aria-label="Previous and next lesson"><a href="variables-and-operators.html"><small>Previous</small>Variables, types, and operators</a><a href="loops-and-tracing.html"><small>Next</small>Loops and tracing code</a></nav>
+</div>
+<p>Test the wrong version with 50. Is <code>50 ≥ 1</code>? Yes, so <code>x ≥ 1 or x ≤ 10</code> is already true. Now test -5. It fails the first part but passes the second. No number can fail both. For numbers <em>outside</em> the range you do want <code>or</code>: <code>x &lt; 1 or x &gt; 10</code>, since no number could be both.</p></article><section class="quiz" aria-labelledby="qh"><h2 id="qh">Check yourself</h2><div id="quiz"></div></section><nav class="pn" aria-label="Previous and next lesson"><a href="variables-and-operators.html"><small>Previous</small>Variables, types, and operators</a><a href="loops-and-tracing.html"><small>Next</small>Loops and tracing code</a></nav>
 <footer>Independent study guide. Not affiliated with or endorsed by ETS or the New Jersey Department of Education. Praxis is a trademark of ETS. All questions here are original.</footer>
 </main>
 </div>

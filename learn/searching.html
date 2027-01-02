@@ -85,15 +85,36 @@
     return -1
 end binarySearch</code></pre>
 <p>If you wrote <code>low ← mid</code> instead of <code>mid + 1</code>, the search could get stuck on the same two items forever.</p>
+<p>Why does binary search need sorted data? When you see that the middle is 23 and you want 41, you throw away everything to the left <em>without looking at it</em>. That's safe only if you know that everything to the left is smaller, and sorting is what guarantees that.</p>
+<p>Three details are easy to get wrong:</p>
+<ul>
+<li><code>low ≤ high</code>, not <code>low &lt; high</code>. When the two are equal there is still one item to check.</li>
+<li><code>mid + 1</code> and <code>mid - 1</code>. You've already looked at the middle, so leave it out.</li>
+<li>When <code>low</code> passes <code>high</code>, nothing is left, so the item isn't there and the procedure returns -1.</li>
+</ul>
+<div class="admonition ex">
+<p class="admonition-title">When the item isn't there</p>
+<p>Look for 40 in the same list. Middle 5 is 23, go right. Middle 8 is 56, go left. Middle 6 is 38, go right, so low = 7. Middle 7 is 41, too big, so high = 6. Now low is greater than high. Stop: not found, after four looks. You never had to check the other seven items.</p>
+</div>
 <h3>How many looks?</h3>
 <p>Halving 1000 repeatedly gives 500, 250, 125, 62, 31, 15, 7, 3, 1. So 10 looks are enough at worst. In general it's the smallest \(k\) with \(2^k&gt;n\). Doubling the list costs one more look. A million items need only 20.</p>
 <figure class="fig"><svg viewBox="-6 -6 512 204" style="max-width:512px" role="img" aria-label="The most looks each search could need. The blue bars barely grow."><text x="87.5" y="36.1" text-anchor="end" class="t-ink" font-size="14" font-weight="600">10 items</text><rect x="100.0" y="14.2" width="8.3" height="15.8" rx="1" class="solid-acc" stroke-width="0"/><text x="114.6" y="26.6" text-anchor="start" class="t-acc" font-size="13" font-weight="600">binary: 4</text><rect x="100.0" y="34.2" width="22.9" height="15.8" rx="1" class="solid-c2" stroke-width="0"/><text x="129.2" y="46.6" text-anchor="start" class="t-c2" font-size="13" font-weight="600">10</text><text x="87.5" y="96.6" text-anchor="end" class="t-ink" font-size="14" font-weight="600">1,000 items</text><rect x="100.0" y="74.6" width="13.3" height="15.8" rx="1" class="solid-acc" stroke-width="0"/><text x="119.6" y="87.0" text-anchor="start" class="t-acc" font-size="13" font-weight="600">binary: 10</text><rect x="100.0" y="94.6" width="141.7" height="15.8" rx="1" class="solid-c2" stroke-width="0"/><text x="247.9" y="107.0" text-anchor="start" class="t-c2" font-size="13" font-weight="600">1,000</text><text x="87.5" y="157.0" text-anchor="end" class="t-ink" font-size="14" font-weight="600">1 million items</text><rect x="100.0" y="135.0" width="20.8" height="15.8" rx="1" class="solid-acc" stroke-width="0"/><text x="127.1" y="147.5" text-anchor="start" class="t-acc" font-size="13" font-weight="600">binary: 20</text><rect x="100.0" y="155.0" width="316.7" height="15.8" rx="1" class="solid-c2" stroke-width="0"/><text x="422.9" y="167.5" text-anchor="start" class="t-c2" font-size="13" font-weight="600">1 million</text><polygon points="375.0 172.9 383.3 172.9 391.7 147.9 383.3 147.9" class="solid-bg"/><text x="270.8" y="189.6" text-anchor="middle" class="t-muted" font-size="12">orange = linear (bars not to scale)</text></svg><figcaption>The most looks each search could need. The blue bars barely grow.</figcaption></figure>
+<p>You have seen this before: it's how you guess a number from 1 to 1000 when told "higher" or "lower". Each question cuts the possibilities in half. Ten yes-or-no answers can separate \(2^{10}=1024\) things, which covers 1000 but wouldn't cover 1100. That's also why doubling the list costs only <em>one</em> more look. The first look removes the half you added.</p>
 <h3>Which to use</h3>
 <ul>
 <li>Unsorted and searched once: linear. Sorting first costs more than the search saves.</li>
 <li>Sorted, or searched many times: binary, after sorting once.</li>
 <li>Very short lists: it doesn't matter.</li>
 </ul>
+<div class="admonition ex">
+<p class="admonition-title">Is sorting worth it?</p>
+<p>A list has 1,000 unsorted names. Sorting takes about 10,000 steps.</p>
+<ul>
+<li><strong>One search:</strong> linear needs at most 1,000 steps. Sorting first needs 10,000 + 10. Use linear.</li>
+<li><strong>500 searches:</strong> linear needs up to 500,000 steps. Sorting once and then 500 binary searches needs \(10{,}000+500\times10=15{,}000\). Sort first.</li>
+</ul>
+<p>The cost of sorting is paid once and shared by every search after it.</p>
+</div>
 <div class="admonition trap">
 <p class="admonition-title">Unsorted data</p>
 <p>Binary search on an unsorted list doesn't crash. It just may miss an item that is there, which is worse because nobody notices.</p>

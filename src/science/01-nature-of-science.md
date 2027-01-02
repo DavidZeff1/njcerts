@@ -24,6 +24,17 @@ for k,(h,t) in enumerate(((1.1,"none"),(1.8,"5 g"),(2.3,"10 g"))):
 label(1.9,.35,"you change:","acc",a="end",b=True,s=12); label(1.9,2.5,"you measure:","c3",a="end",b=True,s=12); label(3,3.45,"control group",b=True,s=13)
 ```
 
+Why does changing two things spoil the test? Suppose the beans with fertilizer also get more water, and they grow taller. It could be the fertilizer, the water, or both, and nothing in your results can tell you which. Keeping everything else the same leaves only one explanation.
+
+The control group answers a different question: *what would have happened anyway?* Beans grow without fertilizer too. If you don't know how much, you can't say how much the fertilizer added.
+
+!!! ex "Find the flaw"
+    A student tests whether music helps people remember words. Ten friends study a list with music in the morning. Another ten study it in silence after lunch. The music group remembers more.
+
+    - Independent variable: music or silence. Dependent variable: words remembered.
+    - Flaw: the time of day changed too. Maybe people simply remember better in the morning.
+    - Repair: test both groups at the same time, and decide by chance who goes in which group.
+
 ### Words that mean something special
 
 | Word | In science |
@@ -34,6 +45,10 @@ label(1.9,.35,"you change:","acc",a="end",b=True,s=12); label(1.9,2.5,"you measu
 | Model | a simplified version used to explain or predict |
 
 A theory doesn't grow up to become a law. A law says **what** happens and a theory says **why**.
+
+An example makes the difference clear. The *law* of gravity lets you calculate how hard two masses pull on each other. It doesn't say why masses pull at all. Einstein's *theory* explains that mass bends space and time. Both are well supported, and they do different jobs.
+
+A good hypothesis must be **falsifiable**: some result could show that it's wrong. "Plants grow taller with more light" could fail. "Plants grow as much as they're meant to" can't fail, because any height would fit it, so it tells you nothing.
 
 ### Accuracy and precision
 
@@ -53,10 +68,24 @@ for y,t,V in ((2.3,"random",(47.6,48.4,49,49.5,50.1,50.6,51.2,51.9,52.4)),(.7,"s
 seg(50,-.1,50,3,"c5",w=2.5); label(50,3.25,"true mass: 50 g","c5",b=True); label(54.3,2.3,"average 50","acc",a="start",b=True,s=13); label(54.3,.7,"average 52","c2",a="start",b=True,s=13); [label(v,-.5,v,s=12) for v in (48,50,52,54)]
 ```
 
+!!! ex "Which kind of error?"
+    The true mass is 50.0 g.
+
+    | Scale | Readings | Verdict |
+    |---|---|---|
+    | A | 52.0, 52.1, 52.0 | precise, not accurate: a systematic error |
+    | B | 48.5, 51.6, 49.9 | average 50.0, so accurate on average but not precise |
+    | C | 50.0, 50.1, 49.9 | both |
+
+    Scale A can be repaired by resetting it to zero, or by subtracting 2 from each reading. More trials won't help, because every one is wrong in the same direction. Scale B is helped by more trials, because high and low readings cancel.
+
 Scientists publish their methods so that others can repeat the work (**replication**) and experts can check it (**peer review**). Ideas change when better evidence appears. That's a strength.
 
 !!! trap "Only a theory"
     Students use "theory" to mean a guess. In science it's the strongest kind of explanation.
+
+The same gap shows up in daily speech: "I have a theory about who ate the cake" means a hunch. A useful classroom answer is to ask what scientists call an untested idea (a *hypothesis*) and then list what a theory has behind it: many tests, by many people, over many years.
+
 ---quiz
 Q: A student tests how temperature affects how fast sugar dissolves. What is the dependent variable?
 * The temperature of the water
@@ -114,8 +143,20 @@ arrow(3.5,3.9,6.5,3.9,"ink",3); arrow(8.15,3.3,8.15,1.6,"ink",3); arrow(6.5,.8,3
 
 It's a cycle, and a failed test gives useful information. The best design is a **trade-off**: a stronger bridge may cost more. "Optimize" means find the best balance for the criteria, not the maximum of everything.
 
+How is this different from science? A scientist asks, "Why does this happen?" An engineer asks, "How can we solve this?" The scientist ends with an explanation and the engineer with a design. They need each other: you can't design a good lunch box without knowing how heat moves.
+
 !!! ex "Criteria or constraint?"
     An insulated lunch box must keep food below 5°C for 4 hours (criterion), cost under \$10, and fit in a backpack (constraints).
+
+To choose between designs, engineers often use a table of scores. Say that keeping food cold counts three times as much as price:
+
+| Design | Cold (×3) | Price (×1) | Total |
+|---|---|---|---|
+| Foam | 4 | 5 | $12+5=17$ |
+| Vacuum flask | 5 | 1 | $15+1=16$ |
+| Paper | 1 | 5 | $3+5=8$ |
+
+Foam wins, although it's not the best at keeping food cold. If the price had mattered less, the flask would have won. So decide what matters *before* you score, or you'll be tempted to choose the numbers that favor the design you already like.
 
 ### Lab safety
 
@@ -127,6 +168,18 @@ It's a cycle, and a failed test gives useful information. The best design is a *
 - Wash chemicals off skin with plenty of water, and use the eyewash for 15 minutes.
 - Put broken glass in its own container, not the trash.
 - Know where the extinguisher, fire blanket, eyewash, and exits are. A **safety data sheet (SDS)** lists each chemical's dangers.
+
+These rules are easier to remember when you know the reason:
+
+| Rule | Why |
+|---|---|
+| Waft | A deep breath of a strong vapor can burn your lungs before you notice. |
+| Don't return chemicals | One dirty spoonful can ruin the whole bottle, and nobody would know. |
+| Point the tube away | Liquid at the bottom can boil suddenly and shoot out. |
+| Separate glass bin | The person who empties the trash could be cut. |
+| Tie back hair | Hair catches fire in an instant, and you can't see it. |
+
+Hot glass looks exactly like cold glass. Hold the back of your hand near it before you touch it.
 
 ### Choosing equipment
 
@@ -155,6 +208,13 @@ view(0,12,0,4.6,500)
 for X,h in ((3,2),(8,2.75)): rect(X,.5,1.8,h,"acc",solid=False,rx=0); seg(X,.5,X,4.2); seg(X+1.8,.5,X+1.8,4.2); seg(X-.3,.5,X+2.1,.5,w=4); seg(X,.5+h,X+1.8,.5+h,"acc",w=3)
 blob([(8.3,.8),(8.5,1.5),(9.1,1.6),(9.5,1.1),(9.3,.65),(8.7,.6)],"muted",True); label(2.7,2.5,"40 mL",a="end",b=True,s=15); label(10.1,3.25,"55 mL",a="start",b=True,s=15); seg(4.9,2.5,7.9,2.5,"muted",True,1.5); arrow(7.6,2.5,7.6,3.25,"c2",3); label(7.3,2.95,"+15","c2",a="end",b=True,s=15); arrow(5.3,1.4,7.3,1.4,"ink",2.5); label(6.3,1.75,"drop it in",s=13)
 ```
+
+!!! ex "Volume by displacement"
+    Water in a graduated cylinder stands at 40 mL. You lower in a stone, and the level rises to 52 mL. The stone takes up the space of the water it pushed aside: $52-40=12$ mL, which is the same as 12 cm³. If its mass is 36 g, its density is $36\div12=3$ g/cm³.
+
+    This works because two things can't be in the same place. It wouldn't work for a sponge, which soaks the water up, or for a piece of wood that floats, unless you push it under.
+
+Read the *bottom* of the curve with your eyes at the same level. Looking from above makes the reading too high, and from below, too low.
 
 !!! trap "Clearing up spills"
     If a student spills acid, the first step is to protect people: rinse the skin and clear the area. Reporting and cleaning come next.
@@ -205,6 +265,10 @@ sum: Every energy source has costs. The question is which costs, and who or what
 
 **Renewable** means that it's replaced as fast as we use it. It doesn't mean harmless.
 
+Why isn't there one best source? Each has to answer several questions: does it run when we need it, what does it cost, what does it leave behind, and is it available *here*? Solar fits a desert and geothermal fits Iceland. Most plans combine several, so that the weakness of one is covered by another. A calm night has no sun and no wind, which is why **storage** matters so much.
+
+**Nonrenewable** is about time. Coal took hundreds of millions of years to form, and we burn it in minutes. More coal is still forming, but far too slowly to matter to us.
+
 ### Environmental problems and their causes
 
 Keep these four apart. Questions mix them on purpose.
@@ -221,6 +285,18 @@ view(0,12,0,3.6,500)
 flow(.3,1.5,["fertilizer|washes in","algae bloom|at the top","algae die|and rot","oxygen is|used up","fish die"],1.95,1.2,.4,"acc",13,("c4","c5","c2","acc","bad"))
 rect(.3,.3,11.35,.5,"c5",solid=False); label(6,.55,"the cause is on the land, and the harm is in the lake",b=True,s=13)
 ```
+
+Take eutrophication one step at a time, because the last step surprises people:
+
+1. Rain washes fertilizer into a lake.
+2. Fertilizer feeds algae just as it feeds crops, so the algae grow thickly.
+3. They block the light, and plants below them die.
+4. Bacteria break down the dead plants and algae, and **use oxygen** as they do.
+5. Fish suffocate.
+
+The fertilizer didn't poison the fish. They died because the oxygen was used up.
+
+Acid rain has a similar chain. Burning coal and gasoline gives off gases. They rise, react with water in the clouds, and come down as weak acid, often hundreds of miles from the chimney. So the place that suffers may not be the place that caused it.
 
 Sea level rises for two reasons: water expands as it warms, and ice on **land** melts. Floating sea ice barely changes the level when it melts, just as ice cubes don't make a full glass overflow.
 
@@ -241,9 +317,15 @@ solid([(2,1.2),(3.5,1.1),(3.9,2.3),(3.3,2.75),(2.3,2.6),(1.7,2.3)],"acc"); label
 solid([(9.4,.9),(11.6,.9),(11.6,3.3),(10.2,2.7)],"muted"); blob([(10.2,2.75),(10.6,3.6),(11.3,3.8),(11.65,3.3),(10.9,3)],"acc",True); curve([(10.1,3),(9.6,2.9),(9.3,2.45)],"acc",3,head=True); seg(6.5,2.75,9.7,2.75,"bad",True); arrow(7.3,2.3,7.3,2.75,"bad",3); label(7.9,3.2,"level rises","bad",b=True)
 ```
 
+How does the greenhouse effect work? Sunlight is mostly visible light, which passes through the air and warms the ground. The warm ground gives off *infrared*, and gases such as carbon dioxide absorb infrared. They send part of it back down. So the energy gets in more easily than it gets out. More carbon dioxide makes the "blanket" thicker.
+
 ### Living things
 
 The largest threat to biodiversity is **habitat loss**. Others are overfishing and overhunting, pollution, climate change, and **invasive species**, which have no natural enemies in their new home.
+
+Why are invasive species so harmful? At home, every species has something that eats it or makes it ill. Carry it to a new place and those checks stay behind, so its numbers can explode. Native species have had no time to adapt to it. Bringing in a predator to control it has often gone wrong, because the predator finds something easier to eat.
+
+Habitat loss does harm even when some land is left. A road that cuts a forest in two leaves two small populations. Each is easier to wipe out, and has fewer mates to choose from.
 
 **Conservation** ranks its methods: reduce, then reuse, then recycle, because recycling still takes energy.
 

@@ -63,6 +63,34 @@
 <article class="lesson"><header class="hero"><div class="say"><div class="chips"><a class="chip" href="../5652.html" title="Computer Science">5652 <span>Data</span></a></div><h1>Spreadsheets, databases, and cleaning data</h1><p class="lede">Tools turn raw data into answers, but the answer is only as good as the data and the question.</p></div><div class="scene"><img src="../assets/art/cs.svg" alt=""><div class="post"><svg class="shield" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 4Q35 14 50 4Q65 14 80 4L95 19Q84 36 92 54Q96 84 50 97Q4 84 8 54Q16 36 5 19Z" fill="#fff" stroke="#16191c" stroke-width="5" stroke-linejoin="round"/><text x="50" y="63" text-anchor="middle" font-size="35">SQL</text></svg></div></div></header><h3>Spreadsheets</h3>
 <p>A <strong>formula</strong> starts with <code>=</code>. When you copy it, <strong>relative</strong> references shift and <strong>absolute</strong> references (with <code>$</code>) don't. If C2 holds <code>=B2*$F$1</code> and you copy it down to C3, you get <code>=B3*$F$1</code>. That suits a fixed tax rate in F1.</p>
 <figure class="fig"><svg viewBox="-6 -6 512 212" style="max-width:512px" role="img" aria-label="Copy the formula down: B2 moves to B3, and $F$1 stays put"><rect x="8.3" y="8.3" width="25.0" height="25.0" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="20.8" y="25.4" text-anchor="middle" class="t-ink" font-size="13" font-weight="600"></text><rect x="33.3" y="8.3" width="104.2" height="25.0" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="85.4" y="25.4" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">A</text><rect x="137.5" y="8.3" width="104.2" height="25.0" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="189.6" y="25.4" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">B</text><rect x="241.7" y="8.3" width="141.7" height="25.0" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="312.5" y="25.4" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">C</text><rect x="383.3" y="8.3" width="66.7" height="25.0" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="416.7" y="25.4" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">F</text><rect x="8.3" y="33.3" width="25.0" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="20.8" y="56.6" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">1</text><rect x="33.3" y="33.3" width="104.2" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="85.4" y="57.0" text-anchor="middle" class="t-ink" font-size="14"></text><rect x="137.5" y="33.3" width="104.2" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="189.6" y="57.0" text-anchor="middle" class="t-ink" font-size="14">Price</text><rect x="241.7" y="33.3" width="141.7" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="312.5" y="57.0" text-anchor="middle" class="t-ink" font-size="14">Tax</text><rect x="383.3" y="33.3" width="66.7" height="37.5" rx="0" class="tint f-c4" stroke-width="1.5"/><text x="416.7" y="57.0" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">7%</text><rect x="8.3" y="70.8" width="25.0" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="20.8" y="94.1" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">2</text><rect x="33.3" y="70.8" width="104.2" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="85.4" y="94.5" text-anchor="middle" class="t-ink" font-size="14">Pen</text><rect x="137.5" y="70.8" width="104.2" height="37.5" rx="0" class="tint f-acc" stroke-width="1.5"/><text x="189.6" y="94.5" text-anchor="middle" class="t-ink" font-size="14">2.00</text><rect x="241.7" y="70.8" width="141.7" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="312.5" y="94.5" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">=B2*$F$1</text><rect x="383.3" y="70.8" width="66.7" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="416.7" y="94.5" text-anchor="middle" class="t-ink" font-size="14"></text><rect x="8.3" y="108.3" width="25.0" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="20.8" y="131.6" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">3</text><rect x="33.3" y="108.3" width="104.2" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="85.4" y="132.0" text-anchor="middle" class="t-ink" font-size="14">Book</text><rect x="137.5" y="108.3" width="104.2" height="37.5" rx="0" class="tint f-acc" stroke-width="1.5"/><text x="189.6" y="132.0" text-anchor="middle" class="t-ink" font-size="14">9.00</text><rect x="241.7" y="108.3" width="141.7" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="312.5" y="132.0" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">=B3*$F$1</text><rect x="383.3" y="108.3" width="66.7" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="416.7" y="132.0" text-anchor="middle" class="t-ink" font-size="14"></text><rect x="8.3" y="145.8" width="25.0" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="20.8" y="169.1" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">4</text><rect x="33.3" y="145.8" width="104.2" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="85.4" y="169.5" text-anchor="middle" class="t-ink" font-size="14">Bag</text><rect x="137.5" y="145.8" width="104.2" height="37.5" rx="0" class="tint f-acc" stroke-width="1.5"/><text x="189.6" y="169.5" text-anchor="middle" class="t-ink" font-size="14">25.00</text><rect x="241.7" y="145.8" width="141.7" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="312.5" y="169.5" text-anchor="middle" class="t-ink" font-size="14" font-weight="600">=B4*$F$1</text><rect x="383.3" y="145.8" width="66.7" height="37.5" rx="0" class="tint f-muted" stroke-width="1.5"/><text x="416.7" y="169.5" text-anchor="middle" class="t-ink" font-size="14"></text><text x="477.1" y="57.0" text-anchor="middle" class="t-c2" font-size="14" font-weight="600">fixed</text></svg><figcaption>Copy the formula down: B2 moves to B3, and $F$1 stays put</figcaption></figure>
+<p>To predict a copied formula, ask how far it moved. From C2 to D5 is one column right and three rows down. So <code>B2</code> becomes <code>C5</code>. The <code>$</code> freezes whatever comes right after it:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Copied from C2 to D5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>B2</code></td>
+<td><code>C5</code></td>
+</tr>
+<tr>
+<td><code>$B$2</code></td>
+<td><code>$B$2</code></td>
+</tr>
+<tr>
+<td><code>$B2</code></td>
+<td><code>$B5</code> (column frozen)</td>
+</tr>
+<tr>
+<td><code>B$2</code></td>
+<td><code>C$2</code> (row frozen)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why do references shift at all? "Price times quantity" in row 2 should use row 2, and in row 3 it should use row 3. A relative reference really means "the cell just to my left".</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -90,6 +118,12 @@
 </tbody>
 </table></div>
 <p><strong>Sort</strong> changes the order. <strong>Filter</strong> hides rows that don't match, without deleting them. A <strong>pivot table</strong> summarizes by category. Changing one input to see what happens is <strong>what-if analysis</strong>.</p>
+<div class="admonition ex">
+<p class="admonition-title">Build up an IF</p>
+<p>Give "High" for 90 or more, "Pass" for 60 to 89, and "Fail" below that:</p>
+<p><code>=IF(B2&gt;=90,&quot;High&quot;,IF(B2&gt;=60,&quot;Pass&quot;,&quot;Fail&quot;))</code></p>
+<p>Read it as a question: is B2 at least 90? If so, "High". If not, ask the second question. Testing 60 first would give "Pass" to a 95, just as in an <code>if … else if</code> chain.</p>
+</div>
 <h3>Databases</h3>
 <p>A <strong>relational</strong> database keeps data in tables. Each row is a <strong>record</strong> and each column is a <strong>field</strong>. A <strong>primary key</strong> identifies each record uniquely, such as a student ID (not a name, which can repeat). A <strong>foreign key</strong> in one table points to the primary key of another. That way each fact is stored once.</p>
 <figure class="fig"><svg viewBox="-6 -6 492 213" style="max-width:492px" role="img" aria-label="The phone number lives in one row. The foreign key leads every class to it."><text x="0.0" y="24.9" text-anchor="start" class="t-acc" font-size="15" font-weight="600">Classes</text><rect x="0.0" y="36.7" width="68.1" height="28.8" rx="2" class="solid-acc" stroke-width="0"/><text x="34.9" y="55.6" text-anchor="middle" class="t-on" font-size="13" font-weight="600">class</text><rect x="69.8" y="36.7" width="85.5" height="28.8" rx="2" class="solid-acc" stroke-width="0"/><text x="113.5" y="55.6" text-anchor="middle" class="t-on" font-size="13" font-weight="600">teacher_id</text><rect x="0.0" y="67.2" width="68.1" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="34.9" y="86.2" text-anchor="middle" class="t-ink" font-size="13">Art</text><rect x="69.8" y="67.2" width="85.5" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="113.5" y="86.2" text-anchor="middle" class="t-ink" font-size="13">T1</text><rect x="0.0" y="97.7" width="68.1" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="34.9" y="116.7" text-anchor="middle" class="t-ink" font-size="13">Math 6</text><rect x="69.8" y="97.7" width="85.5" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="113.5" y="116.7" text-anchor="middle" class="t-ink" font-size="13">T2</text><rect x="0.0" y="128.3" width="68.1" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="34.9" y="147.3" text-anchor="middle" class="t-ink" font-size="13">Math 7</text><rect x="69.8" y="128.3" width="85.5" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="113.5" y="147.3" text-anchor="middle" class="t-ink" font-size="13">T2</text><text x="253.1" y="24.9" text-anchor="start" class="t-c3" font-size="15" font-weight="600">Teachers</text><rect x="253.1" y="36.7" width="37.5" height="28.8" rx="2" class="solid-c3" stroke-width="0"/><text x="272.7" y="55.6" text-anchor="middle" class="t-on" font-size="13" font-weight="600">id</text><rect x="292.4" y="36.7" width="63.7" height="28.8" rx="2" class="solid-c3" stroke-width="0"/><text x="325.1" y="55.6" text-anchor="middle" class="t-on" font-size="13" font-weight="600">name</text><rect x="357.8" y="36.7" width="111.7" height="28.8" rx="2" class="solid-c3" stroke-width="0"/><text x="414.5" y="55.6" text-anchor="middle" class="t-on" font-size="13" font-weight="600">phone</text><rect x="253.1" y="67.2" width="37.5" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="272.7" y="86.2" text-anchor="middle" class="t-ink" font-size="13">T1</text><rect x="292.4" y="67.2" width="63.7" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="325.1" y="86.2" text-anchor="middle" class="t-ink" font-size="13">Ruiz</text><rect x="357.8" y="67.2" width="111.7" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="414.5" y="86.2" text-anchor="middle" class="t-ink" font-size="13">555-0101</text><rect x="253.1" y="97.7" width="37.5" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="272.7" y="116.7" text-anchor="middle" class="t-ink" font-size="13">T2</text><rect x="292.4" y="97.7" width="63.7" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="325.1" y="116.7" text-anchor="middle" class="t-ink" font-size="13">Chen</text><rect x="357.8" y="97.7" width="111.7" height="28.8" rx="2" class="solid-soft" stroke-width="0"/><text x="414.5" y="116.7" text-anchor="middle" class="t-ink" font-size="13">555-0102</text><line x1="158.0" y1="81.6" x2="244.6" y2="81.6" class="f-c2" stroke-width="2.5"/><polygon points="250.9 81.6 242.8 77.7 242.8 85.5" class="fill-c2"/><line x1="158.0" y1="112.1" x2="244.6" y2="112.1" class="f-c2" stroke-width="2.5"/><polygon points="250.9 112.1 242.8 108.2 242.8 116.1" class="fill-c2"/><path d="M158.0 142.7C165.1 141.8 185.5 141.5 200.7 137.5C216.0 133.5 241.5 121.8 249.6 118.7" class="f-c2 none" stroke-width="2.5"/><polygon points="249.6 118.7 239.6 117.9 242.8 126.0" class="fill-c2"/><text x="113.5" y="183.8" text-anchor="middle" class="t-c2" font-size="14" font-weight="600">foreign key</text><text x="272.7" y="166.4" text-anchor="start" class="t-c2" font-size="14" font-weight="600">primary key</text><line x1="272.7" y1="150.5" x2="270.5" y2="128.7" class="f-c2" stroke-width="1.5"/></svg><figcaption>The phone number lives in one row. The foreign key leads every class to it.</figcaption></figure>
@@ -98,6 +132,39 @@ FROM students
 WHERE grade &gt;= 90
 ORDER BY name</code></pre>
 <p>Storing a teacher's phone number once in a Teachers table, and not on every class record, avoids <strong>redundancy</strong> and conflicting copies.</p>
+<div class="admonition ex">
+<p class="admonition-title">What does the query return?</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dana</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Ben</td>
+<td>88</td>
+</tr>
+<tr>
+<td>Ana</td>
+<td>90</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><code>FROM students</code>: start with the table.</li>
+<li><code>WHERE grade &gt;= 90</code>: keep Dana and Ana. This chooses <em>rows</em>.</li>
+<li><code>SELECT name, grade</code>: keep these <em>columns</em>.</li>
+<li><code>ORDER BY name</code>: Ana, then Dana.</li>
+</ol>
+<p>The table itself doesn't change. A query only shows you a view of it.</p>
+</div>
+<p>Why is storing a fact twice a problem? If a teacher's number is on 30 class records and it changes, you have to change all 30. Miss one, and the database gives two answers to the same question, with no way to tell which is right.</p>
 <h3>Collecting and cleaning</h3>
 <p>Data comes from surveys, sensors, web pages, transactions, and public sets. Before you use it:</p>
 <ul>
@@ -108,9 +175,19 @@ ORDER BY name</code></pre>
 </ul>
 <p>Cleaning isn't the same as deleting results you don't like. An unusual value may be true.</p>
 <figure class="fig"><svg viewBox="-6 -6 512 220" style="max-width:512px" role="img" aria-label="Cleaning fixes the form of the data. It doesn&#x27;t drop answers you don&#x27;t like."><rect x="8.3" y="25.0" width="191.7" height="29.2" rx="2" class="tint f-muted" stroke-width="1.5"/><text x="18.8" y="44.1" text-anchor="start" class="t-ink" font-size="13" font-weight="600">NJ</text><text x="189.6" y="44.1" text-anchor="end" class="t-ink" font-size="13" font-weight="600">34</text><rect x="8.3" y="56.2" width="191.7" height="29.2" rx="2" class="tint f-c4" stroke-width="1.5"/><text x="18.8" y="75.4" text-anchor="start" class="t-ink" font-size="13" font-weight="600">New Jersey</text><text x="189.6" y="75.4" text-anchor="end" class="t-ink" font-size="13" font-weight="600">41</text><rect x="8.3" y="87.5" width="191.7" height="29.2" rx="2" class="tint f-bad" stroke-width="1.5"/><text x="18.8" y="106.6" text-anchor="start" class="t-ink" font-size="13" font-weight="600">N.J.</text><text x="189.6" y="106.6" text-anchor="end" class="t-ink" font-size="13" font-weight="600">212</text><rect x="8.3" y="118.8" width="191.7" height="29.2" rx="2" class="tint f-c4" stroke-width="1.5"/><text x="18.8" y="137.9" text-anchor="start" class="t-ink" font-size="13" font-weight="600">NJ</text><text x="189.6" y="137.9" text-anchor="end" class="t-ink" font-size="13" font-weight="600">34</text><rect x="8.3" y="150.0" width="191.7" height="29.2" rx="2" class="tint f-muted" stroke-width="1.5"/><text x="18.8" y="169.1" text-anchor="start" class="t-ink" font-size="13" font-weight="600">PA</text><text x="189.6" y="169.1" text-anchor="end" class="t-ink" font-size="13" font-weight="600">97</text><rect x="300.0" y="25.0" width="191.7" height="29.2" rx="2" class="tint f-muted" stroke-width="1.5"/><text x="310.4" y="44.1" text-anchor="start" class="t-ink" font-size="13" font-weight="600">NJ</text><text x="481.2" y="44.1" text-anchor="end" class="t-ink" font-size="13" font-weight="600">34</text><rect x="300.0" y="56.2" width="191.7" height="29.2" rx="2" class="tint f-c5" stroke-width="1.5"/><text x="310.4" y="75.4" text-anchor="start" class="t-ink" font-size="13" font-weight="600">NJ</text><text x="481.2" y="75.4" text-anchor="end" class="t-ink" font-size="13" font-weight="600">41</text><rect x="300.0" y="87.5" width="191.7" height="29.2" rx="2" class="tint f-c5" stroke-width="1.5"/><text x="310.4" y="106.6" text-anchor="start" class="t-ink" font-size="13" font-weight="600">NJ</text><text x="481.2" y="106.6" text-anchor="end" class="t-ink" font-size="13" font-weight="600">missing</text><rect x="300.0" y="118.8" width="191.7" height="29.2" rx="2" class="tint f-c2" stroke-width="1.5"/><text x="310.4" y="137.9" text-anchor="start" class="t-ink" font-size="13" font-weight="600">PA</text><text x="481.2" y="137.9" text-anchor="end" class="t-ink" font-size="13" font-weight="600">97</text><line x1="212.5" y1="104.2" x2="281.2" y2="104.2" class="f-ink" stroke-width="3"/><polygon points="287.5 104.2 279.4 100.3 279.4 108.1" class="fill-ink"/><text x="104.2" y="15.7" text-anchor="middle" class="t-ink" font-size="15" font-weight="600">raw</text><text x="395.8" y="15.7" text-anchor="middle" class="t-ink" font-size="15" font-weight="600">clean</text><text x="395.8" y="172.9" text-anchor="middle" class="t-c2" font-size="12" font-weight="600">97 is unusual but possible: keep it</text><text x="104.2" y="198.0" text-anchor="middle" class="t-muted" font-size="12">yellow: same place, or a repeat</text></svg><figcaption>Cleaning fixes the form of the data. It doesn&#x27;t drop answers you don&#x27;t like.</figcaption></figure>
+<div class="admonition ex">
+<p class="admonition-title">Missing values change the answer</p>
+<p>Five scores: 80, 90, blank, 70, blank.</p>
+<ul>
+<li>Leave the blanks out: \(\frac{80+90+70}{3}=80\).</li>
+<li>Treat them as 0: \(\frac{240}{5}=48\).</li>
+</ul>
+<p>The same data give very different results. Neither is always right. If blank means "absent", leave it out. If it means "didn't hand anything in", 0 might be fair. So <em>write down</em> what you did.</p>
+</div>
 <h3>Big data</h3>
 <p>Sets too large for ordinary tools need many computers working in parallel. Size doesn't remove bias. A million replies from one website still describe only the people who use it.</p>
 <p><strong>Aggregating</strong> combines records into summaries. It shows patterns and protects individuals, but hides detail. <strong>Metadata</strong> (who made a file, and when) helps you search and organize.</p>
+<p>Aggregates can mislead when the groups differ in size. A school's average may rise although every grade level's average fell, if more students are now in the stronger grades. When a summary surprises you, look at the groups behind it.</p>
 <div class="admonition trap">
 <p class="admonition-title">Correlation in big data</p>
 <p>With enough variables, some will match by pure chance. Finding a pattern is the start of an investigation, not proof of a cause.</p>
